@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useRef, useState, type DragEvent } from 'react';
 import { selectProject, useStudio } from '../_state/studio';
 import { EmptyState } from './EmptyState';
@@ -8,6 +7,7 @@ import { ContextMenu } from './ContextMenu';
 import { ResizeHandle } from './ResizeHandle';
 import { TooltipLayer } from './Tooltip';
 import { pickMedia, readMediaMode } from '../_lib/storage';
+import { NotFoundView } from './NotFoundView';
 import { DEFAULT_PROJECT_NAME, LOCALES, T, useLocale } from '../_lib/strings';
 import { SidePanel, type PanelId } from './SidePanels';
 import { Preview } from './Preview';
@@ -208,17 +208,10 @@ export default function Studio({ projectId }: { projectId: string }) {
   }, [projectId]);
 
   if (loadState === 'ready') return <Editor />;
+  if (loadState === 'notfound') return <NotFoundView kind="project" />;
   return (
-    <div className="bg-canvas text-fg-muted flex h-dvh flex-col items-center justify-center gap-4 text-sm">
-      {loadState === 'notfound' ? (
-        <>
-          <p>{T.projectNotFound}</p>
-          <Link href="/" className="text-fg underline">{T.projectsTitle}</Link>
-        </>
-      ) : (
-        <p>{T.projectOpening}</p>
-      )}
-      <TooltipLayer />
+    <div className="bg-canvas text-fg-muted flex h-dvh items-center justify-center text-sm">
+      <p>{T.projectOpening}</p>
     </div>
   );
 }
