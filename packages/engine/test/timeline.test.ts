@@ -10,7 +10,7 @@ const project = () =>
     { type: 'addTrack', trackId: 'e1', kind: 'effect' },
     { type: 'addClip', trackId: 'v1', clip: vclip('a', 0, 4, { sourceStart: seconds(2), speed: 2 }) },
     { type: 'addClip', trackId: 't1', clip: tclip('t', 1, 2) },
-    { type: 'addClip', trackId: 'e1', clip: { id: 'fx', kind: 'effect', start: seconds(2), duration: seconds(2), effect: 'flash', intensity: 1 } },
+    { type: 'addClip', trackId: 'e1', clip: { id: 'fx', kind: 'effect', start: seconds(2), duration: seconds(2), effects: [{ id: 'e', effect: 'reffect.flash', enabled: true, params: { intensity: 100 } }, { id: 'off', effect: 'reffect.fade', enabled: false, params: {} }] } },
   );
 
 describe('planFrame', () => {
@@ -36,6 +36,7 @@ describe('planFrame', () => {
   it('reports effect progress from 0 to 1', () => {
     const e = planFrame(project(), seconds(3)).layers.find((l) => l.kind === 'effect');
     expect(e && e.kind === 'effect' && e.progress).toBeCloseTo(0.5);
+    expect(e && e.kind === 'effect' && e.effects.map((x) => x.id)).toEqual(['e']); // only the enabled ones
   });
 
   it('skips hidden tracks', () => {

@@ -2,7 +2,7 @@
 
 import { containScale, findClip, localize, type Clip, type EffectInstance, type Id, type ParamDef, type ParamValue } from '@reffect/engine';
 import { useRef, useState, type ReactNode } from 'react';
-import { useEffects } from '../_lib/effects';
+import { effectClipLabel, useEffects } from '../_lib/effects';
 import { DEFAULT_FONT, FONTS } from '../_lib/fonts';
 import { formatTime } from '../_lib/render';
 import { T, useLocale } from '../_lib/strings';
@@ -12,7 +12,6 @@ import { AlignCenterIcon, AlignEndIcon, AlignStartIcon, ChevronDownIcon, Chevron
 import { Switch } from './Switch';
 import { iconBtn, pillSecondary, sectionLabel } from './ui';
 
-const EFFECTS = ['zoom-in', 'rgb-split', 'shake', 'flash', 'fade'] as const;
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
 const round = (n: number, digits: number) => Math.round(n * 10 ** digits) / 10 ** digits;
 
@@ -211,6 +210,7 @@ const iconFor = (c: Clip) => (c.kind === 'text' ? <TextIcon size={14} /> : c.kin
 const accentFor = (c: Clip) => (c.kind === 'text' ? 'bg-track-text text-on-amber' : c.kind === 'effect' ? 'bg-track-effect text-on-crimson' : 'bg-track-video text-on-cyan');
 
 export function NodesPanel() {
+  const locale = useLocale();
   const project = useStudio(selectProject);
   const selection = useStudio((s) => s.selection);
   const select = useStudio((s) => s.select);
@@ -239,7 +239,7 @@ export function NodesPanel() {
     .flatMap((t) => t.clips)
     .filter((c) => c.id !== clip.id && c.kind !== 'audio' && c.start < clip.start + clip.duration && clip.start < c.start + c.duration);
 
-  const labelOf = (c: Clip) => (c.kind === 'text' ? c.text : c.kind === 'effect' ? c.effect : project.media[c.mediaId]?.name ?? '');
+  const labelOf = (c: Clip) => (c.kind === 'text' ? c.text : c.kind === 'effect' ? effectClipLabel(c, locale) : project.media[c.mediaId]?.name ?? '');
 
   // Sizes are shown in pixels of the project's canvas; the project stores fractions so it survives a change of canvas size.
   // A video's scale is relative to its own pixels (1 = actual size), so the size shown is its real size in canvas pixels
@@ -387,17 +387,7 @@ export function NodesPanel() {
               <EffectsSection clipId={clip.id} list={clip.effects ?? []} />
             </>
           )}
-          {clip.kind === 'effect' && (
-            <>
-              <label className="flex items-center justify-between gap-3 text-xs">
-                <span className="text-fg-muted">{T.fieldEffect}</span>
-                <select value={clip.effect} onChange={(e) => patch({ effect: e.target.value as (typeof EFFECTS)[number] })} className="bg-canvas text-fg h-8 w-32 rounded-md px-2 outline-none focus-visible:shadow-[0_0_0_2px_var(--color-cyan)]">
-                  {EFFECTS.map((name) => <option key={name} value={name}>{name}</option>)}
-                </select>
-              </label>
-              <NumberField label={T.fieldIntensity} value={clip.intensity * 100} min={0} max={200} unit="%" slider onCommit={(v) => patch({ intensity: v / 100 })} />
-            </>
-          )}
+          {clip.kind === 'effect' && <EffectsSection clipId={clip.id} list={clip.effects} />}
         </Node>
 
         {linked.map((c) => (

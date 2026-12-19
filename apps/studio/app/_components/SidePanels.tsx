@@ -97,7 +97,8 @@ function EffectsPanel({ onAdded }: { onAdded(): void }) {
           <section key={category} className="flex flex-col gap-1.5">
             <h3 className="text-fg-subtle px-1 text-[11px] font-medium">{groupName(category)}</h3>
             {defs.map((d) => {
-              const usable = kinds !== null && (kinds === 'video' || kinds === 'text') && effectTargets(d).includes(kinds);
+              const targets = effectTargets(d);
+              const usable = kinds === null ? targets.includes('adjustment') : kinds === 'effect' ? targets.includes('adjustment') : (kinds === 'video' || kinds === 'text') && targets.includes(kinds);
               const go = () => { if (add(d.id)) onAdded(); };
               return (
                 <button
@@ -106,7 +107,7 @@ function EffectsPanel({ onAdded }: { onAdded(): void }) {
                   onDoubleClick={go}
                   onKeyDown={(e) => { if (e.key === 'Enter') go(); }}
                   data-tip={d.description ? localize(d.description, locale) : undefined}
-                  className={`bg-canvas hover:bg-raised flex h-10 w-full items-center gap-2 rounded-md px-3 text-start text-xs outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_var(--color-cyan)] ${usable || kinds === null ? 'text-fg' : 'text-fg-subtle'}`}
+                  className={`bg-canvas hover:bg-raised flex h-10 w-full items-center gap-2 rounded-md px-3 text-start text-xs outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_var(--color-cyan)] ${usable ? 'text-fg' : 'text-fg-subtle'}`}
                 >
                   <SparklesIcon size={14} />
                   <span className="min-w-0 flex-1 truncate">{localize(d.name, locale)}</span>

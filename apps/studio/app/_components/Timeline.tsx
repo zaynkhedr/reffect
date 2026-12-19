@@ -4,9 +4,10 @@ import { projectDuration, snapToFrame, type Clip, type Id, type TrackColor } fro
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
 import { formatTime } from '../_lib/render';
 import { PEAKS_PER_SECOND } from '../_lib/audio';
+import { effectClipLabel } from '../_lib/effects';
 import { newId } from '../_lib/id';
 import { trySnap } from '../_lib/snap';
-import { T } from '../_lib/strings';
+import { T, useLocale } from '../_lib/strings';
 import { selectProject, useStudio, type ThumbUrl } from '../_state/studio';
 import { FilmIcon, MinusIcon, MusicIcon, PlusIcon, SparklesIcon, SpeakerIcon, SpeakerOffIcon, TextIcon, SplitIcon, TrashIcon, RippleIcon } from './Icons';
 import { SnapControl } from './SnapControl';
@@ -123,6 +124,7 @@ export function Timeline({ className = '', onPick }: { className?: string; onPic
   const [edges, setEdges] = useState({ left: false, right: false }); // is there more timeline beyond each side?
   const [laneHint, setLaneHint] = useState<string | null>(null); // the lane (or 'new-top' / 'new-bottom') a dragged clip would land on
   const [scrollTop, setScrollTop] = useState(0);
+  const locale = useLocale();
   const [guide, setGuide] = useState<number | null>(null); // the line a dragged edge is caught on
   const content = useRef<HTMLDivElement>(null);
   const marqueeRef = useRef<{ x0: number; y0: number; base: Id[]; active: boolean } | null>(null);
@@ -418,7 +420,7 @@ export function Timeline({ className = '', onPick }: { className?: string; onPic
                     pps={pps}
                     selected={selection.includes(clip.id)}
                     thumbs={thumbs}
-                    label={clip.kind === 'text' ? clip.text : clip.kind === 'effect' ? clip.effect : project.media[clip.mediaId]?.name ?? ''}
+                    label={clip.kind === 'text' ? clip.text : clip.kind === 'effect' ? effectClipLabel(clip, locale) : project.media[clip.mediaId]?.name ?? ''}
                     aspect={mediaAspect(project.media[(clip as { mediaId?: Id }).mediaId ?? ''])}
                     fps={fps}
                     edgeOverride={joint?.leftId === clip.id ? { edge: 'end', to: joint.to, limited: joint.limited } : joint?.rightId === clip.id ? { edge: 'start', to: joint.to, limited: joint.limited } : undefined}

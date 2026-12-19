@@ -511,12 +511,31 @@ export const useStudio = create<StudioState>((set, get) => {
     updateClip(clipId, patch) { get().run({ type: 'updateClip', clipId, patch }); },
 
     addEffectToSelection(definitionId) {
-      const { selection, showToast } = get();
-      const loc = selection.length === 1 ? findClip(get().history.present, selection[0]!) : null;
-      if (!loc) { showToast(T.effectsPickClip); return false; }
+      const s = get();
       const def = effects.get(definitionId);
-      if (!def || (loc.clip.kind !== 'video' && loc.clip.kind !== 'text') || !effectTargets(def).includes(loc.clip.kind)) { showToast(T.effectsNotForClip); return false; }
-      return get().run({ type: 'addEffect', clipId: loc.clip.id, effect: createEffectInstance(def, newId()) });
+      if (!def) return false;
+      const targets = effectTargets(def);
+      const project = s.history.present;
+      const loc = s.selection.length === 1 ? findClip(project, s.selection[0]!) : null;
+      const kind = loc?.clip.kind;
+
+      // On the selected clip: a video or text clip, or an adjustment layer that is already there.
+      if (loc && (kind === 'video' || kind === 'text') && targets.includes(kind)) return s.run({ type: 'addEffect', clipId: loc.clip.id, effect: createEffectInstance(def, newId()) });
+      if (loc && kind === 'effect' && targets.includes('adjustment')) return s.run({ type: 'addEffect', clipId: loc.clip.id, effect: createEffectInstance(def, newId()) });
+
+      // Otherwise a new adjustment layer at the playhead, over everything below it.
+      if (!targets.includes('adjustment') || (loc && kind === 'audio')) { s.showToast(loc ? T.effectsNotForClip : T.effectsPickClip); return false; }
+      const start = snapToFrame(s.playhead, project.settings.fps);
+      const duration = 3_000_000;
+      const free = project.tracks.find((t) => t.kind === 'effect' && t.clips.every((c) => c.start + c.duration <= start || c.start >= start + duration));
+      const trackId = free?.id ?? newId();
+      const clipId = newId();
+      const cmds: Command[] = [];
+      if (!free) cmds.push({ type: 'addTrack', trackId, kind: 'effect' });
+      cmds.push({ type: 'addClip', trackId, clip: { id: clipId, kind: 'effect', start, duration, effects: [createEffectInstance(def, newId())] } });
+      if (!s.run(cmds)) return false;
+      set({ selection: [clipId] });
+      return true;
     },
 
     addText() {

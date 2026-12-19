@@ -35,7 +35,30 @@ function chromaToEffect(raw: Raw): Raw {
   };
 }
 
-export const MIGRATIONS: Migrations = { 1: chromaToEffect };
+/**
+ * 2 -> 3: an effect clip's single named `effect` with its `intensity` becomes a list of effects like every other clip
+ * has ("reffect.zoom-in" with an intensity in percent), so an adjustment layer can hold any effect.
+ */
+function effectClipsToList(raw: Raw): Raw {
+  const tracks = Array.isArray(raw.tracks) ? (raw.tracks as Raw[]) : [];
+  return {
+    ...raw,
+    tracks: tracks.map((track) => ({
+      ...track,
+      clips: (Array.isArray(track.clips) ? (track.clips as Raw[]) : []).map((clip) => {
+        if (clip.kind !== 'effect') return clip;
+        const { effect, intensity, ...rest } = clip;
+        if (Array.isArray(rest.effects)) return rest;
+        const list = typeof effect === 'string'
+          ? [{ id: `fx-${String(clip.id)}`, effect: `reffect.${effect}`, enabled: true, params: { intensity: Math.round(Number(intensity ?? 1) * 1000) / 10 } }]
+          : [];
+        return { ...rest, effects: list };
+      }),
+    })),
+  };
+}
+
+export const MIGRATIONS: Migrations = { 1: chromaToEffect, 2: effectClipsToList };
 
 export function runMigrations(raw: unknown, migrations: Migrations, target: number): Result<Record<string, unknown>> {
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return fail('invalid-project', 'a project must be an object');
