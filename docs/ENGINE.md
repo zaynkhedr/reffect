@@ -202,9 +202,9 @@ identified exactly; `sandbox/media-check` runs the same ideas on your own videos
 | M1 | Project model, commands, history, frame planning, migrations, tests | done |
 | M2 | Media: demux, random-access frame provider with cache, sequential decode, thumbnails, rotation | done |
 | M3 | Render: compose layers, text, per-clip effects and adjustment layers (Canvas first, WebGL if measurements need it) | done (Canvas 2D; no WebGL yet) |
-| M4 | Export: encode, mux, audio mix | done in the studio (`apps/studio/app/_lib/export.ts`); moves to `@reffect/engine/host` with M5. Watermark layer: second release |
+| M4 | Export: encode, mux, audio mix | done in the studio (`apps/studio/app/_lib/export-core.ts`, which needs `mp4-muxer`, a studio dependency). Watermark layer: second release |
 | M5 | Player: audio master clock, continuous decode for playback | done: `PlaybackClock` and `ForwardFrameReader` in the engine, loop in the host adapter |
-| M6 | Worker hosting and `capabilities()` | |
+| M6 | Worker hosting and `capabilities()` | done for export: it runs in a worker (`export.worker.ts`) with the page as a fallback; `capabilities()` is in the engine. Preview stays on the page |
 
 ## 14. Clients
 
@@ -218,6 +218,12 @@ The studio (`apps/studio`, Next.js, client-only) is the first client. How it use
 - The preview calls `planFrame` and draws the result with the engine's `renderPlan`
   (`@reffect/engine/host`): video and text layers with their effects, and adjustment layers over everything
   below them. The studio only gives it the effect registry. Export calls the same function.
+- Export runs in a worker when the browser has encoders, `OffscreenCanvas` and workers (`capabilities().workerExport`):
+  the page sends the project, the original video files, the effect definitions and the web fonts the text uses
+  (`prepare`; the worker answers `ready`, or `gave-up` for anything it cannot do, such as a codec only the HTML video
+  fallback can play), then the mixed sound (`run`; mixing needs an audio context, so it stays on the page). The worker
+  decodes with `ForwardFrameReader`, draws with `renderPlan`, encodes, muxes and writes the file; it sends back progress
+  and small pictures of the video being built. When the worker gives up, the same `runExport` runs on the page.
 - Saving: the studio keeps each project and its media in the browser (IndexedDB) and saves as it is edited;
   this is the host-side `MediaStore` of §9, built for the studio (`apps/studio/app/_lib/storage.ts`).
 - Playback: the sound is scheduled on the Web Audio clock, and the picture follows that clock

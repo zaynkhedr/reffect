@@ -189,12 +189,11 @@ export function ExportCard({ onClose }: { onClose(): void }) {
     setAd(null);
     startedAt.current = performance.now();
     try {
-      const sink = handle ? await handle.createWritable() : undefined;
       const result = await exportProject({
-        project, sources, audio, scale, format, sink, signal: ac.signal,
+        project, projectId, sources, audio, scale, format, handle, signal: ac.signal,
         onProgress: (d, t) => setProgress({ done: d, total: t }),
         onStage: setStage,
-        onFrame: (c) => preview.current?.getContext('2d')?.drawImage(c, 0, 0, pw, ph),
+        onFrame: (frame) => preview.current?.getContext('2d')?.drawImage(frame, 0, 0, pw, ph),
       });
       const seconds = (performance.now() - startedAt.current) / 1000;
       try { // what this device manages, so the next estimate is closer

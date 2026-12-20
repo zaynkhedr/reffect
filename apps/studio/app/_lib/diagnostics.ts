@@ -1,8 +1,9 @@
 // Live render and hardware telemetry for the Settings dialog. Nothing here runs until collectDiagnostics()
 // is called, which only happens when the dialog opens, so normal editing pays nothing for it. The only
 // always-on cost is FrameStats: two additions per rendered frame.
-import { FrameStats, parseUserAgent, probeGpu, type DecoderInfo, type FrameTiming, type GpuInfo, type RendererKind, type RendererState } from '@reffect/engine/host';
+import { capabilities, FrameStats, parseUserAgent, probeGpu, type DecoderInfo, type FrameTiming, type GpuInfo, type RendererKind, type RendererState } from '@reffect/engine/host';
 import { useStudio } from '../_state/studio';
+import { lastExportMode } from './export';
 
 /** Fed by the preview's render loop. */
 export const frameStats = new FrameStats();
@@ -39,6 +40,8 @@ export interface DiagnosticsReport {
   gpu: (GpuInfo & { label: string }) | null;
   frames: FrameTiming & { summary: string };
   devices: DeviceReport;
+  /** What the browser offers the engine, and where the last export ran: 'worker' keeps the page responsive, 'page' is the fallback. */
+  capabilities: ReturnType<typeof capabilities> & { lastExport: 'worker' | 'page' | null };
 }
 
 const nextTask = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
@@ -130,5 +133,6 @@ export async function collectDiagnostics(): Promise<DiagnosticsReport> {
     gpu: g && { ...g, label: g.renderer ?? (g.masked ? 'Hidden by the browser' : 'Unknown') },
     frames: live.frames,
     devices: await devices,
+    capabilities: { ...capabilities(), lastExport: lastExportMode() },
   };
 }

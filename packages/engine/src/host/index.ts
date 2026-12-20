@@ -4,7 +4,8 @@ export { decodeStream, type StreamOptions } from './stream';
 export { generateThumbnails, drawUpright, type Thumbnail, type ThumbnailOptions } from './thumbnails';
 export { WebCodecsDecoderPort } from './webcodecs-port';
 export type { PictureFrame } from './picture';
-export { renderPlan, textBox, fontOf, canvasFilter } from './render';
+export { capabilities, type Capabilities } from './capabilities';
+export { renderPlan, textBox, fontOf, canvasFilter, type Canvas2D } from './render';
 export {
   acquireRenderer, Renderer, FALLBACK_REASON, probeGpu, isSoftwareGpu, probeWebCodecs, parseUserAgent, FrameStats,
   type RendererKind, type RendererState, type RendererOptions, type RendererContext, type GpuInfo,

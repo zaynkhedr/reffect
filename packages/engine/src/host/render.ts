@@ -12,19 +12,36 @@ import { drawUpright } from './thumbnails';
 // see is what you export. Everything it needs about effects comes from the registry it is given.
 
 /** Scratch canvases, reused between frames: 0 and 1 build a picture (keyed, filtered), 2 and 3 hold the composite for an adjustment layer. */
-const scratch: (HTMLCanvasElement | null)[] = [null, null, null, null];
-function scratchCanvas(i: 0 | 1 | 2 | 3, width: number, height: number): HTMLCanvasElement {
-  const c = (scratch[i] ??= document.createElement('canvas'));
+/** A 2D context from a page canvas or from an OffscreenCanvas (in a worker). */
+export type Canvas2D = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
+type AnyCanvas = HTMLCanvasElement | OffscreenCanvas;
+
+/** A canvas: a page canvas where there is a document, an OffscreenCanvas in a worker. */
+function makeCanvas(width: number, height: number): AnyCanvas {
+  if (typeof document === 'undefined') return new OffscreenCanvas(width, height);
+  const c = document.createElement('canvas');
+  c.width = width;
+  c.height = height;
+  return c;
+}
+const context2d = (c: AnyCanvas, options?: CanvasRenderingContext2DSettings): Canvas2D | null => (c as HTMLCanvasElement).getContext('2d', options);
+
+const scratch: (AnyCanvas | null)[] = [null, null, null, null];
+function scratchCanvas(i: 0 | 1 | 2 | 3, width: number, height: number): AnyCanvas {
+  const c = (scratch[i] ??= makeCanvas(width, height));
   if (c.width !== width || c.height !== height) { c.width = width; c.height = height; }
   return c;
 }
 
 /** Whether the canvas can run CSS filters (Safari cannot yet). */
-export const canvasFilter = (): boolean => typeof CanvasRenderingContext2D !== 'undefined' && 'filter' in CanvasRenderingContext2D.prototype;
+export const canvasFilter = (): boolean => {
+  const proto = typeof CanvasRenderingContext2D !== 'undefined' ? CanvasRenderingContext2D.prototype : typeof OffscreenCanvasRenderingContext2D !== 'undefined' ? OffscreenCanvasRenderingContext2D.prototype : null;
+  return !!proto && 'filter' in proto;
+};
 
 /** Turns pixels near the key colour transparent, with a soft edge, and pulls the key colour's spill out of what stays. */
-function keyOut(canvas: HTMLCanvasElement, key: Key): void {
-  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+function keyOut(canvas: AnyCanvas, key: Key): void {
+  const ctx = context2d(canvas, { willReadFrequently: true });
   if (!ctx) return;
   const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
   const d = img.data;
@@ -58,10 +75,10 @@ const rgba = (hex: string, a: number) => `rgba(${parseInt(hex.slice(1, 3), 16)},
 type TextStyleLike = { fontFamily: string; size: number; weight: number; italic?: boolean };
 export const fontOf = (s: TextStyleLike, frameH: number) => `${s.italic ? 'italic ' : ''}${s.weight} ${s.size * frameH}px ${s.fontFamily}`;
 
-let measurer: CanvasRenderingContext2D | null = null;
+let measurer: Canvas2D | null = null;
 /** How big a block of text is on a canvas `frameH` pixels tall: the box a selection outline should wrap. */
 export function textBox(text: string, style: TextStyleLike, frameH: number): { w: number; h: number } {
-  measurer ??= document.createElement('canvas').getContext('2d');
+  measurer ??= context2d(makeCanvas(1, 1));
   const px = style.size * frameH;
   if (!measurer) return { w: px * text.length * 0.5, h: px * 1.25 };
   measurer.font = fontOf(style, frameH);
@@ -72,7 +89,7 @@ export function textBox(text: string, style: TextStyleLike, frameH: number): { w
 type Placed = { x: number; y: number; scale: number; rotation: number; opacity: number };
 
 /** Moves the canvas origin to the layer's own frame: position, turn, size and opacity, all around its centre. */
-function place(ctx: CanvasRenderingContext2D, t: Placed, width: number, height: number): void {
+function place(ctx: Canvas2D, t: Placed, width: number, height: number): void {
   ctx.translate(width / 2 + t.x * width, height / 2 + t.y * height);
   ctx.rotate((t.rotation * Math.PI) / 180);
   ctx.scale(t.scale, t.scale);
@@ -84,7 +101,7 @@ function place(ctx: CanvasRenderingContext2D, t: Placed, width: number, height: 
 const MAX_SCRATCH = 8192;
 
 /** One video layer through its effects: straight to the canvas when it has none, otherwise via scratch canvases. */
-function drawVideo(ctx: CanvasRenderingContext2D, item: { frame: PictureFrame; source: VideoSource; stages: Stage[] }, width: number, height: number, projectW: number): void {
+function drawVideo(ctx: Canvas2D, item: { frame: PictureFrame; source: VideoSource; stages: Stage[] }, width: number, height: number, projectW: number): void {
   // The picture is drawn at its own size and proportions: scale 1 is one video pixel per project pixel, whatever the canvas
   // is, so changing the canvas size never stretches or resizes a clip. (width/height is the buffer drawn to, which can be
   // smaller than the project during preview, so the picture is measured in buffer units: native size * buffer/project.)
@@ -107,14 +124,14 @@ function drawVideo(ctx: CanvasRenderingContext2D, item: { frame: PictureFrame; s
   const ch = Math.max(1, Math.ceil(bh * cap));
   let a = scratchCanvas(0, cw, ch);
   let b = scratchCanvas(1, cw, ch);
-  const actx = a.getContext('2d', { willReadFrequently: true })!;
+  const actx = context2d(a, { willReadFrequently: true })!;
   actx.clearRect(0, 0, cw, ch);
   drawUpright(actx, item.frame, cw, ch, rotation, { clear: false, box: { w: cw } });
   const final = (): void => ctx.drawImage(a, 0, 0, cw, ch, (width - bw) / 2, (height - bh) / 2, bw, bh);
   for (const [i, stage] of stages.entries()) {
     if (stage.kind === 'key') { keyOut(a, stage.key); continue; }
     if (i === stages.length - 1) { ctx.filter = stage.css; break; } // the last filter is applied by the final draw below
-    const bctx = b.getContext('2d', { willReadFrequently: true })!;
+    const bctx = context2d(b, { willReadFrequently: true })!;
     bctx.clearRect(0, 0, cw, ch);
     bctx.filter = stage.css;
     bctx.drawImage(a, 0, 0);
@@ -130,12 +147,12 @@ function drawVideo(ctx: CanvasRenderingContext2D, item: { frame: PictureFrame; s
  * run on the whole picture, a zoom or shake moves it, an RGB split draws its three colour channels apart, and flash or fade
  * lay a plain colour over it.
  */
-function applyAdjustment(ctx: CanvasRenderingContext2D, plan: AdjustmentPlanLike, width: number, height: number): void {
+function applyAdjustment(ctx: Canvas2D, plan: AdjustmentPlanLike, width: number, height: number): void {
   const { css, adjustment: a } = plan;
   const moves = a.scale !== 1 || a.dx !== 0 || a.dy !== 0 || a.split !== 0 || css !== '';
   if (moves) {
     const copy = scratchCanvas(2, width, height);
-    const cctx = copy.getContext('2d')!;
+    const cctx = context2d(copy)!;
     cctx.globalCompositeOperation = 'copy';
     cctx.drawImage(ctx.canvas, 0, 0);
     ctx.save();
@@ -147,7 +164,7 @@ function applyAdjustment(ctx: CanvasRenderingContext2D, plan: AdjustmentPlanLike
     if (css) ctx.filter = css;
     if (a.split > 0) {
       const tint = scratchCanvas(3, width, height);
-      const tctx = tint.getContext('2d')!;
+      const tctx = context2d(tint)!;
       const shift = a.split * width;
       ctx.globalCompositeOperation = 'lighter';
       for (const [color, dx] of [['#ff0000', -shift], ['#00ff00', 0], ['#0000ff', shift]] as const) {
@@ -182,7 +199,7 @@ type AdjustmentPlanLike = ReturnType<typeof adjustmentOf>;
  * It fetches every frame first and draws only then, so an abandoned render never leaves a half-drawn or blank canvas behind.
  */
 export async function renderPlan(
-  ctx: CanvasRenderingContext2D,
+  ctx: Canvas2D,
   plan: FramePlan,
   sources: Record<Id, VideoSource>,
   isCurrent: () => boolean,
