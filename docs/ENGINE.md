@@ -203,7 +203,7 @@ identified exactly; `sandbox/media-check` runs the same ideas on your own videos
 | M2 | Media: demux, random-access frame provider with cache, sequential decode, thumbnails, rotation | done |
 | M3 | Render: compose layers, text, per-clip effects and adjustment layers (Canvas first, WebGL if measurements need it) | done (Canvas 2D; no WebGL yet) |
 | M4 | Export: encode, mux, audio mix | done in the studio (`apps/studio/app/_lib/export.ts`); moves to `@reffect/engine/host` with M5. Watermark layer: second release |
-| M5 | Player: preview loop, audio master clock | |
+| M5 | Player: audio master clock, continuous decode for playback | done: `PlaybackClock` and `ForwardFrameReader` in the engine, loop in the host adapter |
 | M6 | Worker hosting and `capabilities()` | |
 
 ## 14. Clients
@@ -220,9 +220,13 @@ The studio (`apps/studio`, Next.js, client-only) is the first client. How it use
   below them. The studio only gives it the effect registry. Export calls the same function.
 - Saving: the studio keeps each project and its media in the browser (IndexedDB) and saves as it is edited;
   this is the host-side `MediaStore` of §9, built for the studio (`apps/studio/app/_lib/storage.ts`).
-- Playback today is a stopgap: the wall clock drives the playhead (silent), frames come from
-  `FrameProvider` with a larger prefetch window, and the preview skips frames instead of queueing
-  them. The player (milestone M5) replaces it with continuous decode and an audio master clock.
+- Playback: the sound is scheduled on the Web Audio clock, and the picture follows that clock
+  (`PlaybackClock`, `src/media/clock.ts`), delayed by the output latency, so what is shown is what is heard
+  and frames are dropped, never the sound. While playing, each video clip on screen is read by a
+  `ForwardFrameReader` (`src/media/forward.ts`): one continuous decode a few frames ahead, instead of a seek
+  per frame. A paused frame and a scrub still use the random-access `FrameProvider`. The loop that ties them
+  together (requestAnimationFrame, the clock, readers per clip) is the host adapter in the studio store; it
+  does not need to move into the engine until a worker needs it (M6).
 - Timeline interactions (scrub, move, trim, split) all end in engine commands, so every rule
   (no overlap, source range, kinds) is enforced in one place.
 - Rule learned the hard way: a store selector must return a stable reference. A selector that builds a

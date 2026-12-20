@@ -187,6 +187,8 @@ export async function renderPlan(
   sources: Record<Id, VideoSource>,
   isCurrent: () => boolean,
   registry: EffectRegistry,
+  /** Where a video layer's frame comes from. Default: random access (right for a paused frame or scrubbing); playback passes a continuous reader. Borrowed: never closed here. */
+  frameFor?: (layer: { clipId: Id; mediaId: Id; sourceTime: number }, source: VideoSource) => Promise<PictureFrame>,
 ): Promise<void> {
   type Item =
     | { kind: 'video'; frame: PictureFrame; source: VideoSource; transform: Placed; stages: Stage[] }
@@ -205,7 +207,7 @@ export async function renderPlan(
     if (layer.kind !== 'video') continue;
     const source = sources[layer.mediaId];
     if (!source) continue;
-    items.push({ kind: 'video', frame: await source.frames.getFrame(layer.sourceTime), source, transform: layer.transform, stages: stagesOf(registry, layer.effects, 'video', frameHeight, filters) }); // borrowed: draw now, never close
+    items.push({ kind: 'video', frame: await (frameFor ? frameFor(layer, source) : source.frames.getFrame(layer.sourceTime)), source, transform: layer.transform, stages: stagesOf(registry, layer.effects, 'video', frameHeight, filters) }); // borrowed: draw now, never close
   }
   if (!isCurrent()) return; // a newer request replaced this one
 

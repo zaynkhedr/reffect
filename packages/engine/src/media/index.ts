@@ -3,4 +3,6 @@ export * from './types';
 export { demuxVideo } from './demux';
 export { buildSeekIndex, presentationAt, syncAtOrBefore, planRun, type SeekIndex, type RunPlan } from './seek';
 export { FrameCache, type Closable } from './frame-cache';
+export { PlaybackClock, type TimeSource } from './clock';
+export { ForwardFrameReader, type FrameStreamOpener, type ForwardReaderOptions } from './forward';
 export { FrameProvider, type DecoderPort, type FrameLike, type ProviderOptions, type ProviderStats } from './provider';
