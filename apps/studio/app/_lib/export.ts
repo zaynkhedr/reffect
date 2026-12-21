@@ -1,5 +1,5 @@
 import { planAudio, projectDuration, type Id, type Project } from '@reffect/engine';
-import { capabilities, type VideoSource } from '@reffect/engine/host';
+import { capabilities, type VideoSource, type Watermark } from '@reffect/engine/host';
 import { mixdown } from './audio';
 import { effects } from './effects';
 import { runExport } from './export-core';
@@ -8,6 +8,7 @@ import type { ExportFormatId } from './export-formats';
 import type { FromWorker, ToWorker } from './export-protocol';
 import { canExport, ExportError, SAMPLE_RATE, type ExportResult, type ExportStage, type Sound } from './export-types';
 import { getMedia, handleAccess } from './storage';
+import { WATERMARK_LAYOUT, watermarkImage } from './watermark';
 
 export { AUDIO_BITRATE, canExport, ExportError, exportSize, videoBitrate, type ExportResult, type ExportStage } from './export-types';
 
@@ -23,6 +24,8 @@ export interface ExportOptions {
   format?: ExportFormatId;
   /** A file the person chose. Without it the video is built in memory and returned. */
   handle?: FileSystemFileHandle | null;
+  /** Lay the Reffect mark over every frame. */
+  watermark?: boolean;
   onProgress(done: number, total: number): void;
   onStage?(stage: ExportStage): void;
   /** Called now and then with a picture of the video being built. */
@@ -62,7 +65,7 @@ async function videoFiles(project: Project, projectId: string | null): Promise<R
 }
 
 /** Runs the export in a worker. Resolves to null when the worker cannot do this one and the page should. */
-async function inWorker(o: ExportOptions): Promise<ExportResult | null> {
+async function inWorker(o: ExportOptions, watermark: Blob | null): Promise<ExportResult | null> {
   const files = await videoFiles(o.project, o.projectId);
   if (!files) return null;
   let fonts;
@@ -87,7 +90,7 @@ async function inWorker(o: ExportOptions): Promise<ExportResult | null> {
           running = true;
           void mixSound(o.project, o.audio).then((sound) => {
             if (o.signal.aborted) return;
-            send({ type: 'run', scale: o.scale, format: o.format ?? 'mp4', handle: o.handle ?? null, sound, previewWidth: PREVIEW_WIDTH }, sound ? sound.channels.map((c) => c.buffer) : []);
+            send({ type: 'run', scale: o.scale, format: o.format ?? 'mp4', handle: o.handle ?? null, sound, watermark, previewWidth: PREVIEW_WIDTH }, sound ? sound.channels.map((c) => c.buffer) : []);
           }, (err) => { end(); reject(err); });
           break;
         case 'progress': o.onProgress(m.done, m.total); break;
@@ -117,16 +120,18 @@ export async function exportProject(o: ExportOptions): Promise<ExportResult> {
   if (projectDuration(o.project) <= 0) throw new ExportError('empty');
   if (!canExport()) throw new ExportError('unsupported');
   o.onStage?.('prepare');
+  const mark = o.watermark ? await watermarkImage() : null;
 
   if (capabilities().workerExport) {
-    const result = await inWorker(o);
+    const result = await inWorker(o, mark);
     if (result) { lastMode = 'worker'; return result; }
   }
   lastMode = 'page';
   const sound = await mixSound(o.project, o.audio);
+  const watermark: Watermark | null = mark ? { ...WATERMARK_LAYOUT, image: await createImageBitmap(mark) } : null;
   const sink = o.handle ? await o.handle.createWritable() : undefined;
   return runExport({
-    project: o.project, sources: o.sources, registry: effects, scale: o.scale, format: o.format ?? 'mp4', sink, sound, signal: o.signal,
+    project: o.project, sources: o.sources, registry: effects, scale: o.scale, format: o.format ?? 'mp4', sink, sound, watermark, signal: o.signal,
     onProgress: o.onProgress, onStage: o.onStage, onFrame: o.onFrame,
   });
 }

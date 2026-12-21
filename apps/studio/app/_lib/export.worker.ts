@@ -1,10 +1,11 @@
 // The export, off the page's thread: decoding, drawing, encoding and writing the file happen here, so the studio stays
 // responsive while it runs. The page does the one thing that needs a document (mixing the sound) and sends the rest.
 import { EffectRegistry } from '@reffect/engine';
-import { openVideoSource, type VideoSource } from '@reffect/engine/host';
+import { openVideoSource, type VideoSource, type Watermark } from '@reffect/engine/host';
 import { runExport } from './export-core';
 import type { FromWorker, ToWorker, WorkerPrepare, WorkerRun } from './export-protocol';
 import { ExportError } from './export-types';
+import { WATERMARK_LAYOUT } from './watermark';
 
 // The worker's global scope, typed by hand: the project's tsconfig is for pages, and the worker lib would clash with it.
 const scope = self as unknown as {
@@ -79,12 +80,13 @@ async function run(msg: WorkerRun): Promise<void> {
   const ac = abort;
   if (!p || !ac) { post({ type: 'error', reason: 'failed', message: 'the worker was not prepared' }); return; }
   try {
+    const watermark: Watermark | null = msg.watermark ? { ...WATERMARK_LAYOUT, image: await createImageBitmap(msg.watermark) } : null;
     const sink = msg.handle ? await msg.handle.createWritable() : undefined;
     const { width: pw, height: ph } = p.project.settings;
     const small = new OffscreenCanvas(msg.previewWidth, Math.max(2, Math.round((msg.previewWidth * ph) / pw)));
     const sctx = small.getContext('2d')!;
     const result = await runExport({
-      project: p.project, sources: p.sources, registry: p.registry, scale: msg.scale, format: msg.format, sink, sound: msg.sound, signal: ac.signal,
+      project: p.project, sources: p.sources, registry: p.registry, scale: msg.scale, format: msg.format, sink, sound: msg.sound, watermark, signal: ac.signal,
       onProgress: (done, total) => post({ type: 'progress', done, total }),
       onStage: (stage) => post({ type: 'stage', stage }),
       onFrame: (canvas) => {

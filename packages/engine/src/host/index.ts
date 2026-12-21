@@ -5,6 +5,7 @@ export { generateThumbnails, drawUpright, type Thumbnail, type ThumbnailOptions 
 export { WebCodecsDecoderPort } from './webcodecs-port';
 export type { PictureFrame } from './picture';
 export { capabilities, type Capabilities } from './capabilities';
+export { drawWatermark, watermarkRect, type Watermark, type WatermarkCorner } from './watermark';
 export { renderPlan, textBox, fontOf, canvasFilter, type Canvas2D } from './render';
 export {
   acquireRenderer, Renderer, FALLBACK_REASON, probeGpu, isSoftwareGpu, probeWebCodecs, parseUserAgent, FrameStats,

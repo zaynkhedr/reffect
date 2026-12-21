@@ -42,7 +42,9 @@ flowchart LR
 ## First MVP scope
 
 Import video, trim and split, Arabic text overlay, 9:16 export.
-Effects, the ad/watermark system, and other aspect ratios come in the second release.
+Effects, other aspect ratios and the export watermark are in. Ads wait for a provider: the export card has the slot and
+`registerExportAdProvider` (`apps/studio/app/_lib/ads.ts`). Who gets the watermark and the ads is decided in one place,
+`apps/studio/app/_lib/entitlements.ts`.
 
 ## Commit plan
 

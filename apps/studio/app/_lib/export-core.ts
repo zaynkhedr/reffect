@@ -1,5 +1,5 @@
 import { planAudio, planFrame, projectDuration, type EffectRegistry, type Id, type Project } from '@reffect/engine';
-import { renderPlan, type VideoSource } from '@reffect/engine/host';
+import { drawWatermark, renderPlan, type VideoSource, type Watermark } from '@reffect/engine/host';
 import { ArrayBufferTarget, FileSystemWritableFileStreamTarget, Muxer } from 'mp4-muxer';
 import type { ExportFormatId } from './export-formats';
 import { AUDIO_BITRATE, canExport, ExportError, exportFrames, exportSize, SAMPLE_RATE, videoBitrate, type ExportResult, type ExportStage, type Sound } from './export-types';
@@ -16,6 +16,8 @@ export interface ExportJob {
   sink?: FileSystemWritableFileStream;
   /** The mixed sound, or null for a silent video. */
   sound: Sound | null;
+  /** A mark drawn over every frame, after everything else. */
+  watermark?: Watermark | null;
   onProgress(done: number, total: number): void;
   onStage?(stage: ExportStage): void;
   /** Called now and then with the canvas the frames are drawn on, so a screen can show the video being built. */
@@ -24,7 +26,7 @@ export interface ExportJob {
 }
 
 /** Renders every frame of the project with the same renderer the preview uses, encodes it, and writes an MP4. */
-export async function runExport({ project, sources, registry, scale, format, sink, sound, onProgress, onStage, onFrame, signal }: ExportJob): Promise<ExportResult> {
+export async function runExport({ project, sources, registry, scale, format, sink, sound, watermark, onProgress, onStage, onFrame, signal }: ExportJob): Promise<ExportResult> {
   if (format !== 'mp4') throw new ExportError('unsupported');
   onStage?.('prepare');
   const duration = projectDuration(project);
@@ -88,6 +90,7 @@ export async function runExport({ project, sources, registry, scale, format, sin
       const plan = planFrame(project, t);
       readers.prune(new Set(plan.layers.flatMap((l) => (l.kind === 'video' ? [l.clipId] : []))));
       await renderPlan(ctx, plan, sources, () => true, registry, readers.frameFor);
+      if (watermark) drawWatermark(ctx, watermark, width, height);
       const frame = new VideoFrame(canvas, { timestamp: i * frameUs, duration: frameUs });
       encoder.encode(frame, { keyFrame: i % (fps * 2) === 0 });
       frame.close();

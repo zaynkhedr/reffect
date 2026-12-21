@@ -27,6 +27,8 @@ export interface WorkerRun {
   /** A file the person chose: the worker opens it for writing itself. Null: build the video in memory. */
   handle: FileSystemFileHandle | null;
   sound: Sound | null;
+  /** The mark to lay over every frame, as a PNG; null for none. */
+  watermark: Blob | null;
   /** Width of the pictures sent back to show the video being built. */
   previewWidth: number;
 }

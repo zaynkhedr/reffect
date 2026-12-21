@@ -2,10 +2,13 @@
 
 import { planAudio, planFrame, projectDuration } from '@reffect/engine';
 import { useEffect, useRef, useState } from 'react';
+import { drawWatermark } from '@reffect/engine/host';
 import { loadExportAd, type ExportAd } from '../_lib/ads';
+import { getEntitlements } from '../_lib/entitlements';
 import { AUDIO_BITRATE, canExport, ExportError, exportProject, exportSize, videoBitrate, type ExportStage } from '../_lib/export';
 import { canPickLocation, EXPORT_FORMATS, formatById, pickSaveLocation, safeFileName, type ExportFormatId } from '../_lib/export-formats';
 import { formatTime, renderPlan } from '../_lib/render';
+import { WATERMARK_LAYOUT, watermarkImage } from '../_lib/watermark';
 import { DEFAULT_PROJECT_NAME, T, useLocale } from '../_lib/strings';
 import { selectProject, useStudio } from '../_state/studio';
 import { ArrowStartIcon, DownloadIcon } from './Icons';
@@ -78,6 +81,8 @@ export function ExportCard({ onClose }: { onClose(): void }) {
   const [problem, setProblem] = useState('');
   const [online, setOnline] = useState(true);
   const [ad, setAd] = useState<ExportAd | null>(null);
+  const entitlements = getEntitlements();
+  const [mark, setMark] = useState<ImageBitmap | null>(null);
 
   const box = useRef<HTMLDivElement>(null);
   const preview = useRef<HTMLCanvasElement>(null);
@@ -110,12 +115,20 @@ export function ExportCard({ onClose }: { onClose(): void }) {
     try { localStorage.setItem(settingsKey(projectId), JSON.stringify({ format, scale, name: typedName } satisfies Saved)); } catch { /* still works this visit */ }
   }, [projectId, format, scale, typedName]);
 
-  // Before starting, the preview shows the frame under the playhead.
+  // The mark, as the export will lay it over the video.
+  useEffect(() => {
+    if (!entitlements.watermark) return;
+    let alive = true;
+    void watermarkImage().then((blob) => createImageBitmap(blob)).then((bitmap) => { if (alive) setMark(bitmap); else bitmap.close(); }, () => undefined);
+    return () => { alive = false; };
+  }, [entitlements.watermark]);
+
+  // Before starting, the preview shows the frame under the playhead, with the mark if the export will have one.
   useEffect(() => {
     const ctx = preview.current?.getContext('2d');
     if (phase !== 'setup' || !ctx) return;
-    void renderPlan(ctx, planFrame(project, playhead), sources, () => true);
-  }, [phase, project, sources, playhead, pw, ph]);
+    void renderPlan(ctx, planFrame(project, playhead), sources, () => true).then(() => { if (mark) drawWatermark(ctx, { ...WATERMARK_LAYOUT, image: mark }, pw, ph); });
+  }, [phase, project, sources, playhead, pw, ph, mark]);
 
   useEffect(() => {
     const on = () => setOnline(navigator.onLine);
@@ -132,9 +145,9 @@ export function ExportCard({ onClose }: { onClose(): void }) {
     const warn = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = ''; };
     window.addEventListener('beforeunload', warn);
     let alive = true;
-    void loadExportAd({ locale, durationUs: duration }).then((a) => { if (alive) setAd(a); });
+    if (entitlements.ads) void loadExportAd({ locale, durationUs: duration }).then((a) => { if (alive) setAd(a); });
     return () => { alive = false; clearInterval(timer); window.removeEventListener('beforeunload', warn); };
-  }, [running, locale, duration]);
+  }, [running, locale, duration, entitlements.ads]);
 
   useEffect(() => () => { abort.current?.abort(); if (blobUrl.current) URL.revokeObjectURL(blobUrl.current); }, []);
 
@@ -190,7 +203,7 @@ export function ExportCard({ onClose }: { onClose(): void }) {
     startedAt.current = performance.now();
     try {
       const result = await exportProject({
-        project, projectId, sources, audio, scale, format, handle, signal: ac.signal,
+        project, projectId, sources, audio, scale, format, handle, watermark: entitlements.watermark, signal: ac.signal,
         onProgress: (d, t) => setProgress({ done: d, total: t }),
         onStage: setStage,
         onFrame: (frame) => preview.current?.getContext('2d')?.drawImage(frame, 0, 0, pw, ph),
@@ -242,6 +255,7 @@ export function ExportCard({ onClose }: { onClose(): void }) {
       <Row label={T.fpsLabel}>{fps} fps</Row>
       <Row label={T.fieldDuration}>{formatTime(duration)}</Row>
       <Row label={T.exportLocation}>{handle ? handle.name : T.exportLocationDownloads}</Row>
+      <Row label={T.exportWatermark}>{entitlements.watermark ? T.exportWatermarkOn : T.exportWatermarkOff}</Row>
     </div>
   );
 
@@ -316,6 +330,7 @@ export function ExportCard({ onClose }: { onClose(): void }) {
                   <p className="text-fg-subtle text-[11px]">{T.exportExpectedTimeNote}</p>
                 </div>
                 <p className="text-fg-subtle text-xs">{duration === 0 ? T.exportEmpty : !supported ? T.exportUnsupported : hasAudio ? T.exportHasAudio : ''}</p>
+                {entitlements.watermark && <p tabIndex={0} data-tip={T.exportWatermarkWhy} className="text-fg-subtle w-fit cursor-help text-xs underline decoration-dotted outline-2 outline-transparent focus-visible:shadow-[0_0_0_2px_var(--color-cyan)]">{T.exportWatermarkNote}</p>}
                 <button type="button" disabled={duration === 0 || !supported} onClick={start} className={`${pillPrimary} h-11 w-full text-sm`}>
                   <DownloadIcon size={16} />
                   {T.exportStart}
