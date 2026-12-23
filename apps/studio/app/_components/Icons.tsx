@@ -52,3 +52,10 @@ export const AlignEndIcon = icon(<><path d="M4 6h16" /><path d="M10 12h10" /><pa
 export const DownloadIcon = icon(<><path d="M12 3v12" /><path d="m7 11 5 5 5-5" /><path d="M5 21h14" /></>);
 export const SpeakerIcon = icon(<><path d="M11 5 6 9H3v6h3l5 4z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /><path d="M18.5 5.5a9 9 0 0 1 0 13" /></>);
 export const SpeakerOffIcon = icon(<><path d="M11 5 6 9H3v6h3l5 4z" /><path d="m16 9 5 6" /><path d="m21 9-5 6" /></>);
+export const SystemIcon = icon(<><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M6 12h3l2-4 3 8 2-4h2" /></>);
+export const SeekIcon = ({ n, forward, size = 18 }: { n: number; forward?: boolean; size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d={forward ? 'M21 12a9 9 0 1 1-3-6.7M21 4v5h-5' : 'M3 12a9 9 0 1 0 3-6.7M3 4v5h5'} />
+    <text x="12" y="15.5" textAnchor="middle" fontSize="9" fontWeight="700" fill="currentColor" stroke="none">{n}</text>
+  </svg>
+);

@@ -5,7 +5,9 @@ import { collectDiagnostics, readLiveMetrics, type DiagnosticsReport } from '../
 import { canLinkMedia, readMediaMode, writeMediaMode, type MediaMode } from '../_lib/storage';
 import { DEFAULT_PROJECT_NAME, LOCALES, setLocale, T, useLocale, type Locale } from '../_lib/strings';
 import { selectProject, useStudio } from '../_state/studio';
-import { CpuIcon, FilmIcon, FolderIcon, GlobeIcon, SettingsIcon } from './Icons';
+import { SystemIcon, FilmIcon, FolderIcon, GlobeIcon, SettingsIcon } from './Icons';
+import { Select } from './Select';
+import { SEEK_STEPS, usePrefs } from '../_lib/prefs';
 import { Modal } from './Modal';
 import { iconBtn, pillSecondary } from './ui';
 
@@ -64,14 +66,14 @@ function SettingsModal({ onClose }: { onClose(): void }) {
     { id: 'project', label: T.settingsProject, Icon: FilmIcon },
     { id: 'language', label: T.language, Icon: GlobeIcon },
     { id: 'media', label: T.mediaStorage, Icon: FolderIcon },
-    { id: 'system', label: T.settingsSystem, Icon: CpuIcon },
+    { id: 'system', label: T.settingsSystem, Icon: SystemIcon },
   ];
   const current = items.find((i) => i.id === section)!;
 
   return (
-    <Modal title={T.settings} onClose={onClose} maxWidth="52rem">
-      <div className="flex flex-col gap-4 md:h-[28rem] md:flex-row md:gap-8">
-        <nav role="tablist" aria-orientation="vertical" aria-label={T.settings} className="flex shrink-0 gap-1 overflow-x-auto md:w-48 md:flex-col md:overflow-visible">
+    <Modal title={T.settings} onClose={onClose} maxWidth="34rem">
+      <div className="flex h-[26rem] flex-col gap-4">
+        <nav role="tablist" aria-label={T.settings} className="bg-canvas flex shrink-0 gap-1 overflow-x-auto rounded-md p-1">
           {items.map(({ id, label, Icon }) => {
             const on = id === section;
             return (
@@ -81,17 +83,16 @@ function SettingsModal({ onClose }: { onClose(): void }) {
                 role="tab"
                 aria-selected={on}
                 onClick={() => setSection(id)}
-                className={`flex h-10 shrink-0 items-center gap-3 rounded-md px-3 text-start text-sm outline-2 outline-transparent transition-colors duration-200 focus-visible:shadow-[0_0_0_2px_var(--color-cyan)] ${on ? 'bg-raised text-fg' : 'text-fg-muted hover:text-fg hover:bg-raised'}`}
+                className={`flex h-8 flex-1 shrink-0 items-center justify-center gap-2 rounded-sm px-2 text-xs outline-2 outline-transparent transition-colors duration-200 focus-visible:shadow-[0_0_0_2px_var(--color-cyan)] ${on ? 'bg-raised text-fg' : 'text-fg-muted hover:text-fg hover:bg-raised'}`}
               >
-                <Icon size={18} />
+                <Icon size={15} />
                 <span className="truncate">{label}</span>
               </button>
             );
           })}
         </nav>
 
-        <div role="tabpanel" aria-label={current.label} className="min-w-0 flex-1 md:overflow-y-auto md:pe-2">
-          <h3 className="text-fg text-base font-semibold">{current.label}</h3>
+        <div role="tabpanel" aria-label={current.label} className="min-h-0 min-w-0 flex-1 overflow-y-auto">
           <div className="divide-line mt-1 flex flex-col divide-y">
             {section === 'project' && <ProjectPanel />}
             {section === 'language' && <LanguagePanel />}
@@ -105,6 +106,8 @@ function SettingsModal({ onClose }: { onClose(): void }) {
 }
 
 function ProjectPanel() {
+  const { seekStep, setSeekStep, load } = usePrefs();
+  useEffect(load, [load]);
   const project = useStudio(selectProject);
   const run = useStudio((s) => s.run);
   const { width, height, fps } = project.settings;
@@ -131,14 +134,14 @@ function ProjectPanel() {
         <input dir="auto" maxLength={80} value={name ?? (project.name === DEFAULT_PROJECT_NAME ? '' : project.name)} placeholder={T.untitled} onChange={(e) => setName(e.target.value)} onBlur={commitName} onKeyDown={enter} className={`${field} w-56`} />
       </Setting>
       <Setting label={T.settingsRatio}>
-        <select
+        <Select
           value={ratio}
           onChange={(e) => { const s = SIZES.find((x) => x.ratio === e.target.value); if (s) run({ type: 'setSettings', settings: { width: s.w, height: s.h } }); }}
           className={`${field} w-56`}
         >
           {SIZES.map((s) => <option key={s.ratio} value={s.ratio}>{s.ratio} · {s.w}×{s.h}</option>)}
           {ratio === 'custom' && <option value="custom">{T.settingsCustom}</option>}
-        </select>
+        </Select>
       </Setting>
       <Setting label={T.settingsSizePx}>
         <div dir="ltr" className="flex items-center gap-2">
@@ -148,9 +151,14 @@ function ProjectPanel() {
         </div>
       </Setting>
       <Setting label={T.settingsFps}>
-        <select value={fps} onChange={(e) => run({ type: 'setSettings', settings: { fps: Number(e.target.value) } })} className={`${field} w-56`}>
+        <Select value={fps} onChange={(e) => run({ type: 'setSettings', settings: { fps: Number(e.target.value) } })} className={`${field} w-56`}>
           {(FPS.includes(fps) ? FPS : [...FPS, fps]).map((f) => <option key={f} value={f}>{f} fps</option>)}
-        </select>
+        </Select>
+      </Setting>
+      <Setting label={T.seekStep}>
+        <Select value={seekStep} onChange={(e) => setSeekStep(Number(e.target.value))} className={`${field} w-56`}>
+          {SEEK_STEPS.map((n) => <option key={n} value={n}>{`${n} s`}</option>)}
+        </Select>
       </Setting>
     </>
   );
@@ -160,9 +168,9 @@ function LanguagePanel() {
   const locale = useLocale();
   return (
     <Setting label={T.language} hint={T.settingsLanguageHint}>
-      <select value={locale} onChange={(e) => setLocale(e.target.value as Locale)} className={`${field} w-56`}>
+      <Select value={locale} onChange={(e) => setLocale(e.target.value as Locale)} className={`${field} w-56`}>
         {(Object.keys(LOCALES) as Locale[]).map((code) => <option key={code} value={code} lang={code}>{LOCALES[code].label}</option>)}
-      </select>
+      </Select>
     </Setting>
   );
 }
@@ -175,10 +183,10 @@ function MediaPanel() {
   return (
     <>
       <Setting label={T.mediaStorage}>
-        <select value={mode} onChange={(e) => { const m = e.target.value as MediaMode; writeMediaMode(m); setMode(m); }} className={`${field} w-64`}>
+        <Select value={mode} onChange={(e) => { const m = e.target.value as MediaMode; writeMediaMode(m); setMode(m); }} className={`${field} w-64`}>
           <option value="copy">{T.mediaStorageCopy}</option>
           <option value="link" disabled={!canLink}>{T.mediaStorageLink}</option>
-        </select>
+        </Select>
       </Setting>
       <p className="text-fg-subtle py-4 text-xs">{canLink ? T.mediaStorageHint : `${T.mediaStorageHint} ${T.mediaStorageLinkUnavailable}`}</p>
     </>
