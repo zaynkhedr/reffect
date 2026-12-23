@@ -55,7 +55,7 @@ export default function ProjectsPage() {
   const create = async () => { router.push(`/project/${await createBlankProject()}`); };
 
   return (
-    <div className="bg-canvas text-fg min-h-dvh">
+    <div className="bg-canvas text-fg flex min-h-dvh flex-col">
       <header className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4">
         <Logo size={22} />
         <span className="ms-auto" />
@@ -63,7 +63,7 @@ export default function ProjectsPage() {
         <AccountNav />
       </header>
 
-      <main className="mx-auto flex max-w-6xl flex-col gap-6 px-4 pb-16 pt-6">
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 pb-10 pt-6">
         <div className="flex items-center justify-between gap-3">
           <h1 className="text-xl font-semibold">{T.projectsTitle}</h1>
           <button type="button" onClick={create} className={pillPrimary}><PlusIcon size={14} />{T.projectsCreate}</button>
@@ -79,10 +79,10 @@ export default function ProjectsPage() {
             <button type="button" onClick={create} className={`${pillPrimary} mt-2`}><PlusIcon size={14} />{T.projectsCreate}</button>
           </div>
         ) : (
-          <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+          <ul className="bg-bg grid grid-cols-2 gap-4 rounded-xl p-4 md:grid-cols-3 lg:grid-cols-4">
             {items.map((p) => (
               <li key={p.id} className="group relative">
-                <Link href={`/project/${p.id}`} className="bg-panel hover:bg-raised flex flex-col overflow-hidden rounded-sm outline-2 outline-transparent transition-[background-color,box-shadow] duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_var(--color-cyan)]">
+                <Link href={`/project/${p.id}`} className="bg-panel hover:bg-raised shadow-[0_0_0_1px_rgb(255_255_255/0.1)] flex flex-col overflow-hidden rounded-lg outline-2 outline-transparent transition-[background-color,box-shadow] duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_var(--color-cyan)]">
                   <div className="bg-canvas relative flex aspect-[4/3] items-center justify-center overflow-hidden">
                     {posters.get(p.id) ? <img src={posters.get(p.id)} alt="" className="size-full object-contain" /> : <FilmIcon size={24} />}
                   </div>
@@ -103,6 +103,14 @@ export default function ProjectsPage() {
 
         {usage && <p className="text-fg-subtle text-xs">{T.projectsStorage.replace('{used}', bytes(usage.usage)).replace('{quota}', bytes(usage.quota))}</p>}
       </main>
+
+      <footer className="border-line border-t">
+        <div className="text-fg-subtle mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-5 text-xs">
+          <Logo size={16} />
+          <span>{T.footerLocal}</span>
+          <bdi dir="ltr" className="ms-auto">© {new Date().getFullYear()} Reffect</bdi>
+        </div>
+      </footer>
 
       {dialog?.kind === 'rename' && (
         <PromptModal

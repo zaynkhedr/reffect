@@ -385,7 +385,7 @@ export function Timeline({ className = '', onPick }: { className?: string; onPic
           {/* ruler: press and drag to scrub */}
           <div
             id="ruler"
-            className="bg-bg sticky top-0 z-10 cursor-col-resize touch-none select-none"
+            className="bg-bg sticky top-0 z-[19] cursor-col-resize touch-none select-none"
             style={{ height: RULER_H }}
             onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); scrubbing.current = true; seekFrom(e); }}
             onPointerMove={(e) => { if (scrubbing.current) seekFrom(e); }}
@@ -776,7 +776,7 @@ function TrackHeader({ track, label, index, count, color, onReorder }: {
 
   return (
     <div
-      className={`bg-white/[0.04] flex touch-none items-center gap-2 rounded-sm px-2 ${dy !== null ? 'relative z-20 opacity-80' : ''}`}
+      className={`${TINT[color]} flex touch-none items-center gap-2 rounded-sm px-2 ${dy !== null ? 'relative z-20 opacity-80' : ''}`}
       style={{ height: TRACK_H, transform: dy !== null ? `translateY(${dy}px)` : undefined }}
       onPointerDown={(e) => {
         if (editing || e.button !== 0 || (e.target as HTMLElement).closest('input, [data-nodrag]')) return;

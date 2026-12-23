@@ -1,5 +1,6 @@
 'use client';
 
+import { usePrefs } from '../_lib/prefs';
 import { findClip, planFrame, projectDuration, type Project } from '@reffect/engine';
 import { acquireRenderer, type Renderer, type RendererKind } from '@reffect/engine/host';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -7,7 +8,7 @@ import { frameStats, reportRenderer } from '../_lib/diagnostics';
 import { formatTime, renderPlan, textBox } from '../_lib/render';
 import { T } from '../_lib/strings';
 import { selectProject, useStudio } from '../_state/studio';
-import { Back10Icon, Forward10Icon, MaximizeIcon, MinimizeIcon, PauseIcon, PlayIcon, RepeatIcon, SpeakerIcon, SpeakerOffIcon } from './Icons';
+import { MaximizeIcon, MinimizeIcon, PauseIcon, PlayIcon, RepeatIcon, SeekIcon, SpeakerIcon, SpeakerOffIcon } from './Icons';
 import { iconBtn, MEDIA_MIME, sectionCard, sectionLabel } from './ui';
 
 const PREVIEW_WIDTH = 540;
@@ -26,6 +27,8 @@ export function Preview({ className = '' }: { className?: string }) {
   const loop = useStudio((s) => s.loop);
   const toggleLoop = useStudio((s) => s.toggleLoop);
   const skip = useStudio((s) => s.skip);
+  const { seekStep, load } = usePrefs();
+  useEffect(load, [load]);
   const volume = useStudio((s) => s.volume);
   const muteAll = useStudio((s) => s.muteAll);
   const setVolume = useStudio((s) => s.setVolume);
@@ -199,7 +202,6 @@ export function Preview({ className = '' }: { className?: string }) {
       <div className="flex h-10 shrink-0 items-center justify-between px-3">
         <h2 className={sectionLabel}>{T.preview}</h2>
         <div className="flex items-center gap-1">
-          <span className="text-fg-subtle text-[11px] tabular-nums"><bdi>{width}×{height} · {fps} fps</bdi></span>
           <button type="button" onClick={toggleFocus} aria-pressed={focus} aria-label={focus ? T.exitFocus : T.focusPreview} data-tip={focus ? T.exitFocus : T.focusPreview} className={iconBtn}>
             {focus ? <MinimizeIcon size={16} /> : <MaximizeIcon size={16} />}
           </button>
@@ -259,7 +261,7 @@ export function Preview({ className = '' }: { className?: string }) {
         {/* Transport stays left-to-right in every language; the spacer keeps Play centred against Repeat */}
         <div dir="ltr" className="flex items-center gap-1">
           <span aria-hidden className="size-8" />
-          <button type="button" onClick={() => skip(-10)} disabled={duration === 0} aria-label={T.back10} data-tip={T.back10} className={iconBtn}><Back10Icon size={18} /></button>
+          <button type="button" onClick={() => skip(-seekStep)} disabled={duration === 0} aria-label={T.seekBack.replace('{n}', String(seekStep))} data-tip={T.seekBack.replace('{n}', String(seekStep))} className={iconBtn}><SeekIcon n={seekStep} /></button>
           <button
           type="button"
           id="play-button"
@@ -271,7 +273,7 @@ export function Preview({ className = '' }: { className?: string }) {
         >
           {playing ? <PauseIcon /> : <PlayIcon />}
         </button>
-          <button type="button" onClick={() => skip(10)} disabled={duration === 0} aria-label={T.forward10} data-tip={T.forward10} className={iconBtn}><Forward10Icon size={18} /></button>
+          <button type="button" onClick={() => skip(seekStep)} disabled={duration === 0} aria-label={T.seekForward.replace('{n}', String(seekStep))} data-tip={T.seekForward.replace('{n}', String(seekStep))} className={iconBtn}><SeekIcon n={seekStep} forward /></button>
           <button
             type="button"
             onClick={toggleLoop}
