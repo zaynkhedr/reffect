@@ -22,6 +22,9 @@ export const LOCALES = {
 export type Locale = keyof typeof LOCALES;
 
 const en = {
+  trackButtons: 'Track buttons',
+  show: 'Show',
+  hide: 'Hide',
   nodesHint: 'Edit effects of the selected clip',
   seekStep: 'Arrow buttons step',
   seekBack: 'Back {n} s',
@@ -337,6 +340,9 @@ const en = {
 export type Strings = { [K in keyof typeof en]: string };
 
 const ar: Strings = {
+  trackButtons: 'Track buttons',
+  show: 'Show',
+  hide: 'Hide',
   nodesHint: 'عدّل تأثيرات المقطع المحدد',
   seekStep: 'مقدار التقديم والترجيع',
   seekBack: 'رجوع {n} ث',

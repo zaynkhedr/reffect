@@ -6,7 +6,7 @@ import { ArrowStartIcon } from './Icons';
 import { ghostBtn, sectionLabel } from './ui';
 
 /** A plain centred dialog. The page behind is only dimmed, never blurred: blur is expensive and this is a video editor. */
-export function Modal({ title, onClose, children, maxWidth = '32rem' }: { title: string; onClose(): void; children: ReactNode; maxWidth?: string }) {
+export function Modal({ title, onClose, children, maxWidth = '32rem', sheet = false }: { title: string; onClose(): void; children: ReactNode; maxWidth?: string; sheet?: boolean }) {
   const box = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -29,6 +29,7 @@ export function Modal({ title, onClose, children, maxWidth = '32rem' }: { title:
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" onPointerDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div ref={box} role="dialog" aria-modal="true" aria-label={title} style={{ maxWidth }} className="bg-panel flex max-h-[min(42rem,92vh)] w-full flex-col overflow-hidden rounded-sm shadow-[0_24px_80px_rgb(0_0_0/0.7)]">
+        {sheet ? <h2 className="px-6 pt-6 pb-2 text-center text-base font-semibold">{title}</h2> : (
         <header className="flex h-12 shrink-0 items-center gap-2 px-2">
           <button type="button" data-close onClick={onClose} className={ghostBtn}>
             <span className="inline-flex rtl:-scale-x-100"><ArrowStartIcon size={16} /></span>
@@ -36,6 +37,7 @@ export function Modal({ title, onClose, children, maxWidth = '32rem' }: { title:
           </button>
           <h2 className={`${sectionLabel} ms-auto me-2`}>{title}</h2>
         </header>
+        )}
         <div className="overflow-y-auto p-6 pt-2">{children}</div>
       </div>
     </div>

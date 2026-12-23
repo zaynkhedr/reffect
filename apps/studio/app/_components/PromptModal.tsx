@@ -10,7 +10,7 @@ export function PromptModal({ title, initial, placeholder, onSubmit, onClose }: 
   const [value, setValue] = useState(initial);
   const submit = () => { onSubmit(value.trim()); onClose(); };
   return (
-    <Modal title={title} onClose={onClose} maxWidth="26rem">
+    <Modal title={title} onClose={onClose} maxWidth="22rem" sheet>
       <input
         dir="auto"
         autoFocus
@@ -22,9 +22,9 @@ export function PromptModal({ title, initial, placeholder, onSubmit, onClose }: 
         onKeyDown={(e) => { if (e.key === 'Enter') submit(); }}
         className="bg-canvas text-fg h-9 w-full rounded-md px-3 text-sm outline-2 outline-transparent focus-visible:shadow-[0_0_0_2px_var(--color-cyan)]"
       />
-      <div className="mt-5 flex justify-end gap-2">
-        <button type="button" onClick={onClose} className={pillSecondary}>{T.confirmCancel}</button>
-        <button type="button" onClick={submit} className={pillPrimary}>{T.save}</button>
+      <div className="mt-5 grid grid-cols-2 gap-2">
+        <button type="button" onClick={onClose} className={`${pillSecondary} !h-10`}>{T.confirmCancel}</button>
+        <button type="button" onClick={submit} className={`${pillPrimary} !h-10`}>{T.save}</button>
       </div>
     </Modal>
   );

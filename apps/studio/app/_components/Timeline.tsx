@@ -10,6 +10,7 @@ import { trySnap } from '../_lib/snap';
 import { T, useLocale } from '../_lib/strings';
 import { selectProject, useStudio, type ThumbUrl } from '../_state/studio';
 import { FilmIcon, MinusIcon, MusicIcon, PlusIcon, SparklesIcon, SpeakerIcon, SpeakerOffIcon, TextIcon, SplitIcon, TrashIcon, RippleIcon, RepeatIcon } from './Icons';
+import { usePrefs } from '../_lib/prefs';
 import { SnapControl } from './SnapControl';
 import { ZoomControl } from './ZoomControl';
 import { iconBtn, MEDIA_MIME, sectionCard, sectionLabel } from './ui';
@@ -84,8 +85,7 @@ function limitsOf(clip: Clip, clips: Clip[], mediaDuration: number | null | unde
 const PALETTE: TrackColor[] = ['cyan', 'amber', 'crimson'];
 const TINT = { cyan: 'bg-cyan/30', amber: 'bg-amber/35', crimson: 'bg-crimson/30' } as const;
 const BAR = { cyan: 'bg-cyan', amber: 'bg-amber', crimson: 'bg-crimson' } as const;
-const RING = { cyan: 'shadow-[inset_0_0_0_2px_var(--color-cyan)]', amber: 'shadow-[inset_0_0_0_2px_var(--color-amber)]', crimson: 'shadow-[inset_0_0_0_2px_var(--color-crimson)]' } as const;
-const INK = { cyan: 'text-cyan', amber: 'text-amber', crimson: 'text-crimson' } as const;
+const FILL = { cyan: 'bg-cyan text-black', amber: 'bg-amber text-black', crimson: 'bg-crimson text-on-crimson' } as const;
 const COLOR_VAR = { cyan: 'var(--color-cyan)', amber: 'var(--color-amber)', crimson: 'var(--color-crimson)' } as const;
 const trackColorOf = (t: { color?: TrackColor }, index: number): TrackColor => t.color ?? PALETTE[index % PALETTE.length]!;
 
@@ -116,6 +116,10 @@ export function Timeline({ className = '', onPick }: { className?: string; onPic
   const peaks = useStudio((s) => s.peaks);
   const ripple = useStudio((s) => s.ripple);
   const toggleRipple = useStudio((s) => s.toggleRipple);
+  const [atStart, setAtStart] = useState(true);
+  const trackButtons = usePrefs((s) => s.trackButtons);
+  const loadPrefs = usePrefs((s) => s.load);
+  useEffect(loadPrefs, [loadPrefs]);
   const loop = useStudio((s) => s.loop);
   const toggleLoop = useStudio((s) => s.toggleLoop);
   const { seek, select, run, zoom, setZoom, splitAtPlayhead, deleteSelected, addMediaToTimeline, setDragMedia } = useStudio.getState();
@@ -132,7 +136,6 @@ export function Timeline({ className = '', onPick }: { className?: string; onPic
   const content = useRef<HTMLDivElement>(null);
   const marqueeRef = useRef<{ x0: number; y0: number; base: Id[]; active: boolean } | null>(null);
   const [marquee, setMarquee] = useState<{ x0: number; y0: number; x1: number; y1: number } | null>(null);
-  const [reorder, setReorder] = useState<{ from: number; to: number } | null>(null); // a track label being dragged to a new layer
   const anchorX = useRef<number | null>(null); // zoom anchor (px from the scroller's left) when the cursor drives the zoom
   const fps = project.settings.fps;
   const rtl = TIME_RTL;
@@ -312,10 +315,10 @@ export function Timeline({ className = '', onPick }: { className?: string; onPic
         </div>
       </div>
 
-      <div className="flex min-h-0 flex-1">
-      {!noClips && (
-        <div className="relative w-max max-w-56 min-w-28 shrink-0 overflow-hidden ps-3">
-          <div aria-hidden className="bg-bg absolute inset-x-0 top-0 z-30" style={{ height: RULER_H + 4 }} />
+      <div dir="ltr" className="flex min-h-0 flex-1">
+      {!noClips && trackButtons && (
+        <div className="pointer-events-none relative z-10 -me-3 w-max max-w-56 min-w-28 shrink-0 overflow-hidden ps-3">
+          <div aria-hidden className="bg-bg absolute start-0 end-3 top-0 z-30" style={{ height: RULER_H + 4 }} />
           <div className="relative flex flex-col gap-1" style={{ transform: `translateY(${-scrollTop}px)`, paddingTop: RULER_H + 4 }}>
             {tracks.map((track, index) => (
               <TrackHeader
@@ -325,17 +328,14 @@ export function Timeline({ className = '', onPick }: { className?: string; onPic
                 index={index}
                 count={tracks.length}
                 color={trackColorOf(track, project.tracks.indexOf(track))}
-                onReorder={setReorder}
+                docked={atStart && track.clips.some((c) => c.start === 0)}
               />
             ))}
-            {reorder && reorder.from !== reorder.to && (
-              <span aria-hidden className="bg-cyan pointer-events-none absolute inset-x-0 z-30 h-0.5" style={{ top: RULER_H + 4 + (reorder.to > reorder.from ? (reorder.to + 1) * (TRACK_H + 4) - 3 : reorder.to * (TRACK_H + 4) - 3) }} />
-            )}
           </div>
         </div>
       )}
       <div className="relative min-h-0 min-w-0 flex-1">
-      <div ref={scroller} id="timeline-scroller" dir={TIME_RTL ? 'rtl' : 'ltr'} onContextMenu={(e) => { e.preventDefault(); useStudio.getState().openMenu(e.clientX, e.clientY, [{ label: T.paste, hint: 'Ctrl+V', disabled: !useStudio.getState().clipboard, onSelect: useStudio.getState().paste }, { label: T.selectAll, hint: 'Ctrl+A', onSelect: useStudio.getState().selectAll }, 'separator', { label: T.fit, onSelect: fit }]); }} onScroll={(e) => { lastScroll.current = scrollPos(e.currentTarget, rtlRef.current); setScrollTop(e.currentTarget.scrollTop); updateEdges(); }} className="absolute inset-0 overflow-auto px-3 pb-1.5">
+      <div ref={scroller} id="timeline-scroller" dir={TIME_RTL ? 'rtl' : 'ltr'} onContextMenu={(e) => { e.preventDefault(); useStudio.getState().openMenu(e.clientX, e.clientY, [{ label: T.paste, hint: 'Ctrl+V', disabled: !useStudio.getState().clipboard, onSelect: useStudio.getState().paste }, { label: T.selectAll, hint: 'Ctrl+A', onSelect: useStudio.getState().selectAll }, 'separator', { label: T.fit, onSelect: fit }]); }} onScroll={(e) => { lastScroll.current = scrollPos(e.currentTarget, rtlRef.current); setScrollTop(e.currentTarget.scrollTop); setAtStart(e.currentTarget.scrollLeft < 1); updateEdges(); }} className="absolute inset-0 overflow-auto px-3 pb-1.5">
         <div
           ref={content}
           className="relative min-w-full"
@@ -433,6 +433,7 @@ export function Timeline({ className = '', onPick }: { className?: string; onPic
                     limits={limitsOf(clip, track.clips, project.media[(clip as { mediaId?: Id }).mediaId ?? '']?.durationUs)}
                     onSelect={(mode) => selectClip(clip.id, mode)}
                     peaks={'mediaId' in clip ? peaks[clip.mediaId] : undefined}
+                    docked={trackButtons && atStart}
                     hasAudio={'mediaId' in clip && !!project.media[clip.mediaId]?.hasAudio}
                     tint={trackColorOf(track, project.tracks.indexOf(track))}
                     ownTrackId={track.id}
@@ -490,6 +491,7 @@ function mediaAspect(m?: { width: number | null; height: number | null }): numbe
 type Mode = 'move' | 'trimStart' | 'trimEnd';
 
 function ClipView(props: {
+  docked: boolean;
   clip: Clip;
   pps: number;
   selected: boolean;
@@ -639,7 +641,7 @@ function ClipView(props: {
         transform: live?.dy ? `translateY(${live.dy}px)` : undefined, // follows the pointer into another lane
         // Where two clips meet, the touching corners go square so they read as one run.
         borderRadius: (() => {
-          const a = limits.touchPrev ? '0' : 'var(--radius-sm)'; // the start side
+          const a = limits.touchPrev || (props.docked && clip.start === 0) ? '0' : 'var(--radius-sm)'; // the start side
           const b = limits.touchNext ? '0' : 'var(--radius-sm)'; // the end side
           return rtl ? `${b} ${a} ${a} ${b}` : `${a} ${b} ${b} ${a}`; // corners are TL TR BR BL
         })(),
@@ -753,24 +755,21 @@ function Joint(props: {
 }
 
 /** The label cell of one lane: icon and colour for what it holds, a name you can change, and a grip on the whole cell to reorder layers. */
-function TrackHeader({ track, label, index, count, color, onReorder }: {
+function TrackHeader({ track, label, index, count, color, docked }: {
   track: { id: Id; kind: Clip['kind']; name?: string; muted?: boolean; clips: Clip[] };
   label: string;
   /** Position from the top of the list (the top layer is 0). */
   index: number;
   count: number;
   color: TrackColor;
-  onReorder(v: { from: number; to: number } | null): void;
+  /** A clip sits right against this button: the touching corners go square. */
+  docked: boolean;
 }) {
   const run = useStudio((st) => st.run);
   const openMenu = useStudio((st) => st.openMenu);
   const [editing, setEditing] = useState(false);
-  const [dy, setDy] = useState<number | null>(null);
   const cancelled = useRef(false);
-  const press = useRef<{ y0: number; moved: boolean; captured: boolean } | null>(null);
   const Icon = TRACK_ICON[track.kind];
-  const slot = TRACK_H + 4;
-  const target = (d: number) => Math.min(count - 1, Math.max(0, Math.round(index + d / slot)));
   const arrayIndex = count - 1 - index; // the engine lists layers bottom to top
 
   const commit = (value: string) => {
@@ -781,32 +780,9 @@ function TrackHeader({ track, label, index, count, color, onReorder }: {
 
   return (
     <div
-      className={`${RING[color]} bg-white/[0.04] flex touch-none items-center gap-2 rounded-sm px-2 ${dy !== null ? 'relative z-20 opacity-80' : ''}`}
-      style={{ height: TRACK_H, transform: dy !== null ? `translateY(${dy}px)` : undefined }}
-      onPointerDown={(e) => {
-        if (editing || e.button !== 0 || (e.target as HTMLElement).closest('input, [data-nodrag]')) return;
-        press.current = { y0: e.clientY, moved: false, captured: false };
-      }}
-      onPointerMove={(e) => {
-        const p = press.current;
-        if (!p) return;
-        const d = e.clientY - p.y0;
-        if (!p.moved && Math.abs(d) < 5) return;
-        if (!p.captured) { e.currentTarget.setPointerCapture(e.pointerId); p.captured = true; } // only once it is a drag, so double-click still renames
-        p.moved = true;
-        setDy(d);
-        onReorder({ from: index, to: target(d) });
-      }}
-      onPointerUp={(e) => {
-        const p = press.current;
-        press.current = null;
-        if (!p?.moved) return;
-        const to = target(e.clientY - p.y0);
-        setDy(null);
-        onReorder(null);
-        if (to !== index) run({ type: 'moveTrack', trackId: track.id, index: count - 1 - to });
-      }}
-      onPointerCancel={() => { press.current = null; setDy(null); onReorder(null); }}
+      className={`${FILL[color]} pointer-events-auto flex items-center gap-2 px-2 ${docked ? 'rounded-s-sm' : 'me-3 rounded-sm'}`}
+      style={{ height: TRACK_H }}
+      onClick={(e) => { if (!editing && !(e.target as HTMLElement).closest('input, [data-nodrag]')) e.currentTarget.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, clientX: e.clientX, clientY: e.clientY })); }}
       onContextMenu={(e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -822,7 +798,7 @@ function TrackHeader({ track, label, index, count, color, onReorder }: {
         ]);
       }}
     >
-      <span className={`${INK[color]} shrink-0 cursor-grab`}><Icon size={14} /></span>
+      <span className="shrink-0"><Icon size={14} /></span>
       {editing ? (
         <input
           autoFocus
@@ -840,7 +816,7 @@ function TrackHeader({ track, label, index, count, color, onReorder }: {
           className="bg-canvas text-fg w-24 flex-1 rounded-sm px-1.5 py-1 text-xs outline-none focus:shadow-[0_0_0_2px_var(--color-cyan)]"
         />
       ) : (
-        <button type="button" dir="auto" data-tip={label} onDoubleClick={() => { cancelled.current = false; setEditing(true); }} className="text-fg-muted flex-1 cursor-grab text-start text-xs whitespace-nowrap">
+        <button type="button" dir="auto" data-tip={label} onDoubleClick={() => { cancelled.current = false; setEditing(true); }} className="flex-1 text-start text-xs font-medium whitespace-nowrap">
           {label}
         </button>
       )}
@@ -852,7 +828,7 @@ function TrackHeader({ track, label, index, count, color, onReorder }: {
           aria-label={track.muted ? T.unmuteTrack : T.muteTrack}
           data-tip={track.muted ? T.unmuteTrack : T.muteTrack}
           onClick={() => run({ type: 'setTrackMuted', trackId: track.id, muted: !track.muted })}
-          className={`inline-flex size-5 shrink-0 items-center justify-center rounded-sm ${track.muted ? 'text-crimson' : 'text-fg-subtle hover:text-fg'}`}
+          className={`inline-flex size-5 shrink-0 items-center justify-center rounded-sm ${track.muted ? 'bg-black/70 text-white' : ''}`}
         >
           {track.muted ? <SpeakerOffIcon size={13} /> : <SpeakerIcon size={13} />}
         </button>

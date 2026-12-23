@@ -22,7 +22,7 @@ const SIZES = [
 const FPS = [24, 25, 30, 50, 60];
 const field = 'bg-canvas text-fg h-9 rounded-md px-3 text-sm outline-none transition-shadow duration-200 ease-standard focus:shadow-[0_0_0_2px_var(--color-cyan)]';
 
-type SectionId = 'project' | 'language' | 'media' | 'system';
+type SectionId = 'project' | 'language' | 'media' | 'system' | 'timeline';
 
 /** The gear in the header, and the settings dialog it opens. */
 export function SettingsButton({ global = false }: { global?: boolean }) {
@@ -64,6 +64,7 @@ function SettingsModal({ onClose, global }: { onClose(): void; global: boolean }
   const [section, setSection] = useState<SectionId>(global ? 'language' : 'project');
   const items: { id: SectionId; label: string; Icon: typeof FilmIcon }[] = [
     { id: 'project', label: T.settingsProject, Icon: FilmIcon },
+    { id: 'timeline', label: T.timeline, Icon: FilmIcon },
     { id: 'language', label: T.language, Icon: GlobeIcon },
     { id: 'media', label: T.mediaStorage, Icon: FolderIcon },
     { id: 'system', label: T.settingsSystem, Icon: SystemIcon },
@@ -71,7 +72,7 @@ function SettingsModal({ onClose, global }: { onClose(): void; global: boolean }
   const current = items.find((i) => i.id === section)!;
 
   return (
-    <Modal title={T.settings} onClose={onClose} maxWidth="34rem">
+    <Modal title={T.settings} onClose={onClose} maxWidth="40rem">
       <div className="flex h-[26rem] flex-col gap-4">
         <nav role="tablist" aria-label={T.settings} className="bg-canvas flex shrink-0 gap-1 overflow-x-auto rounded-md p-1">
           {items.filter((i) => !global || i.id !== 'project').map(({ id, label, Icon }) => {
@@ -95,6 +96,7 @@ function SettingsModal({ onClose, global }: { onClose(): void; global: boolean }
         <div role="tabpanel" aria-label={current.label} className="min-h-0 min-w-0 flex-1 overflow-y-auto">
           <div className="divide-line mt-1 flex flex-col divide-y">
             {section === 'project' && <ProjectPanel />}
+            {section === 'timeline' && <TimelinePanel />}
             {section === 'language' && <LanguagePanel />}
             {section === 'media' && <MediaPanel />}
             {section === 'system' && <SystemPanel />}
@@ -106,8 +108,6 @@ function SettingsModal({ onClose, global }: { onClose(): void; global: boolean }
 }
 
 function ProjectPanel() {
-  const { seekStep, setSeekStep, load } = usePrefs();
-  useEffect(load, [load]);
   const project = useStudio(selectProject);
   const run = useStudio((s) => s.run);
   const { width, height, fps } = project.settings;
@@ -153,11 +153,6 @@ function ProjectPanel() {
       <Setting label={T.settingsFps}>
         <Select value={fps} onChange={(e) => run({ type: 'setSettings', settings: { fps: Number(e.target.value) } })} className={`${field} w-56`}>
           {(FPS.includes(fps) ? FPS : [...FPS, fps]).map((f) => <option key={f} value={f}>{f} fps</option>)}
-        </Select>
-      </Setting>
-      <Setting label={T.seekStep}>
-        <Select value={seekStep} onChange={(e) => setSeekStep(Number(e.target.value))} className={`${field} w-56`}>
-          {SEEK_STEPS.map((n) => <option key={n} value={n}>{`${n} s`}</option>)}
         </Select>
       </Setting>
     </>
@@ -245,6 +240,26 @@ function SystemPanel() {
       </div>
 
       <div className="pt-4"><button type="button" onClick={copy} className={pillSecondary}>{T.diagnosticsCopy}</button></div>
+    </>
+  );
+}
+
+function TimelinePanel() {
+  const { seekStep, setSeekStep, trackButtons, setTrackButtons, load } = usePrefs();
+  useEffect(load, [load]);
+  return (
+    <>
+      <Setting label={T.seekStep}>
+        <Select value={seekStep} onChange={(e) => setSeekStep(Number(e.target.value))} className={`${field} w-56`}>
+          {SEEK_STEPS.map((n) => <option key={n} value={n}>{`${n} s`}</option>)}
+        </Select>
+      </Setting>
+      <Setting label={T.trackButtons}>
+        <Select value={trackButtons ? '1' : '0'} onChange={(e) => setTrackButtons(e.target.value === '1')} className={`${field} w-56`}>
+          <option value="1">{T.show}</option>
+          <option value="0">{T.hide}</option>
+        </Select>
+      </Setting>
     </>
   );
 }

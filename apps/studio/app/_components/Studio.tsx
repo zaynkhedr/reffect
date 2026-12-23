@@ -1,5 +1,6 @@
 'use client';
 
+import { StudioSkeleton } from './Skeleton';
 import { useEffect, useRef, useState, type DragEvent } from 'react';
 import { selectProject, useStudio } from '../_state/studio';
 import { EmptyState } from './EmptyState';
@@ -209,9 +210,5 @@ export default function Studio({ projectId }: { projectId: string }) {
 
   if (loadState === 'ready') return <Editor />;
   if (loadState === 'notfound') return <NotFoundView kind="project" />;
-  return (
-    <div className="bg-canvas text-fg-muted flex h-dvh items-center justify-center text-sm">
-      <p>{T.projectOpening}</p>
-    </div>
-  );
+  return <StudioSkeleton />;
 }

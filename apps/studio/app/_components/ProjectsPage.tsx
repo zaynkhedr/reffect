@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { GridSkeleton } from './Skeleton';
 import { SettingsButton } from './SettingsModal';
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -72,7 +73,7 @@ export default function ProjectsPage() {
         </div>
 
         {items === null ? (
-          <p className="text-fg-subtle text-sm">{T.projectsLoading}</p>
+          <GridSkeleton />
         ) : items.length === 0 ? (
           <div className="bg-panel flex flex-col items-center gap-3 rounded-sm px-6 py-16 text-center">
             <FilmIcon size={28} />
