@@ -60,7 +60,10 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
  * Export, on a card of its own: choose the type, size, name and place; watch the video being built; get the file.
  * Closing it, or cancelling, goes back to the editor and changes nothing in the project.
  */
-export function ExportCard({ onClose }: { onClose(): void }) {
+export function ExportCard({ onClose, openSignal }: { onClose(): void; openSignal: number }) {
+  // Minimised, the card stays mounted (the export lives in it) and only a small progress box shows.
+  const [minimized, setMinimized] = useState(false);
+  useEffect(() => setMinimized(false), [openSignal]);
   const locale = useLocale();
   const project = useStudio(selectProject);
   const projectId = useStudio((s) => s.projectId);
@@ -151,10 +154,22 @@ export function ExportCard({ onClose }: { onClose(): void }) {
 
   useEffect(() => () => { abort.current?.abort(); if (blobUrl.current) URL.revokeObjectURL(blobUrl.current); }, []);
 
-  const leave = () => { abort.current?.abort(); onClose(); };
+  const leave = () => { if (running) setMinimized(true); else onClose(); };
+
+  // A link out of the editor would unmount this card and silently cancel the export, so ask first.
+  useEffect(() => {
+    if (!running) return;
+    const guard = (e: MouseEvent) => {
+      const a = (e.target as Element).closest?.('a[href]');
+      if (a && a.getAttribute('target') !== '_blank' && !window.confirm(T.exportLeaveWarn)) { e.preventDefault(); e.stopPropagation(); }
+    };
+    document.addEventListener('click', guard, true);
+    return () => document.removeEventListener('click', guard, true);
+  }, [running]);
 
   // Keyboard stays inside the card while it is open, and goes back to where it was when it closes.
   useEffect(() => {
+    if (minimized) return;
     const before = document.activeElement as HTMLElement | null;
     const focusables = () => [...(box.current?.querySelectorAll<HTMLElement>('input, button, [tabindex]:not([tabindex="-1"]), a[href]') ?? [])].filter((el) => !(el as HTMLButtonElement).disabled);
     focusables()[1]?.focus();
@@ -169,16 +184,16 @@ export function ExportCard({ onClose }: { onClose(): void }) {
     };
     document.addEventListener('keydown', trap, true);
     return () => { document.removeEventListener('keydown', trap, true); before?.focus?.(); };
-  }, []);
+  }, [minimized]);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
-      if (running) abort.current?.abort(); // back to the settings; a second press leaves
+      if (e.key !== 'Escape' || minimized) return;
+      if (running) setMinimized(true); // Cancel is the only thing that stops an export
       else onClose();
     };
     document.addEventListener('keydown', key);
     return () => document.removeEventListener('keydown', key);
-  }, [running, onClose]);
+  }, [running, onClose, minimized]);
 
   const chooseLocation = async () => {
     const picked = await pickSaveLocation(safeFileName(name, defaultName), fmt);
@@ -266,12 +281,28 @@ export function ExportCard({ onClose }: { onClose(): void }) {
   );
 
   return (
-    <div role="dialog" aria-modal="true" aria-label={T.exportTitle} className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
+    <>
+    {minimized && (
+      <div role="status" className="bg-panel fixed end-4 bottom-4 z-50 flex w-72 flex-col gap-2 rounded-md p-3 text-xs shadow-[0_12px_40px_rgb(0_0_0/0.7)]">
+        <div className="flex justify-between gap-2">
+          <bdi dir="auto" className="text-fg truncate font-medium">{fileName}</bdi>
+          {running && <bdi className="text-fg tabular-nums">{pct}%</bdi>}
+        </div>
+        {running ? (
+          <div dir="ltr" className="h-1.5 overflow-hidden rounded-full bg-white/10"><div className="bg-cyan h-full" style={{ width: `${pct}%` }} /></div>
+        ) : <span className="text-fg-muted">{phase === 'done' ? T.exportReady : phase === 'error' ? problem : ''}</span>}
+        <div className="grid grid-cols-2 gap-2">
+          <button type="button" onClick={() => setMinimized(false)} className="bg-raised text-fg h-8 rounded-sm">{T.show}</button>
+          <button type="button" onClick={running ? () => { abort.current?.abort(); onClose(); } : onClose} className="border-line-strong text-fg-muted hover:text-fg h-8 rounded-sm border">{running ? T.confirmCancel : T.close}</button>
+        </div>
+      </div>
+    )}
+    <div role={minimized ? undefined : 'dialog'} aria-modal={minimized ? undefined : true} aria-label={T.exportTitle} className={`fixed inset-0 z-50 items-center justify-center bg-black/70 p-4 ${minimized ? 'hidden' : 'flex'}`}>
       <div ref={box} className="bg-panel flex max-h-full w-full max-w-5xl flex-col overflow-hidden rounded-sm shadow-[0_24px_80px_rgb(0_0_0/0.7)]">
         <header className="flex h-12 shrink-0 items-center gap-2 px-2">
           <button type="button" onClick={leave} className="text-fg-muted hover:text-fg hover:bg-raised inline-flex h-8 items-center gap-1.5 rounded-sm px-2 text-xs outline-2 outline-transparent transition-[box-shadow,background-color,color] duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_var(--color-cyan)]">
             <span className="inline-flex rtl:-scale-x-100"><ArrowStartIcon size={16} /></span>
-            {T.exportBack}
+            {running ? T.exportBackground : T.exportBack}
           </button>
           <h2 className={`${sectionLabel} ms-auto me-2`}>{T.exportTitle}</h2>
         </header>
@@ -341,7 +372,14 @@ export function ExportCard({ onClose }: { onClose(): void }) {
 
           {running && (
             <div className="grid gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.9fr)_minmax(0,1fr)]">
-              {canvas}
+              <div className="flex flex-col gap-4">
+                {canvas}
+                {entitlements.ads && (
+                  <div className="min-h-32">
+                    {ad ? <AdSlot ad={ad} /> : <div className="border-line text-fg-subtle flex h-32 items-center justify-center rounded-md border border-dashed text-[11px]">{T.adSpace}</div>}
+                  </div>
+                )}
+              </div>
               {info}
               <div className="flex flex-col gap-4">
                 <div className="flex flex-col gap-2">
@@ -366,8 +404,6 @@ export function ExportCard({ onClose }: { onClose(): void }) {
                     </li>
                   ))}
                 </ol>
-
-                {ad && <AdSlot ad={ad} />}
 
                 <button type="button" onClick={() => abort.current?.abort()} className={`${pillSecondary} h-11 w-full text-sm`}>{T.exportCancel}</button>
               </div>
@@ -400,6 +436,7 @@ export function ExportCard({ onClose }: { onClose(): void }) {
         </div>
       </div>
     </div>
+    </>
   );
 }
 

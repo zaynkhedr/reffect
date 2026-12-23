@@ -22,6 +22,10 @@ export const LOCALES = {
 export type Locale = keyof typeof LOCALES;
 
 const en = {
+  exportBackground: 'Continue in background',
+  exportReady: 'Export finished',
+  exportLeaveWarn: 'Leaving this page cancels the export. Leave anyway?',
+  adSpace: 'Ad space',
   colorGreen: 'Green',
   trackButtons: 'Track buttons',
   show: 'Show',
@@ -341,6 +345,10 @@ const en = {
 export type Strings = { [K in keyof typeof en]: string };
 
 const ar: Strings = {
+  exportBackground: 'Continue in background',
+  exportReady: 'Export finished',
+  exportLeaveWarn: 'Leaving this page cancels the export. Leave anyway?',
+  adSpace: 'Ad space',
   colorGreen: 'Green',
   trackButtons: 'Track buttons',
   show: 'Show',

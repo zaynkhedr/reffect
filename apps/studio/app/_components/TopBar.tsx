@@ -59,6 +59,8 @@ export function TopBar({ className = '', onImport, minimal = false }: { classNam
   const { width, height, fps } = useStudio((s) => selectProject(s).settings);
   const duration = useStudio((s) => projectDuration(selectProject(s)));
   const [exporting, setExporting] = useState(false);
+  const [openSignal, setOpenSignal] = useState(0);
+  const openExport = () => { setExporting(true); setOpenSignal((n) => n + 1); };
   const canUndo = useStudio(selectCanUndo);
   const canRedo = useStudio(selectCanRedo);
   const { undo, redo } = useStudio.getState();
@@ -78,13 +80,13 @@ export function TopBar({ className = '', onImport, minimal = false }: { classNam
   return (
     <>
     <header className={`relative flex h-9 shrink-0 items-center gap-2 ${className}`}>
-      <StartCluster onExport={() => setExporting(true)} onImport={onImport} exportDisabled={duration === 0} />
+      <StartCluster onExport={openExport} onImport={onImport} exportDisabled={duration === 0} />
       <bdi dir="ltr" className="bg-bg text-fg-muted pointer-events-none absolute start-1/2 hidden h-7 -translate-x-1/2 items-center rounded-full px-3 text-[11px] tabular-nums lg:flex rtl:translate-x-1/2">{width}×{height} · {fps} fps</bdi>
       <div className="ms-auto flex items-center gap-1">
         <SettingsButton />
         <button type="button" aria-label={T.undo} data-tip={`${T.undo} (Ctrl+Z)`} disabled={!canUndo} onClick={undo} className={iconBtn}><span className="inline-flex rtl:-scale-x-100"><UndoIcon /></span></button>
         <button type="button" aria-label={T.redo} data-tip={`${T.redo} (Ctrl+Shift+Z)`} disabled={!canRedo} onClick={redo} className={iconBtn}><span className="inline-flex rtl:-scale-x-100"><RedoIcon /></span></button>
-        <button type="button" disabled={duration === 0} onClick={() => setExporting(true)} aria-label={T.exportTitle} data-tip={duration === 0 ? T.exportEmpty : T.exportTitle} className={ghostBtn}>
+        <button type="button" disabled={duration === 0} onClick={openExport} aria-label={T.exportTitle} data-tip={duration === 0 ? T.exportEmpty : T.exportTitle} className={ghostBtn}>
           <DownloadIcon size={16} />
           <span className="hidden md:inline">{T.export}</span>
         </button>
@@ -92,7 +94,7 @@ export function TopBar({ className = '', onImport, minimal = false }: { classNam
         <AccountNav compact className="ms-1 hidden lg:inline-flex" />
       </div>
     </header>
-    {exporting && <ExportCard onClose={() => setExporting(false)} />}
+    {exporting && <ExportCard openSignal={openSignal} onClose={() => setExporting(false)} />}
     </>
   );
 }
