@@ -21,5 +21,7 @@ export function effectClipLabel(clip: EffectClip, locale: string): string {
   const first = clip.effects[0];
   const def = first && effects.get(first.effect);
   if (!def) return T.nodeEffect;
-  return clip.effects.length > 1 ? `${localize(def.name, locale)} +${clip.effects.length - 1}` : localize(def.name, locale);
+  const name = clip.effects.length > 1 ? `${localize(def.name, locale)} +${clip.effects.length - 1}` : localize(def.name, locale);
+  const off = clip.effects.filter((e) => !e.enabled).length;
+  return off ? `${name} (${off} off)` : name;
 }

@@ -158,7 +158,7 @@ function applyAdjustment(ctx: Canvas2D, plan: AdjustmentPlanLike, width: number,
     ctx.save();
     ctx.fillStyle = '#000';
     ctx.fillRect(0, 0, width, height);
-    ctx.translate(width / 2 + a.dx * width, height / 2 + a.dy * width);
+    ctx.translate(width / 2 + a.dx * width, height / 2 + a.dy * height);
     ctx.scale(a.scale, a.scale);
     ctx.translate(-width / 2, -height / 2);
     if (css) ctx.filter = css;

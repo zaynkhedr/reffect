@@ -633,7 +633,7 @@ function ClipView(props: {
         const rect = e.currentTarget.getBoundingClientRect();
         props.onContext(e.clientX, e.clientY, clip.start + Math.round((fromStart(e.clientX, rect, rtl) / pps) * 1e6));
       }}
-      className={`group absolute inset-y-0 touch-none overflow-hidden select-none ${TINT[props.tint]} ${live ? 'z-10 cursor-grabbing opacity-90' : 'cursor-grab'}`}
+      className={`group absolute inset-y-0 touch-none overflow-hidden select-none ${TINT[props.tint]} ${clip.kind === 'effect' && clip.effects.length > 0 && clip.effects.every((e) => !e.enabled) ? 'opacity-40' : ''} ${live ? 'z-10 cursor-grabbing opacity-90' : 'cursor-grab'}`}
       style={{
         insetInlineStart: left,
         width,
