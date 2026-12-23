@@ -110,3 +110,6 @@ input[type='range']::-moz-range-thumb {
   background: #fff;
   box-shadow: 0 1px 4px rgb(0 0 0 / 0.55);
 }
+
+/* Buttons, links and cards change state at once: no fades. */
+button, a, input, select, textarea, li, [data-tip] { transition: none !important; }

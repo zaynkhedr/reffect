@@ -9,7 +9,7 @@ import { newId } from '../_lib/id';
 import { trySnap } from '../_lib/snap';
 import { T, useLocale } from '../_lib/strings';
 import { selectProject, useStudio, type ThumbUrl } from '../_state/studio';
-import { FilmIcon, MinusIcon, MusicIcon, PlusIcon, SparklesIcon, SpeakerIcon, SpeakerOffIcon, TextIcon, SplitIcon, TrashIcon, RippleIcon } from './Icons';
+import { FilmIcon, MinusIcon, MusicIcon, PlusIcon, SparklesIcon, SpeakerIcon, SpeakerOffIcon, TextIcon, SplitIcon, TrashIcon, RippleIcon, RepeatIcon } from './Icons';
 import { SnapControl } from './SnapControl';
 import { ZoomControl } from './ZoomControl';
 import { iconBtn, MEDIA_MIME, sectionCard, sectionLabel } from './ui';
@@ -84,6 +84,7 @@ function limitsOf(clip: Clip, clips: Clip[], mediaDuration: number | null | unde
 const PALETTE: TrackColor[] = ['cyan', 'amber', 'crimson'];
 const TINT = { cyan: 'bg-cyan/30', amber: 'bg-amber/35', crimson: 'bg-crimson/30' } as const;
 const BAR = { cyan: 'bg-cyan', amber: 'bg-amber', crimson: 'bg-crimson' } as const;
+const RING = { cyan: 'shadow-[inset_0_0_0_2px_var(--color-cyan)]', amber: 'shadow-[inset_0_0_0_2px_var(--color-amber)]', crimson: 'shadow-[inset_0_0_0_2px_var(--color-crimson)]' } as const;
 const INK = { cyan: 'text-cyan', amber: 'text-amber', crimson: 'text-crimson' } as const;
 const COLOR_VAR = { cyan: 'var(--color-cyan)', amber: 'var(--color-amber)', crimson: 'var(--color-crimson)' } as const;
 const trackColorOf = (t: { color?: TrackColor }, index: number): TrackColor => t.color ?? PALETTE[index % PALETTE.length]!;
@@ -115,6 +116,8 @@ export function Timeline({ className = '', onPick }: { className?: string; onPic
   const peaks = useStudio((s) => s.peaks);
   const ripple = useStudio((s) => s.ripple);
   const toggleRipple = useStudio((s) => s.toggleRipple);
+  const loop = useStudio((s) => s.loop);
+  const toggleLoop = useStudio((s) => s.toggleLoop);
   const { seek, select, run, zoom, setZoom, splitAtPlayhead, deleteSelected, addMediaToTimeline, setDragMedia } = useStudio.getState();
 
   const scroller = useRef<HTMLDivElement>(null);
@@ -300,6 +303,7 @@ export function Timeline({ className = '', onPick }: { className?: string; onPic
           <button type="button" aria-label={T.delete} data-tip={`${T.delete} (Delete)`} disabled={selection.length === 0} onClick={() => deleteSelected()} className={iconBtn}><TrashIcon /></button>
           <button type="button" aria-label={T.ripple} aria-pressed={ripple} data-tip={`${T.ripple} · ${T.rippleHint}`} onClick={toggleRipple} className={ripple ? 'bg-raised text-cyan inline-flex size-8 shrink-0 items-center justify-center rounded-sm outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_var(--color-cyan)]' : iconBtn}><RippleIcon /></button>
           <SnapControl />
+          <button type="button" onClick={toggleLoop} aria-pressed={loop} aria-label={T.repeat} data-tip={T.repeat} className={loop ? `${iconBtn} bg-raised !text-cyan` : iconBtn}><RepeatIcon size={16} /></button>
         </div>
         <div className="ms-auto flex items-center gap-0.5">
           <button type="button" aria-label={T.zoomOut} data-tip={`${T.zoomOut} (-)`} onClick={() => zoom(0.8)} className={iconBtn}><MinusIcon /></button>
@@ -310,7 +314,8 @@ export function Timeline({ className = '', onPick }: { className?: string; onPic
 
       <div className="flex min-h-0 flex-1">
       {!noClips && (
-        <div className="relative w-28 shrink-0 overflow-hidden ps-3">
+        <div className="relative w-max max-w-56 min-w-28 shrink-0 overflow-hidden ps-3">
+          <div aria-hidden className="bg-bg absolute inset-x-0 top-0 z-30" style={{ height: RULER_H + 4 }} />
           <div className="relative flex flex-col gap-1" style={{ transform: `translateY(${-scrollTop}px)`, paddingTop: RULER_H + 4 }}>
             {tracks.map((track, index) => (
               <TrackHeader
@@ -473,7 +478,7 @@ function Playhead() {
   const pps = useStudio((s) => s.pxPerSecond);
   return (
     <div id="playhead" className={`bg-amber pointer-events-none absolute inset-y-0 z-20 w-0.5 ${rtl ? 'translate-x-1/2' : '-translate-x-1/2'}`} style={{ insetInlineStart: (playhead / 1e6) * pps }}>
-      <span className="bg-amber absolute top-0 left-1/2 size-2.5 -translate-x-1/2 rounded-b-full" />
+      <span className="bg-amber sticky top-0 -ms-1 block size-2.5 rounded-b-full" />
     </div>
   );
 }
@@ -776,7 +781,7 @@ function TrackHeader({ track, label, index, count, color, onReorder }: {
 
   return (
     <div
-      className={`${TINT[color]} flex touch-none items-center gap-2 rounded-sm px-2 ${dy !== null ? 'relative z-20 opacity-80' : ''}`}
+      className={`${RING[color]} bg-white/[0.04] flex touch-none items-center gap-2 rounded-sm px-2 ${dy !== null ? 'relative z-20 opacity-80' : ''}`}
       style={{ height: TRACK_H, transform: dy !== null ? `translateY(${dy}px)` : undefined }}
       onPointerDown={(e) => {
         if (editing || e.button !== 0 || (e.target as HTMLElement).closest('input, [data-nodrag]')) return;
@@ -832,10 +837,10 @@ function TrackHeader({ track, label, index, count, color, onReorder }: {
             else if (e.key === 'Escape') { cancelled.current = true; e.currentTarget.blur(); }
             e.stopPropagation();
           }}
-          className="bg-canvas text-fg min-w-0 flex-1 rounded-sm px-1.5 py-1 text-xs outline-none focus:shadow-[0_0_0_2px_var(--color-cyan)]"
+          className="bg-canvas text-fg w-24 flex-1 rounded-sm px-1.5 py-1 text-xs outline-none focus:shadow-[0_0_0_2px_var(--color-cyan)]"
         />
       ) : (
-        <button type="button" dir="auto" data-tip={label} onDoubleClick={() => { cancelled.current = false; setEditing(true); }} className="text-fg-muted min-w-0 flex-1 cursor-grab truncate text-start text-xs">
+        <button type="button" dir="auto" data-tip={label} onDoubleClick={() => { cancelled.current = false; setEditing(true); }} className="text-fg-muted flex-1 cursor-grab text-start text-xs whitespace-nowrap">
           {label}
         </button>
       )}

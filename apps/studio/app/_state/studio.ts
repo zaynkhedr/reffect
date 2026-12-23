@@ -359,7 +359,13 @@ export const useStudio = create<StudioState>((set, get) => {
     },
 
     run(cmds) {
-      const r = commitAll(get().history, Array.isArray(cmds) ? cmds : [cmds]);
+      const list = Array.isArray(cmds) ? cmds : [cmds];
+      let r = commitAll(get().history, list);
+      if (r.ok) {
+        const had = new Set(get().history.present.tracks.filter((t) => t.clips.length).map((t) => t.id));
+        const emptied = r.value.present.tracks.filter((t) => !t.clips.length && had.has(t.id));
+        if (emptied.length) r = commitAll(get().history, [...list, ...emptied.map((t) => ({ type: 'removeTrack', trackId: t.id }) as const)]);
+      }
       if (!r.ok) { get().showToast(r.error.message); return false; }
       apply(r.value);
       return true;

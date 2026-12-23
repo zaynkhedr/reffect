@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { SettingsButton } from './SettingsModal';
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createBlankProject, deleteProject, duplicateProject, listProjects, renameProjectRecord, storageEstimate, type ProjectRecord } from '../_lib/storage';
@@ -56,9 +57,10 @@ export default function ProjectsPage() {
 
   return (
     <div className="bg-canvas text-fg flex min-h-dvh flex-col">
-      <header className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4">
+      <header className="mx-auto flex h-14 w-full max-w-6xl items-center gap-3 px-4">
         <Logo size={22} />
         <span className="ms-auto" />
+        <SettingsButton global />
         <HelpFeedback />
         <AccountNav />
       </header>

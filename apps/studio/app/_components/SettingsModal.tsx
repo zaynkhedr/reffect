@@ -25,14 +25,14 @@ const field = 'bg-canvas text-fg h-9 rounded-md px-3 text-sm outline-none transi
 type SectionId = 'project' | 'language' | 'media' | 'system';
 
 /** The gear in the header, and the settings dialog it opens. */
-export function SettingsButton() {
+export function SettingsButton({ global = false }: { global?: boolean }) {
   const [open, setOpen] = useState(false);
   return (
     <>
       <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-label={T.settings} data-tip={T.settings} className={iconBtn}>
         <SettingsIcon />
       </button>
-      {open && <SettingsModal onClose={() => setOpen(false)} />}
+      {open && <SettingsModal global={global} onClose={() => setOpen(false)} />}
     </>
   );
 }
@@ -60,8 +60,8 @@ function Reading({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-function SettingsModal({ onClose }: { onClose(): void }) {
-  const [section, setSection] = useState<SectionId>('project');
+function SettingsModal({ onClose, global }: { onClose(): void; global: boolean }) {
+  const [section, setSection] = useState<SectionId>(global ? 'language' : 'project');
   const items: { id: SectionId; label: string; Icon: typeof FilmIcon }[] = [
     { id: 'project', label: T.settingsProject, Icon: FilmIcon },
     { id: 'language', label: T.language, Icon: GlobeIcon },
@@ -74,7 +74,7 @@ function SettingsModal({ onClose }: { onClose(): void }) {
     <Modal title={T.settings} onClose={onClose} maxWidth="34rem">
       <div className="flex h-[26rem] flex-col gap-4">
         <nav role="tablist" aria-label={T.settings} className="bg-canvas flex shrink-0 gap-1 overflow-x-auto rounded-md p-1">
-          {items.map(({ id, label, Icon }) => {
+          {items.filter((i) => !global || i.id !== 'project').map(({ id, label, Icon }) => {
             const on = id === section;
             return (
               <button

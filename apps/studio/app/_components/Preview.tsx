@@ -8,7 +8,7 @@ import { frameStats, reportRenderer } from '../_lib/diagnostics';
 import { formatTime, renderPlan, textBox } from '../_lib/render';
 import { T } from '../_lib/strings';
 import { selectProject, useStudio } from '../_state/studio';
-import { MaximizeIcon, MinimizeIcon, PauseIcon, PlayIcon, RepeatIcon, SeekIcon, SpeakerIcon, SpeakerOffIcon } from './Icons';
+import { MaximizeIcon, MinimizeIcon, PauseIcon, PlayIcon, SeekIcon, SpeakerIcon, SpeakerOffIcon } from './Icons';
 import { iconBtn, MEDIA_MIME, sectionCard, sectionLabel } from './ui';
 
 const PREVIEW_WIDTH = 540;
@@ -24,8 +24,6 @@ export function Preview({ className = '' }: { className?: string }) {
   const sources = useStudio((s) => s.sources);
   const playing = useStudio((s) => s.playing);
   const togglePlay = useStudio((s) => s.togglePlay);
-  const loop = useStudio((s) => s.loop);
-  const toggleLoop = useStudio((s) => s.toggleLoop);
   const skip = useStudio((s) => s.skip);
   const { seekStep, load } = usePrefs();
   useEffect(load, [load]);
@@ -258,9 +256,8 @@ export function Preview({ className = '' }: { className?: string }) {
           <span className="text-fg-subtle">/</span>
           <bdi className="text-fg-subtle">{formatTime(duration)}</bdi>
         </div>
-        {/* Transport stays left-to-right in every language; the spacer keeps Play centred against Repeat */}
+        {/* Transport stays left-to-right in every language */}
         <div dir="ltr" className="flex items-center gap-1">
-          <span aria-hidden className="size-8" />
           <button type="button" onClick={() => skip(-seekStep)} disabled={duration === 0} aria-label={T.seekBack.replace('{n}', String(seekStep))} data-tip={T.seekBack.replace('{n}', String(seekStep))} className={iconBtn}><SeekIcon n={seekStep} /></button>
           <button
           type="button"
@@ -274,16 +271,6 @@ export function Preview({ className = '' }: { className?: string }) {
           {playing ? <PauseIcon /> : <PlayIcon />}
         </button>
           <button type="button" onClick={() => skip(seekStep)} disabled={duration === 0} aria-label={T.seekForward.replace('{n}', String(seekStep))} data-tip={T.seekForward.replace('{n}', String(seekStep))} className={iconBtn}><SeekIcon n={seekStep} forward /></button>
-          <button
-            type="button"
-            onClick={toggleLoop}
-            aria-pressed={loop}
-            aria-label={T.repeat}
-            data-tip={T.repeat}
-            className={`inline-flex size-8 shrink-0 items-center justify-center rounded-sm outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_var(--color-cyan)] ${loop ? 'bg-raised text-cyan' : 'text-fg-muted hover:text-fg hover:bg-raised'}`}
-          >
-            <RepeatIcon size={16} />
-          </button>
         </div>
         <div dir="ltr" className="flex items-center gap-1 justify-self-end">
           <button type="button" onClick={toggleMuteAll} aria-pressed={muteAll} aria-label={muteAll ? T.unmuteAll : T.muteAll} data-tip={muteAll ? T.unmuteAll : T.muteAll} className={iconBtn}>
