@@ -148,7 +148,7 @@ export function applyCommand(p: Project, cmd: Command): Result<Project> {
     case 'setTrackColor': {
       const i = p.tracks.findIndex((t) => t.id === cmd.trackId);
       if (i < 0) return fail('not-found', `track "${cmd.trackId}" not found`);
-      if (cmd.color !== null && !['cyan', 'amber', 'crimson'].includes(cmd.color)) return fail('invalid-argument', 'unknown track colour');
+      if (cmd.color !== null && !['cyan', 'amber', 'crimson', 'green'].includes(cmd.color)) return fail('invalid-argument', 'unknown track colour');
       const { color: _previous, ...rest } = p.tracks[i]!;
       return ok(withTrack(p, i, cmd.color ? { ...rest, color: cmd.color } : rest));
     }

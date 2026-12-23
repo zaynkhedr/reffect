@@ -111,7 +111,7 @@ export type Clip = VideoClip | AudioClip | TextClip | EffectClip;
 export type TrackKind = Clip['kind'];
 
 /** The three colours of the logo; a track tints its clips with one. */
-export type TrackColor = 'cyan' | 'amber' | 'crimson';
+export type TrackColor = 'cyan' | 'amber' | 'crimson' | 'green';
 
 export interface Track {
   id: Id;

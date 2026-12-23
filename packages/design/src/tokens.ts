@@ -25,6 +25,7 @@ export const color = {
   cyan: '#00C2FF',
   amber: '#FFC200',
   crimson: '#FF002C',
+  green: '#00FF2C',
 
   // Text placed on top of a brand color (see README for contrast notes).
   onCyan: '#171717',

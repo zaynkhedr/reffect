@@ -22,6 +22,7 @@ export const LOCALES = {
 export type Locale = keyof typeof LOCALES;
 
 const en = {
+  colorGreen: 'Green',
   trackButtons: 'Track buttons',
   show: 'Show',
   hide: 'Hide',
@@ -340,6 +341,7 @@ const en = {
 export type Strings = { [K in keyof typeof en]: string };
 
 const ar: Strings = {
+  colorGreen: 'Green',
   trackButtons: 'Track buttons',
   show: 'Show',
   hide: 'Hide',
