@@ -32,11 +32,12 @@ export function SidePanel({ panel, onPanel, onImport, className = '' }: { panel:
               role="tab"
               aria-selected={on}
               aria-label={label()}
-              data-tip={label()}
+              data-tip={id === 'nodes' ? T.nodesHint : label()}
               onClick={() => onPanel(id)}
-              className={`inline-flex size-10 items-center justify-center rounded-sm outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_var(--color-cyan)] ${on ? 'bg-raised text-fg' : 'text-fg-muted hover:text-fg hover:bg-raised'}`}
+              className={`inline-flex ${id === 'nodes' ? 'mt-auto h-14 w-10 flex-col gap-1 text-[9px] shadow-[inset_0_0_0_1px_var(--color-cyan)]' : 'size-10'} items-center justify-center rounded-sm outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_var(--color-cyan)] ${on ? 'bg-raised text-fg' : id === 'nodes' ? 'text-cyan bg-cyan/10 hover:bg-cyan/20' : 'text-fg-muted hover:text-fg hover:bg-raised'}`}
             >
               <Icon size={20} />
+              {id === 'nodes' && <span className="max-w-full truncate">{label()}</span>}
             </button>
           );
         })}

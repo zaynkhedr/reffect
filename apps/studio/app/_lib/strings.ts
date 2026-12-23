@@ -22,6 +22,11 @@ export const LOCALES = {
 export type Locale = keyof typeof LOCALES;
 
 const en = {
+  nodesHint: 'Edit effects of the selected clip',
+  seekStep: 'Arrow buttons step',
+  seekBack: 'Back {n} s',
+  seekForward: 'Forward {n} s',
+  footerLocal: 'Your videos stay in this browser. Nothing is uploaded.',
   untitled: 'Untitled Project',
   focusPreview: 'Full preview (F)',
   exitFocus: 'Exit full preview (Esc)',
@@ -332,6 +337,11 @@ const en = {
 export type Strings = { [K in keyof typeof en]: string };
 
 const ar: Strings = {
+  nodesHint: 'عدّل تأثيرات المقطع المحدد',
+  seekStep: 'مقدار التقديم والترجيع',
+  seekBack: 'رجوع {n} ث',
+  seekForward: 'تقديم {n} ث',
+  footerLocal: 'فيديوهاتك تبقى في هذا المتصفح، لا يُرفع شيء.',
   untitled: 'مشروع بلا عنوان',
   focusPreview: 'معاينة كاملة (F)',
   exitFocus: 'الخروج من المعاينة الكاملة (Esc)',
