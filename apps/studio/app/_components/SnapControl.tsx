@@ -58,7 +58,7 @@ export function SnapControl() {
           aria-pressed={snap.enabled}
           data-tip={`${T.snap} · ${T.snapHint}`}
           onClick={() => setSnap({ enabled: !snap.enabled })}
-          className={snap.enabled ? 'bg-raised text-cyan inline-flex size-8 shrink-0 items-center justify-center rounded-sm outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_var(--color-cyan)]' : iconBtn}
+          className={snap.enabled ? 'bg-raised text-white inline-flex size-8 shrink-0 items-center justify-center rounded-sm outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_var(--color-cyan)]' : iconBtn}
         >
           <MagnetIcon />
         </button>

@@ -283,7 +283,7 @@ export function ExportCard({ onClose, openSignal }: { onClose(): void; openSigna
   return (
     <>
     {minimized && (
-      <div role="status" className="bg-panel fixed end-4 bottom-4 z-50 flex w-72 flex-col gap-2 rounded-md p-3 text-xs shadow-[0_12px_40px_rgb(0_0_0/0.7)]">
+      <div role="status" className="bg-panel fixed end-4 top-14 z-50 flex w-72 flex-col gap-2 rounded-md p-3 text-xs shadow-[0_12px_40px_rgb(0_0_0/0.7)]">
         <div className="flex justify-between gap-2">
           <bdi dir="auto" className="text-fg truncate font-medium">{fileName}</bdi>
           {running && <bdi className="text-fg tabular-nums">{pct}%</bdi>}

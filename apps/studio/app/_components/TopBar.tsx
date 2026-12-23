@@ -67,6 +67,7 @@ export function TopBar({ className = '', onImport, minimal = false }: { classNam
 
   if (minimal) {
     return (
+    <>
       <header className={`flex h-9 shrink-0 items-center gap-2 ${className}`}>
         <StartCluster onImport={onImport} />
         <span className="ms-auto" />
@@ -74,6 +75,8 @@ export function TopBar({ className = '', onImport, minimal = false }: { classNam
         <HelpFeedback />
         <AccountNav compact className="hidden lg:inline-flex" />
       </header>
+    {exporting && <ExportCard openSignal={openSignal} onClose={() => setExporting(false)} />}
+    </>
     );
   }
 
