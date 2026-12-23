@@ -8,11 +8,11 @@ import { selectCanRedo, selectCanUndo, selectProject, useStudio } from '../_stat
 import { AccountNav } from './AccountNav';
 import { ExportCard } from './ExportCard';
 import { SettingsButton } from './SettingsModal';
-import { ArrowStartIcon, CheckIcon, RedoIcon, UndoIcon, UploadIcon } from './Icons';
+import { ArrowStartIcon, CheckIcon, DownloadIcon, RedoIcon, UndoIcon } from './Icons';
 import { HelpFeedback } from './HelpFeedback';
 import { Logo } from './Logo';
 import { ProjectName } from './ProjectName';
-import { ghostBtn, iconBtn, pillPrimary, pillSecondary } from './ui';
+import { ghostBtn, iconBtn } from './ui';
 
 // Leaves the studio, so it is the one thing here that is a real link.
 /** The logo in a box as wide as the side rail beneath it (56px), so the two line up. */
@@ -31,12 +31,12 @@ function BackButton() {
 }
 
 /** Everything at the start of the header: logo, back, the project's name, and whether it is saved. */
-function StartCluster() {
+function StartCluster({ onExport, onImport, exportDisabled }: { onExport?: () => void; onImport?: () => void; exportDisabled?: boolean }) {
   return (
     <>
       <LogoBox />
       <BackButton />
-      <div className="hidden min-w-0 sm:block"><ProjectName /></div>
+      <div className="hidden min-w-0 sm:block"><ProjectName onExport={onExport} onImport={onImport} exportDisabled={exportDisabled} /></div>
       <SaveStatus />
     </>
   );
@@ -56,7 +56,6 @@ function SaveStatus() {
 }
 
 export function TopBar({ className = '', onImport, minimal = false }: { className?: string; onImport: () => void; minimal?: boolean }) {
-  const busy = useStudio((s) => s.busy);
   const duration = useStudio((s) => projectDuration(selectProject(s)));
   const [exporting, setExporting] = useState(false);
   const canUndo = useStudio(selectCanUndo);
@@ -66,7 +65,7 @@ export function TopBar({ className = '', onImport, minimal = false }: { classNam
   if (minimal) {
     return (
       <header className={`flex h-9 shrink-0 items-center gap-2 ${className}`}>
-        <StartCluster />
+        <StartCluster onImport={onImport} />
         <span className="ms-auto" />
         <SettingsButton />
         <HelpFeedback />
@@ -78,20 +77,15 @@ export function TopBar({ className = '', onImport, minimal = false }: { classNam
   return (
     <>
     <header className={`flex h-9 shrink-0 items-center gap-2 ${className}`}>
-      <StartCluster />
+      <StartCluster onExport={() => setExporting(true)} onImport={onImport} exportDisabled={duration === 0} />
       <div className="ms-auto flex items-center gap-1">
         <SettingsButton />
         <button type="button" aria-label={T.undo} data-tip={`${T.undo} (Ctrl+Z)`} disabled={!canUndo} onClick={undo} className={iconBtn}><span className="inline-flex rtl:-scale-x-100"><UndoIcon /></span></button>
         <button type="button" aria-label={T.redo} data-tip={`${T.redo} (Ctrl+Shift+Z)`} disabled={!canRedo} onClick={redo} className={iconBtn}><span className="inline-flex rtl:-scale-x-100"><RedoIcon /></span></button>
-        <div className="flex items-center gap-1 px-2">
-          <button type="button" onClick={onImport} disabled={busy} className={pillSecondary}>
-            <UploadIcon size={14} />
-            {busy ? T.importing : T.import}
-          </button>
-          <button type="button" disabled={duration === 0} onClick={() => setExporting(true)} data-tip={duration === 0 ? T.exportEmpty : T.exportTitle} className={`${pillPrimary} hidden sm:inline-flex`}>
-            {T.export}
-          </button>
-        </div>
+        <button type="button" disabled={duration === 0} onClick={() => setExporting(true)} aria-label={T.exportTitle} data-tip={duration === 0 ? T.exportEmpty : T.exportTitle} className={ghostBtn}>
+          <DownloadIcon size={16} />
+          <span className="hidden md:inline">{T.export}</span>
+        </button>
         <HelpFeedback />
         <AccountNav compact className="ms-1 hidden lg:inline-flex" />
       </div>

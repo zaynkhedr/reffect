@@ -4,8 +4,8 @@ import { pickMedia } from '../_lib/storage';
 import { T } from '../_lib/strings';
 import { formatTime } from '../_lib/render';
 import { selectProject, useStudio } from '../_state/studio';
-import { FileIcon, FilmIcon, ImageIcon, MusicIcon, PlusIcon } from './Icons';
-import { iconBtn, MEDIA_MIME, sectionLabel } from './ui';
+import { FileIcon, FilmIcon, ImageIcon, MusicIcon, UploadIcon } from './Icons';
+import { ghostBtn, MEDIA_MIME, sectionLabel } from './ui';
 
 const KIND = {
   video: { Icon: FilmIcon, label: () => T.kindVideo },
@@ -31,7 +31,10 @@ export function MediaPanel({ onImport }: { onImport: () => void }) {
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex h-10 shrink-0 items-center ps-3 pe-1.5">
         <h2 className={sectionLabel}>{T.media}</h2>
-        <button type="button" onClick={onImport} disabled={busy} aria-label={T.addMedia} data-tip={T.addMedia} className={`${iconBtn} ms-auto`}><PlusIcon size={16} /></button>
+        <button type="button" onClick={onImport} disabled={busy} data-tip={T.addMedia} className={`${ghostBtn} ms-auto`}>
+          <UploadIcon size={14} />
+          {busy ? T.importing : T.import}
+        </button>
       </div>
       <ul className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-1.5 pb-1.5">
         {media.length === 0 && (
