@@ -50,7 +50,7 @@ Clip    { id, start, duration, ...kind fields }                           occupi
 | video | `mediaId`, `sourceStart`, `speed`, `volume`, `transform` |
 | audio | `mediaId`, `sourceStart`, `speed`, `volume` |
 | text | `text`, `style`, `transform` |
-| effect | `effect` (zoom-in, rgb-split, shake, flash, fade), `intensity` |
+| effect | `effects[]` (an adjustment layer holding any effects) |
 
 Rules enforced by commands and by `validateProject`:
 
@@ -60,8 +60,29 @@ Rules enforced by commands and by `validateProject`:
   `sourceStart + duration * speed <= media.durationUs`.
 - All times are integers; `duration > 0`; `speed > 0`.
 - An **effect clip is an adjustment layer**: it applies to the composite of every track below it for
-  the clip's duration.
+  the clip's duration. Video, text and effect clips all carry `effects: EffectInstance[]` (see §4a).
 - Project duration is **derived** (end of the last clip), not stored.
+
+## 4a. Effects
+
+A project stores **which effect and its settings**, never what the effect is:
+`EffectInstance { id, effect: "reffect.blur", enabled, version?, params }`, run in list order.
+
+What an effect *is* comes from an `EffectDefinition`: plain data, so it can ship separately (a CDN, a
+creator's file) without carrying code. It names its parameters (number, colour, boolean, select, with
+ranges and per-language labels), what it can be put on (`video`, `text`, `adjustment`) and how it draws:
+
+- `filter`: up to eight steps from a fixed list (`blur`, `brightness`, `contrast`, `saturate`,
+  `hue-rotate`, `grayscale`, `sepia`, `invert`), each amount a number or a scaled parameter. A host runs
+  them as Canvas filters today and could run them as shaders later.
+- `builtin`: an effect the engine implements itself (chroma key, zoom-in, rgb-split, shake, flash, fade).
+  `validateDefinition` refuses these unless told it is checking the shipped catalogue.
+
+`EffectRegistry` holds the definitions in use. A project that names an unknown effect keeps it and draws
+without it. `resolveParams` makes the settings valid for a definition (clamped, defaults filled).
+The timed builtins read how far through their adjustment layer the frame is and the timeline time (the
+shake), through pure functions in `effects/adjust.ts`: same project, same time, same frame in preview and
+export.
 
 ## 5. Commands
 
@@ -70,14 +91,18 @@ all the ids they need (`newClipId` for splits), so applying one is deterministic
 error and never partially apply.
 
 `setSettings`, `addMedia`, `removeMedia`, `addTrack`, `removeTrack`, `addClip`, `removeClip`,
-`moveClip`, `trimClip`, `splitClip`, `updateClip`.
+`moveClip`, `trimClip`, `splitClip`, `updateClip`, `renameProject`, and four for effects: `addEffect`,
+`removeEffect`, `updateEffect`, `moveEffect` (they act on video, text and effect clips).
 
 - `trimClip` moves one edge to a timeline time. Trimming the start advances `sourceStart` by
   `delta * speed`; extending it earlier needs source media before the clip.
 - `splitClip` creates a second clip starting at the split point, with `sourceStart` advanced
   accordingly.
-- `updateClip` accepts a patch (`speed`, `volume`, `transform`, `text`, `style`, `effect`,
-  `intensity`) and rejects fields that do not apply to the clip's kind.
+- `updateClip` accepts a patch (`speed`, `volume`, `transform`, `text`, `style`, ...) and rejects fields that
+  do not apply to the clip's kind.
+- `setSettings` changes the canvas size without resizing anything: a video's `transform.scale` is relative to
+  its own pixels (1 = actual size), text keeps its size in pixels (the stored fractions are rewritten),
+  positions stay where they are in the frame.
 
 ## 6. History
 
@@ -176,10 +201,10 @@ identified exactly; `sandbox/media-check` runs the same ideas on your own videos
 |---|---|---|
 | M1 | Project model, commands, history, frame planning, migrations, tests | done |
 | M2 | Media: demux, random-access frame provider with cache, sequential decode, thumbnails, rotation | done |
-| M3 | Render: compose layers, text, the five effects (Canvas first, WebGL if measurements need it) | next |
-| M4 | Export: encode, mux, audio mix, watermark layer | |
-| M5 | Player: preview loop, audio master clock | |
-| M6 | Worker hosting and `capabilities()` | |
+| M3 | Render: compose layers, text, per-clip effects and adjustment layers (Canvas first, WebGL if measurements need it) | done (Canvas 2D; no WebGL yet) |
+| M4 | Export: encode, mux, audio mix | done in the studio (`apps/studio/app/_lib/export-core.ts`, which needs `mp4-muxer`, a studio dependency). The watermark is drawn by `drawWatermark` (`@reffect/engine/host`) after every frame |
+| M5 | Player: audio master clock, continuous decode for playback | done: `PlaybackClock` and `ForwardFrameReader` in the engine, loop in the host adapter |
+| M6 | Worker hosting and `capabilities()` | done for export: it runs in a worker (`export.worker.ts`) with the page as a fallback; `capabilities()` is in the engine. Preview stays on the page |
 
 ## 14. Clients
 
@@ -190,11 +215,24 @@ The studio (`apps/studio`, Next.js, client-only) is the first client. How it use
   engine's message and changes nothing.
 - Opened media (`VideoSource`) live next to the project, not inside it: they are re-opened from storage
   when a project loads.
-- The preview calls `planFrame` and draws the result. Today it draws video layers only
-  (`renderPlan` in the studio); milestone M3 replaces it with the engine's renderer.
-- Playback today is a stopgap: the wall clock drives the playhead (silent), frames come from
-  `FrameProvider` with a larger prefetch window, and the preview skips frames instead of queueing
-  them. The player (milestone M5) replaces it with continuous decode and an audio master clock.
+- The preview calls `planFrame` and draws the result with the engine's `renderPlan`
+  (`@reffect/engine/host`): video and text layers with their effects, and adjustment layers over everything
+  below them. The studio only gives it the effect registry. Export calls the same function.
+- Export runs in a worker when the browser has encoders, `OffscreenCanvas` and workers (`capabilities().workerExport`):
+  the page sends the project, the original video files, the effect definitions and the web fonts the text uses
+  (`prepare`; the worker answers `ready`, or `gave-up` for anything it cannot do, such as a codec only the HTML video
+  fallback can play), then the mixed sound (`run`; mixing needs an audio context, so it stays on the page). The worker
+  decodes with `ForwardFrameReader`, draws with `renderPlan`, encodes, muxes and writes the file; it sends back progress
+  and small pictures of the video being built. When the worker gives up, the same `runExport` runs on the page.
+- Saving: the studio keeps each project and its media in the browser (IndexedDB) and saves as it is edited;
+  this is the host-side `MediaStore` of §9, built for the studio (`apps/studio/app/_lib/storage.ts`).
+- Playback: the sound is scheduled on the Web Audio clock, and the picture follows that clock
+  (`PlaybackClock`, `src/media/clock.ts`), delayed by the output latency, so what is shown is what is heard
+  and frames are dropped, never the sound. While playing, each video clip on screen is read by a
+  `ForwardFrameReader` (`src/media/forward.ts`): one continuous decode a few frames ahead, instead of a seek
+  per frame. A paused frame and a scrub still use the random-access `FrameProvider`. The loop that ties them
+  together (requestAnimationFrame, the clock, readers per clip) is the host adapter in the studio store; it
+  does not need to move into the engine until a worker needs it (M6).
 - Timeline interactions (scrub, move, trim, split) all end in engine commands, so every rule
   (no overlap, source range, kinds) is enforced in one place.
 - Rule learned the hard way: a store selector must return a stable reference. A selector that builds a
@@ -208,6 +246,6 @@ These differ from, or go beyond, the original technical document. Change them no
 2. A clip is `start + duration + sourceStart + speed`, replacing `startTime / endTime / trimStart / trimEnd`.
 3. Project duration is derived instead of stored.
 4. No overlapping clips within a track.
-5. Effect clips act as adjustment layers over everything below them.
+5. Effect clips act as adjustment layers over everything below them, and hold the same `effects` list as any clip (schema 3).
 6. Undo by snapshots instead of inverse commands.
 7. Text size is a fraction of the frame height (resolution independent).

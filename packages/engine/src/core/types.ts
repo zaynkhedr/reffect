@@ -1,6 +1,6 @@
 import type { Us } from './time';
 
-export const SCHEMA_VERSION = 2 as const;
+export const SCHEMA_VERSION = 3 as const;
 
 export type Id = string;
 
@@ -50,7 +50,6 @@ export interface EffectInstance {
   params: Record<string, ParamValue>;
 }
 
-export type EffectName = 'zoom-in' | 'rgb-split' | 'shake' | 'flash' | 'fade';
 
 interface ClipBase {
   id: Id;
@@ -99,11 +98,13 @@ export interface TextClip extends ClipBase {
   effects?: EffectInstance[];
 }
 
-/** Applies to the composite of every track below it (an adjustment layer). */
+/**
+ * An adjustment layer: its effects apply to the composite of every track below it, for as long as the clip lasts.
+ * Effects that change over time (zoom, fade, flash...) read how far through the clip they are.
+ */
 export interface EffectClip extends ClipBase {
   kind: 'effect';
-  effect: EffectName;
-  intensity: number;
+  effects: EffectInstance[];
 }
 
 export type Clip = VideoClip | AudioClip | TextClip | EffectClip;

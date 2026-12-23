@@ -6,10 +6,11 @@ import {
 } from '@reffect/engine';
 import { openVideoSource, type VideoSource } from '@reffect/engine/host';
 import { displaySize } from '@reffect/engine/media';
-import { computePeaks, decodeAudio, player } from '../_lib/audio';
+import { computePeaks, decodeAudio, player, playbackClock } from '../_lib/audio';
 import { DEFAULT_FONT } from '../_lib/fonts';
 import { effects } from '../_lib/effects';
 import { newId } from '../_lib/id';
+import { stopPlaybackReaders } from '../_lib/playback';
 import { getMedia, getProject, handleAccess, mediaKey, putMedia, readMediaMode, requestPersistence, saveProject, type Picked } from '../_lib/storage';
 import { DEFAULT_PROJECT_NAME, T } from '../_lib/strings';
 
@@ -169,7 +170,9 @@ let raf = 0;
 export const useStudio = create<StudioState>((set, get) => {
   const startAudio = () => {
     const s = get();
-    player.start(planAudio(s.history.present), s.audio, s.playhead);
+    // The sound is scheduled for a moment on the audio clock; the picture follows that clock, so the two cannot drift.
+    const when = player.start(planAudio(s.history.present), s.audio, s.playhead);
+    playbackClock().start(s.playhead, when);
   };
 
   // ---- saving and opening projects (see _lib/storage.ts)
@@ -213,6 +216,7 @@ export const useStudio = create<StudioState>((set, get) => {
 
   /** Closes everything opened for the current project (not the project itself). */
   function clearMedia() {
+    stopPlaybackReaders(); // they hold decoders of the sources about to be closed
     const s = get();
     if (s.playing) s.pause();
     for (const src of Object.values(s.sources)) src.dispose();
@@ -511,12 +515,31 @@ export const useStudio = create<StudioState>((set, get) => {
     updateClip(clipId, patch) { get().run({ type: 'updateClip', clipId, patch }); },
 
     addEffectToSelection(definitionId) {
-      const { selection, showToast } = get();
-      const loc = selection.length === 1 ? findClip(get().history.present, selection[0]!) : null;
-      if (!loc) { showToast(T.effectsPickClip); return false; }
+      const s = get();
       const def = effects.get(definitionId);
-      if (!def || (loc.clip.kind !== 'video' && loc.clip.kind !== 'text') || !effectTargets(def).includes(loc.clip.kind)) { showToast(T.effectsNotForClip); return false; }
-      return get().run({ type: 'addEffect', clipId: loc.clip.id, effect: createEffectInstance(def, newId()) });
+      if (!def) return false;
+      const targets = effectTargets(def);
+      const project = s.history.present;
+      const loc = s.selection.length === 1 ? findClip(project, s.selection[0]!) : null;
+      const kind = loc?.clip.kind;
+
+      // On the selected clip: a video or text clip, or an adjustment layer that is already there.
+      if (loc && (kind === 'video' || kind === 'text') && targets.includes(kind)) return s.run({ type: 'addEffect', clipId: loc.clip.id, effect: createEffectInstance(def, newId()) });
+      if (loc && kind === 'effect' && targets.includes('adjustment')) return s.run({ type: 'addEffect', clipId: loc.clip.id, effect: createEffectInstance(def, newId()) });
+
+      // Otherwise a new adjustment layer at the playhead, over everything below it.
+      if (!targets.includes('adjustment') || (loc && kind === 'audio')) { s.showToast(loc ? T.effectsNotForClip : T.effectsPickClip); return false; }
+      const start = snapToFrame(s.playhead, project.settings.fps);
+      const duration = 3_000_000;
+      const free = project.tracks.find((t) => t.kind === 'effect' && t.clips.every((c) => c.start + c.duration <= start || c.start >= start + duration));
+      const trackId = free?.id ?? newId();
+      const clipId = newId();
+      const cmds: Command[] = [];
+      if (!free) cmds.push({ type: 'addTrack', trackId, kind: 'effect' });
+      cmds.push({ type: 'addClip', trackId, clip: { id: clipId, kind: 'effect', start, duration, effects: [createEffectInstance(def, newId())] } });
+      if (!s.run(cmds)) return false;
+      set({ selection: [clipId] });
+      return true;
     },
 
     addText() {
@@ -551,16 +574,16 @@ export const useStudio = create<StudioState>((set, get) => {
       if (s.playing || end <= frame) return;
       const from = s.playhead >= end - frame ? 0 : s.playhead; // at the end, play again from the start
       set({ playing: true, playhead: from });
-      const t0 = performance.now();
-      startAudio(); // the wall clock drives the picture; the sound is scheduled from the same instant
-      const tick = (now: number) => {
+      startAudio(); // the audio clock drives the picture (see PlaybackClock)
+      const tick = () => {
         if (!get().playing) return;
         const proj = get().history.present;
         const last = projectDuration(proj) - Math.round(1e6 / fps(proj));
-        const t = snapToFrame(from + (now - t0) * 1000, fps(proj));
+        const t = snapToFrame(playbackClock().now(), fps(proj));
         if (t >= last) {
           if (get().loop) { set({ playhead: 0, playing: false }); get().play(); return; } // Repeat: straight back to the start
           player.stop();
+          playbackClock().stop();
           set({ playhead: Math.max(0, last), playing: false });
           return;
         }
@@ -573,6 +596,7 @@ export const useStudio = create<StudioState>((set, get) => {
     pause() {
       cancelAnimationFrame(raf);
       player.stop();
+      playbackClock().stop();
       set({ playing: false });
     },
 

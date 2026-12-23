@@ -176,7 +176,7 @@ describe('migration 1 -> 2', () => {
   it('drops a null key and leaves other clips alone', () => {
     const r = migrateProject(v1(null));
     expect(r.ok && (r.value.tracks[0]!.clips[0] as { effects?: unknown }).effects).toBeUndefined();
-    expect(r.ok && r.value.schemaVersion).toBe(2);
+    expect(r.ok && r.value.schemaVersion).toBe(3); // migrated all the way to the current schema
   });
 });
 

@@ -24,14 +24,15 @@ export type FilterFn = (typeof FILTER_FNS)[number];
 export interface FilterPass { fn: FilterFn; amount: Expr }
 
 /** Effects the engine implements itself. Only the shipped catalogue may use them: they are code, not data. */
-export const BUILTIN_RENDERERS = ['chroma-key'] as const;
+export const BUILTIN_RENDERERS = ['chroma-key', 'zoom-in', 'rgb-split', 'shake', 'flash', 'fade'] as const;
 export type BuiltinRenderer = (typeof BUILTIN_RENDERERS)[number];
 
 export type EffectRender = { type: 'filter'; passes: FilterPass[] } | { type: 'builtin'; name: BuiltinRenderer };
 
 export const EFFECT_CATEGORIES = ['color', 'blur', 'keying', 'stylize', 'distort'] as const;
 export type EffectCategory = (typeof EFFECT_CATEGORIES)[number];
-export type EffectTarget = 'video' | 'text';
+/** Video and text clips, or an adjustment layer (an effect clip, over everything below it). */
+export type EffectTarget = 'video' | 'text' | 'adjustment';
 
 /**
  * An effect as a file: plain data, safe to load from anywhere because it carries no code. A definition from the
@@ -48,7 +49,7 @@ export interface EffectDefinition {
   description?: LocalText;
   category?: EffectCategory;
   author?: { name: string; url?: string };
-  /** What it can be put on. Default: video and text. */
+  /** What it can be put on. Default: video, text and adjustment layers. */
   targets?: EffectTarget[];
   params: ParamDef[];
   render: EffectRender;
@@ -60,7 +61,8 @@ const VERSION = /^\d+\.\d+\.\d+$/;
 const HEX = /^#[0-9a-fA-F]{6}$/;
 const UNITS: readonly string[] = ['px', '%', 'deg', 'x'];
 
-export const effectTargets = (d: EffectDefinition): EffectTarget[] => d.targets ?? ['video', 'text'];
+const ALL_TARGETS: EffectTarget[] = ['video', 'text', 'adjustment'];
+export const effectTargets = (d: EffectDefinition): EffectTarget[] => d.targets ?? ALL_TARGETS;
 
 /** The text in the best matching language: exact, then the language part ("ar-EG" -> "ar"), then English, then any. */
 export function localize(text: LocalText, locale: string): string {
@@ -99,7 +101,7 @@ export function validateDefinition(raw: unknown, options: { allowBuiltin?: boole
   }
   if (raw.targets !== undefined) {
     const t = raw.targets;
-    if (!Array.isArray(t) || t.length === 0 || !t.every((x) => x === 'video' || x === 'text')) return bad('targets must be a list of "video" and/or "text"');
+    if (!Array.isArray(t) || t.length === 0 || !t.every((x) => ALL_TARGETS.includes(x as EffectTarget))) return bad('targets must be a list of "video", "text" and/or "adjustment"');
   }
 
   if (!Array.isArray(raw.params) || raw.params.length > 16) return bad('params must be a list of at most 16');

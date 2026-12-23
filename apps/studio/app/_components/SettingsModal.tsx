@@ -233,6 +233,7 @@ function SystemPanel() {
         <Reading label={T.diagCanvas}>{r.canvas ? r.canvas.summary : none}</Reading>
         <Reading label={T.diagGpu}>{r.gpu ? `${r.gpu.label}${r.gpu.software ? ' (software)' : ''} · ${r.gpu.api === 'webgl2' ? 'WebGL2' : 'WebGL1'}` : 'WebGL unavailable'}</Reading>
         <Reading label={T.diagFrames}>{r.frames.summary}</Reading>
+        <Reading label={T.diagExport}>{r.capabilities.lastExport === 'worker' ? T.diagExportWorker : r.capabilities.lastExport === 'page' ? T.diagExportPage : r.capabilities.workerExport ? T.diagExportWorkerReady : T.diagExportPageOnly}</Reading>
       </div>
 
       <div className="pt-4"><button type="button" onClick={copy} className={pillSecondary}>{T.diagnosticsCopy}</button></div>

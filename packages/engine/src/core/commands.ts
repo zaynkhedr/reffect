@@ -2,7 +2,7 @@ import { keepSizesOnResize } from './canvas';
 import { effectProblem, MAX_EFFECTS_PER_CLIP, paramsProblem } from './effect-check';
 import { fail, ok, type Result } from './errors';
 import type {
-  Clip, EffectInstance, TrackColor, EffectName, Id, MediaRef, ParamValue, Project, Settings, TextStyle, Track, TrackKind, Transform,
+  Clip, EffectInstance, TrackColor, Id, MediaRef, ParamValue, Project, Settings, TextStyle, Track, TrackKind, Transform,
 } from './types';
 import type { Us } from './time';
 
@@ -12,8 +12,6 @@ export interface ClipPatch {
   transform?: Partial<Transform>;
   text?: string;
   style?: Partial<TextStyle>;
-  effect?: EffectName;
-  intensity?: number;
   muted?: boolean;
   fadeIn?: Us;
   fadeOut?: Us;
@@ -41,7 +39,7 @@ export type Command =
   | { type: 'trimClip'; clipId: Id; edge: 'start' | 'end'; to: Us }
   | { type: 'splitClip'; clipId: Id; at: Us; newClipId: Id }
   | { type: 'updateClip'; clipId: Id; patch: ClipPatch }
-  /** Effects live on video and text clips and run in list order. `index` defaults to the end. */
+  /** Effects live on video, text and effect (adjustment) clips and run in list order. `index` defaults to the end. */
   | { type: 'addEffect'; clipId: Id; effect: EffectInstance; index?: number }
   | { type: 'removeEffect'; clipId: Id; effectId: Id }
   /** `params` is merged into the existing settings. */
@@ -246,7 +244,7 @@ export function applyCommand(p: Project, cmd: Command): Result<Project> {
       const f = locate(p, cmd.clipId);
       if (!f) return fail('not-found', `clip "${cmd.clipId}" not found`);
       const c = f.clip;
-      const { speed, volume, transform, text, style, effect, intensity, muted, fadeIn, fadeOut } = cmd.patch;
+      const { speed, volume, transform, text, style, muted, fadeIn, fadeOut } = cmd.patch;
       let next: Clip = c;
       const bad = (what: string) => fail('invalid-argument', `${what} does not apply to a ${c.kind} clip`);
       if (speed !== undefined) {
@@ -292,8 +290,6 @@ export function applyCommand(p: Project, cmd: Command): Result<Project> {
         }
         next = { ...next, style: { ...(next as { style: TextStyle }).style, ...style } } as Clip;
       }
-      if (effect !== undefined) { if (c.kind !== 'effect') return bad('effect'); next = { ...next, effect } as Clip; }
-      if (intensity !== undefined) { if (c.kind !== 'effect') return bad('intensity'); next = { ...next, intensity } as Clip; }
       const src = checkSourceRange(p, next); if (!src.ok) return src; // a slower speed may run past the media
       return ok(withTrack(p, f.trackIndex, { ...f.track, clips: f.track.clips.map((x) => (x.id === c.id ? next : x)) }));
     }
@@ -346,13 +342,13 @@ export function applyCommand(p: Project, cmd: Command): Result<Project> {
   }
 }
 
-type EffectTarget = { track: Track; trackIndex: number; clip: Extract<Clip, { kind: 'video' | 'text' }> };
+type EffectTarget = { track: Track; trackIndex: number; clip: Extract<Clip, { kind: 'video' | 'text' | 'effect' }> };
 
-/** The clip an effect command acts on: effects exist on video and text clips only. */
+/** The clip an effect command acts on: effects exist on video, text and effect (adjustment) clips. */
 function effectTarget(p: Project, clipId: Id): Result<EffectTarget> {
   const f = locate(p, clipId);
   if (!f) return fail('not-found', `clip "${clipId}" not found`);
-  if (f.clip.kind !== 'video' && f.clip.kind !== 'text') return fail('invalid-argument', `effects do not apply to a ${f.clip.kind} clip`);
+  if (f.clip.kind !== 'video' && f.clip.kind !== 'text' && f.clip.kind !== 'effect') return fail('invalid-argument', `effects do not apply to a ${f.clip.kind} clip`);
   return ok({ track: f.track, trackIndex: f.trackIndex, clip: f.clip });
 }
 

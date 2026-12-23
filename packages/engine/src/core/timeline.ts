@@ -1,11 +1,11 @@
 import type { Us } from './time';
-import type { Clip, EffectInstance, EffectName, Id, Project, TextStyle, Transform } from './types';
+import type { Clip, EffectInstance, Id, Project, TextStyle, Transform } from './types';
 
 export type Layer =
   | { kind: 'video'; clipId: Id; mediaId: Id; /** Time inside the source media. */ sourceTime: Us; transform: Transform; /** Enabled effects, in order. */ effects: EffectInstance[] }
   | { kind: 'text'; clipId: Id; text: string; style: TextStyle; transform: Transform; effects: EffectInstance[] }
   /** Applies to every layer before it in the list. progress runs 0..1 across the clip. */
-  | { kind: 'effect'; clipId: Id; effect: EffectName; intensity: number; progress: number };
+  | { kind: 'effect'; clipId: Id; effects: EffectInstance[]; progress: number };
 
 export interface FramePlan {
   time: Us;
@@ -44,7 +44,7 @@ export function planFrame(p: Project, t: Us): FramePlan {
         layers.push({ kind: 'text', clipId: c.id, text: c.text, style: c.style, transform: c.transform, effects: enabled(c.effects) });
         break;
       case 'effect':
-        layers.push({ kind: 'effect', clipId: c.id, effect: c.effect, intensity: c.intensity, progress: (t - c.start) / c.duration });
+        layers.push({ kind: 'effect', clipId: c.id, effects: enabled(c.effects), progress: (t - c.start) / c.duration });
         break;
       case 'audio':
         break; // audio is planned separately

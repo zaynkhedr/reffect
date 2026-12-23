@@ -1,7 +1,8 @@
 'use client';
 
-import { createBuiltinRegistry, EffectRegistry } from '@reffect/engine';
+import { createBuiltinRegistry, EffectRegistry, localize, type EffectClip } from '@reffect/engine';
 import { useSyncExternalStore } from 'react';
+import { T } from './strings';
 
 /**
  * Every effect that can be used in this session: the shipped catalogue now, and later whatever is loaded from a
@@ -13,4 +14,12 @@ export const effects = createBuiltinRegistry(new EffectRegistry());
 export function useEffects(): EffectRegistry {
   useSyncExternalStore(effects.subscribe, () => effects.revision, () => effects.revision);
   return effects;
+}
+
+/** What an adjustment layer is called on the timeline: its first effect, and how many more it has. */
+export function effectClipLabel(clip: EffectClip, locale: string): string {
+  const first = clip.effects[0];
+  const def = first && effects.get(first.effect);
+  if (!def) return T.nodeEffect;
+  return clip.effects.length > 1 ? `${localize(def.name, locale)} +${clip.effects.length - 1}` : localize(def.name, locale);
 }

@@ -1,3 +1,4 @@
+import { PlaybackClock } from '@reffect/engine/media';
 import type { AudioSegment, Id } from '@reffect/engine';
 
 /** Decoding a whole file's sound into memory is fine for ordinary clips; past this size we leave the sound out. */
@@ -101,11 +102,14 @@ class LivePlayer {
     return this.master;
   }
 
-  start(segments: AudioSegment[], buffers: Record<Id, AudioBuffer>, fromUs: number): void {
+  /** Starts the sound from timeline time `fromUs`. Returns the audio clock time at which that moment is scheduled to be heard. */
+  start(segments: AudioSegment[], buffers: Record<Id, AudioBuffer>, fromUs: number): number {
     this.stop();
     const ctx = audioContext();
     void ctx.resume(); // allowed: starting playback is always a click or a key press
-    this.nodes = scheduleSegments(ctx, this.out(), segments, buffers, fromUs, ctx.currentTime + 0.03);
+    const when = ctx.currentTime + 0.03;
+    this.nodes = scheduleSegments(ctx, this.out(), segments, buffers, fromUs, when);
+    return when;
   }
 
   stop(): void {
@@ -119,6 +123,10 @@ class LivePlayer {
   }
 }
 export const player = new LivePlayer();
+
+let clock: PlaybackClock | null = null;
+/** The master clock of playback: the picture shows what the audio context is playing right now. */
+export const playbackClock = (): PlaybackClock => (clock ??= new PlaybackClock(audioContext()));
 
 /** All of the project's sound, mixed down to stereo, as fast as the browser can render it. */
 export async function mixdown(segments: AudioSegment[], buffers: Record<Id, AudioBuffer>, durationUs: number, sampleRate = 48000): Promise<AudioBuffer> {

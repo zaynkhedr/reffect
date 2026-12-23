@@ -14,7 +14,7 @@ const seg = 'text-fg-muted hover:text-fg inline-flex h-8 items-center text-xs ou
  * The project's name, and a menu for what can be done with the project. Two separate buttons that stay exactly where
  * they are: renaming only swaps the name for a bare text field (no fill, no outline), and the menu opens below.
  */
-export function ProjectName() {
+export function ProjectName({ onExport, onImport, exportDisabled = false }: { onExport?: () => void; onImport?: () => void; exportDisabled?: boolean }) {
   const name = useStudio((s) => selectProject(s).name);
   const run = useStudio((s) => s.run);
   const [editing, setEditing] = useState(false);
@@ -39,6 +39,9 @@ export function ProjectName() {
     if (!r) return;
     const { openMenu: open } = useStudio.getState();
     open(document.documentElement.dir === 'rtl' ? r.right : r.left, r.bottom + 4, [
+      ...(onExport ? [{ label: T.exportTitle, disabled: exportDisabled, onSelect: onExport }] : []),
+      ...(onImport ? [{ label: T.chooseVideo, onSelect: onImport }] : []),
+      ...(onExport || onImport ? (['separator'] as const) : []),
       { label: T.renameProject, onSelect: start },
       { label: T.newProject, onSelect: () => { void createBlankProject().then((id) => router.push(`/project/${id}`)); } }, // the current project is saved on the way out
       'separator',

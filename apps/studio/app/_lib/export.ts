@@ -1,167 +1,137 @@
-import { planAudio, planFrame, projectDuration, type Id, type Project } from '@reffect/engine';
-import type { VideoSource } from '@reffect/engine/host';
-import { ArrayBufferTarget, FileSystemWritableFileStreamTarget, Muxer } from 'mp4-muxer';
+import { planAudio, projectDuration, type Id, type Project } from '@reffect/engine';
+import { capabilities, type VideoSource, type Watermark } from '@reffect/engine/host';
 import { mixdown } from './audio';
+import { effects } from './effects';
+import { runExport } from './export-core';
+import { collectFontData } from './export-fonts';
 import type { ExportFormatId } from './export-formats';
-import { renderPlan } from './render';
+import type { FromWorker, ToWorker } from './export-protocol';
+import { canExport, ExportError, SAMPLE_RATE, type ExportResult, type ExportStage, type Sound } from './export-types';
+import { getMedia, handleAccess } from './storage';
+import { WATERMARK_LAYOUT, watermarkImage } from './watermark';
+
+export { AUDIO_BITRATE, canExport, ExportError, exportSize, videoBitrate, type ExportResult, type ExportStage } from './export-types';
 
 export interface ExportOptions {
   project: Project;
+  /** The saved project, whose original files the worker reads. Null: no worker, the page exports. */
+  projectId: string | null;
   sources: Record<Id, VideoSource>;
   /** Decoded sound by media. */
   audio: Record<Id, AudioBuffer>;
   /** 1 is the project's own size; 0.5 is half of each side. */
   scale: number;
   format?: ExportFormatId;
-  /** Where to write as it goes (a file the person chose). Without it the whole video is built in memory and returned. */
-  sink?: FileSystemWritableFileStream;
+  /** A file the person chose. Without it the video is built in memory and returned. */
+  handle?: FileSystemFileHandle | null;
+  /** Lay the Reffect mark over every frame. */
+  watermark?: boolean;
   onProgress(done: number, total: number): void;
-  /** Which step it is on. */
   onStage?(stage: ExportStage): void;
-  /** Called now and then with the canvas the frames are drawn on, so a screen can show the video being built. */
-  onFrame?(canvas: HTMLCanvasElement): void;
+  /** Called now and then with a picture of the video being built. */
+  onFrame?(frame: CanvasImageSource): void;
   signal: AbortSignal;
 }
 
-export type ExportStage = 'prepare' | 'video' | 'audio' | 'finish';
+/** Where the last export ran, for the diagnostics. */
+let lastMode: 'worker' | 'page' | null = null;
+export const lastExportMode = (): 'worker' | 'page' | null => lastMode;
 
-export interface ExportResult {
-  /** The finished file, or null when it was written to `sink`. */
-  blob: Blob | null;
-  width: number;
-  height: number;
-}
+const PREVIEW_WIDTH = 480;
 
-export type ExportFailure = 'unsupported' | 'empty';
-
-export class ExportError extends Error {
-  constructor(readonly reason: ExportFailure) { super(reason); }
-}
-
-const even = (n: number) => Math.max(2, Math.round(n / 2) * 2); // video encoders want even sides
-
-/** True where this browser can encode video at all. */
-export const canExport = () => typeof VideoEncoder !== 'undefined' && typeof VideoFrame !== 'undefined';
-
-/** Video bitrate for a size and frame rate: enough for clean edges, capped for phones and players. */
-export const videoBitrate = (width: number, height: number, fps: number): number => Math.min(40_000_000, Math.max(2_000_000, Math.round(width * height * fps * 0.1)));
-export const AUDIO_BITRATE = 192_000;
-
-/** The size an export comes out at. */
-export const exportSize = (project: Project, scale: number) => ({ width: even(project.settings.width * scale), height: even(project.settings.height * scale) });
-
-/** Renders every frame of the project with the same renderer the preview uses, encodes it, and writes an MP4. */
-export async function exportProject({ project, sources, audio, scale, format = 'mp4', sink, onProgress, onStage, onFrame, signal }: ExportOptions): Promise<ExportResult> {
-  if (format !== 'mp4') throw new ExportError('unsupported');
-  onStage?.('prepare');
-  const duration = projectDuration(project);
-  if (duration <= 0) throw new ExportError('empty');
-  if (!canExport()) throw new ExportError('unsupported');
-
-  const { fps } = project.settings;
-  const { width, height } = exportSize(project, scale);
-  const total = Math.max(1, Math.ceil((duration / 1e6) * fps));
-  const bitrate = videoBitrate(width, height, fps);
-
-  // H.264 first (plays everywhere); VP9 where it is the only thing the browser can encode.
-  const candidates = [
-    { muxer: 'avc' as const, codec: 'avc1.640034' },
-    { muxer: 'avc' as const, codec: 'avc1.4d0034' },
-    { muxer: 'vp9' as const, codec: 'vp09.00.51.08' },
-  ];
-  let chosen: (typeof candidates)[number] | null = null;
-  for (const c of candidates) {
-    const support = await VideoEncoder.isConfigSupported({ codec: c.codec, width, height, bitrate, framerate: fps });
-    if (support.supported) { chosen = c; break; }
-  }
-  if (!chosen) throw new ExportError('unsupported');
-
-  // Sound: AAC where the browser can encode it (plays everywhere), Opus otherwise, nothing if neither.
+/** The sound of the project mixed down (needs an audio context, so it can only happen on the page). */
+async function mixSound(project: Project, audio: Record<Id, AudioBuffer>): Promise<Sound | null> {
   const segments = planAudio(project);
-  const SAMPLE_RATE = 48000;
-  let audioCodec: { mux: 'aac' | 'opus'; enc: string } | null = null;
-  if (segments.length && typeof AudioEncoder !== 'undefined' && typeof AudioData !== 'undefined') {
-    for (const c of [{ mux: 'aac' as const, enc: 'mp4a.40.2' }, { mux: 'opus' as const, enc: 'opus' }]) {
-      const ok = await AudioEncoder.isConfigSupported({ codec: c.enc, sampleRate: SAMPLE_RATE, numberOfChannels: 2, bitrate: AUDIO_BITRATE });
-      if (ok.supported) { audioCodec = c; break; }
-    }
+  if (!segments.length) return null;
+  const mixed = await mixdown(segments, audio, projectDuration(project), SAMPLE_RATE);
+  return { sampleRate: SAMPLE_RATE, channels: Array.from({ length: Math.min(2, mixed.numberOfChannels) }, (_, i) => Float32Array.from(mixed.getChannelData(i))) };
+}
+
+/** The original files of the videos in use, from storage. Null when any is not there (then the page exports with what it has open). */
+async function videoFiles(project: Project, projectId: string | null): Promise<Record<Id, Blob> | null> {
+  if (!projectId) return null;
+  const used = new Set<Id>();
+  for (const t of project.tracks) for (const c of t.clips) if (c.kind === 'video') used.add(c.mediaId);
+  const out: Record<Id, Blob> = {};
+  for (const id of used) {
+    const rec = await getMedia(projectId, id).catch(() => undefined);
+    let file: Blob | null = null;
+    if (rec?.mode === 'copy' && rec.blob) file = rec.blob;
+    else if (rec?.mode === 'link' && rec.handle && (await handleAccess(rec.handle, false))) file = await rec.handle.getFile();
+    if (!file) return null;
+    out[id] = file;
   }
+  return out;
+}
 
-  const target = sink ? new FileSystemWritableFileStreamTarget(sink) : new ArrayBufferTarget();
-  const muxer = new Muxer({
-    target,
-    video: { codec: chosen.muxer, width, height, frameRate: fps },
-    ...(audioCodec ? { audio: { codec: audioCodec.mux, numberOfChannels: 2, sampleRate: SAMPLE_RATE } } : {}),
-    fastStart: sink ? false : 'in-memory', // a file written as it goes keeps its index at the end
-  });
-  let failure: unknown = null;
-  const encoder = new VideoEncoder({
-    output: (chunk, meta) => muxer.addVideoChunk(chunk, meta),
-    error: (e) => { failure = e; },
-  });
-  encoder.configure({ codec: chosen.codec, width, height, bitrate, framerate: fps });
+/** Runs the export in a worker. Resolves to null when the worker cannot do this one and the page should. */
+async function inWorker(o: ExportOptions, watermark: Blob | null): Promise<ExportResult | null> {
+  const files = await videoFiles(o.project, o.projectId);
+  if (!files) return null;
+  let fonts;
+  try { fonts = await collectFontData(o.project); } catch { return null; } // a font that cannot be fetched: draw the text on the page instead
+  if (o.signal.aborted) throw new DOMException('cancelled', 'AbortError');
 
-  const canvas = document.createElement('canvas');
-  canvas.width = width;
-  canvas.height = height;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) throw new ExportError('unsupported');
+  let worker: Worker;
+  try { worker = new Worker(new URL('./export.worker.ts', import.meta.url), { type: 'module' }); } catch { return null; }
+  const send = (m: ToWorker, transfer: Transferable[] = []) => worker.postMessage(m, transfer);
 
-  let lastShown = 0;
-  try {
-    onStage?.('video');
-    const frameUs = Math.round(1e6 / fps);
-    for (let i = 0; i < total; i++) {
-      if (signal.aborted) throw new DOMException('cancelled', 'AbortError');
-      if (failure) throw failure;
-      const t = Math.min(Math.round((i * 1e6) / fps), Math.max(0, duration - 1));
-      await renderPlan(ctx, planFrame(project, t), sources, () => true);
-      const frame = new VideoFrame(canvas, { timestamp: i * frameUs, duration: frameUs });
-      encoder.encode(frame, { keyFrame: i % (fps * 2) === 0 });
-      frame.close();
-      if (onFrame && performance.now() - lastShown > 120) { lastShown = performance.now(); onFrame(canvas); }
-      while (encoder.encodeQueueSize > 6) await new Promise((r) => setTimeout(r, 4)); // let the encoder catch up
-      if (i % 3 === 0) { onProgress(i + 1, total); await new Promise((r) => setTimeout(r)); } // let the page breathe
-    }
-    await encoder.flush();
-    if (failure) throw failure;
+  return new Promise<ExportResult | null>((resolve, reject) => {
+    let running = false;
+    const end = () => { o.signal.removeEventListener('abort', cancel); worker.terminate(); };
+    const cancel = () => send({ type: 'cancel' });
+    o.signal.addEventListener('abort', cancel);
 
-    if (audioCodec) {
-      onStage?.('audio');
-      const mixed = await mixdown(segments, audio, duration, SAMPLE_RATE);
-      const audioEncoder = new AudioEncoder({ output: (chunk, meta) => muxer.addAudioChunk(chunk, meta), error: (e) => { failure = e; } });
-      try {
-        audioEncoder.configure({ codec: audioCodec.enc, sampleRate: SAMPLE_RATE, numberOfChannels: 2, bitrate: AUDIO_BITRATE });
-        const left = mixed.getChannelData(0);
-        const right = mixed.numberOfChannels > 1 ? mixed.getChannelData(1) : left;
-        const block = 4800; // 100 ms
-        for (let at = 0; at < mixed.length; at += block) {
-          if (signal.aborted) throw new DOMException('cancelled', 'AbortError');
-          const n = Math.min(block, mixed.length - at);
-          const planar = new Float32Array(n * 2);
-          planar.set(left.subarray(at, at + n), 0);
-          planar.set(right.subarray(at, at + n), n);
-          const data = new AudioData({ format: 'f32-planar', sampleRate: SAMPLE_RATE, numberOfFrames: n, numberOfChannels: 2, timestamp: Math.round((at / SAMPLE_RATE) * 1e6), data: planar });
-          audioEncoder.encode(data);
-          data.close();
-          while (audioEncoder.encodeQueueSize > 8) await new Promise((r) => setTimeout(r, 4));
-        }
-        await audioEncoder.flush();
-      } finally {
-        if (audioEncoder.state !== 'closed') audioEncoder.close();
+    worker.onerror = () => { end(); if (running) reject(new Error('the export worker stopped')); else resolve(null); };
+    worker.onmessage = (e: MessageEvent<FromWorker>) => {
+      const m = e.data;
+      switch (m.type) {
+        case 'ready':
+          running = true;
+          void mixSound(o.project, o.audio).then((sound) => {
+            if (o.signal.aborted) return;
+            send({ type: 'run', scale: o.scale, format: o.format ?? 'mp4', handle: o.handle ?? null, sound, watermark, previewWidth: PREVIEW_WIDTH }, sound ? sound.channels.map((c) => c.buffer) : []);
+          }, (err) => { end(); reject(err); });
+          break;
+        case 'progress': o.onProgress(m.done, m.total); break;
+        case 'stage': o.onStage?.(m.stage); break;
+        case 'frame': o.onFrame?.(m.bitmap); m.bitmap.close(); break;
+        case 'done': end(); resolve({ blob: m.blob, width: m.width, height: m.height }); break;
+        case 'cancelled': end(); reject(new DOMException('cancelled', 'AbortError')); break;
+        case 'gave-up': end(); resolve(null); break;
+        case 'error': end(); reject(m.reason === 'failed' ? new Error(m.message) : new ExportError(m.reason)); break;
       }
-      if (failure) throw failure;
-    }
-    onStage?.('finish');
-    muxer.finalize();
-    onFrame?.(canvas);
-    if (sink) await sink.close();
-    onProgress(total, total);
-    return { blob: sink ? null : new Blob([(target as ArrayBufferTarget).buffer], { type: 'video/mp4' }), width, height };
-  } catch (e) {
-    if (sink) await sink.abort().catch(() => undefined); // the half-written file is thrown away; a file that was already there stays
-    throw e;
-  } finally {
-    if (encoder.state !== 'closed') encoder.close();
+    };
+    send({
+      type: 'prepare',
+      project: o.project,
+      files,
+      definitions: effects.list(),
+      fonts,
+    });
+  });
+}
+
+/**
+ * Exports the project to an MP4. In a worker when the browser allows it (the page stays responsive), otherwise on the
+ * page itself with the same code. Both draw with the same renderer the preview uses.
+ */
+export async function exportProject(o: ExportOptions): Promise<ExportResult> {
+  if (projectDuration(o.project) <= 0) throw new ExportError('empty');
+  if (!canExport()) throw new ExportError('unsupported');
+  o.onStage?.('prepare');
+  const mark = o.watermark ? await watermarkImage() : null;
+
+  if (capabilities().workerExport) {
+    const result = await inWorker(o, mark);
+    if (result) { lastMode = 'worker'; return result; }
   }
+  lastMode = 'page';
+  const sound = await mixSound(o.project, o.audio);
+  const watermark: Watermark | null = mark ? { ...WATERMARK_LAYOUT, image: await createImageBitmap(mark) } : null;
+  const sink = o.handle ? await o.handle.createWritable() : undefined;
+  return runExport({
+    project: o.project, sources: o.sources, registry: effects, scale: o.scale, format: o.format ?? 'mp4', sink, sound, watermark, signal: o.signal,
+    onProgress: o.onProgress, onStage: o.onStage, onFrame: o.onFrame,
+  });
 }

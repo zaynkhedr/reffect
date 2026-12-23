@@ -17,7 +17,7 @@ const filter = (id: string, name: Names, category: EffectCategory, p: ParamDef, 
 const AMOUNT: Names = { en: 'Amount', ar: 'المقدار' };
 
 /** The effects that ship with the app. Same file format as a creator's, so they double as examples. */
-export const BUILTIN_EFFECTS: EffectDefinition[] = [
+const BASE_EFFECTS: EffectDefinition[] = [
   filter('blur', { en: 'Blur', ar: 'تمويه' }, 'blur', { id: 'radius', type: 'number', label: { en: 'Radius', ar: 'نصف القطر' }, min: 0, max: 100, default: 8, step: 1, unit: 'px' }, 'blur'),
   filter('brightness', { en: 'Brightness', ar: 'السطوع' }, 'color', amount(AMOUNT, 0, 200, 120, '%'), 'brightness', 0.01),
   filter('contrast', { en: 'Contrast', ar: 'التباين' }, 'color', amount(AMOUNT, 0, 200, 120, '%'), 'contrast', 0.01),
@@ -40,6 +40,22 @@ export const BUILTIN_EFFECTS: EffectDefinition[] = [
   },
 ];
 
+const timed = (id: string, name: Names, description: Names, category: EffectCategory, renderer: 'zoom-in' | 'rgb-split' | 'shake' | 'flash' | 'fade'): EffectDefinition => ({
+  format: 1, id: `reffect.${id}`, version: '1.0.0', name, description, category,
+  author: { name: 'Reffect' }, targets: ['adjustment'],
+  params: [{ id: 'intensity', type: 'number', label: { en: 'Intensity', ar: 'الشدة' }, min: 0, max: 200, default: 100, step: 1, unit: '%' }],
+  render: { type: 'builtin', name: renderer },
+});
+
+/** Effects that change over the length of an adjustment layer. They run from the clip's own progress, so they only make sense on one. */
+export const TIMED_EFFECTS: EffectDefinition[] = [
+  timed('zoom-in', { en: 'Zoom in', ar: 'تكبير تدريجي' }, { en: 'Slowly moves closer over the length of the clip.', ar: 'يقترب تدريجياً على امتداد المقطع.' }, 'distort', 'zoom-in'),
+  timed('rgb-split', { en: 'RGB split', ar: 'انفصال الألوان' }, { en: 'Pulls the red, green and blue apart and back.', ar: 'يفصل الأحمر والأخضر والأزرق ثم يعيدها.' }, 'distort', 'rgb-split'),
+  timed('shake', { en: 'Shake', ar: 'اهتزاز' }, { en: 'A quick handheld shake.', ar: 'اهتزاز سريع كأنه بالكاميرا.' }, 'distort', 'shake'),
+  timed('flash', { en: 'Flash', ar: 'وميض' }, { en: 'A white flash that fades out.', ar: 'وميض أبيض يتلاشى.' }, 'stylize', 'flash'),
+  timed('fade', { en: 'Fade to black', ar: 'تلاشي إلى الأسود' }, { en: 'Fades to black by the end of the clip.', ar: 'يتلاشى إلى الأسود عند نهاية المقطع.' }, 'stylize', 'fade'),
+];
+
 export const CATEGORY_NAMES: Record<EffectCategory, Names> = {
   color: { en: 'Color', ar: 'الألوان' },
   blur: { en: 'Blur', ar: 'التمويه' },
@@ -47,6 +63,8 @@ export const CATEGORY_NAMES: Record<EffectCategory, Names> = {
   stylize: { en: 'Stylize', ar: 'الأنماط' },
   distort: { en: 'Distort', ar: 'التشويه' },
 };
+
+export const BUILTIN_EFFECTS: EffectDefinition[] = [...BASE_EFFECTS, ...TIMED_EFFECTS];
 
 /** A registry holding the shipped catalogue. */
 export function createBuiltinRegistry(registry: EffectRegistry): EffectRegistry {

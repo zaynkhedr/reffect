@@ -36,7 +36,7 @@ export function validateProject(p: Project): Issue[] {
         if (!m) add(cp, `unknown media "${c.mediaId}"`);
         if (!(c.speed > 0)) add(cp, 'speed must be > 0');
       }
-      if ((c.kind === 'video' || c.kind === 'text') && c.effects) {
+      if ((c.kind === 'video' || c.kind === 'text' || c.kind === 'effect') && c.effects) {
         const seen = new Set<string>();
         c.effects.forEach((e, ei) => {
           const msg = effectProblem(e);

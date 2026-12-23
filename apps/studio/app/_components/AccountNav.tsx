@@ -6,11 +6,12 @@ import { UserIcon } from './Icons';
 import { pillSecondary } from './ui';
 
 /**
- * Sign in (and create account) for a visitor; the studio works without either. `compact` is the editor's version:
+ * Hidden until NEXT_PUBLIC_ACCOUNTS=on. Sign in (and create account) for a visitor; the studio works without either. `compact` is the editor's version:
  * just Sign in, so nothing competes with the work. Becomes the account menu once there are accounts.
  */
 export function AccountNav({ className = '', compact = false }: { className?: string; compact?: boolean }) {
   const locale = useLocale();
+  if (process.env.NEXT_PUBLIC_ACCOUNTS !== 'on') return null; // no accounts yet: nothing to sign in to. Set NEXT_PUBLIC_ACCOUNTS=on when there are.
   if (getSession()) return null; // the account menu goes here
   const signIn = `${SITE_URL}/${locale}/signin`;
   if (compact) {

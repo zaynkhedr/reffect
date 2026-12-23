@@ -1,17 +1,25 @@
-// All studio text. Add a language: add it to LOCALES, then give it a dictionary below
-// (the type checker fails until every key exists). Call sites read T.key and never care which language is active.
+// All studio text. English and Arabic are written out here (the type checker fails until every key exists in both); every
+// other language is a file in ./locales that is loaded only when it is chosen, and shows English for anything it lacks.
+// To add one: a line in LOCALES, a file in ./locales, a line in LOADERS. Call sites read T.key and never care which language is active.
 import { useSyncExternalStore } from 'react';
 
-export type Locale = 'en' | 'ar';
 
 /** Stored in the project as is; shown through T.untitled so it follows the language. */
 export const DEFAULT_PROJECT_NAME = 'Untitled Project';
 
 /** Each language is named in its own language, like on the site. */
-export const LOCALES: Record<Locale, { label: string; dir: 'ltr' | 'rtl' }> = {
+export const LOCALES = {
   en: { label: 'English', dir: 'ltr' },
   ar: { label: 'العربية', dir: 'rtl' },
-};
+  de: { label: 'Deutsch', dir: 'ltr' },
+  es: { label: 'Español', dir: 'ltr' },
+  fr: { label: 'Français', dir: 'ltr' },
+  ja: { label: '日本語', dir: 'ltr' },
+  ko: { label: '한국어', dir: 'ltr' },
+  zh: { label: '简体中文', dir: 'ltr' },
+} as const satisfies Record<string, { label: string; dir: 'ltr' | 'rtl' }>;
+
+export type Locale = keyof typeof LOCALES;
 
 const en = {
   untitled: 'Untitled Project',
@@ -67,6 +75,11 @@ const en = {
   diagCanvas: 'Canvas & DPR',
   diagGpu: 'GPU renderer',
   diagFrames: 'Frame timing / drops',
+  diagExport: 'Export',
+  diagExportWorker: 'In the background (worker)',
+  diagExportPage: 'On the page',
+  diagExportWorkerReady: 'In the background when you export',
+  diagExportPageOnly: 'On the page (this browser cannot export in the background)',
   diagAudioOut: 'Audio outputs',
   diagAudioIn: 'Audio inputs',
   diagVideoIn: 'Video inputs',
@@ -109,6 +122,11 @@ const en = {
   exportTook: 'Took',
   exportUntouched: 'Your project was not changed.',
   exportRetry: 'Back to settings',
+  exportWatermark: 'Watermark',
+  exportWatermarkOn: 'Reffect logo',
+  exportWatermarkOff: 'None',
+  exportWatermarkNote: 'Free exports carry a small Reffect mark in the corner.',
+  exportWatermarkWhy: 'It helps keep Reffect free. Accounts and plans that remove it are not available yet.',
   exportAdLabel: 'Ad',
   exportAdWhy: 'Why am I seeing this?',
   exportTitle: 'Export video',
@@ -225,7 +243,11 @@ const en = {
   navSignIn: 'Sign in',
   navSignUp: 'Create account',
   projectOpening: 'Opening project…',
-  projectNotFound: 'This project was not found in this browser.',
+  notFoundTitle: 'Page not found',
+  notFoundBody: 'The link may be broken, or the page may have been removed.',
+  notFoundProjectTitle: 'Project not found',
+  notFoundProjectBody: 'It may have been deleted, or it was saved in a different browser. Projects stay in the browser they were made in.',
+  notFoundCta: 'Back to projects',
   mediaNotKept: 'Could not keep the media in the browser, so the project will ask for the files again.',
   mediaMissing: 'File needed',
   mediaLocate: 'Locate file',
@@ -237,6 +259,11 @@ const en = {
   mediaStorageHint: 'A copy opens by itself every time but takes space. A link takes none, but the browser asks for access again, and files dragged in are always copied.',
   mediaStorageLinkUnavailable: 'Linking needs a Chromium browser on https.',
   feedbackTitle: 'Send feedback',
+  feedbackIntro: 'Tell us what happened or what you would like to see. We read every message.',
+  feedbackKind: 'Kind of feedback',
+  feedbackProblem: 'Problem',
+  feedbackIdea: 'Idea',
+  feedbackOther: 'Other',
   feedbackPlaceholder: 'What happened, or what would you like to see?',
   feedbackInclude: 'Include technical details (browser, graphics). Nothing from your project.',
   feedbackSend: 'Send',
@@ -252,7 +279,7 @@ const en = {
   navEffects: 'Effects',
   nodeEffects: 'Effects',
   effectsOther: 'Other',
-  effectsHint: 'Double-click an effect to add it to the selected clip.',
+  effectsHint: 'Double-click an effect to put it on the selected clip. With no clip selected, it becomes an adjustment layer at the playhead, over everything below it.',
   effectsPickClip: 'Select a clip on the timeline first.',
   effectsNotForClip: 'This effect cannot be used on this kind of clip.',
   effectsNone: 'No effects yet. Add one from the Effects panel.',
@@ -290,7 +317,7 @@ const en = {
   chooseVideo: 'Import a video',
   dropHint: 'or drop a file here',
   formats: 'MP4, MOV or M4V',
-  timelineGuide: 'Drag a video from Media to here, or click it to add',
+  timelineGuide: 'Drag a video from Media to here, or double-click it to add',
   previewEmpty: 'Add a clip to the timeline to preview it',
   goToTime: 'Go to time (m:ss:cc)',
   resizeMedia: 'Resize the media panel',
@@ -358,6 +385,11 @@ const ar: Strings = {
   diagCanvas: 'اللوحة وكثافة البكسل',
   diagGpu: 'وحدة الرسوميات',
   diagFrames: 'زمن الإطار / الإطارات المفقودة',
+  diagExport: 'التصدير',
+  diagExportWorker: 'في الخلفية (Worker)',
+  diagExportPage: 'على الصفحة',
+  diagExportWorkerReady: 'في الخلفية عند التصدير',
+  diagExportPageOnly: 'على الصفحة (هذا المتصفح لا يصدّر في الخلفية)',
   diagAudioOut: 'مخارج الصوت',
   diagAudioIn: 'مداخل الصوت',
   diagVideoIn: 'مداخل الفيديو',
@@ -400,6 +432,11 @@ const ar: Strings = {
   exportTook: 'استغرق',
   exportUntouched: 'لم يتغير مشروعك.',
   exportRetry: 'العودة إلى الإعدادات',
+  exportWatermark: 'العلامة المائية',
+  exportWatermarkOn: 'شعار Reffect',
+  exportWatermarkOff: 'بلا',
+  exportWatermarkNote: 'التصديرات المجانية تحمل علامة Reffect صغيرة في الزاوية.',
+  exportWatermarkWhy: 'تساعد على إبقاء Reffect مجانياً. الحسابات والخطط التي تزيلها غير متاحة بعد.',
   exportAdLabel: 'إعلان',
   exportAdWhy: 'لماذا أرى هذا؟',
   exportTitle: 'تصدير الفيديو',
@@ -516,7 +553,11 @@ const ar: Strings = {
   navSignIn: 'تسجيل الدخول',
   navSignUp: 'إنشاء حساب',
   projectOpening: 'جارٍ فتح المشروع…',
-  projectNotFound: 'لم يُعثر على هذا المشروع في هذا المتصفح.',
+  notFoundTitle: 'الصفحة غير موجودة',
+  notFoundBody: 'قد يكون الرابط معطوباً، أو أن الصفحة أُزيلت.',
+  notFoundProjectTitle: 'المشروع غير موجود',
+  notFoundProjectBody: 'ربما حُذف، أو حُفظ في متصفح آخر. تبقى المشاريع في المتصفح الذي أُنشئت فيه.',
+  notFoundCta: 'العودة إلى المشاريع',
   mediaNotKept: 'تعذّر حفظ الوسائط في المتصفح، لذلك سيطلب المشروع الملفات مرة أخرى.',
   mediaMissing: 'الملف مطلوب',
   mediaLocate: 'تحديد الملف',
@@ -528,6 +569,11 @@ const ar: Strings = {
   mediaStorageHint: 'النسخة تُفتح من تلقائها كل مرة لكنها تستهلك مساحة. الرابط لا يستهلك مساحة لكن المتصفح يطلب السماح بالوصول من جديد، والملفات المسحوبة تُنسخ دائماً.',
   mediaStorageLinkUnavailable: 'الربط يحتاج متصفح Chromium عبر https.',
   feedbackTitle: 'إرسال ملاحظات',
+  feedbackIntro: 'أخبرنا بما حدث أو بما تتمنى أن تراه. نقرأ كل رسالة.',
+  feedbackKind: 'نوع الملاحظة',
+  feedbackProblem: 'مشكلة',
+  feedbackIdea: 'فكرة',
+  feedbackOther: 'أخرى',
   feedbackPlaceholder: 'ماذا حدث، أو ماذا تتمنى أن تراه؟',
   feedbackInclude: 'تضمين تفاصيل تقنية (المتصفح والرسوميات). لا شيء من مشروعك.',
   feedbackSend: 'إرسال',
@@ -543,7 +589,7 @@ const ar: Strings = {
   navEffects: 'التأثيرات',
   nodeEffects: 'التأثيرات',
   effectsOther: 'أخرى',
-  effectsHint: 'انقر مرتين على تأثير لإضافته إلى المقطع المحدد.',
+  effectsHint: 'انقر مرتين على تأثير لإضافته إلى المقطع المحدد. وإن لم يكن هناك مقطع محدد فسيصير طبقة تعديل عند مؤشر التشغيل فوق كل ما تحتها.',
   effectsPickClip: 'حدّد مقطعاً في الـ Timeline أولاً.',
   effectsNotForClip: 'لا يمكن استخدام هذا التأثير مع هذا النوع من المقاطع.',
   effectsNone: 'لا توجد تأثيرات بعد. أضف واحداً من لوحة التأثيرات.',
@@ -581,7 +627,7 @@ const ar: Strings = {
   chooseVideo: 'استيراد فيديو',
   dropHint: 'أو أفلت ملفاً هنا',
   formats: 'MP4 أو MOV أو M4V',
-  timelineGuide: 'اسحب فيديو من الوسائط إلى هنا، أو انقر عليه لإضافته',
+  timelineGuide: 'اسحب فيديو من الوسائط إلى هنا، أو انقر عليه مرتين لإضافته',
   previewEmpty: 'أضف مقطعاً إلى الخط الزمني لمعاينته',
   goToTime: 'الانتقال إلى وقت محدد',
   resizeMedia: 'تغيير حجم لوحة الوسائط',
@@ -593,40 +639,81 @@ const ar: Strings = {
   zoomHint: 'اضغط Ctrl وحرّك العجلة فوق الخط الزمني للتكبير',
 };
 
-const dictionaries: Record<Locale, Strings> = { en, ar };
+// ---- the languages that are not written out here: one file each, fetched when chosen
+const LOADERS: Partial<Record<Locale, () => Promise<{ default: Partial<Strings> }>>> = {
+  de: () => import('./locales/de'),
+  es: () => import('./locales/es'),
+  fr: () => import('./locales/fr'),
+  ja: () => import('./locales/ja'),
+  ko: () => import('./locales/ko'),
+  zh: () => import('./locales/zh'),
+};
 
-// ---- active language: cookie (shared with the site), then this browser's choice, then the browser language
+const dictionaries: Partial<Record<Locale, Partial<Strings>>> = { en, ar };
+
+function load(locale: Locale): Promise<void> {
+  if (dictionaries[locale]) return Promise.resolve();
+  const loader = LOADERS[locale];
+  if (!loader) return Promise.resolve();
+  return loader().then((m) => { dictionaries[locale] = m.default; }, () => undefined); // offline or blocked: English stays
+}
+
+// ---- active language: this browser's choice, the site's cookie (English and Arabic are what the site has), then the browser language
 const COOKIE = 'NEXT_LOCALE';
 const STORE_KEY = 'reffect.studio.locale';
-const isLocale = (v: unknown): v is Locale => v === 'en' || v === 'ar';
+const isLocale = (v: unknown): v is Locale => typeof v === 'string' && Object.prototype.hasOwnProperty.call(LOCALES, v);
+/** The languages the site has too: only these are written to the shared cookie. */
+const SHARED = new Set<string>(['en', 'ar']);
+
+/** The language from a browser language tag: "de-AT" gives de, "zh-Hans-CN" gives zh. */
+export function matchLocale(tags: readonly string[] | undefined): Locale | null {
+  for (const tag of tags ?? []) {
+    const base = tag.toLowerCase().split('-')[0];
+    if (isLocale(base)) return base;
+  }
+  return null;
+}
 
 function detect(): Locale {
   if (typeof window === 'undefined') return 'en';
   try {
-    const fromCookie = document.cookie.split('; ').find((c) => c.startsWith(`${COOKIE}=`))?.split('=')[1];
-    if (isLocale(fromCookie)) return fromCookie;
     const saved = localStorage.getItem(STORE_KEY);
+    if (isLocale(saved) && !SHARED.has(saved)) return saved; // a choice only the studio has
+    const fromCookie = document.cookie.split('; ').find((c) => c.startsWith(`${COOKIE}=`))?.split('=')[1];
+    if (isLocale(fromCookie) && SHARED.has(fromCookie)) return fromCookie;
     if (isLocale(saved)) return saved;
   } catch { /* storage can be blocked */ }
-  return navigator.languages?.some((l) => l.toLowerCase().startsWith('ar')) ? 'ar' : 'en';
+  return matchLocale(navigator.languages) ?? 'en';
 }
 
-let current: Locale = detect();
+let current: Locale = 'en';
 const listeners = new Set<() => void>();
+const notify = () => listeners.forEach((l) => l());
 
 export function getLocale(): Locale {
   return current;
 }
 
-export function setLocale(next: Locale): void {
+/** Switches language. Anything not bundled is fetched first, so the screen never shows a half-translated moment. */
+export async function setLocale(next: Locale): Promise<void> {
   if (next === current) return;
+  await load(next);
   current = next;
   try {
     localStorage.setItem(STORE_KEY, next);
-    const domain = process.env.NEXT_PUBLIC_COOKIE_DOMAIN ? `; domain=${process.env.NEXT_PUBLIC_COOKIE_DOMAIN}` : '';
-    document.cookie = `${COOKIE}=${next}; path=/; max-age=31536000; samesite=lax${domain}`;
+    if (SHARED.has(next)) {
+      const domain = process.env.NEXT_PUBLIC_COOKIE_DOMAIN ? `; domain=${process.env.NEXT_PUBLIC_COOKIE_DOMAIN}` : '';
+      document.cookie = `${COOKIE}=${next}; path=/; max-age=31536000; samesite=lax${domain}`;
+    }
   } catch { /* the choice still applies for this visit */ }
-  listeners.forEach((l) => l());
+  notify();
+}
+
+// First load: the bundled languages apply at once; another one appears as soon as its file is here.
+if (typeof window !== 'undefined') {
+  const first = detect();
+  if (dictionaries[first]) current = first;
+  else void load(first).then(() => { current = first; notify(); });
 }
 
 /** Re-renders the caller when the language changes. */
@@ -638,8 +725,8 @@ export function useLocale(): Locale {
   );
 }
 
-/** T.key resolves against the active language at the moment it is read. */
+/** T.key resolves against the active language at the moment it is read, and falls back to English. */
 export const T = {} as Strings;
 for (const key of Object.keys(en) as (keyof Strings)[]) {
-  Object.defineProperty(T, key, { enumerable: true, get: () => dictionaries[current][key] });
+  Object.defineProperty(T, key, { enumerable: true, get: () => dictionaries[current]?.[key] ?? en[key] });
 }
