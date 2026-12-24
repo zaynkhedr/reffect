@@ -1,6 +1,6 @@
 'use client';
 
-import { projectDuration, snapToFrame, type Clip, type Id, type TrackColor } from '@reffect/engine';
+import { projectDuration, snapToFrame, type Clip, type Id, type TrackColor, groupShift } from '@reffect/engine';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
 import { formatTime } from '../_lib/render';
 import { PEAKS_PER_SECOND } from '../_lib/audio';
@@ -225,6 +225,15 @@ export function Timeline({ className = '', onPick }: { className?: string; onPic
     const trimB = { type: 'trimClip', clipId: b.id, edge: 'start', to } as const;
     run(to > cutAt ? [trimB, trimA] : [trimA, trimB]); // shrink one side first so they never overlap
   };
+  // Several selected clips dragged as one: every one of them is drawn shifted by the same amount.
+  const [group, setGroup] = useState<Group | null>(null);
+  const moveGroup = ({ ids, delta, target }: Group) => {
+    if (delta === 0 && !target) return;
+    const moving = project.tracks.flatMap((t) => t.clips).filter((c) => ids.includes(c.id));
+    // The leading clip goes first, so no step lands on a clip that has not moved yet.
+    moving.sort((a, b) => (delta > 0 ? b.start - a.start : a.start - b.start));
+    run(moving.map((c) => ({ type: 'moveClip', clipId: c.id, start: c.start + delta, ...(target ? { trackId: target } : {}) }) as const));
+  };
   const selectClip = (id: Id, mode: 'replace' | 'toggle' | 'keep') => {
     if (mode === 'toggle') select(id, true);
     else if (mode === 'replace' || !useStudio.getState().selection.includes(id)) select(id); // 'keep': a right-click inside a selection leaves it whole
@@ -438,6 +447,9 @@ export function Timeline({ className = '', onPick }: { className?: string; onPic
                     ownTrackId={track.id}
                     allTracks={project.tracks}
                     onLaneHint={setLaneHint}
+                    group={group?.ids.includes(clip.id) ? group : null}
+                    onGroup={setGroup}
+                    onGroupEnd={moveGroup}
                     onGuide={setGuide}
                     onMoveTo={(to, target) => moveClipTo(clip, track.id, to, target)}
                     onTrim={(edge, to) => {
@@ -489,7 +501,12 @@ function mediaAspect(m?: { width: number | null; height: number | null }): numbe
 
 type Mode = 'move' | 'trimStart' | 'trimEnd';
 
+type Group = { ids: Id[]; delta: number; dy: number; target?: Id };
+
 function ClipView(props: {
+  group: Group | null;
+  onGroup(g: Group | null): void;
+  onGroupEnd(g: Group): void;
   docked: boolean;
   clip: Clip;
   pps: number;
@@ -514,7 +531,7 @@ function ClipView(props: {
 }) {
   const { clip, pps, selected, thumbs, label, aspect, fps, limits, edgeOverride } = props;
   const rtl = TIME_RTL;
-  const drag = useRef<{ mode: Mode; startX: number; moved: boolean } | null>(null);
+  const drag = useRef<{ mode: Mode; startX: number; moved: boolean; ids?: Id[]; last?: Group } | null>(null);
   const [live, setLive] = useState<{ mode: Mode; dx: number; target?: string; dy?: number; alt: boolean } | null>(null);
 
   const begin = (mode: Mode) => (e: PointerEvent<HTMLElement>) => {
@@ -522,8 +539,10 @@ function ClipView(props: {
     if (e.button !== 0) { props.onSelect('keep'); return; } // a right-click selects, it never starts a drag
     if (e.shiftKey || e.ctrlKey || e.metaKey) { props.onSelect('toggle'); return; } // add to / remove from the selection
     e.currentTarget.setPointerCapture(e.pointerId);
-    drag.current = { mode, startX: e.clientX, moved: false };
-    props.onSelect('replace');
+    const { selection } = useStudio.getState();
+    const ids = mode === 'move' && selection.length > 1 && selection.includes(clip.id) ? selection : undefined;
+    drag.current = { mode, startX: e.clientX, moved: false, ids };
+    if (!ids) props.onSelect('replace'); // grabbing one of several selected clips keeps them all
   };
   const move = (e: PointerEvent<HTMLElement>) => {
     const d = drag.current;
@@ -531,6 +550,22 @@ function ClipView(props: {
     const dx = (e.clientX - d.startX) * (rtl ? -1 : 1); // towards the end of time is the same way in both directions
     if (Math.abs(dx) > 3) d.moved = true;
     if (!d.moved) return;
+    if (d.ids) {
+      const ids = d.ids;
+      // They can change lane only when they all come from this one.
+      const oneLane = props.allTracks.every((t) => t.id === props.ownTrackId || !t.clips.some((c) => ids.includes(c.id)));
+      const lane = oneLane ? pickLane(e.clientY) : null;
+      const target = lane && !lane.target.startsWith('new-') && lane.target !== props.ownTrackId ? lane.target : undefined;
+      const framed = snapToFrame(clip.start + Math.round((dx / pps) * 1e6), fps);
+      const hit = e.altKey ? null : trySnap(framed, [0, clip.duration], ids, pps);
+      const want = (hit ? hit.start : framed) - clip.start;
+      const delta = groupShift(props.allTracks, ids, want, target);
+      d.last = { ids, delta, target, dy: target ? lane!.dy : 0 };
+      props.onGroup(d.last);
+      props.onGuide(hit && delta === want ? hit.target : null);
+      props.onLaneHint(target ?? null);
+      return;
+    }
     if (d.mode !== 'move') { setLive({ mode: d.mode, dx, alt: e.altKey }); props.onGuide(resolve(d.mode, dx, undefined, e.altKey).snap); return; }
     const lane = pickLane(e.clientY);
     setLive({ mode: 'move', dx, alt: e.altKey, ...lane });
@@ -595,6 +630,13 @@ function ClipView(props: {
     drag.current = null;
     setLive(null);
     props.onGuide(null);
+    if (d?.ids) {
+      props.onGroup(null);
+      props.onLaneHint(null);
+      if (!d.moved) props.onSelect('replace'); // a plain click narrows the selection to this clip
+      else if (d.last && e.type !== 'pointercancel') props.onGroupEnd(d.last);
+      return;
+    }
     if (!d?.moved) return;
     props.onLaneHint(null);
     const target = d.mode === 'move' ? pickLane(e.clientY).target : undefined;
@@ -604,7 +646,9 @@ function ClipView(props: {
     else props.onTrim('end', r.end);
   };
 
-  const r = live
+  const r = props.group
+    ? { start: clip.start + props.group.delta, end: clip.start + props.group.delta + clip.duration, limited: false, snap: null }
+    : live
     ? resolve(live.mode, live.dx, live.target, live.alt)
     : edgeOverride
       ? { start: edgeOverride.edge === 'start' ? edgeOverride.to : clip.start, end: edgeOverride.edge === 'end' ? edgeOverride.to : clip.start + clip.duration, limited: edgeOverride.limited, snap: null }
@@ -637,7 +681,7 @@ function ClipView(props: {
       style={{
         insetInlineStart: left,
         width,
-        transform: live?.dy ? `translateY(${live.dy}px)` : undefined, // follows the pointer into another lane
+        transform: (props.group?.dy ?? live?.dy) ? `translateY(${props.group?.dy ?? live?.dy}px)` : undefined, // follows the pointer into another lane
         // Where two clips meet, the touching corners go square so they read as one run.
         borderRadius: (() => {
           const a = limits.touchPrev || (props.docked && clip.start === 0) ? '0' : 'var(--radius-sm)'; // the start side

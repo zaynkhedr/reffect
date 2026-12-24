@@ -22,6 +22,7 @@ export const LOCALES = {
 export type Locale = keyof typeof LOCALES;
 
 const en = {
+  effectsOff: '({n} off)',
   exportBackground: 'Continue in background',
   exportReady: 'Export finished',
   exportLeaveWarn: 'Leaving this page cancels the export. Leave anyway?',
@@ -345,14 +346,15 @@ const en = {
 export type Strings = { [K in keyof typeof en]: string };
 
 const ar: Strings = {
+  effectsOff: '({n} معطّل)',
   exportBackground: 'متابعة في الخلفية',
   exportReady: 'اكتمل التصدير',
   exportLeaveWarn: 'مغادرة الصفحة ستلغي التصدير. هل تريد المغادرة؟',
-  adSpace: 'Ad space',
-  colorGreen: 'Green',
-  trackButtons: 'Track buttons',
+  adSpace: 'مساحة إعلانية',
+  colorGreen: 'أخضر',
+  trackButtons: 'أزرار المسارات',
   show: 'عرض',
-  hide: 'Hide',
+  hide: 'إخفاء',
   nodesHint: 'عدّل تأثيرات المقطع المحدد',
   seekStep: 'مقدار التقديم والترجيع',
   seekBack: 'رجوع {n} ث',
