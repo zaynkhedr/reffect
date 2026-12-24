@@ -129,7 +129,6 @@ export function Timeline({ className = '', onPick }: { className?: string; onPic
   const scrubbing = useRef(false);
   const [dropping, setDropping] = useState(false); // a media item is hovering over the timeline
   const [joint, setJoint] = useState<{ leftId: Id; rightId: Id; to: number; limited: boolean } | null>(null); // live position of a shared cut
-  const [edges, setEdges] = useState({ left: false, right: false }); // is there more timeline beyond each side?
   const [laneHint, setLaneHint] = useState<string | null>(null); // the lane (or 'new-top' / 'new-bottom') a dragged clip would land on
   const locale = useLocale();
   const [guide, setGuide] = useState<number | null>(null); // the line a dragged edge is caught on
@@ -202,22 +201,6 @@ export function Timeline({ className = '', onPick }: { className?: string; onPic
     setZoom((el.clientWidth - lead.current - PAD) / (duration / 1e6 + 6));
     setScrollPos(el, 0, rtlRef.current);
   };
-
-  const updateEdges = () => {
-    const el = scroller.current;
-    if (!el) return;
-    const left = scrollPos(el, rtlRef.current) > 1; // more beyond the start edge
-    const right = scrollPos(el, rtlRef.current) + el.clientWidth < el.scrollWidth - 1; // more beyond the end edge
-    setEdges((p) => (p.left === left && p.right === right ? p : { left, right }));
-  };
-  useLayoutEffect(updateEdges, [contentW, pps]);
-  useEffect(() => {
-    const el = scroller.current;
-    if (!el) return;
-    const ro = new ResizeObserver(updateEdges);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
 
   const commitJoint = (a: Clip, b: Clip, to: number) => {
     const cutAt = a.start + a.duration;
@@ -331,7 +314,7 @@ export function Timeline({ className = '', onPick }: { className?: string; onPic
       <div dir="ltr" className="flex min-h-0 flex-1">
 
       <div className="relative min-h-0 min-w-0 flex-1">
-      <div ref={scroller} id="timeline-scroller" dir={TIME_RTL ? 'rtl' : 'ltr'} onContextMenu={(e) => { e.preventDefault(); useStudio.getState().openMenu(e.clientX, e.clientY, [{ label: T.paste, hint: 'Ctrl+V', disabled: !useStudio.getState().clipboard, onSelect: useStudio.getState().paste }, { label: T.selectAll, hint: 'Ctrl+A', onSelect: useStudio.getState().selectAll }, 'separator', { label: T.fit, onSelect: fit }]); }} onScroll={(e) => { lastScroll.current = scrollPos(e.currentTarget, rtlRef.current); setScrollX(e.currentTarget.scrollLeft); updateEdges(); }} className="absolute inset-0 overflow-auto overscroll-none px-3 pb-1.5" style={{ paddingLeft: PAD + headW }}>
+      <div ref={scroller} id="timeline-scroller" dir={TIME_RTL ? 'rtl' : 'ltr'} onContextMenu={(e) => { e.preventDefault(); useStudio.getState().openMenu(e.clientX, e.clientY, [{ label: T.paste, hint: 'Ctrl+V', disabled: !useStudio.getState().clipboard, onSelect: useStudio.getState().paste }, { label: T.selectAll, hint: 'Ctrl+A', onSelect: useStudio.getState().selectAll }, 'separator', { label: T.fit, onSelect: fit }]); }} onScroll={(e) => { lastScroll.current = scrollPos(e.currentTarget, rtlRef.current); setScrollX(e.currentTarget.scrollLeft); }} className="absolute inset-0 overflow-auto overscroll-none px-3 pb-1.5" style={{ paddingLeft: PAD + headW }}>
         <div
           ref={content}
           className="relative min-w-full"
@@ -349,8 +332,8 @@ export function Timeline({ className = '', onPick }: { className?: string; onPic
             const m = marqueeRef.current;
             if (!m) return;
             const box = e.currentTarget.getBoundingClientRect();
-            const x1 = e.clientX - box.left;
-            const y1 = e.clientY - box.top;
+            const x1 = Math.min(Math.max(e.clientX - box.left, 0), box.width);
+            const y1 = Math.min(Math.max(e.clientY - box.top, 0), RULER_H + 4 + tracks.length * (TRACK_H + 4) - 4);
             if (!m.active && Math.hypot(x1 - m.x0, y1 - m.y0) < 4) return; // a plain click is not a rectangle
             m.active = true;
             setMarquee({ x0: m.x0, y0: m.y0, x1, y1 });
@@ -423,7 +406,7 @@ export function Timeline({ className = '', onPick }: { className?: string; onPic
                       index={tracks.indexOf(track)}
                       count={tracks.length}
                       color={trackColorOf(track, project.tracks.indexOf(track))}
-                      docked={scrollX < 1 && track.clips.some((c) => c.start === 0)}
+                      docked={track.clips.some((c) => (c.start / 1e6) * pps <= scrollX + 0.5 && ((c.start + c.duration) / 1e6) * pps > scrollX)}
                     />
                   </div>
                 )}
@@ -475,9 +458,6 @@ export function Timeline({ className = '', onPick }: { className?: string; onPic
           {marquee && <span aria-hidden className="bg-cyan/10 pointer-events-none absolute z-30 shadow-[inset_0_0_0_1px_var(--color-cyan)]" style={{ left: Math.min(marquee.x0, marquee.x1), top: Math.min(marquee.y0, marquee.y1), width: Math.abs(marquee.x1 - marquee.x0), height: Math.abs(marquee.y1 - marquee.y0) }} />}
         </div>
       </div>
-      {/* edge fades: only on the sides that still have timeline beyond them */}
-      <span aria-hidden className={`from-bg pointer-events-none absolute top-0 bottom-2.5 left-0 z-30 w-14 bg-linear-to-r to-transparent transition-opacity duration-150 ${(rtl ? edges.right : edges.left) ? 'opacity-100' : 'opacity-0'}`} />
-      <span aria-hidden className={`from-bg pointer-events-none absolute top-0 right-0 bottom-2.5 z-30 w-14 bg-linear-to-l to-transparent transition-opacity duration-150 ${(rtl ? edges.left : edges.right) ? 'opacity-100' : 'opacity-0'}`} />
       </div>
       </div>
     </section>
@@ -834,7 +814,7 @@ function TrackHeader({ track, label, index, count, color, docked }: {
 
   return (
     <div
-      className={`${FILL[color]} flex items-center gap-2 px-2 ${docked ? 'rounded-s-sm' : 'me-2 rounded-sm'}`}
+      className={`${FILL[color]} flex items-center gap-2 px-2 ${docked ? 'rounded-s-sm' : 'rounded-sm'}`}
       style={{ height: TRACK_H }}
       onClick={(e) => { if (!editing && !(e.target as HTMLElement).closest('input, [data-nodrag]')) e.currentTarget.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, clientX: e.clientX, clientY: e.clientY })); }}
       onContextMenu={(e) => {
