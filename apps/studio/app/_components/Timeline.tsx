@@ -9,7 +9,7 @@ import { newId } from '../_lib/id';
 import { trySnap } from '../_lib/snap';
 import { T, useLocale } from '../_lib/strings';
 import { selectProject, useStudio, type ThumbUrl } from '../_state/studio';
-import { FilmIcon, MinusIcon, MusicIcon, PlusIcon, SparklesIcon, SpeakerIcon, SpeakerOffIcon, TextIcon, SplitIcon, TrashIcon, RippleIcon, RepeatIcon } from './Icons';
+import { FilmIcon, MinusIcon, MusicIcon, PlusIcon, SparklesIcon, SpeakerIcon, SpeakerOffIcon, TextIcon, SplitIcon, TrashIcon, RippleIcon, PointerIcon, RepeatIcon } from './Icons';
 import { usePrefs } from '../_lib/prefs';
 import { SnapControl } from './SnapControl';
 import { ZoomControl } from './ZoomControl';
@@ -300,6 +300,7 @@ export function Timeline({ className = '', onPick }: { className?: string; onPic
         <div className="ms-3 flex items-center gap-0.5">
           <button type="button" aria-label={T.split} data-tip={`${T.split} (S)`} onClick={splitAtPlayhead} className={iconBtn}><SplitIcon /></button>
           <button type="button" aria-label={T.delete} data-tip={`${T.delete} (Delete)`} disabled={selection.length === 0} onClick={() => deleteSelected()} className={iconBtn}><TrashIcon /></button>
+          <button type="button" aria-label={T.selectTool} aria-pressed={selection.length === 0} data-tip={T.selectTool} onClick={() => select(null)} className={selection.length === 0 ? `${iconBtn} bg-raised !text-white` : iconBtn}><PointerIcon size={16} /></button>
           <button type="button" aria-label={T.ripple} aria-pressed={ripple} data-tip={`${T.ripple} · ${T.rippleHint}`} onClick={toggleRipple} className={ripple ? 'bg-raised text-white inline-flex size-8 shrink-0 items-center justify-center rounded-sm outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_var(--color-cyan)]' : iconBtn}><RippleIcon /></button>
           <SnapControl />
           <button type="button" onClick={toggleLoop} aria-pressed={loop} aria-label={T.repeat} data-tip={T.repeat} className={loop ? `${iconBtn} bg-raised !text-white` : iconBtn}><RepeatIcon size={16} /></button>

@@ -22,6 +22,7 @@ export const LOCALES = {
 export type Locale = keyof typeof LOCALES;
 
 const en = {
+  selectTool: 'Select tool (clear selection)',
   effectsOff: '({n} off)',
   exportBackground: 'Continue in background',
   exportReady: 'Export finished',
@@ -346,6 +347,7 @@ const en = {
 export type Strings = { [K in keyof typeof en]: string };
 
 const ar: Strings = {
+  selectTool: 'أداة التحديد (إلغاء التحديد)',
   effectsOff: '({n} معطّل)',
   exportBackground: 'متابعة في الخلفية',
   exportReady: 'اكتمل التصدير',

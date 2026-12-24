@@ -2,6 +2,7 @@ import type { Strings } from '../strings';
 
 // 简体中文。未翻译的内容将显示为英文。
 const zh: Partial<Strings> = {
+  selectTool: '选择工具（取消选择）',
   effectsOff: '（{n} 个已关闭）',
   exportSoon: '导出功能即将推出',
   comingSoonHint: '即将上线',

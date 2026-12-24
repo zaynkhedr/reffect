@@ -59,3 +59,4 @@ export const SeekIcon = ({ n, forward, size = 18 }: { n: number; forward?: boole
     <text x="12" y="15.5" textAnchor="middle" fontSize="9" fontWeight="700" fill="currentColor" stroke="none">{n}</text>
   </svg>
 );
+export const PointerIcon = icon(<path d="M5 3l6 17 2.4-6.6L20 11z" />);

@@ -113,3 +113,8 @@ input[type='range']::-moz-range-thumb {
 
 /* Buttons, links and cards change state at once: no fades. */
 button, a, input, select, textarea, li, [data-tip] { transition: none !important; }
+
+/* An editor, not a page: dragging never highlights labels or pictures. Text the person types stays selectable. */
+body { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+input, textarea, [contenteditable='true'] { user-select: text; -webkit-user-select: text; }
+img, video, canvas, svg { -webkit-user-drag: none; }

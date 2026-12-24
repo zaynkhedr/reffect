@@ -2,6 +2,7 @@ import type { Strings } from '../strings';
 
 // Deutsch. Fehlende Schlüssel fallen auf Englisch zurück.
 const de: Partial<Strings> = {
+  selectTool: 'Auswahlwerkzeug (Auswahl aufheben)',
   effectsOff: '({n} aus)',
   exportSoon: 'Der Export kommt bald',
   comingSoonHint: 'Demnächst verfügbar',
