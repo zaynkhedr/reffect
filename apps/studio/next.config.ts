@@ -8,6 +8,8 @@ const version = (() => {
 })();
 
 const config: NextConfig = {
+  // The editor is served at /studio on the landing page's domain (see apps/web/next.config.ts).
+  basePath: '/studio',
   env: { NEXT_PUBLIC_APP_VERSION: version },
   // Both packages ship TypeScript source, so Next must compile them.
   transpilePackages: ['@reffect/design', '@reffect/engine'],

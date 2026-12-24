@@ -86,7 +86,7 @@ export function MediaPanel({ onImport }: { onImport: () => void }) {
                   <button
                     type="button"
                     onClick={() => (missing[m.id] === 'permission' ? void allow() : void pickMedia(false).then((p) => { if (p[0]) void relink(m.id, p[0]); }))}
-                    className="bg-raised text-fg hover:bg-line h-7 rounded-full px-3 text-[11px] font-medium outline-2 outline-transparent focus-visible:shadow-[0_0_0_2px_var(--color-cyan)]"
+                    className="bg-raised text-fg hover:bg-line h-7 rounded-full px-3 text-[11px] font-medium outline-2 outline-transparent focus-visible:shadow-[0_0_0_2px_#fff]"
                   >
                     {missing[m.id] === 'permission' ? T.mediaAllow : T.mediaLocate}
                   </button>

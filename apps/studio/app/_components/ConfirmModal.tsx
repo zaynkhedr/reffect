@@ -14,7 +14,7 @@ export function ConfirmModal({ title, body, confirmLabel, danger = false, onConf
         <button
           type="button"
           onClick={() => { onConfirm(); onClose(); }}
-          className={`inline-flex h-10 items-center justify-center rounded-full px-4 text-sm font-medium outline-2 outline-transparent transition-shadow duration-200 focus-visible:shadow-[0_0_0_2px_var(--color-cyan)] ${danger ? 'bg-crimson text-on-crimson hover:opacity-90' : 'bg-white text-black hover:bg-fg-muted'}`}
+          className={`inline-flex h-10 items-center justify-center rounded-full px-4 text-sm font-medium outline-2 outline-transparent transition-shadow duration-200 focus-visible:shadow-[0_0_0_2px_#fff] ${danger ? 'bg-crimson text-on-crimson hover:opacity-90' : 'bg-white text-black hover:bg-fg-muted'}`}
         >
           {confirmLabel}
         </button>

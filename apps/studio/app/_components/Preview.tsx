@@ -266,7 +266,7 @@ export function Preview({ className = '' }: { className?: string }) {
           disabled={duration === 0}
           aria-label={playing ? T.pause : T.play}
           data-tip={`${playing ? T.pause : T.play} (Space)`}
-          className="bg-raised text-fg hover:bg-white/25 inline-flex size-8 items-center justify-center rounded-full outline-2 outline-transparent transition-shadow duration-150 focus-visible:shadow-[0_0_0_2px_var(--color-cyan)] disabled:cursor-default disabled:opacity-35"
+          className="bg-raised text-fg hover:bg-white/25 inline-flex size-8 items-center justify-center rounded-full outline-2 outline-transparent transition-shadow duration-150 focus-visible:shadow-[0_0_0_2px_#fff] disabled:cursor-default disabled:opacity-35"
         >
           {playing ? <PauseIcon /> : <PlayIcon />}
         </button>
@@ -329,7 +329,7 @@ function TimeField({ playhead, disabled }: { playhead: number; disabled: boolean
         disabled={disabled}
         data-tip={T.goToTime}
         onClick={() => { cancelled.current = false; setDraft(formatTime(playhead)); }}
-        className="text-fg-muted hover:text-fg hover:bg-raised -ms-2 inline-flex h-8 items-center rounded-sm px-2 font-mono text-xs tabular-nums transition-shadow duration-200 ease-standard outline-2 outline-transparent focus-visible:shadow-[0_0_0_2px_var(--color-cyan)] disabled:cursor-default disabled:hover:bg-transparent"
+        className="text-fg-muted hover:text-fg hover:bg-raised -ms-2 inline-flex h-8 items-center rounded-sm px-2 font-mono text-xs tabular-nums transition-shadow duration-200 ease-standard outline-2 outline-transparent focus-visible:shadow-[0_0_0_2px_#fff] disabled:cursor-default disabled:hover:bg-transparent"
       >
         <bdi>{formatTime(playhead)}</bdi>
       </button>
@@ -352,7 +352,7 @@ function TimeField({ playhead, disabled }: { playhead: number; disabled: boolean
         else if (e.key === 'Escape') { cancelled.current = true; e.currentTarget.blur(); }
         e.stopPropagation();
       }}
-      className="bg-canvas text-fg -ms-2 h-8 w-24 rounded-lg px-2 text-center font-mono text-xs tabular-nums outline-none transition-shadow focus:shadow-[0_0_0_2px_var(--color-cyan)]"
+      className="bg-canvas text-fg -ms-2 h-8 w-24 rounded-lg px-2 text-center font-mono text-xs tabular-nums outline-none transition-shadow focus:shadow-[0_0_0_2px_#fff]"
     />
   );
 }

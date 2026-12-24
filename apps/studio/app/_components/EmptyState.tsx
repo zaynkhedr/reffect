@@ -21,14 +21,14 @@ export function EmptyState({ onImport, dragging, busy }: { onImport: () => void;
             placeholder={T.untitled}
             onChange={(e) => setName(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Enter' && !busy) onImport(); }}
-            className="bg-canvas text-fg placeholder:text-fg-subtle h-12 w-full rounded-xl px-4 text-sm outline-none transition-shadow duration-200 ease-standard focus:shadow-[0_0_0_2px_var(--color-cyan)]"
+            className="bg-canvas text-fg placeholder:text-fg-subtle h-12 w-full rounded-xl px-4 text-sm outline-none transition-shadow duration-200 ease-standard focus:shadow-[0_0_0_2px_#fff]"
           />
         </label>
         <button
           type="button"
           onClick={onImport}
           disabled={busy}
-          className="mt-3 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-white font-medium text-black transition-shadow duration-200 ease-standard outline-2 outline-transparent hover:bg-fg-muted focus-visible:shadow-[0_0_0_2px_var(--color-cyan)] disabled:cursor-default disabled:opacity-60"
+          className="mt-3 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-white font-medium text-black transition-shadow duration-200 ease-standard outline-2 outline-transparent hover:bg-fg-muted focus-visible:shadow-[0_0_0_2px_#fff] disabled:cursor-default disabled:opacity-60"
         >
           <UploadIcon size={18} />
           {busy ? T.importing : T.chooseVideo}

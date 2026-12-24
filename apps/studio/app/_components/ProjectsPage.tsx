@@ -85,7 +85,7 @@ export default function ProjectsPage() {
           <ul className="bg-bg grid grid-cols-2 gap-4 rounded-xl p-4 md:grid-cols-3 lg:grid-cols-4">
             {items.map((p) => (
               <li key={p.id} className="group relative">
-                <Link href={`/project/${p.id}`} className="bg-panel hover:bg-raised shadow-[0_0_0_1px_rgb(255_255_255/0.1)] flex flex-col overflow-hidden rounded-lg outline-2 outline-transparent transition-[background-color,box-shadow] duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_var(--color-cyan)]">
+                <Link href={`/project/${p.id}`} className="bg-panel hover:bg-raised shadow-[0_0_0_1px_rgb(255_255_255/0.1)] flex flex-col overflow-hidden rounded-lg outline-2 outline-transparent transition-[background-color,box-shadow] duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_#fff]">
                   <div className="bg-canvas relative flex aspect-[4/3] items-center justify-center overflow-hidden">
                     {posters.get(p.id) ? <img src={posters.get(p.id)} alt="" className="size-full object-contain" /> : <FilmIcon size={24} />}
                   </div>
@@ -148,7 +148,7 @@ function CardMenu({ onRename, onDuplicate, onDelete }: { onRename(): void; onDup
   );
   return (
     <div ref={root} className="absolute end-2 top-2">
-      <button type="button" aria-haspopup="menu" aria-expanded={open} aria-label={T.projectMenu} onClick={() => setOpen((o) => !o)} className="bg-canvas/80 text-fg-muted hover:text-fg hover:bg-raised inline-flex size-8 items-center justify-center rounded-sm opacity-0 outline-2 outline-transparent transition-[opacity,box-shadow] duration-200 group-hover:opacity-100 focus-visible:opacity-100 focus-visible:shadow-[0_0_0_2px_var(--color-cyan)] aria-expanded:opacity-100">
+      <button type="button" aria-haspopup="menu" aria-expanded={open} aria-label={T.projectMenu} onClick={() => setOpen((o) => !o)} className="bg-canvas/80 text-fg-muted hover:text-fg hover:bg-raised inline-flex size-8 items-center justify-center rounded-sm opacity-0 outline-2 outline-transparent transition-[opacity,box-shadow] duration-200 group-hover:opacity-100 focus-visible:opacity-100 focus-visible:shadow-[0_0_0_2px_#fff] aria-expanded:opacity-100">
         <MoreIcon size={16} />
       </button>
       {open && (

@@ -61,7 +61,7 @@ export function ZoomControl({ onFit }: { onFit: () => void }) {
         aria-haspopup="dialog"
         aria-expanded={open}
         data-tip={T.zoom}
-        className="text-fg-muted hover:text-fg hover:bg-raised inline-flex h-8 items-center gap-1.5 rounded-sm px-2 text-xs tabular-nums transition-shadow duration-200 ease-standard outline-2 outline-transparent focus-visible:shadow-[0_0_0_2px_var(--color-cyan)]"
+        className="text-fg-muted hover:text-fg hover:bg-raised inline-flex h-8 items-center gap-1.5 rounded-sm px-2 text-xs tabular-nums transition-shadow duration-200 ease-standard outline-2 outline-transparent focus-visible:shadow-[0_0_0_2px_#fff]"
       >
         <SearchIcon size={14} />
         <bdi dir="ltr">{percent}%</bdi>
@@ -87,7 +87,7 @@ export function ZoomControl({ onFit }: { onFit: () => void }) {
               style={{ '--p': `${(Math.log(pps / ZOOM_MIN) / LOG_RANGE) * 100}%` } as React.CSSProperties}
               className="min-w-0 flex-1"
             />
-            <label dir="ltr" className="bg-canvas text-fg flex h-9 w-20 items-center justify-center gap-0.5 rounded-lg text-sm tabular-nums transition-shadow focus-within:shadow-[0_0_0_2px_var(--color-cyan)]">
+            <label dir="ltr" className="bg-canvas text-fg flex h-9 w-20 items-center justify-center gap-0.5 rounded-lg text-sm tabular-nums transition-shadow focus-within:shadow-[0_0_0_2px_#fff]">
               <input
                 inputMode="decimal"
                 value={draft ?? String(percent)}

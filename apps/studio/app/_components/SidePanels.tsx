@@ -34,7 +34,7 @@ export function SidePanel({ panel, onPanel, onImport, className = '' }: { panel:
               aria-label={label()}
               data-tip={id === 'nodes' ? T.nodesHint : label()}
               onClick={() => onPanel(id)}
-              className={`inline-flex size-10 ${id === 'nodes' ? 'mt-auto' : ''} items-center justify-center rounded-sm outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_var(--color-cyan)] ${on ? 'bg-raised text-fg' : 'text-fg-muted hover:text-fg hover:bg-raised'}`}
+              className={`inline-flex size-10 ${id === 'nodes' ? 'mt-auto' : ''} items-center justify-center rounded-sm outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_#fff] ${on ? 'bg-raised text-fg' : 'text-fg-muted hover:text-fg hover:bg-raised'}`}
             >
               <Icon size={20} />
             </button>
@@ -62,7 +62,7 @@ function TextPanel() {
         <button
           type="button"
           onClick={addText}
-          className="border-line-strong text-fg-muted hover:text-fg hover:bg-raised flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-dashed text-xs outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_var(--color-cyan)]"
+          className="border-line-strong text-fg-muted hover:text-fg hover:bg-raised flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-dashed text-xs outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_#fff]"
         >
           <TextIcon size={16} />
           {T.addText}
@@ -107,7 +107,7 @@ function EffectsPanel({ onAdded }: { onAdded(): void }) {
                   onDoubleClick={go}
                   onKeyDown={(e) => { if (e.key === 'Enter') go(); }}
                   data-tip={d.description ? localize(d.description, locale) : undefined}
-                  className={`bg-canvas hover:bg-raised flex h-10 w-full items-center gap-2 rounded-md px-3 text-start text-xs outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_var(--color-cyan)] ${usable ? 'text-fg' : 'text-fg-subtle'}`}
+                  className={`bg-canvas hover:bg-raised flex h-10 w-full items-center gap-2 rounded-md px-3 text-start text-xs outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_#fff] ${usable ? 'text-fg' : 'text-fg-subtle'}`}
                 >
                   <SparklesIcon size={14} />
                   <span className="min-w-0 flex-1 truncate">{localize(d.name, locale)}</span>

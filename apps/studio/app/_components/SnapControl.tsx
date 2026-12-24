@@ -58,11 +58,11 @@ export function SnapControl() {
           aria-pressed={snap.enabled}
           data-tip={`${T.snap} · ${T.snapHint}`}
           onClick={() => setSnap({ enabled: !snap.enabled })}
-          className={snap.enabled ? 'bg-raised text-white inline-flex size-8 shrink-0 items-center justify-center rounded-sm outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_var(--color-cyan)]' : iconBtn}
+          className={snap.enabled ? 'bg-raised text-white inline-flex size-8 shrink-0 items-center justify-center rounded-sm outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_#fff]' : iconBtn}
         >
           <MagnetIcon />
         </button>
-        <button ref={arrow} type="button" aria-label={T.snapOptions} aria-haspopup="dialog" aria-expanded={open} data-tip={T.snapOptions} onClick={toggleMenu} className="text-fg-muted hover:text-fg hover:bg-raised inline-flex h-8 w-6 items-center justify-center rounded-sm outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_var(--color-cyan)]">
+        <button ref={arrow} type="button" aria-label={T.snapOptions} aria-haspopup="dialog" aria-expanded={open} data-tip={T.snapOptions} onClick={toggleMenu} className="text-fg-muted hover:text-fg hover:bg-raised inline-flex h-8 w-6 items-center justify-center rounded-sm outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_#fff]">
           <ChevronDownIcon size={12} />
         </button>
       </div>

@@ -38,7 +38,7 @@ export function Modal({ title, onClose, children, maxWidth = '32rem', sheet = fa
           <h2 className={`${sectionLabel} ms-auto me-2`}>{title}</h2>
         </header>
         )}
-        <div className="overflow-y-auto p-6 pt-2">{children}</div>
+        <div className="overflow-y-auto px-6 pt-3 pb-6">{children}</div>
       </div>
     </div>
   );

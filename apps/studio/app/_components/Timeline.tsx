@@ -84,7 +84,6 @@ function limitsOf(clip: Clip, clips: Clip[], mediaDuration: number | null | unde
 /** The logo's three colours. A track tints its clips with one; unset tracks take them in turn. */
 const PALETTE: TrackColor[] = ['cyan', 'amber', 'crimson'];
 const TINT = { cyan: 'bg-cyan/30', amber: 'bg-amber/35', crimson: 'bg-crimson/30', green: 'bg-green/30' } as const;
-const BAR = { cyan: 'bg-cyan', amber: 'bg-amber', crimson: 'bg-crimson', green: 'bg-green' } as const;
 const FILL = { cyan: 'bg-cyan text-black', amber: 'bg-amber text-black', crimson: 'bg-crimson text-on-crimson', green: 'bg-green text-black' } as const;
 const COLOR_VAR = { cyan: 'var(--color-cyan)', amber: 'var(--color-amber)', crimson: 'var(--color-crimson)', green: 'var(--color-green)' } as const;
 const trackColorOf = (t: { color?: TrackColor }, index: number): TrackColor => t.color ?? PALETTE[index % PALETTE.length]!;
@@ -301,7 +300,7 @@ export function Timeline({ className = '', onPick }: { className?: string; onPic
           <button type="button" aria-label={T.split} data-tip={`${T.split} (S)`} onClick={splitAtPlayhead} className={iconBtn}><SplitIcon /></button>
           <button type="button" aria-label={T.delete} data-tip={`${T.delete} (Delete)`} disabled={selection.length === 0} onClick={() => deleteSelected()} className={iconBtn}><TrashIcon /></button>
           <button type="button" aria-label={T.selectTool} aria-pressed={selection.length === 0} data-tip={T.selectTool} onClick={() => select(null)} className={selection.length === 0 ? `${iconBtn} bg-raised !text-white` : iconBtn}><PointerIcon size={16} /></button>
-          <button type="button" aria-label={T.ripple} aria-pressed={ripple} data-tip={`${T.ripple} · ${T.rippleHint}`} onClick={toggleRipple} className={ripple ? 'bg-raised text-white inline-flex size-8 shrink-0 items-center justify-center rounded-sm outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_var(--color-cyan)]' : iconBtn}><RippleIcon /></button>
+          <button type="button" aria-label={T.ripple} aria-pressed={ripple} data-tip={`${T.ripple} · ${T.rippleHint}`} onClick={toggleRipple} className={ripple ? 'bg-raised text-white inline-flex size-8 shrink-0 items-center justify-center rounded-sm outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_#fff]' : iconBtn}><RippleIcon /></button>
           <SnapControl />
           <button type="button" onClick={toggleLoop} aria-pressed={loop} aria-label={T.repeat} data-tip={T.repeat} className={loop ? `${iconBtn} bg-raised !text-white` : iconBtn}><RepeatIcon size={16} /></button>
         </div>
@@ -688,13 +687,17 @@ function ClipView(props: {
           <Waveform peaks={props.peaks} from={clip.sourceStart / 1e6} span={(clip.duration * clip.speed) / 1e6} widthPx={width} />
         </div>
       )}
-      {(clip.kind === 'audio' || clip.kind === 'video') && props.hasAudio && (clip.muted || clip.volume === 0) && (
-        <span aria-hidden className="text-fg absolute end-1.5 top-1.5 z-[6] rounded-sm bg-black/60 p-0.5"><SpeakerOffIcon size={11} /></span>
-      )}
-      <span aria-hidden className={`pointer-events-none absolute inset-x-0 bottom-0 h-[3px] ${BAR[props.tint]}`} />
+      <span aria-hidden className="pointer-events-none absolute end-1.5 top-1.5 z-[6] flex gap-1">
+        {clip.kind !== 'effect' && 'effects' in clip && !!clip.effects?.some((e) => e.enabled) && (
+          <span className="text-fg rounded-sm bg-black/60 p-0.5"><SparklesIcon size={11} /></span>
+        )}
+        {(clip.kind === 'audio' || clip.kind === 'video') && props.hasAudio && (clip.muted || clip.volume === 0) && (
+          <span className="text-fg rounded-sm bg-black/60 p-0.5"><SpeakerOffIcon size={11} /></span>
+        )}
+      </span>
       <span className="pointer-events-none absolute inset-x-2 top-1.5 truncate text-[10px] leading-none font-medium text-white drop-shadow-[0_1px_2px_rgb(0_0_0/0.8)]">{label}</span>
       {/* outline drawn inside the clip, 2px for hover and selection alike */}
-      <span className={`pointer-events-none absolute inset-0 z-[5] rounded-[inherit] ${selected ? (hot ? 'shadow-[inset_0_0_0_2px_var(--color-crimson)]' : 'shadow-[inset_0_0_0_2px_var(--color-cyan)]') : 'shadow-[inset_0_0_0_1px_rgb(255_255_255/0.2)] group-hover:shadow-[inset_0_0_0_2px_rgb(255_255_255/0.3)]'}`} />
+      <span className={`pointer-events-none absolute inset-0 z-[5] rounded-[inherit] ${selected ? (hot ? 'shadow-[inset_0_0_0_2px_var(--color-crimson)]' : 'shadow-[inset_0_0_0_2px_#fff]') : 'shadow-[inset_0_0_0_1px_rgb(255_255_255/0.2)] group-hover:shadow-[inset_0_0_0_2px_rgb(255_255_255/0.3)]'}`} />
       {/* trim handles: flush with the outline, so the frame reads as one piece */}
       {(['trimStart', 'trimEnd'] as const).map((m) => (
         <span
@@ -704,9 +707,9 @@ function ClipView(props: {
           onPointerMove={move}
           onPointerUp={end}
           onPointerCancel={end}
-          className={`absolute inset-y-0 z-10 w-3 cursor-ew-resize touch-none ${selected ? (hot ? 'bg-crimson' : 'bg-cyan') : 'group-hover:bg-white/30'} ${m === 'trimStart' ? 'start-0' : 'end-0'}`}
+          className={`absolute inset-y-0 z-10 w-3 cursor-ew-resize touch-none ${selected ? (hot ? 'bg-crimson' : 'bg-white') : 'group-hover:bg-white/30'} ${m === 'trimStart' ? 'start-0' : 'end-0'}`}
         >
-          <span className={`absolute top-1/2 left-1/2 h-4 w-0.5 -translate-x-1/2 -translate-y-1/2 rounded-full ${selected ? 'bg-on-cyan/70' : 'group-hover:bg-white/80'}`} />
+          <span className={`absolute top-1/2 left-1/2 h-4 w-0.5 -translate-x-1/2 -translate-y-1/2 rounded-full ${selected ? 'bg-black/70' : 'group-hover:bg-white/80'}`} />
         </span>
       ))}
     </div>
@@ -848,7 +851,7 @@ function TrackHeader({ track, label, index, count, color, docked }: {
             else if (e.key === 'Escape') { cancelled.current = true; e.currentTarget.blur(); }
             e.stopPropagation();
           }}
-          className="bg-canvas text-fg w-24 flex-1 rounded-sm px-1.5 py-1 text-xs outline-none focus:shadow-[0_0_0_2px_var(--color-cyan)]"
+          className="bg-canvas text-fg w-24 flex-1 rounded-sm px-1.5 py-1 text-xs outline-none focus:shadow-[0_0_0_2px_#fff]"
         />
       ) : (
         <button type="button" dir="auto" data-tip={label} onDoubleClick={() => { cancelled.current = false; setEditing(true); }} className="flex-1 text-start text-xs font-medium whitespace-nowrap">

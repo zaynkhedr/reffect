@@ -3,7 +3,16 @@ import createNextIntlPlugin from 'next-intl/plugin';
 
 const withNextIntl = createNextIntlPlugin('./i18n/request.ts');
 
+// The studio is its own deployment; this site serves it under /studio, so both share one origin.
+const studio = process.env.STUDIO_ORIGIN ?? 'http://localhost:3001';
+
 const config: NextConfig = {
+  rewrites: async () => [
+    { source: '/studio', destination: `${studio}/studio` },
+    { source: '/studio/:path*', destination: `${studio}/studio/:path*` },
+  ],
+  // Links from when the studio sat at the root.
+  redirects: async () => [{ source: '/project/:id', destination: '/studio/project/:id', permanent: true }],
   // The design package ships TypeScript source, so Next must compile it.
   transpilePackages: ['@reffect/design'],
   // Hide the Next.js development indicator badge.

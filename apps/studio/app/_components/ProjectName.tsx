@@ -8,7 +8,7 @@ import { selectProject, useStudio } from '../_state/studio';
 import { ConfirmModal } from './ConfirmModal';
 import { MoreIcon } from './Icons';
 
-const seg = 'text-fg-muted hover:text-fg inline-flex h-8 items-center text-xs outline-2 outline-transparent transition-[box-shadow,background-color,color] duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_var(--color-cyan)]';
+const seg = 'text-fg-muted hover:text-fg inline-flex h-8 items-center text-xs outline-2 outline-transparent transition-[box-shadow,background-color,color] duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_#fff]';
 
 /**
  * The project's name, and a menu for what can be done with the project. Two separate buttons that stay exactly where
