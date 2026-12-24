@@ -227,12 +227,13 @@ export function Timeline({ className = '', onPick }: { className?: string; onPic
   };
   // Several selected clips dragged as one: every one of them is drawn shifted by the same amount.
   const [group, setGroup] = useState<Group | null>(null);
-  const moveGroup = ({ ids, delta, target }: Group) => {
-    if (delta === 0 && !target) return;
-    const moving = project.tracks.flatMap((t) => t.clips).filter((c) => ids.includes(c.id));
-    // The leading clip goes first, so no step lands on a clip that has not moved yet.
-    moving.sort((a, b) => (delta > 0 ? b.start - a.start : a.start - b.start));
-    run(moving.map((c) => ({ type: 'moveClip', clipId: c.id, start: c.start + delta, ...(target ? { trackId: target } : {}) }) as const));
+  const moveGroup = ({ ids, delta, to }: Group) => {
+    if (delta === 0 && !Object.keys(to).length) return;
+    const moving = project.tracks.flatMap((t, lane) => t.clips.filter((c) => ids.includes(c.id)).map((c) => ({ c, lane })));
+    // Whoever leads goes first, by lane and then by time, so no step lands on a clip that has not moved yet.
+    const up = Object.entries(to).some(([id, t]) => project.tracks.findIndex((x) => x.id === t) > moving.find((m) => m.c.id === id)!.lane);
+    moving.sort((a, b) => (up ? b.lane - a.lane : a.lane - b.lane) || (delta > 0 ? b.c.start - a.c.start : a.c.start - b.c.start));
+    run(moving.map(({ c }) => ({ type: 'moveClip', clipId: c.id, start: c.start + delta, ...(to[c.id] ? { trackId: to[c.id] } : {}) }) as const));
   };
   const selectClip = (id: Id, mode: 'replace' | 'toggle' | 'keep') => {
     if (mode === 'toggle') select(id, true);
@@ -330,7 +331,7 @@ export function Timeline({ className = '', onPick }: { className?: string; onPic
       <div dir="ltr" className="flex min-h-0 flex-1">
 
       <div className="relative min-h-0 min-w-0 flex-1">
-      <div ref={scroller} id="timeline-scroller" dir={TIME_RTL ? 'rtl' : 'ltr'} onContextMenu={(e) => { e.preventDefault(); useStudio.getState().openMenu(e.clientX, e.clientY, [{ label: T.paste, hint: 'Ctrl+V', disabled: !useStudio.getState().clipboard, onSelect: useStudio.getState().paste }, { label: T.selectAll, hint: 'Ctrl+A', onSelect: useStudio.getState().selectAll }, 'separator', { label: T.fit, onSelect: fit }]); }} onScroll={(e) => { lastScroll.current = scrollPos(e.currentTarget, rtlRef.current); setScrollX(e.currentTarget.scrollLeft); updateEdges(); }} className="absolute inset-0 overflow-auto px-3 pb-1.5" style={{ paddingLeft: PAD + headW }}>
+      <div ref={scroller} id="timeline-scroller" dir={TIME_RTL ? 'rtl' : 'ltr'} onContextMenu={(e) => { e.preventDefault(); useStudio.getState().openMenu(e.clientX, e.clientY, [{ label: T.paste, hint: 'Ctrl+V', disabled: !useStudio.getState().clipboard, onSelect: useStudio.getState().paste }, { label: T.selectAll, hint: 'Ctrl+A', onSelect: useStudio.getState().selectAll }, 'separator', { label: T.fit, onSelect: fit }]); }} onScroll={(e) => { lastScroll.current = scrollPos(e.currentTarget, rtlRef.current); setScrollX(e.currentTarget.scrollLeft); updateEdges(); }} className="absolute inset-0 overflow-auto overscroll-none px-3 pb-1.5" style={{ paddingLeft: PAD + headW }}>
         <div
           ref={content}
           className="relative min-w-full"
@@ -501,7 +502,7 @@ function mediaAspect(m?: { width: number | null; height: number | null }): numbe
 
 type Mode = 'move' | 'trimStart' | 'trimEnd';
 
-type Group = { ids: Id[]; delta: number; dy: number; target?: Id };
+type Group = { ids: Id[]; delta: number; dy: Record<Id, number>; to: Record<Id, Id> };
 
 function ClipView(props: {
   group: Group | null;
@@ -552,18 +553,28 @@ function ClipView(props: {
     if (!d.moved) return;
     if (d.ids) {
       const ids = d.ids;
-      // They can change lane only when they all come from this one.
-      const oneLane = props.allTracks.every((t) => t.id === props.ownTrackId || !t.clips.some((c) => ids.includes(c.id)));
-      const lane = oneLane ? pickLane(e.clientY) : null;
-      const target = lane && !lane.target.startsWith('new-') && lane.target !== props.ownTrackId ? lane.target : undefined;
+      // Clips of the grabbed clip's kind change lane together, by the same number of lanes, and stop at the last one.
+      const lanes = [...document.querySelectorAll<HTMLElement>('[data-lane]')].filter((el) => el.dataset.kind === clip.kind);
+      const laneOf = (id: Id) => lanes.findIndex((el) => props.allTracks.find((t) => t.id === el.dataset.lane)?.clips.some((c) => c.id === id));
+      const from = ids.map((id) => [id, laneOf(id)] as const).filter(([, i]) => i >= 0);
+      const picked = pickLane(e.clientY).target;
+      const hover = lanes.findIndex((el) => el.dataset.lane === picked);
+      const wantedShift = picked === 'new-top' ? -lanes.length : picked === 'new-bottom' ? lanes.length : hover < 0 ? 0 : hover - laneOf(clip.id);
+      const k = Math.min(Math.max(wantedShift, -Math.min(...from.map(([, i]) => i))), lanes.length - 1 - Math.max(...from.map(([, i]) => i)));
+      const to: Record<Id, Id> = {};
+      const dy: Record<Id, number> = {};
+      for (const [id, i] of k === 0 ? [] : from) {
+        to[id] = lanes[i + k]!.dataset.lane!;
+        dy[id] = lanes[i + k]!.getBoundingClientRect().top - lanes[i]!.getBoundingClientRect().top;
+      }
       const framed = snapToFrame(clip.start + Math.round((dx / pps) * 1e6), fps);
       const hit = e.altKey ? null : trySnap(framed, [0, clip.duration], ids, pps);
       const want = (hit ? hit.start : framed) - clip.start;
-      const delta = groupShift(props.allTracks, ids, want, target);
-      d.last = { ids, delta, target, dy: target ? lane!.dy : 0 };
+      const delta = groupShift(props.allTracks, ids, want, to);
+      d.last = { ids, delta, to, dy };
       props.onGroup(d.last);
       props.onGuide(hit && delta === want ? hit.target : null);
-      props.onLaneHint(target ?? null);
+      props.onLaneHint(to[clip.id] ?? null);
       return;
     }
     if (d.mode !== 'move') { setLive({ mode: d.mode, dx, alt: e.altKey }); props.onGuide(resolve(d.mode, dx, undefined, e.altKey).snap); return; }
@@ -581,8 +592,8 @@ function ClipView(props: {
     const ownTop = own.getBoundingClientRect().top;
     const first = els[0]!.getBoundingClientRect();
     const last = els[els.length - 1]!.getBoundingClientRect();
-    if (y < first.top - 6) return { target: 'new-top', dy: first.top - (TRACK_H + 4) - ownTop };
-    if (y > last.bottom + 6) return { target: 'new-bottom', dy: last.bottom + 4 - ownTop };
+    if (y < first.top - 6) return { target: 'new-top', dy: first.top - 8 - ownTop };
+    if (y > last.bottom + 6) return { target: 'new-bottom', dy: last.top + 6 - ownTop };
     let best = own;
     let bestDist = Infinity;
     for (const el of els.filter((e) => e.dataset.kind === clip.kind)) {
@@ -677,11 +688,11 @@ function ClipView(props: {
         const rect = e.currentTarget.getBoundingClientRect();
         props.onContext(e.clientX, e.clientY, clip.start + Math.round((fromStart(e.clientX, rect, rtl) / pps) * 1e6));
       }}
-      className={`group absolute inset-y-0 touch-none overflow-hidden select-none ${TINT[props.tint]} ${clip.kind === 'effect' && clip.effects.length > 0 && clip.effects.every((e) => !e.enabled) ? 'opacity-40' : ''} ${live ? 'z-10 cursor-grabbing opacity-90' : 'cursor-grab'}`}
+      className={`group absolute inset-y-0 touch-none overflow-hidden select-none ${TINT[props.tint]} ${clip.kind === 'effect' && clip.effects.length > 0 && clip.effects.every((e) => !e.enabled) ? 'opacity-40' : ''} ${live || props.group ? 'z-10 cursor-grabbing opacity-90' : 'cursor-grab'}`}
       style={{
         insetInlineStart: left,
         width,
-        transform: (props.group?.dy ?? live?.dy) ? `translateY(${props.group?.dy ?? live?.dy}px)` : undefined, // follows the pointer into another lane
+        transform: (props.group?.dy[clip.id] ?? live?.dy) ? `translateY(${props.group?.dy[clip.id] ?? live?.dy}px)` : undefined, // follows the pointer into another lane
         // Where two clips meet, the touching corners go square so they read as one run.
         borderRadius: (() => {
           const a = limits.touchPrev || (props.docked && clip.start === 0) ? '0' : 'var(--radius-sm)'; // the start side

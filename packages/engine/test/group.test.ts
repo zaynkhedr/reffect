@@ -12,6 +12,6 @@ describe('groupShift', () => {
   it('moves freely when nothing is in the way', () => expect(groupShift(tracks, ['1', '2', '3'], 7)).toBe(7));
   it('stops every clip at zero together', () => expect(groupShift(tracks, ['1', '2', '3'], -50)).toBe(-5));
   it('stops at a clip that stays put', () => expect(groupShift(tracks, ['1', '2'], 25)).toBe(20));
-  it('respects the track they move to', () => expect(groupShift(tracks, ['1', '2'], 45, 'b')).toBe(45));
-  it('does not overlap on the track they move to', () => expect(groupShift(tracks, ['1', '2'], 65, 'b')).toBe(60));
+  it('respects the track they move to', () => expect(groupShift(tracks, ['1', '2'], 45, { '1': 'b', '2': 'b' })).toBe(45));
+  it('does not overlap on the track they move to', () => expect(groupShift(tracks, ['1', '2'], 65, { '1': 'b', '2': 'b' })).toBe(60));
 });
