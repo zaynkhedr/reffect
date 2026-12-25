@@ -24,6 +24,9 @@ export async function generateMetadata({ params }: Pick<Props, 'params'>): Promi
     title: t('title'),
     description: t('description'),
     openGraph: { title: t('title'), description: t('description'), siteName: 'Reffect', type: 'website', locale },
+    verification: {
+      google: 'OIALZ71xxyeeEAwuwz6hqLx0Jd8s8PksND9REJUWzdE',
+    },
   };
 }
 
