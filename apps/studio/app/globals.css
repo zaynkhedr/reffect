@@ -118,3 +118,10 @@ button, a, input, select, textarea, li, [data-tip] { transition: none !important
 body { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 input, textarea, [contenteditable='true'] { user-select: text; -webkit-user-select: text; }
 img, video, canvas, svg { -webkit-user-drag: none; }
+
+/* Fingers: a slider moves only when its knob is dragged, so scrolling a panel over it changes nothing. */
+@media (pointer: coarse) {
+  input[type='range'] { pointer-events: none; }
+  input[type='range']::-webkit-slider-thumb { pointer-events: auto; }
+  input[type='range']::-moz-range-thumb { pointer-events: auto; }
+}

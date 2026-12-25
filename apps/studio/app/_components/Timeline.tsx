@@ -13,7 +13,7 @@ import { FilmIcon, MinusIcon, MusicIcon, PlusIcon, SparklesIcon, SpeakerIcon, Sp
 import { usePrefs } from '../_lib/prefs';
 import { SnapControl } from './SnapControl';
 import { ZoomControl } from './ZoomControl';
-import { iconBtn, MEDIA_MIME, sectionCard, sectionLabel } from './ui';
+import { iconBtn, MEDIA_MIME, sectionCard, sectionLabel, isTouch } from './ui';
 
 const RULER_H = 24;
 const TRACK_H = 48;
@@ -319,9 +319,10 @@ export function Timeline({ className = '', onPick }: { className?: string; onPic
           ref={content}
           className="relative min-w-full"
           style={{ width: contentW }}
+          onClick={(e) => { if (isTouch() && !(e.target as Element).closest('[data-clip],[data-joint],[data-handle],[data-head],#ruler')) select(null); }}
           onPointerDown={(e) => {
             // Press on empty space and drag: a rectangle that selects every clip it touches.
-            if (e.button !== 0 || noClips || (e.target as Element).closest('[data-clip],[data-joint],[data-handle],[data-head],#ruler')) return;
+            if (e.pointerType === 'touch' || e.button !== 0 || noClips || (e.target as Element).closest('[data-clip],[data-joint],[data-handle],[data-head],#ruler')) return;
             const additive = e.shiftKey || e.ctrlKey || e.metaKey;
             if (!additive) select(null);
             const box = e.currentTarget.getBoundingClientRect();
@@ -397,7 +398,8 @@ export function Timeline({ className = '', onPick }: { className?: string; onPic
               </div>
             )}
             {!noClips && tracks.map((track) => (
-              <div key={track.id} data-lane={track.id} data-kind={track.kind} className={`relative rounded-sm bg-white/[0.04] ${laneHint === track.id ? 'shadow-[inset_0_0_0_2px_var(--color-cyan)]' : ''}`} style={{ height: TRACK_H }} onPointerDown={(e) => { if (!(e.shiftKey || e.ctrlKey || e.metaKey)) select(null); }}>
+              <div key={track.id} data-lane={track.id} data-kind={track.kind} className={`relative rounded-sm bg-white/[0.04] ${laneHint === track.id ? 'shadow-[inset_0_0_0_2px_var(--color-cyan)]' : ''}`} style={{ height: TRACK_H }} onPointerDown={(e) => {
+                if (e.pointerType === 'touch') return; if (!(e.shiftKey || e.ctrlKey || e.metaKey)) select(null); }}>
                 {headW > 0 && (
                   <div data-head className="bg-bg sticky z-30" style={{ left: -(headW + PAD), marginLeft: -(headW + PAD), width: headW + PAD, paddingLeft: PAD }} onPointerDown={(e) => e.stopPropagation()}>
                     <TrackHeader
@@ -518,6 +520,7 @@ function ClipView(props: {
   const begin = (mode: Mode) => (e: PointerEvent<HTMLElement>) => {
     e.stopPropagation();
     if (e.button !== 0) { props.onSelect('keep'); return; } // a right-click selects, it never starts a drag
+    if (e.pointerType === 'touch' && !selected) return; // a swipe over it scrolls; the tap's click selects it
     if (e.shiftKey || e.ctrlKey || e.metaKey) { props.onSelect('toggle'); return; } // add to / remove from the selection
     e.currentTarget.setPointerCapture(e.pointerId);
     const { selection } = useStudio.getState();
@@ -659,6 +662,7 @@ function ClipView(props: {
       aria-pressed={selected}
       data-clip={clip.id}
       onPointerDown={begin('move')}
+      onClick={() => { if (isTouch() && !selected) props.onSelect('replace'); }}
       onPointerMove={move}
       onPointerUp={end}
       onPointerCancel={end}
@@ -668,7 +672,7 @@ function ClipView(props: {
         const rect = e.currentTarget.getBoundingClientRect();
         props.onContext(e.clientX, e.clientY, clip.start + Math.round((fromStart(e.clientX, rect, rtl) / pps) * 1e6));
       }}
-      className={`group absolute inset-y-0 touch-none overflow-hidden select-none ${TINT[props.tint]} ${clip.kind === 'effect' && clip.effects.length > 0 && clip.effects.every((e) => !e.enabled) ? 'opacity-40' : ''} ${live || props.group ? 'z-10 cursor-grabbing opacity-90' : 'cursor-grab'}`}
+      className={`group absolute inset-y-0 ${selected ? 'touch-none' : ''} overflow-hidden select-none ${TINT[props.tint]} ${clip.kind === 'effect' && clip.effects.length > 0 && clip.effects.every((e) => !e.enabled) ? 'opacity-40' : ''} ${live || props.group ? 'z-10 cursor-grabbing opacity-90' : 'cursor-grab'}`}
       style={{
         insetInlineStart: left,
         width,
@@ -707,7 +711,7 @@ function ClipView(props: {
           onPointerMove={move}
           onPointerUp={end}
           onPointerCancel={end}
-          className={`absolute inset-y-0 z-10 w-3 cursor-ew-resize touch-none ${selected ? (hot ? 'bg-crimson' : 'bg-white') : 'group-hover:bg-white/30'} ${m === 'trimStart' ? 'start-0' : 'end-0'}`}
+          className={`absolute inset-y-0 z-10 w-3 cursor-ew-resize ${selected ? 'touch-none' : 'pointer-coarse:pointer-events-none'} ${selected ? (hot ? 'bg-crimson' : 'bg-white') : 'group-hover:bg-white/30'} ${m === 'trimStart' ? 'start-0' : 'end-0'}`}
         >
           <span className={`absolute top-1/2 left-1/2 h-4 w-0.5 -translate-x-1/2 -translate-y-1/2 rounded-full ${selected ? 'bg-black/70' : 'group-hover:bg-white/80'}`} />
         </span>

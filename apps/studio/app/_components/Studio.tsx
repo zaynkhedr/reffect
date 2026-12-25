@@ -50,6 +50,14 @@ function Editor() {
   const [sheet, setSheet] = useState(false); // small screens: the panel slides up over the timeline
   const clipCount = useStudio((s) => selectProject(s).tracks.reduce((n, t) => n + t.clips.length, 0));
   useEffect(() => setSheet(false), [clipCount]); // whatever was added is now on screen
+  useEffect(() => {
+    if (!sheet) return;
+    const outside = (e: MouseEvent) => {
+      if (!(e.target as Element).closest?.('[data-sheet],[data-tabs],[role="dialog"],[role="menu"],[role="listbox"]')) setSheet(false);
+    };
+    document.addEventListener('click', outside, true);
+    return () => document.removeEventListener('click', outside, true);
+  }, [sheet]);
 
   // Panel sizes: remembered between visits and always kept inside limits that fit the window.
   const [sizes, setSizes] = useState({ mediaW: DEFAULT_MEDIA_W, timelineH: DEFAULT_TIMELINE_H });
@@ -173,7 +181,7 @@ function Editor() {
           <Preview className="flex-1" />
           <Timeline className={`h-[34dvh] shrink-0 ${focus ? 'hidden!' : ''}`} onPick={() => setPanel('nodes')} />
           {sheet && !focus && (
-            <div className="bg-canvas fixed inset-x-0 bottom-[calc(3.75rem+env(safe-area-inset-bottom))] z-40 flex h-[55dvh] flex-col p-2 shadow-[0_-16px_40px_rgb(0_0_0/0.7)]">
+            <div data-sheet className="bg-canvas fixed inset-x-0 bottom-[calc(3.75rem+env(safe-area-inset-bottom))] z-40 flex h-[55dvh] flex-col p-2 shadow-[0_-16px_40px_rgb(0_0_0/0.7)]">
               <SidePanel compact panel={panel} onPanel={setPanel} onImport={chooseFiles} className="min-h-0 flex-1" />
             </div>
           )}
