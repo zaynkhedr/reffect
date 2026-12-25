@@ -7,7 +7,7 @@ import { useStudio } from '../_state/studio';
 import { FilmIcon, FolderIcon, NodesIcon, SparklesIcon, TextIcon } from './Icons';
 import { MediaPanel } from './MediaPanel';
 import { NodesPanel } from './NodesPanel';
-import { sectionCard, sectionLabel } from './ui';
+import { sectionCard, sectionLabel, isTouch } from './ui';
 
 export type PanelId = 'media' | 'text' | 'effects' | 'nodes';
 
@@ -19,10 +19,24 @@ const TABS: { id: PanelId; label: () => string; Icon: typeof FolderIcon }[] = [
 ];
 
 /** The side column: two separate cards, an icon rail and whichever panel the rail picked. */
-export function SidePanel({ panel, onPanel, onImport, className = '' }: { panel: PanelId; onPanel(id: PanelId): void; onImport(): void; className?: string }) {
+/** Small screens: the panel tabs as a bar along the bottom, within reach of a thumb. */
+export function PanelTabs({ panel, onPanel }: { panel: PanelId | null; onPanel(id: PanelId): void }) {
+  return (
+    <nav className="bg-bg grid shrink-0 auto-cols-fr grid-flow-col rounded-sm pb-[env(safe-area-inset-bottom)]">
+      {TABS.map(({ id, label, Icon }) => (
+        <button key={id} type="button" aria-pressed={id === panel} onClick={() => onPanel(id)} className={`flex h-13 min-w-0 flex-col items-center justify-center gap-1 rounded-sm text-[10px] ${id === panel ? 'bg-raised text-fg' : 'text-fg-muted'}`}>
+          <Icon size={20} />
+          <span className="max-w-full truncate px-1">{label()}</span>
+        </button>
+      ))}
+    </nav>
+  );
+}
+
+export function SidePanel({ panel, onPanel, onImport, compact = false, className = '' }: { panel: PanelId; onPanel(id: PanelId): void; onImport(): void; compact?: boolean; className?: string }) {
   return (
     <aside className={`flex min-h-0 min-w-0 gap-2 ${className}`}>
-      <nav role="tablist" aria-orientation="vertical" className={`${sectionCard} w-14 shrink-0 items-center gap-1 p-2`}>
+      <nav role="tablist" aria-orientation="vertical" className={`${sectionCard} ${compact ? 'hidden!' : ''} w-14 shrink-0 items-center gap-1 p-2`}>
         {TABS.map(({ id, label, Icon }) => {
           const on = id === panel;
           return (
@@ -104,7 +118,8 @@ function EffectsPanel({ onAdded }: { onAdded(): void }) {
                 <button
                   key={d.id}
                   type="button"
-                  onDoubleClick={go}
+                  onClick={() => { if (isTouch()) go(); }}
+                  onDoubleClick={() => { if (!isTouch()) go(); }}
                   onKeyDown={(e) => { if (e.key === 'Enter') go(); }}
                   data-tip={d.description ? localize(d.description, locale) : undefined}
                   className={`bg-canvas hover:bg-raised flex h-10 w-full items-center gap-2 rounded-md px-3 text-start text-xs outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_#fff] ${usable ? 'text-fg' : 'text-fg-subtle'}`}

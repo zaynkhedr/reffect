@@ -290,13 +290,13 @@ export function Timeline({ className = '', onPick }: { className?: string; onPic
   const ghostStart = dropping && dragDur ? Math.max(0, ...(project.tracks.find((t) => t.kind === (dragMediaId && project.media[dragMediaId]?.kind === 'audio' ? 'audio' : 'video'))?.clips ?? []).map((c) => c.start + c.duration)) : null;
 
   // One width for every track button, wide enough for the longest name.
-  const headW = trackButtons && !noClips ? Math.min(224, Math.max(112, ...tracks.map((t) => trackLabel(t).length * 7.5 + 68))) : 0;
+  const headW = trackButtons && !noClips ? window.innerWidth < 640 ? 68 : Math.min(224, Math.max(112, ...tracks.map((t) => trackLabel(t).length * 7.5 + 68))) : 0;
   lead.current = PAD + headW;
   return (
     <section className={`${sectionCard} ${className}`} aria-label={T.timeline}>
       <div className="flex h-10 shrink-0 items-center ps-3 pe-1.5">
-        <h2 className={sectionLabel}>{T.timeline}</h2>
-        <div className="ms-3 flex items-center gap-0.5">
+        <h2 className={`${sectionLabel} max-sm:hidden`}>{T.timeline}</h2>
+        <div className="flex min-w-0 items-center gap-0.5 sm:ms-3 max-sm:overflow-x-auto">
           <button type="button" aria-label={T.split} data-tip={`${T.split} (S)`} onClick={splitAtPlayhead} className={iconBtn}><SplitIcon /></button>
           <button type="button" aria-label={T.delete} data-tip={`${T.delete} (Delete)`} disabled={selection.length === 0} onClick={() => deleteSelected()} className={iconBtn}><TrashIcon /></button>
           <button type="button" aria-label={T.selectTool} aria-pressed={selection.length === 0} data-tip={T.selectTool} onClick={() => select(null)} className={selection.length === 0 ? `${iconBtn} bg-raised !text-white` : iconBtn}><PointerIcon size={16} /></button>
@@ -854,7 +854,7 @@ function TrackHeader({ track, label, index, count, color, docked }: {
           className="bg-canvas text-fg w-24 flex-1 rounded-sm px-1.5 py-1 text-xs outline-none focus:shadow-[0_0_0_2px_#fff]"
         />
       ) : (
-        <button type="button" dir="auto" data-tip={label} onDoubleClick={() => { cancelled.current = false; setEditing(true); }} className="flex-1 text-start text-xs font-medium whitespace-nowrap">
+        <button type="button" dir="auto" data-tip={label} onDoubleClick={() => { cancelled.current = false; setEditing(true); }} className="flex-1 text-start text-xs font-medium whitespace-nowrap max-sm:hidden">
           {label}
         </button>
       )}

@@ -2,6 +2,8 @@
 export const iconBtn =
   'text-fg-muted hover:text-fg hover:bg-raised inline-flex size-8 shrink-0 items-center justify-center rounded-sm transition-shadow duration-200 ease-standard disabled:pointer-events-none disabled:opacity-35 outline-2 outline-transparent focus-visible:shadow-[0_0_0_2px_#fff]';
 
+/** A finger cannot double-click comfortably or drag out of a panel: one tap does it instead. */
+export const isTouch = () => window.matchMedia('(pointer: coarse)').matches;
 export const sectionCard = 'bg-bg flex min-h-0 min-w-0 flex-col overflow-hidden rounded-sm';
 export const sectionLabel = 'text-fg-muted text-xs font-medium';
 

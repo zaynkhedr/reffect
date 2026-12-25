@@ -10,7 +10,7 @@ import { TooltipLayer } from './Tooltip';
 import { pickMedia, readMediaMode } from '../_lib/storage';
 import { NotFoundView } from './NotFoundView';
 import { DEFAULT_PROJECT_NAME, LOCALES, T, useLocale } from '../_lib/strings';
-import { SidePanel, type PanelId } from './SidePanels';
+import { PanelTabs, SidePanel, type PanelId } from './SidePanels';
 import { Preview } from './Preview';
 import { Timeline } from './Timeline';
 import { TopBar } from './TopBar';
@@ -47,6 +47,9 @@ function Editor() {
   const fileInput = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
   const [panel, setPanel] = useState<PanelId>('media');
+  const [sheet, setSheet] = useState(false); // small screens: the panel slides up over the timeline
+  const clipCount = useStudio((s) => selectProject(s).tracks.reduce((n, t) => n + t.clips.length, 0));
+  useEffect(() => setSheet(false), [clipCount]); // whatever was added is now on screen
 
   // Panel sizes: remembered between visits and always kept inside limits that fit the window.
   const [sizes, setSizes] = useState({ mediaW: DEFAULT_MEDIA_W, timelineH: DEFAULT_TIMELINE_H });
@@ -67,6 +70,7 @@ function Editor() {
     try { localStorage.setItem(LAYOUT_KEY, JSON.stringify(sizes)); } catch { /* not worth failing for */ }
   }, [sizes]);
 
+  const compact = win.w < 1024;
   const mediaMax = Math.max(MIN_MEDIA_W, Math.min(win.w * 0.35, 480, win.w - 24 - MIN_PREVIEW_W));
   const timelineMax = Math.max(MIN_TIMELINE_H, Math.min(win.h * 0.6, win.h - CHROME_H - MIN_PREVIEW_H));
   const mediaW = Math.min(mediaMax, Math.max(MIN_MEDIA_W, sizes.mediaW));
@@ -142,8 +146,8 @@ function Editor() {
 
   return (
     <div
-      className={`bg-canvas flex h-dvh flex-col gap-2 p-2 ${hasMedia ? 'md:grid md:gap-0' : ''}`}
-      style={hasMedia ? (focus
+      className={`bg-canvas flex h-dvh flex-col gap-2 p-2 ${hasMedia && !compact ? 'grid gap-0!' : ''}`}
+      style={hasMedia && !compact ? (focus
         ? { gridTemplateColumns: '0px 0px minmax(0,1fr)', gridTemplateRows: 'auto 8px minmax(0,1fr) 0px 0px' } // full preview: only the picture is left
         : { gridTemplateColumns: `${mediaW}px 8px minmax(0,1fr)`, gridTemplateRows: `auto 8px minmax(0,1fr) 8px ${timelineH}px` }) : undefined}
       onDragOver={(e) => { e.preventDefault(); if (hasFiles(e)) setDragging(true); }}
@@ -163,14 +167,25 @@ function Editor() {
           if (files.length) void importFiles(files);
         }}
       />
-      <TopBar className="md:[grid-area:1/1/2/4]" onImport={chooseFiles} minimal={!hasMedia} />
-      {hasMedia ? (
+      <TopBar className="lg:[grid-area:1/1/2/4]" onImport={chooseFiles} minimal={!hasMedia} />
+      {hasMedia && compact ? (
         <>
-          <SidePanel panel={panel} onPanel={setPanel} onImport={chooseFiles} className={`hidden md:[grid-area:3/1/4/2] md:flex ${focus ? 'hidden!' : ''}`} />
-          <ResizeHandle orientation="vertical" rtl={rtl} value={mediaW} min={MIN_MEDIA_W} max={mediaMax} label={T.resizeMedia} className={`md:[grid-area:3/2/4/3] ${focus ? 'hidden!' : ''}`} onChange={(v) => setSizes((s) => ({ ...s, mediaW: v }))} onReset={() => setSizes((s) => ({ ...s, mediaW: DEFAULT_MEDIA_W }))} />
-          <Preview className="md:[grid-area:3/3/4/4]" />
-          <ResizeHandle orientation="horizontal" invert value={timelineH} min={MIN_TIMELINE_H} max={timelineMax} label={T.resizeTimeline} className={`md:[grid-area:4/1/5/4] ${focus ? 'hidden!' : ''}`} onChange={(v) => setSizes((s) => ({ ...s, timelineH: v }))} onReset={() => setSizes((s) => ({ ...s, timelineH: DEFAULT_TIMELINE_H }))} />
-          <Timeline className={`md:[grid-area:5/1/6/4] ${focus ? 'hidden!' : ''}`} onPick={() => setPanel('nodes')} />
+          <Preview className="flex-1" />
+          <Timeline className={`h-[34dvh] shrink-0 ${focus ? 'hidden!' : ''}`} onPick={() => setPanel('nodes')} />
+          {sheet && !focus && (
+            <div className="bg-canvas fixed inset-x-0 bottom-[calc(3.75rem+env(safe-area-inset-bottom))] z-40 flex h-[55dvh] flex-col p-2 shadow-[0_-16px_40px_rgb(0_0_0/0.7)]">
+              <SidePanel compact panel={panel} onPanel={setPanel} onImport={chooseFiles} className="min-h-0 flex-1" />
+            </div>
+          )}
+          {!focus && <PanelTabs panel={sheet ? panel : null} onPanel={(id) => { setSheet(!(sheet && id === panel)); setPanel(id); }} />}
+        </>
+      ) : hasMedia ? (
+        <>
+          <SidePanel panel={panel} onPanel={setPanel} onImport={chooseFiles} className={`[grid-area:3/1/4/2] ${focus ? 'hidden!' : ''}`} />
+          <ResizeHandle orientation="vertical" rtl={rtl} value={mediaW} min={MIN_MEDIA_W} max={mediaMax} label={T.resizeMedia} className={`[grid-area:3/2/4/3] ${focus ? 'hidden!' : ''}`} onChange={(v) => setSizes((s) => ({ ...s, mediaW: v }))} onReset={() => setSizes((s) => ({ ...s, mediaW: DEFAULT_MEDIA_W }))} />
+          <Preview className="[grid-area:3/3/4/4]" />
+          <ResizeHandle orientation="horizontal" invert value={timelineH} min={MIN_TIMELINE_H} max={timelineMax} label={T.resizeTimeline} className={`[grid-area:4/1/5/4] ${focus ? 'hidden!' : ''}`} onChange={(v) => setSizes((s) => ({ ...s, timelineH: v }))} onReset={() => setSizes((s) => ({ ...s, timelineH: DEFAULT_TIMELINE_H }))} />
+          <Timeline className={`[grid-area:5/1/6/4] ${focus ? 'hidden!' : ''}`} onPick={() => setPanel('nodes')} />
         </>
       ) : (
         <EmptyState onImport={chooseFiles} dragging={dragging} busy={busy} />

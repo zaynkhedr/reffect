@@ -5,7 +5,7 @@ import { T } from '../_lib/strings';
 import { formatTime } from '../_lib/render';
 import { selectProject, useStudio } from '../_state/studio';
 import { FileIcon, FilmIcon, ImageIcon, MusicIcon, UploadIcon } from './Icons';
-import { ghostBtn, MEDIA_MIME, sectionLabel } from './ui';
+import { ghostBtn, MEDIA_MIME, sectionLabel, isTouch } from './ui';
 
 const KIND = {
   video: { Icon: FilmIcon, label: () => T.kindVideo },
@@ -61,7 +61,7 @@ export function MediaPanel({ onImport }: { onImport: () => void }) {
               }}
             >
               <button type="button"
-              onDoubleClick={() => add(m.id)} onKeyDown={(e) => { if (e.key === 'Enter') add(m.id); }} data-tip={m.name} className="hover:bg-raised flex w-full items-center gap-2.5 rounded-sm p-1.5 text-start transition-shadow duration-200 ease-standard active:cursor-grabbing">
+              onClick={() => { if (isTouch()) add(m.id); }} onDoubleClick={() => { if (!isTouch()) add(m.id); }} onKeyDown={(e) => { if (e.key === 'Enter') add(m.id); }} data-tip={m.name} className="hover:bg-raised flex w-full items-center gap-2.5 rounded-sm p-1.5 text-start transition-shadow duration-200 ease-standard active:cursor-grabbing">
                 <span className="bg-canvas relative h-12 w-9 shrink-0 overflow-hidden rounded-sm">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   {first ? <img src={first.url} alt="" className="size-full object-cover" /> : m.kind === 'audio' ? <span className="text-fg-subtle flex size-full items-center justify-center"><MusicIcon size={16} /></span> : null}
