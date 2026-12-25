@@ -1,0 +1,125 @@
+{
+  "meta": {
+    "title": "Reffect",
+    "description": "在浏览器中快速、私密地剪辑视频。"
+  },
+  "home": {
+    "tagline": "在浏览器中快速剪辑，文件不会离开你的设备。",
+    "openStudio": "打开工作室"
+  },
+  "locale": {
+    "switchLabel": "切换语言"
+  },
+  "nav": {
+    "signin": "登录",
+    "signup": "注册"
+  },
+  "auth": {
+    "signin": {
+      "title": "欢迎回来",
+      "subtitle": "登录以继续你的项目。",
+      "switchPrompt": "初次使用 Reffect？",
+      "switchAction": "创建账户"
+    },
+    "signup": {
+      "title": "几秒即可开始剪辑",
+      "subtitle": "创建账户以保存项目，并在任何设备上继续。",
+      "switchPrompt": "已有账户？",
+      "switchAction": "登录"
+    },
+    "google": "使用 Google 继续",
+    "or": "或",
+    "email": {
+      "label": "邮箱",
+      "placeholder": "name@example.com",
+      "submit": "使用邮箱继续"
+    },
+    "code": {
+      "title": "输入验证码",
+      "subtitle": "我们已将 6 位验证码发送至",
+      "label": "验证码",
+      "resend": "重新发送",
+      "resendIn": "{seconds} 秒后重发",
+      "change": "更换邮箱"
+    },
+    "guest": {
+      "label": "无需账户即可试用",
+      "hint": "现在开始剪辑，需要时再注册。"
+    },
+    "done": {
+      "title": "验证成功",
+      "body": "一切就绪，打开工作室开始吧。",
+      "cta": "打开工作室"
+    },
+    "errors": {
+      "emailInvalid": "请输入有效的邮箱地址。",
+      "codeInvalid": "验证码错误，请重试。",
+      "generic": "出了点问题，请重试。"
+    },
+    "preview": "仅为预览：登录功能尚未连接服务器。",
+    "legal": "继续即表示你同意使用条款和隐私政策。"
+  },
+  "notFound": {
+    "title": "页面未找到",
+    "body": "链接已失效或页面已删除。",
+    "cta": "返回首页"
+  },
+  "footer": {
+    "service": "浏览器视频编辑器",
+    "product": "产品",
+    "legal": "法律信息",
+    "home": "首页",
+    "studio": "工作室",
+    "sitemap": "网站地图",
+    "terms": "使用条款",
+    "privacy": "隐私政策",
+    "rights": "保留所有权利。",
+    "updated": "最后更新：2026年12月25日"
+  },
+  "legalPages": {
+    "terms": [
+      [
+        "测试版服务",
+        "Reffect 为早期测试版，功能可能变更或停用，免费导出会带有小水印。"
+      ],
+      [
+        "你的内容",
+        "视频归你所有。你需确保有权使用导入和发布的全部素材。"
+      ],
+      [
+        "合理使用",
+        "请勿将 Reffect 用于违法行为、侵犯他人权利或干扰服务。"
+      ],
+      [
+        "免责声明",
+        "服务按现状提供。请保留原始文件；在法律允许的范围内，我们不对丢失的工作成果负责。"
+      ],
+      [
+        "联系我们",
+        "如有问题，请在我们的 GitHub 页面提交 Issue。"
+      ]
+    ],
+    "privacy": [
+      [
+        "你的文件",
+        "视频、音频和项目在你的浏览器中处理和保存，工作室不会上传它们。"
+      ],
+      [
+        "保存在浏览器中的内容",
+        "语言 Cookie、编辑器偏好和已保存的项目。清除网站数据会删除它们。"
+      ],
+      [
+        "托管与统计",
+        "网站由 Vercel 托管并处理请求的技术数据。工作室使用 Vercel Web Analytics 统计访问量。"
+      ],
+      [
+        "反馈与账户",
+        "通过 GitHub 提交的反馈是公开的。注册页面仅为预览，未连接账户服务器。"
+      ],
+      [
+        "联系我们",
+        "隐私问题请在 GitHub 提交 Issue，请勿包含个人数据。"
+      ]
+    ]
+  }
+}

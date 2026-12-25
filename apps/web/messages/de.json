@@ -1,0 +1,125 @@
+{
+  "meta": {
+    "title": "Reffect",
+    "description": "Schnelle, private Videobearbeitung direkt im Browser."
+  },
+  "home": {
+    "tagline": "Schnell im Browser schneiden. Nichts verlässt dein Gerät.",
+    "openStudio": "Studio öffnen"
+  },
+  "locale": {
+    "switchLabel": "Sprache ändern"
+  },
+  "nav": {
+    "signin": "Anmelden",
+    "signup": "Registrieren"
+  },
+  "auth": {
+    "signin": {
+      "title": "Willkommen zurück",
+      "subtitle": "Melde dich an, um weiterzuarbeiten.",
+      "switchPrompt": "Neu bei Reffect?",
+      "switchAction": "Konto erstellen"
+    },
+    "signup": {
+      "title": "In Sekunden loslegen",
+      "subtitle": "Erstelle ein Konto, um Projekte zu speichern und überall zu arbeiten.",
+      "switchPrompt": "Du hast schon ein Konto?",
+      "switchAction": "Anmelden"
+    },
+    "google": "Weiter mit Google",
+    "or": "oder",
+    "email": {
+      "label": "E-Mail",
+      "placeholder": "name@example.com",
+      "submit": "Weiter mit E-Mail"
+    },
+    "code": {
+      "title": "Code eingeben",
+      "subtitle": "Wir haben einen 6-stelligen Code gesendet an",
+      "label": "Bestätigungscode",
+      "resend": "Code erneut senden",
+      "resendIn": "Erneut senden in {seconds} s",
+      "change": "Andere E-Mail verwenden"
+    },
+    "guest": {
+      "label": "Ohne Konto ausprobieren",
+      "hint": "Jetzt bearbeiten und nur bei Bedarf später registrieren."
+    },
+    "done": {
+      "title": "Du bist bestätigt",
+      "body": "Alles bereit. Öffne das Studio und leg los.",
+      "cta": "Studio öffnen"
+    },
+    "errors": {
+      "emailInvalid": "Gib eine gültige E-Mail-Adresse ein.",
+      "codeInvalid": "Der Code stimmt nicht. Versuche es erneut.",
+      "generic": "Etwas ist schiefgelaufen. Bitte erneut versuchen."
+    },
+    "preview": "Nur Vorschau: Die Anmeldung ist noch nicht mit einem Server verbunden.",
+    "legal": "Mit dem Fortfahren akzeptierst du die Nutzungsbedingungen und die Datenschutzerklärung."
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "body": "Der Link ist defekt oder die Seite wurde entfernt.",
+    "cta": "Zur Startseite"
+  },
+  "footer": {
+    "service": "Videoeditor im Browser",
+    "product": "Produkt",
+    "legal": "Rechtliches",
+    "home": "Startseite",
+    "studio": "Studio",
+    "sitemap": "Sitemap",
+    "terms": "Nutzungsbedingungen",
+    "privacy": "Datenschutz",
+    "rights": "Alle Rechte vorbehalten.",
+    "updated": "Stand: 25. Dezember 2026"
+  },
+  "legalPages": {
+    "terms": [
+      [
+        "Beta-Dienst",
+        "Reffect ist eine frühe Beta. Funktionen können sich ändern oder entfallen; kostenlose Exporte tragen ein kleines Wasserzeichen."
+      ],
+      [
+        "Deine Inhalte",
+        "Deine Videos bleiben deine. Du musst die Rechte an allem haben, was du importierst und veröffentlichst."
+      ],
+      [
+        "Zulässige Nutzung",
+        "Nutze Reffect nicht rechtswidrig, nicht zur Verletzung fremder Rechte und nicht zur Störung des Dienstes."
+      ],
+      [
+        "Keine Gewähr",
+        "Der Dienst wird ohne Gewähr bereitgestellt. Bewahre Originaldateien auf; soweit gesetzlich zulässig, haften wir nicht für verlorene Arbeit."
+      ],
+      [
+        "Kontakt",
+        "Fragen: Erstelle ein Issue auf unserer GitHub-Seite."
+      ]
+    ],
+    "privacy": [
+      [
+        "Deine Dateien",
+        "Videos, Audio und Projekte werden in deinem Browser verarbeitet und gespeichert. Das Studio lädt sie nicht hoch."
+      ],
+      [
+        "Im Browser gespeichert",
+        "Ein Sprach-Cookie, deine Editor-Einstellungen und Projekte. Das Löschen der Websitedaten entfernt sie."
+      ],
+      [
+        "Hosting und Analyse",
+        "Vercel hostet die Website und verarbeitet technische Anfragedaten. Das Studio zählt Seitenaufrufe mit Vercel Web Analytics."
+      ],
+      [
+        "Feedback und Konten",
+        "Über GitHub gesendetes Feedback ist öffentlich. Die Registrierung ist nur eine Vorschau ohne Kontoserver."
+      ],
+      [
+        "Kontakt",
+        "Fragen zum Datenschutz: Issue auf GitHub, ohne persönliche Daten."
+      ]
+    ]
+  }
+}

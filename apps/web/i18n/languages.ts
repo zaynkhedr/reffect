@@ -5,4 +5,10 @@ import type { Locale } from './routing';
 export const LANGUAGES: Record<Locale, { label: string }> = {
   en: { label: 'English' },
   ar: { label: '\u0627\u0644\u0639\u0631\u0628\u064a\u0629' },
+  de: { label: 'Deutsch' },
+  es: { label: 'Español' },
+  fr: { label: 'Français' },
+  ja: { label: '日本語' },
+  ko: { label: '한국어' },
+  zh: { label: '中文' },
 };

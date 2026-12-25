@@ -1,7 +1,7 @@
 'use client';
 
 import { AnimatePresence, motion } from 'motion/react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { motion as tokens } from '@reffect/design';
 import { Link } from '@/i18n/navigation';
@@ -20,6 +20,8 @@ const RESEND_SECONDS = 30;
 
 export function AuthCard({ mode }: { mode: Mode }) {
   const t = useTranslations('auth');
+  const tf = useTranslations('footer');
+  const locale = useLocale();
   const [step, setStep] = useState<Step>('start');
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
@@ -242,6 +244,10 @@ export function AuthCard({ mode }: { mode: Mode }) {
         </Link>
       </p>
       <p className="text-fg-subtle mt-4 text-center text-xs">{t('legal')}</p>
+      <p className="text-fg-muted mt-1 flex justify-center gap-4 text-xs underline">
+        <a href={`/${locale}/terms`}>{tf('terms')}</a>
+        <a href={`/${locale}/privacy`}>{tf('privacy')}</a>
+      </p>
     </div>
   );
 }

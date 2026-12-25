@@ -5,7 +5,7 @@ import { defineRouting } from 'next-intl/routing';
 // First visit to "/" is resolved by: NEXT_LOCALE cookie, then the browser's
 // Accept-Language, then this default.
 export const routing = defineRouting({
-  locales: ['en', 'ar'],
+  locales: ['en', 'ar', 'de', 'es', 'fr', 'ja', 'ko', 'zh'],
   defaultLocale: 'en',
   localePrefix: 'always',
 });

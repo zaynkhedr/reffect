@@ -3,7 +3,7 @@
 A fast, browser-first video editor for short-form creators. Videos are processed and saved
 in the browser (WebCodecs): no uploads, no install.
 
-**v1.0.0 (MVP Beta)** · [Live demo](https://reffect-beta.vercel.app) · [Studio](https://reffect-beta.vercel.app/studio) · [Changelog](CHANGELOG.md)
+**v1.0.0 (MVP Beta)** · [Live demo](https://reffect-web.vercel.app) · [Studio](https://reffect-web.vercel.app/studio) · [Changelog](CHANGELOG.md)
 
 ![The Reffect editor](docs/screenshots/editor.png)
 
@@ -18,7 +18,7 @@ in the browser (WebCodecs): no uploads, no install.
 - MP4 export (H.264 + AAC) that can continue in the background
 - Projects saved on the device
 - Studio in eight languages: Arabic, English, German, Spanish, French, Japanese, Korean, Chinese
-- Landing page in Arabic and English
+- Landing, terms and privacy pages in the same eight languages
 
 ## Beta limitations
 

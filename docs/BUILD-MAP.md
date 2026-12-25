@@ -1,57 +1,40 @@
 # Build map
 
-Two tracks run side by side. Only what is proven in the sandbox graduates into the product.
+Where the project stands and what comes next. Only what is proven graduates into the product.
 
 ```mermaid
 flowchart LR
-  subgraph Product["Build track: the product"]
-    P0["Repo and tooling"] --> P1["Site: signup and signin<br/>example.com"]
-    P1 --> P2["Studio shell<br/>studio.example.com"]
-    P2 --> P3["Engine inside the studio"]
-  end
-  subgraph Sandbox["Sandbox track: tests"]
-    S1["Spike 1: support check"] --> S2["Spike 2: export"]
-    S2 --> S3["Spike 3: demux + VideoDecoder"]
-    S3 --> S4["Spikes 4 to 6<br/>timeline, audio clock, Android"]
-  end
-  S4 --> P3
+  E["Engine"] --> S["Studio<br/>/studio"]
+  D["Design tokens"] --> S
+  D --> W["Web<br/>/"]
+  W -- "serves" --> S
+  X["sandbox/media-check"] -. "tests" .-> E
 ```
 
-## Decisions so far
+## Done in v1.0.0 (MVP Beta)
 
-- Two domains: `example.com` (site and auth) and `studio.example.com` (the editor).
-- The session cookie is set on the parent domain so the studio can read it.
-- COOP/COEP headers (needed only for multi-threaded ffmpeg.wasm) are applied to the studio only.
-- The studio works with no account. Login is optional and required only where a feature needs it
-  (cloud save, cross-device, publishing, entitlements).
+| Area | What exists |
+|---|---|
+| Engine | Project model (schema 3), commands, undo, frame planning, MP4/MOV demux, seeking, playback clock, Canvas 2D rendering, effects |
+| Studio | Video, audio, text and effect tracks; trim, split, snap, ripple, group move; local projects; MP4 export in the background; eight languages |
+| Web | Landing, terms and privacy in eight languages; sign up / sign in preview; sitemap and robots |
+| Delivery | Two Vercel projects, one domain (see [DEPLOYMENT.md](DEPLOYMENT.md)) |
+
+## Next
+
+1. Test on real phones (iPhone Safari, Android): import, Arabic text, export.
+2. Stream large files instead of reading them whole into memory.
+3. Add CI that runs typecheck, tests and build.
+4. Add interface tests for the studio; today the tests cover the engine.
+5. Ads: choose a provider for the export card slot (`registerExportAdProvider`).
+6. Real accounts, then cloud sync and paid plans.
+
+## Decisions
+
+- The studio works with no account.
 - The engine is framework-free TypeScript; the UI is a shell on top of it.
+- One domain: web at `/`, studio at `/studio`, so both share storage and the language cookie.
 - Styling: Tailwind with brand tokens defined once in `packages/design`.
-- Motion library for UI chrome only, never in the timeline or playhead hot path.
-- Typography: Readex Pro only, for both Arabic and Latin (self-hosted through npm).
-- Site and auth pages use a pure black canvas (`canvas` token); the studio keeps the brand neutrals.
-- Not found: the root layout lives in the dynamic `[locale]` segment, so unmatched URLs use Next's
-  `global-not-found` (behind `experimental.globalNotFound`), which renders its own localized document.
-- Focus style: borders disappear on focus and a 2px cyan shadow ring eases in. Cards have no border;
-  secondary buttons keep theirs. Auth pages use a minimal header (logo and language only).
-- Locales: `en` (default) and `ar`, always prefixed (`/en`, `/ar`). A first visit to `/` resolves by
-  `NEXT_LOCALE` cookie, then the browser's Accept-Language, then English. Direction follows the locale.
-  A language menu lists every locale in `i18n/routing.ts`; adding one needs its code, a messages file and a
-  name in `i18n/languages.ts` (the compiler enforces the last two).
-- Auth pages focus their main input automatically (email, then the first code box).
-
-## First MVP scope
-
-Import video, trim and split, Arabic text overlay, 9:16 export.
-Effects, other aspect ratios and the export watermark are in. Ads wait for a provider: the export card has the slot and
-`registerExportAdProvider` (`apps/studio/app/_lib/ads.ts`). Who gets the watermark and the ads is decided in one place,
-`apps/studio/app/_lib/entitlements.ts`.
-
-## Commit plan
-
-1. `chore: init repo`
-2. `feat(design): brand tokens`
-3. `feat(web): scaffold`
-4. `feat(web): i18n and RTL`
-5. `feat(web): signin and signup UI`
-6. `feat(studio): shell`
-7. `chore(sandbox): spikes`
+- Typography: Readex Pro for Arabic and Latin, self-hosted; other scripts use system fonts.
+- Watermark and ads are decided in one place, `apps/studio/app/_lib/entitlements.ts`. The check runs in the
+  browser, so it is not enforcement: paid plans will need a server.

@@ -1,0 +1,125 @@
+{
+  "meta": {
+    "title": "Reffect",
+    "description": "Montage vidéo rapide et privé dans votre navigateur."
+  },
+  "home": {
+    "tagline": "Montez vite dans votre navigateur. Rien ne quitte votre appareil.",
+    "openStudio": "Ouvrir le studio"
+  },
+  "locale": {
+    "switchLabel": "Changer de langue"
+  },
+  "nav": {
+    "signin": "Se connecter",
+    "signup": "S’inscrire"
+  },
+  "auth": {
+    "signin": {
+      "title": "Bon retour",
+      "subtitle": "Connectez-vous pour retrouver vos projets.",
+      "switchPrompt": "Nouveau sur Reffect ?",
+      "switchAction": "Créer un compte"
+    },
+    "signup": {
+      "title": "Montez en quelques secondes",
+      "subtitle": "Créez un compte pour enregistrer vos projets et travailler partout.",
+      "switchPrompt": "Vous avez déjà un compte ?",
+      "switchAction": "Se connecter"
+    },
+    "google": "Continuer avec Google",
+    "or": "ou",
+    "email": {
+      "label": "E-mail",
+      "placeholder": "name@example.com",
+      "submit": "Continuer avec l’e-mail"
+    },
+    "code": {
+      "title": "Saisissez votre code",
+      "subtitle": "Nous avons envoyé un code à 6 chiffres à",
+      "label": "Code de vérification",
+      "resend": "Renvoyer le code",
+      "resendIn": "Renvoyer dans {seconds} s",
+      "change": "Utiliser un autre e-mail"
+    },
+    "guest": {
+      "label": "Essayer sans compte",
+      "hint": "Montez maintenant et inscrivez-vous plus tard, seulement si besoin."
+    },
+    "done": {
+      "title": "C’est vérifié",
+      "body": "Tout est prêt. Ouvrez le studio pour commencer.",
+      "cta": "Ouvrir le studio"
+    },
+    "errors": {
+      "emailInvalid": "Saisissez une adresse e-mail valide.",
+      "codeInvalid": "Ce code est incorrect. Réessayez.",
+      "generic": "Un problème est survenu. Réessayez."
+    },
+    "preview": "Aperçu seulement : la connexion n’est pas encore reliée à un serveur.",
+    "legal": "En continuant, vous acceptez les Conditions d’utilisation et la Politique de confidentialité."
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "body": "Le lien est cassé ou la page a été supprimée.",
+    "cta": "Retour à l’accueil"
+  },
+  "footer": {
+    "service": "Éditeur vidéo dans le navigateur",
+    "product": "Produit",
+    "legal": "Mentions légales",
+    "home": "Accueil",
+    "studio": "Studio",
+    "sitemap": "Plan du site",
+    "terms": "Conditions d’utilisation",
+    "privacy": "Confidentialité",
+    "rights": "Tous droits réservés.",
+    "updated": "Mise à jour : 25 décembre 2026"
+  },
+  "legalPages": {
+    "terms": [
+      [
+        "Service bêta",
+        "Reffect est une bêta précoce. Des fonctions peuvent changer ou disparaître, et les exports gratuits portent un petit filigrane."
+      ],
+      [
+        "Vos contenus",
+        "Vos vidéos restent les vôtres. Vous devez avoir le droit d’utiliser tout ce que vous importez et publiez."
+      ],
+      [
+        "Usage acceptable",
+        "N’utilisez pas Reffect à des fins illégales, pour porter atteinte aux droits d’autrui ou perturber le service."
+      ],
+      [
+        "Aucune garantie",
+        "Le service est fourni en l’état. Conservez vos fichiers originaux ; dans les limites de la loi, nous ne sommes pas responsables du travail perdu."
+      ],
+      [
+        "Contact",
+        "Questions : ouvrez une issue sur notre page GitHub."
+      ]
+    ],
+    "privacy": [
+      [
+        "Vos fichiers",
+        "Vidéos, sons et projets sont traités et conservés dans votre navigateur. Le studio ne les envoie pas."
+      ],
+      [
+        "Conservé dans le navigateur",
+        "Un cookie de langue, vos préférences et vos projets. Effacer les données du site les supprime."
+      ],
+      [
+        "Hébergement et audience",
+        "Vercel héberge le site et traite les données techniques des requêtes. Le studio compte les visites avec Vercel Web Analytics."
+      ],
+      [
+        "Avis et comptes",
+        "Les avis envoyés via GitHub sont publics. L’inscription n’est qu’un aperçu sans serveur de comptes."
+      ],
+      [
+        "Contact",
+        "Confidentialité : ouvrez une issue sur GitHub, sans données personnelles."
+      ]
+    ]
+  }
+}

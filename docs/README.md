@@ -1,0 +1,6 @@
+# Documentation
+
+- [ENGINE.md](ENGINE.md): the engine's contract: schema, commands, rendering, media, versioning.
+- [BUILD-MAP.md](BUILD-MAP.md): what exists, what is next, decisions.
+- [DEPLOYMENT.md](DEPLOYMENT.md): putting it online.
+- [screenshots/](screenshots/): pictures used by the root README.

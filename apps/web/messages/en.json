@@ -63,5 +63,63 @@
     "title": "Page not found",
     "body": "The link may be broken, or the page may have been removed.",
     "cta": "Back to home"
+  },
+  "footer": {
+    "service": "Browser video editor",
+    "product": "Product",
+    "legal": "Legal",
+    "home": "Home",
+    "studio": "Studio",
+    "sitemap": "Sitemap",
+    "terms": "Terms of Use",
+    "privacy": "Privacy Policy",
+    "rights": "All rights reserved.",
+    "updated": "Last updated: 25 December 2026"
+  },
+  "legalPages": {
+    "terms": [
+      [
+        "Beta service",
+        "Reffect is an early Beta. Features may change or stop, and free exports carry a small watermark."
+      ],
+      [
+        "Your content",
+        "Your videos remain yours. You are responsible for having the right to use everything you import and publish."
+      ],
+      [
+        "Acceptable use",
+        "Do not use Reffect for anything unlawful, to infringe others’ rights, or to disrupt the service."
+      ],
+      [
+        "No warranty",
+        "The service is provided as is, without warranty. Keep copies of your original files; to the extent the law allows, we are not liable for lost work."
+      ],
+      [
+        "Contact",
+        "Questions: open an issue on our GitHub page."
+      ]
+    ],
+    "privacy": [
+      [
+        "Your files",
+        "Videos, audio and projects are processed and stored in your browser. The studio does not upload them."
+      ],
+      [
+        "Stored in your browser",
+        "A language cookie, your editor preferences and your saved projects. Clearing site data deletes them."
+      ],
+      [
+        "Hosting and analytics",
+        "Vercel hosts the site and handles technical request data. The studio uses Vercel Web Analytics to count page visits."
+      ],
+      [
+        "Feedback and accounts",
+        "Feedback you submit through GitHub is public. Sign-up is only a preview and is not connected to an account server."
+      ],
+      [
+        "Contact",
+        "Privacy questions: open an issue on our GitHub page, without personal data."
+      ]
+    ]
   }
 }

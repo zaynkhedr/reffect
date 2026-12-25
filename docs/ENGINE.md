@@ -1,4 +1,4 @@
-# Reffect engine: contract (draft 0.1)
+# Reffect engine: contract (v1.0.0)
 
 The engine is the product. The studio (and later the mobile app, the desktop app and the public API)
 are clients that drive it. This document is the contract between them. When code and this file
@@ -37,11 +37,12 @@ All times are **integer microseconds** (`Us`), the unit WebCodecs uses for times
 Helpers: `seconds()`, `toSeconds()`, `snapToFrame()`, `frameTime()`. Fractions of a microsecond never
 enter the model, so there is no floating-point drift on long timelines.
 
-## 4. Project schema (version 1)
+## 4. Project schema (version 3)
 
 ```
 Project { schemaVersion, id, name, settings{width,height,fps}, media{id -> MediaRef}, tracks[] }
-Track   { id, kind: video|audio|text|effect, clips[], muted, hidden }      index 0 = bottom layer
+Track   { id, kind: video|audio|text|effect, clips[], muted, hidden, name?, color? }   index 0 = bottom layer
+                                                          color: cyan|amber|crimson|green
 Clip    { id, start, duration, ...kind fields }                           occupies [start, start+duration)
 ```
 
@@ -90,9 +91,13 @@ Every edit is a command, applied with `applyCommand(project, command): Result<Pr
 all the ids they need (`newClipId` for splits), so applying one is deterministic. Failures return an
 error and never partially apply.
 
-`setSettings`, `addMedia`, `removeMedia`, `addTrack`, `removeTrack`, `addClip`, `removeClip`,
-`moveClip`, `trimClip`, `splitClip`, `updateClip`, `renameProject`, and four for effects: `addEffect`,
-`removeEffect`, `updateEffect`, `moveEffect` (they act on video, text and effect clips).
+`setSettings`, `renameProject`, `addMedia`, `removeMedia`; tracks: `addTrack`, `removeTrack`, `moveTrack`,
+`renameTrack`, `setTrackColor`, `setTrackMuted`; clips: `addClip`, `removeClip`, `moveClip`, `trimClip`,
+`splitClip`, `updateClip`; effects on video, text and effect clips: `addEffect`, `removeEffect`,
+`updateEffect`, `moveEffect`.
+
+Moving several clips is not a command of its own: `groupShift` (`core/group.ts`) finds the shift nearest to the
+one asked for that keeps every clip valid, and the client commits the `moveClip`s as one undo step.
 
 - `trimClip` moves one edge to a timeline time. Trimming the start advances `sourceStart` by
   `delta * speed`; extending it earlier needs source media before the clip.
@@ -116,31 +121,18 @@ edit clears the redo stack.
 video, text or effect layer; an effect layer applies to every layer before it. Source time for a video
 layer is `sourceStart + (t - start) * speed`. Hidden tracks are skipped. Audio is planned separately.
 
-## 8. Runtime API (planned, not implemented yet)
+## 8. Runtime API (not implemented)
 
-```ts
-const engine = await createEngine({ host });          // host supplies canvas, media store, audio output
+There is no `createEngine()` facade. Clients import the functions above and drive commands, history and
+rendering themselves (§14). A message-shaped runtime API stays a future option for mobile, desktop or a
+public API, and will be specified when one of them starts.
 
-engine.capabilities();                                // supported codecs, hardware acceleration, limits
-await engine.project.load(json);                      // migrates, then validates
-await engine.dispatch(command);                       // returns a Result; emits 'project' on success
-await engine.undo(); await engine.redo();
-
-await engine.player.seek(t); engine.player.play();   // preview renders planFrame() to the host canvas
-const out = await engine.export(options, onProgress); // sequential decode -> render -> encode -> mux
-
-engine.on('project' | 'frame' | 'progress' | 'error', listener);
-```
-
-Threading: the core is worker-ready. The first implementation runs on the main thread behind this same
-interface; it moves to a worker when measurements show it is needed.
-Audio: Web Audio's `AudioContext` exists only on the main thread, so the engine decodes and mixes
-audio, while actual playback and the audio master clock go through a small main-thread host adapter.
+Audio is decoded and mixed where an `AudioContext` exists, which is the main thread.
 
 ## 9. Media
 
 **Storage.** The engine never owns files. `MediaRef` is metadata; the host resolves a `mediaId` to bytes
-through a `MediaStore` interface (browser implementation on OPFS / IndexedDB, not built yet). Thumbnails
+by id (the studio's implementation uses IndexedDB, `apps/studio/app/_lib/storage.ts`). Thumbnails
 and optional low-res proxies are derived data stored by the host, always rebuildable.
 
 **Demux** (`demuxVideo`). Reads the first video track of an MP4/MOV into samples in decode order, with
@@ -166,7 +158,7 @@ frames are closed the moment the decoder outputs them. `getFrame` returns a fram
 cache: draw it at once and never close it. Frames from `decodeStream` belong to the caller, who must
 close each one.
 
-**Known gaps (planned):** audio tracks; MP4 edit lists (a start offset is normalized, but cuts are not
+**Known gaps:** MP4 edit lists (a start offset is normalized, but cuts are not
 applied); mirrored (flipped) video; the whole file is read into memory (fine for phone clips, wrong for
 long footage: the host will stream from a `File`/OPFS later); HEVC on systems where the browser cannot
 decode it (reported as `media-unsupported`, a proxy or an ffmpeg.wasm fallback comes later); no
@@ -225,7 +217,7 @@ The studio (`apps/studio`, Next.js, client-only) is the first client. How it use
   decodes with `ForwardFrameReader`, draws with `renderPlan`, encodes, muxes and writes the file; it sends back progress
   and small pictures of the video being built. When the worker gives up, the same `runExport` runs on the page.
 - Saving: the studio keeps each project and its media in the browser (IndexedDB) and saves as it is edited;
-  this is the host-side `MediaStore` of §9, built for the studio (`apps/studio/app/_lib/storage.ts`).
+  this is the host-side media storage of §9 (`apps/studio/app/_lib/storage.ts`).
 - Playback: the sound is scheduled on the Web Audio clock, and the picture follows that clock
   (`PlaybackClock`, `src/media/clock.ts`), delayed by the output latency, so what is shown is what is heard
   and frames are dropped, never the sound. While playing, each video clip on screen is read by a
@@ -238,9 +230,9 @@ The studio (`apps/studio`, Next.js, client-only) is the first client. How it use
 - Rule learned the hard way: a store selector must return a stable reference. A selector that builds a
   new array on every call re-renders forever.
 
-## 15. Decisions to confirm
+## 15. Design decisions
 
-These differ from, or go beyond, the original technical document. Change them now while it is cheap.
+Settled for v1.0.0. Changing one that affects saved projects needs a migration (§11).
 
 1. Integer microseconds instead of fractional seconds.
 2. A clip is `start + duration + sourceStart + speed`, replacing `startTime / endTime / trimStart / trimEnd`.
