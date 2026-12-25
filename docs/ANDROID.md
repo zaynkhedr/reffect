@@ -1,6 +1,6 @@
 # Android app: plan
 
-Status: **planning**. No Android code exists yet.
+Status: **plan agreed**. No Android code exists yet.
 
 ## Goal
 
@@ -13,6 +13,19 @@ to compare with leading mobile editors. No WebView. The performance goal is meas
 2. **Hardware does the heavy work:** `MediaCodec` for video, the GPU for compositing and effects.
 3. **One project format.** Both apps read and write schema 3 ([ENGINE.md](ENGINE.md) §4).
 4. **No Android Studio required.** Everything builds from the command line.
+
+## Low-end first
+
+The app targets the weakest phones it can, to reach as many people as possible. Stronger phones get more,
+but nothing essential depends on them.
+
+- Minimum Android: **6.0 (API 23)**, the floor of current Jetpack libraries.
+- Reference device: Xiaomi Redmi 8. Every stage is accepted on it.
+- Both 64-bit and 32-bit ARM (`arm64-v8a`, `armeabi-v7a`) for any native code.
+- Large sources are previewed at reduced resolution (proxy); export uses the original.
+- What the device's codecs cannot do (resolution, number of video layers) is detected and limited with a
+  clear message, never a crash.
+- Few dependencies, R8 shrinking and resource shrinking to keep the download small.
 
 ## Stack
 
@@ -59,7 +72,7 @@ Each stage ends with something to try on a real phone. The next starts when it p
 
 | Stage | Work | Passes when |
 |---|---|---|
-| 0. Spike | One 4K clip, one text, one effect: preview and export | Preview plays and seeks smoothly; export matches preview |
+| 0. Spike | One 1080p clip and one 4K clip, one text, one effect: preview and export on the reference device | Preview plays and seeks smoothly; export matches preview |
 | 1. Foundation | Build scripts, CI, Kotlin engine, fixtures | A clean machine builds the APK with one command |
 | 2. Core editor | Import, timeline, trim, split, move, undo, save | A short video can be cut and exported |
 | 3. Parity | Text, audio tracks, effects, languages, settings | Everything in the table above works |
@@ -77,6 +90,5 @@ peak memory and APK size. Targets are agreed after the first measurement, on the
 
 ## Open decisions
 
-- Test phone model and Android version, which also set the minimum supported version.
 - Application id (proposed: `app.reffect.studio`). It cannot change after publishing.
 - Distribution: Google Play, direct APK, or both.
