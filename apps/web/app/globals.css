@@ -34,3 +34,9 @@
     background-color: color-mix(in oklab, var(--color-cyan) 35%, transparent);
   }
 }
+
+/* A thin scrollbar with no track behind it. */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.22) transparent;
+}

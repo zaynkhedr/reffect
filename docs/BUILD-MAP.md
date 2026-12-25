@@ -16,8 +16,8 @@ flowchart LR
 | Area | What exists |
 |---|---|
 | Engine | Project model (schema 3), commands, undo, frame planning, MP4/MOV demux, seeking, playback clock, Canvas 2D rendering, effects |
-| Studio | Video, audio, text and effect tracks; trim, split, snap, ripple, group move; local projects; MP4 export in the background; eight languages |
-| Web | Landing, terms and privacy in eight languages; sign up / sign in preview; sitemap and robots |
+| Studio | Video, audio, text and effect tracks; trim, split, snap, ripple, group move; local projects; MP4 export in the background; multilingual |
+| Web | Multilingual landing, terms and privacy; sign up / sign in preview; sitemap and robots |
 | Delivery | Two Vercel projects, one domain (see [DEPLOYMENT.md](DEPLOYMENT.md)) |
 
 ## Next

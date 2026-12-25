@@ -692,8 +692,6 @@ function load(locale: Locale): Promise<void> {
 const COOKIE = 'NEXT_LOCALE';
 const STORE_KEY = 'reffect.studio.locale';
 const isLocale = (v: unknown): v is Locale => typeof v === 'string' && Object.prototype.hasOwnProperty.call(LOCALES, v);
-/** The languages the site has too: only these are written to the shared cookie. */
-const SHARED = new Set<string>(['en', 'ar']);
 
 /** The language from a browser language tag: "de-AT" gives de, "zh-Hans-CN" gives zh. */
 export function matchLocale(tags: readonly string[] | undefined): Locale | null {
@@ -708,9 +706,8 @@ function detect(): Locale {
   if (typeof window === 'undefined') return 'en';
   try {
     const saved = localStorage.getItem(STORE_KEY);
-    if (isLocale(saved) && !SHARED.has(saved)) return saved; // a choice only the studio has
     const fromCookie = document.cookie.split('; ').find((c) => c.startsWith(`${COOKIE}=`))?.split('=')[1];
-    if (isLocale(fromCookie) && SHARED.has(fromCookie)) return fromCookie;
+    if (isLocale(fromCookie)) return fromCookie; // the site has the same languages
     if (isLocale(saved)) return saved;
   } catch { /* storage can be blocked */ }
   return matchLocale(navigator.languages) ?? 'en';
@@ -731,10 +728,8 @@ export async function setLocale(next: Locale): Promise<void> {
   current = next;
   try {
     localStorage.setItem(STORE_KEY, next);
-    if (SHARED.has(next)) {
-      const domain = process.env.NEXT_PUBLIC_COOKIE_DOMAIN ? `; domain=${process.env.NEXT_PUBLIC_COOKIE_DOMAIN}` : '';
-      document.cookie = `${COOKIE}=${next}; path=/; max-age=31536000; samesite=lax${domain}`;
-    }
+    const domain = process.env.NEXT_PUBLIC_COOKIE_DOMAIN ? `; domain=${process.env.NEXT_PUBLIC_COOKIE_DOMAIN}` : '';
+    document.cookie = `${COOKIE}=${next}; path=/; max-age=31536000; samesite=lax${domain}`;
   } catch { /* the choice still applies for this visit */ }
   notify();
 }

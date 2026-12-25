@@ -1,3 +1,4 @@
+import { LocaleCookie } from '@/app/_components/LocaleCookie';
 import { SITE_URL } from '@/lib/config';
 import type { Metadata, Viewport } from 'next';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
@@ -39,6 +40,7 @@ export default async function LocaleLayout({ children, params }: Props) {
     <html lang={locale} dir={direction(locale)}>
       <body className="min-h-dvh">
         <NextIntlClientProvider>
+          <LocaleCookie />
           <MotionProvider>
             {children}
           </MotionProvider>

@@ -1,10 +1,10 @@
 {
   "meta": {
     "title": "Reffect",
-    "description": "在浏览器中快速、私密地剪辑视频。"
+    "description": "为创作者打造的专业视频剪辑。"
   },
   "home": {
-    "tagline": "在浏览器中快速剪辑，文件不会离开你的设备。",
+    "tagline": "为创作者打造的专业视频剪辑。",
     "openStudio": "打开工作室"
   },
   "locale": {
@@ -65,7 +65,7 @@
     "cta": "返回首页"
   },
   "footer": {
-    "service": "浏览器视频编辑器",
+    "service": "面向创作者的视频编辑器",
     "product": "产品",
     "legal": "法律信息",
     "home": "首页",
@@ -74,7 +74,8 @@
     "terms": "使用条款",
     "privacy": "隐私政策",
     "rights": "保留所有权利。",
-    "updated": "最后更新：2026年12月25日"
+    "updated": "最后更新：2026年12月25日",
+    "project": "项目"
   },
   "legalPages": {
     "terms": [

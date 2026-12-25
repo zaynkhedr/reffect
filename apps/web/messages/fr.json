@@ -1,10 +1,10 @@
 {
   "meta": {
     "title": "Reffect",
-    "description": "Montage vidéo rapide et privé dans votre navigateur."
+    "description": "Le montage vidéo professionnel pour les créateurs."
   },
   "home": {
-    "tagline": "Montez vite dans votre navigateur. Rien ne quitte votre appareil.",
+    "tagline": "Le montage vidéo professionnel pour les créateurs.",
     "openStudio": "Ouvrir le studio"
   },
   "locale": {
@@ -65,7 +65,7 @@
     "cta": "Retour à l’accueil"
   },
   "footer": {
-    "service": "Éditeur vidéo dans le navigateur",
+    "service": "Éditeur vidéo pour les créateurs",
     "product": "Produit",
     "legal": "Mentions légales",
     "home": "Accueil",
@@ -74,7 +74,8 @@
     "terms": "Conditions d’utilisation",
     "privacy": "Confidentialité",
     "rights": "Tous droits réservés.",
-    "updated": "Mise à jour : 25 décembre 2026"
+    "updated": "Mise à jour : 25 décembre 2026",
+    "project": "Projet"
   },
   "legalPages": {
     "terms": [

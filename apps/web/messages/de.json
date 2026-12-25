@@ -1,10 +1,10 @@
 {
   "meta": {
     "title": "Reffect",
-    "description": "Schnelle, private Videobearbeitung direkt im Browser."
+    "description": "Professioneller Videoschnitt für Creator."
   },
   "home": {
-    "tagline": "Schnell im Browser schneiden. Nichts verlässt dein Gerät.",
+    "tagline": "Professioneller Videoschnitt für Creator.",
     "openStudio": "Studio öffnen"
   },
   "locale": {
@@ -65,7 +65,7 @@
     "cta": "Zur Startseite"
   },
   "footer": {
-    "service": "Videoeditor im Browser",
+    "service": "Videoeditor für Creator",
     "product": "Produkt",
     "legal": "Rechtliches",
     "home": "Startseite",
@@ -74,7 +74,8 @@
     "terms": "Nutzungsbedingungen",
     "privacy": "Datenschutz",
     "rights": "Alle Rechte vorbehalten.",
-    "updated": "Stand: 25. Dezember 2026"
+    "updated": "Stand: 25. Dezember 2026",
+    "project": "Projekt"
   },
   "legalPages": {
     "terms": [

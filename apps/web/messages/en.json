@@ -1,10 +1,10 @@
 {
   "meta": {
     "title": "Reffect",
-    "description": "Fast, private video editing that runs in your browser."
+    "description": "Professional video editing for creators."
   },
   "home": {
-    "tagline": "Edit fast in your browser. Nothing leaves your device.",
+    "tagline": "Professional video editing for creators.",
     "openStudio": "Open the studio"
   },
   "locale": {
@@ -65,7 +65,7 @@
     "cta": "Back to home"
   },
   "footer": {
-    "service": "Browser video editor",
+    "service": "Video editor for creators",
     "product": "Product",
     "legal": "Legal",
     "home": "Home",
@@ -74,7 +74,8 @@
     "terms": "Terms of Use",
     "privacy": "Privacy Policy",
     "rights": "All rights reserved.",
-    "updated": "Last updated: 25 December 2026"
+    "updated": "Last updated: 25 December 2026",
+    "project": "Project"
   },
   "legalPages": {
     "terms": [

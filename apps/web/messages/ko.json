@@ -1,10 +1,10 @@
 {
   "meta": {
     "title": "Reffect",
-    "description": "브라우저에서 실행되는 빠르고 안전한 동영상 편집."
+    "description": "크리에이터를 위한 전문 동영상 편집."
   },
   "home": {
-    "tagline": "브라우저에서 빠르게 편집하세요. 파일은 기기를 벗어나지 않습니다.",
+    "tagline": "크리에이터를 위한 전문 동영상 편집.",
     "openStudio": "스튜디오 열기"
   },
   "locale": {
@@ -65,7 +65,7 @@
     "cta": "홈으로"
   },
   "footer": {
-    "service": "브라우저 동영상 편집기",
+    "service": "크리에이터를 위한 동영상 편집기",
     "product": "제품",
     "legal": "법적 고지",
     "home": "홈",
@@ -74,7 +74,8 @@
     "terms": "이용약관",
     "privacy": "개인정보 처리방침",
     "rights": "모든 권리 보유.",
-    "updated": "최종 업데이트: 2026년 12월 25일"
+    "updated": "최종 업데이트: 2026년 12월 25일",
+    "project": "프로젝트"
   },
   "legalPages": {
     "terms": [

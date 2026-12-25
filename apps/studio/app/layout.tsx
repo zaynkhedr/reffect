@@ -5,7 +5,7 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: 'Reffect Studio',
-  description: 'Fast, private video editing in your browser.',
+  description: 'Professional video editing for creators.',
 };
 
 export const viewport: Viewport = {

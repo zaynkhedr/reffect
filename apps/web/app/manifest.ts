@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Reffect',
     short_name: 'Reffect',
-    description: 'Fast, private video editing in your browser.',
+    description: 'Professional video editing for creators.',
     start_url: '/',
     display: 'standalone',
     background_color: '#000000',
