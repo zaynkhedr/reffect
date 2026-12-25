@@ -22,6 +22,9 @@ export const LOCALES = {
 export type Locale = keyof typeof LOCALES;
 
 const en = {
+  ambientMode: 'Ambient light',
+  termsLink: 'Terms of Use',
+  privacyLink: 'Privacy Policy',
   selectTool: 'Select tool (clear selection)',
   effectsOff: '({n} off)',
   exportBackground: 'Continue in background',
@@ -347,6 +350,9 @@ const en = {
 export type Strings = { [K in keyof typeof en]: string };
 
 const ar: Strings = {
+  ambientMode: 'الإضاءة المحيطة',
+  termsLink: 'شروط الاستخدام',
+  privacyLink: 'سياسة الخصوصية',
   selectTool: 'أداة التحديد (إلغاء التحديد)',
   effectsOff: '({n} معطّل)',
   exportBackground: 'متابعة في الخلفية',

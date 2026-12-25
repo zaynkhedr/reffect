@@ -1,5 +1,6 @@
 'use client';
 
+import { Ambient } from './Ambient';
 import { usePrefs } from '../_lib/prefs';
 import { findClip, planFrame, projectDuration, type Project } from '@reffect/engine';
 import { acquireRenderer, type Renderer, type RendererKind } from '@reffect/engine/host';
@@ -25,7 +26,7 @@ export function Preview({ className = '' }: { className?: string }) {
   const playing = useStudio((s) => s.playing);
   const togglePlay = useStudio((s) => s.togglePlay);
   const skip = useStudio((s) => s.skip);
-  const { seekStep, load } = usePrefs();
+  const { seekStep, ambient, load } = usePrefs();
   useEffect(load, [load]);
   const volume = useStudio((s) => s.volume);
   const muteAll = useStudio((s) => s.muteAll);
@@ -178,7 +179,7 @@ export function Preview({ className = '' }: { className?: string }) {
 
   return (
     <section
-      className={`${sectionCard} ${className} transition-shadow duration-200 ease-standard ${over ? 'shadow-[inset_0_0_0_2px_var(--color-cyan)]' : ''}`}
+      className={`${sectionCard} ${className} relative isolate overflow-hidden transition-shadow duration-200 ease-standard ${over ? 'shadow-[inset_0_0_0_2px_var(--color-cyan)]' : ''}`}
       aria-label={T.preview}
       onDragOver={(e) => {
         if (!dragMediaId) return;
@@ -197,6 +198,7 @@ export function Preview({ className = '' }: { className?: string }) {
         setOver(false);
       }}
     >
+      {ambient && <Ambient source={canvas} />}
       <div className="flex h-10 shrink-0 items-center justify-between px-3">
         <h2 className={sectionLabel}>{T.preview}</h2>
         <div className="flex items-center gap-1">

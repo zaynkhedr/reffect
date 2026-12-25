@@ -2,6 +2,9 @@ import type { Strings } from '../strings';
 
 // Français. Les clés manquantes s’affichent en anglais.
 const fr: Partial<Strings> = {
+  ambientMode: 'Lumière d’ambiance',
+  termsLink: 'Conditions d’utilisation',
+  privacyLink: 'Confidentialité',
   selectTool: 'Outil de sélection (désélectionner)',
   effectsOff: '({n} désactivés)',
   exportSoon: 'L’exportation arrive bientôt',

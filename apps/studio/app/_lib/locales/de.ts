@@ -2,6 +2,9 @@ import type { Strings } from '../strings';
 
 // Deutsch. Fehlende Schlüssel fallen auf Englisch zurück.
 const de: Partial<Strings> = {
+  ambientMode: 'Ambientelicht',
+  termsLink: 'Nutzungsbedingungen',
+  privacyLink: 'Datenschutz',
   selectTool: 'Auswahlwerkzeug (Auswahl aufheben)',
   effectsOff: '({n} aus)',
   exportSoon: 'Der Export kommt bald',

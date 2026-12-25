@@ -2,6 +2,9 @@ import type { Strings } from '../strings';
 
 // Español. Lo que falte se muestra en inglés.
 const es: Partial<Strings> = {
+  ambientMode: 'Luz ambiental',
+  termsLink: 'Términos de uso',
+  privacyLink: 'Privacidad',
   selectTool: 'Herramienta de selección (deseleccionar)',
   effectsOff: '({n} desactivados)',
   exportSoon: 'La exportación llegará pronto',

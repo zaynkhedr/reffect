@@ -2,6 +2,9 @@ import type { Strings } from '../strings';
 
 // 한국어. 번역되지 않은 항목은 영어로 표시됩니다.
 const ko: Partial<Strings> = {
+  ambientMode: '주변 조명',
+  termsLink: '이용약관',
+  privacyLink: '개인정보 처리방침',
   selectTool: '선택 도구(선택 해제)',
   effectsOff: '({n}개 꺼짐)',
   exportSoon: '내보내기 기능이 곧 제공됩니다',

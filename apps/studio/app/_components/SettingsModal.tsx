@@ -245,13 +245,19 @@ function SystemPanel() {
 }
 
 function TimelinePanel() {
-  const { seekStep, setSeekStep, trackButtons, setTrackButtons, load } = usePrefs();
+  const { seekStep, setSeekStep, trackButtons, setTrackButtons, ambient, setAmbient, load } = usePrefs();
   useEffect(load, [load]);
   return (
     <>
       <Setting label={T.seekStep}>
         <Select value={seekStep} onChange={(e) => setSeekStep(Number(e.target.value))} className={`${field} w-56`}>
           {SEEK_STEPS.map((n) => <option key={n} value={n}>{`${n} s`}</option>)}
+        </Select>
+      </Setting>
+      <Setting label={T.ambientMode}>
+        <Select value={ambient ? '1' : '0'} onChange={(e) => setAmbient(e.target.value === '1')} className={`${field} w-56`}>
+          <option value="1">{T.show}</option>
+          <option value="0">{T.hide}</option>
         </Select>
       </Setting>
       <Setting label={T.trackButtons}>

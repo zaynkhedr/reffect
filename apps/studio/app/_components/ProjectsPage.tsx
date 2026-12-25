@@ -111,7 +111,10 @@ export default function ProjectsPage() {
         <div className="text-fg-subtle mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-5 text-xs">
           <Logo size={16} />
           <span>{T.footerLocal}</span>
-          <bdi dir="ltr" className="ms-auto">© {new Date().getFullYear()} Reffect</bdi>
+          {/* plain links: these pages belong to the site, outside the studio's /studio base path */}
+          <a href={`/${locale}/terms`} className="hover:text-fg ms-auto">{T.termsLink}</a>
+          <a href={`/${locale}/privacy`} className="hover:text-fg">{T.privacyLink}</a>
+          <bdi dir="ltr">© {new Date().getFullYear()} Reffect</bdi>
         </div>
       </footer>
 

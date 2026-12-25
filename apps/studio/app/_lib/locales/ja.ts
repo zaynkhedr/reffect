@@ -2,6 +2,9 @@ import type { Strings } from '../strings';
 
 // 日本語。未翻訳の項目は英語で表示されます。
 const ja: Partial<Strings> = {
+  ambientMode: 'アンビエントモード',
+  termsLink: '利用規約',
+  privacyLink: 'プライバシーポリシー',
   selectTool: '選択ツール（選択解除）',
   effectsOff: '（{n}件オフ）',
   exportSoon: '書き出し機能は近日公開です',
