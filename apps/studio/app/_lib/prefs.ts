@@ -10,7 +10,7 @@ const AMBIENT_KEY = 'reffect.studio.ambient';
 
 export const usePrefs = create<{ ambient: boolean; setAmbient(on: boolean): void; trackButtons: boolean; setTrackButtons(on: boolean): void; seekStep: number; setSeekStep(n: number): void; load(): void }>((set) => ({
   seekStep: 1,
-  ambient: true,
+  ambient: false,
   setAmbient(on) {
     set({ ambient: on });
     try { localStorage.setItem(AMBIENT_KEY, on ? '1' : '0'); } catch { /* holds for this visit */ }
@@ -25,6 +25,6 @@ export const usePrefs = create<{ ambient: boolean; setAmbient(on: boolean): void
     try { localStorage.setItem(KEY, String(n)); } catch { /* holds for this visit */ }
   },
   load() {
-    try { set({ ambient: localStorage.getItem(AMBIENT_KEY) !== '0' }); set({ trackButtons: localStorage.getItem(TRACKS_KEY) !== '0' }); const n = Number(localStorage.getItem(KEY)); if (SEEK_STEPS.includes(n)) set({ seekStep: n }); } catch { /* keep the default */ }
+    try { set({ ambient: localStorage.getItem(AMBIENT_KEY) === '1' }); set({ trackButtons: localStorage.getItem(TRACKS_KEY) !== '0' }); const n = Number(localStorage.getItem(KEY)); if (SEEK_STEPS.includes(n)) set({ seekStep: n }); } catch { /* keep the default */ }
   },
 }));

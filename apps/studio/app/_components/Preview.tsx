@@ -224,12 +224,12 @@ export function Preview({ className = '' }: { className?: string }) {
               className="absolute z-10 cursor-grab touch-none active:cursor-grabbing"
               style={{ left: `${box.cx}%`, top: `${box.cy}%`, width: `${box.w}%`, height: `${box.h}%`, transform: `translate(-50%, -50%) rotate(${now?.rotation ?? 0}deg)` }}
             >
-              <span aria-hidden className="pointer-events-none absolute inset-0 shadow-[inset_0_0_0_1.5px_var(--color-cyan)]" />
+              <span aria-hidden className="pointer-events-none absolute inset-0 shadow-[inset_0_0_0_1.5px_#fff,0_0_0_1px_rgb(0_0_0/0.55),inset_0_0_0_2.5px_rgb(0_0_0/0.55)]" />
               {[['-top-1.5 -left-1.5', 'nwse'], ['-top-1.5 -right-1.5', 'nesw'], ['-bottom-1.5 -left-1.5', 'nesw'], ['-bottom-1.5 -right-1.5', 'nwse']].map(([pos, dir]) => (
-                <span key={pos} data-tip={T.resizeBox} onPointerDown={begin('scale')} className={`border-cyan absolute size-3 rounded-[3px] border-2 bg-white ${pos} ${dir === 'nwse' ? 'cursor-nwse-resize' : 'cursor-nesw-resize'}`} />
+                <span key={pos} data-tip={T.resizeBox} onPointerDown={begin('scale')} className={`border-white shadow-[0_0_0_1px_rgb(0_0_0/0.55)] absolute size-3 rounded-[3px] border-2 bg-white ${pos} ${dir === 'nwse' ? 'cursor-nwse-resize' : 'cursor-nesw-resize'}`} />
               ))}
-              <span aria-hidden className="pointer-events-none absolute -top-6 left-1/2 h-6 w-px -translate-x-1/2 bg-cyan" />
-              <span data-tip={T.rotateBox} onPointerDown={begin('rotate')} className="border-cyan absolute -top-8 left-1/2 size-3.5 -translate-x-1/2 cursor-crosshair rounded-full border-2 bg-white" />
+              <span aria-hidden className="pointer-events-none absolute -top-6 left-1/2 h-6 w-px -translate-x-1/2 bg-white shadow-[0_0_0_1px_rgb(0_0_0/0.55)]" />
+              <span data-tip={T.rotateBox} onPointerDown={begin('rotate')} className="border-white shadow-[0_0_0_1px_rgb(0_0_0/0.55)] absolute -top-8 left-1/2 size-3.5 -translate-x-1/2 cursor-crosshair rounded-full border-2 bg-white" />
             </div>
           )}
           {outside && now && (
@@ -237,7 +237,7 @@ export function Preview({ className = '' }: { className?: string }) {
               type="button"
               onClick={() => updateClip(target!.id, { transform: { x: 0, y: 0 } })}
               data-tip={T.centerBox}
-              className="bg-cyan text-on-cyan absolute z-20 -translate-x-1/2 -translate-y-1/2 rounded-full px-2.5 py-1 text-[11px] font-medium whitespace-nowrap"
+              className="bg-white text-black shadow-[0_0_0_1px_rgb(0_0_0/0.55)] absolute z-20 -translate-x-1/2 -translate-y-1/2 rounded-full px-2.5 py-1 text-[11px] font-medium whitespace-nowrap"
               style={{ left: `${Math.min(88, Math.max(12, box!.cx))}%`, top: `${Math.min(94, Math.max(6, box!.cy))}%` }}
             >
               {T.outsideFrame}
