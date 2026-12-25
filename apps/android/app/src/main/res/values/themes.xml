@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.Reffect" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/canvas</item>
+        <item name="android:statusBarColor">@color/canvas</item>
+        <item name="android:navigationBarColor">@color/canvas</item>
+        <item name="android:colorAccent">@color/fg</item>
+        <item name="android:textColor">@color/fg_muted</item>
+    </style>
+</resources>

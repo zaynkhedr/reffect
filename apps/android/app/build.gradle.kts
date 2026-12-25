@@ -1,10 +1,10 @@
 plugins { id("com.android.application") }
 
 android {
-    namespace = "app.reffect.spike"
+    namespace = "app.reffect.com"
     compileSdk = 36
     defaultConfig {
-        applicationId = "app.reffect.spike" // throwaway: the product id is chosen separately
+        applicationId = "app.reffect.com"
         minSdk = 23
         targetSdk = 36
         versionCode = 1

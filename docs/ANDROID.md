@@ -20,7 +20,8 @@ The app targets the weakest phones it can, to reach as many people as possible. 
 but nothing essential depends on them.
 
 - Minimum Android: **6.0 (API 23)**, the floor of current Jetpack libraries.
-- Reference device: Xiaomi Redmi 8. Every stage is accepted on it.
+- Reference device: Xiaomi Redmi Note 8 2021. Every stage is accepted on it; phones weaker than it
+  still need to be found for testing.
 - Both 64-bit and 32-bit ARM (`arm64-v8a`, `armeabi-v7a`) for any native code.
 - Large sources are previewed at reduced resolution (proxy); export uses the original.
 - What the device's codecs cannot do (resolution, number of video layers) is detected and limited with a
@@ -88,7 +89,24 @@ peak memory and APK size. Targets are agreed after the first measurement, on the
 - **Two engines** to maintain; fixtures reduce drift but do not remove the cost.
 - **Device variety:** codec limits differ between phones, especially for 4K and several video layers.
 
+## Stage 0 results
+
+Redmi Note 8 2021 (M1908C3JGG), Android 13, 3840×2160 source, 10 s, debug build:
+
+| Measure | Result |
+|---|---|
+| First frame | 2.8 s |
+| Seek | 2.8 to 3.1 s |
+| Export (with effect and text) | 11.4 s, 19 MB |
+| Peak memory during export | 702 MB |
+
+Seeking is too slow: scaling the preview does not reduce the cost of decoding 4K. Next: make a real
+low-resolution proxy file on import and preview that. The 1080p run is still to be recorded.
+
+## Decisions
+
+- Application id: `app.reffect.com`. It cannot change after publishing.
+
 ## Open decisions
 
-- Application id (proposed: `app.reffect.studio`). It cannot change after publishing.
 - Distribution: Google Play, direct APK, or both.

@@ -1,4 +1,4 @@
-package app.reffect.spike
+package app.reffect.com
 
 import android.app.Activity
 import android.content.ContentValues
@@ -13,7 +13,7 @@ import android.os.Looper
 import android.os.SystemClock
 import android.provider.MediaStore
 import android.text.SpannableString
-import android.widget.Button
+import android.view.Gravity
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.media3.common.Effect
@@ -51,20 +51,31 @@ class MainActivity : Activity() {
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
-        view = PlayerView(this)
+        view = PlayerView(this).apply { useController = false; setBackgroundResource(R.drawable.card); clipToOutline = true }
         log = TextView(this).apply { setPadding(24, 16, 24, 16); setTextIsSelectable(true) }
-        val buttons = LinearLayout(this)
-        fun button(label: String, run: () -> Unit) =
-            buttons.addView(Button(this).apply { text = label; setOnClickListener { run() } }, LinearLayout.LayoutParams(0, -2, 1f))
-        button("Pick") { startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).setType("video/*"), 1) }
-        button("Play") { player?.let { if (it.isPlaying) it.pause() else it.play() } }
-        button("Seek") { player?.let { wait("seek"); it.seekTo(durationUs / 2000) } }
-        button("Export") { export() }
+        val dp = resources.displayMetrics.density
+        fun px(v: Int) = (v * dp).toInt()
+        val buttons = LinearLayout(this).apply { setBackgroundResource(R.drawable.card); setPadding(px(4), px(8), px(4), px(8)) }
+        fun button(label: String, icon: Int, run: () -> Unit) = buttons.addView(TextView(this).apply {
+            text = label
+            textSize = 11f
+            gravity = Gravity.CENTER
+            setCompoundDrawablesWithIntrinsicBounds(0, icon, 0, 0)
+            compoundDrawablePadding = px(4)
+            minHeight = px(48)
+            isClickable = true
+            setOnClickListener { run() }
+        }, LinearLayout.LayoutParams(0, -2, 1f))
+        button("Media", R.drawable.ic_folder) { startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).setType("video/*"), 1) }
+        button("Play", R.drawable.ic_play) { player?.let { if (it.isPlaying) it.pause() else it.play() } }
+        button("Seek", R.drawable.ic_seek) { player?.let { wait("seek"); it.seekTo(durationUs / 2000) } }
+        button("Export", R.drawable.ic_download) { export() }
         setContentView(LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             fitsSystemWindows = true
+            setPadding(px(8), px(8), px(8), px(8))
             addView(view, LinearLayout.LayoutParams(-1, 0, 1f))
-            addView(buttons)
+            addView(buttons, LinearLayout.LayoutParams(-1, -2).apply { topMargin = px(8) })
             addView(log)
         })
         say("${Build.MODEL}, Android ${Build.VERSION.RELEASE}")
