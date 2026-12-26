@@ -13,6 +13,9 @@ android {
         versionCode = 1
         versionName = "0.0"
     }
+    // One debug key for every build, so a new APK installs over the old one and keeps the project.
+    // It only signs test builds: a release needs its own key, kept out of the repository.
+    signingConfigs { getByName("debug") { storeFile = file("debug.keystore") } }
     buildFeatures { compose = true }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
 }

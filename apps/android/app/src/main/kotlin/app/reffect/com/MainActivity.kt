@@ -4,6 +4,7 @@ import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import android.os.SystemClock
 import android.provider.MediaStore
 import android.text.SpannableString
 import android.text.style.AbsoluteSizeSpan
@@ -129,12 +130,36 @@ private fun Action(label: Int, enabled: Boolean = true, onClick: () -> Unit) =
         Label(stringResource(label), if (enabled) Color.White else Raised)
     }
 
+/** Seconds along the top. A drag or a tap here moves the playhead; [seek] is told when the finger lifts. */
+@Composable
+private fun Ruler(duration: Long, seek: (Long, Boolean) -> Unit) {
+    val pxPerUs = with(LocalDensity.current) { DP_PER_SECOND.dp.toPx() } / 1e6f
+    var x by remember { mutableStateOf(0f) }
+    fun at() = (x / pxPerUs).toLong()
+    Box(
+        Modifier.fillMaxWidth().height(32.dp)
+            .pointerInput(duration) { detectTapGestures { x = it.x; seek(at(), true) } }
+            .pointerInput(duration) {
+                detectHorizontalDragGestures(onDragStart = { x = it.x; seek(at(), false) }, onDragEnd = { seek(at(), true) }) { change, _ ->
+                    change.consume()
+                    x = change.position.x
+                    seek(at(), false)
+                }
+            },
+    ) {
+        for (second in 0..(duration / 1_000_000).toInt()) {
+            Box(Modifier.offset(x = (second * DP_PER_SECOND).dp)) { Label("$second", Color(0xFFD4D4D4), 10) }
+        }
+    }
+}
+
 @Composable
 private fun Editor(state: EditorState) {
     val context = LocalContext.current
     val player = remember { CompositionPlayer.Builder(context).build() }
     var position by remember { mutableLongStateOf(0L) }
     var playing by remember { mutableStateOf(false) }
+    var lastSeek by remember { mutableLongStateOf(0L) }
     var exporting by remember { mutableStateOf(false) }
     var result by remember { mutableStateOf<Int?>(null) }
     DisposableEffect(player) { onDispose { player.release() } }
@@ -198,7 +223,7 @@ private fun Editor(state: EditorState) {
                 }
                 Label("%.2f / %.2f".format(position / 1e6, state.duration / 1e6))
                 // A swipe scrolls; a tap selects and moves the playhead.
-                Box(Modifier.fillMaxWidth().height(72.dp).horizontalScroll(rememberScrollState())) {
+                Box(Modifier.fillMaxWidth().height(96.dp).horizontalScroll(rememberScrollState())) {
                     Box(
                         Modifier.width((state.duration / 1e6 * DP_PER_SECOND).dp + 120.dp).fillMaxHeight().pointerInput(state.clips) {
                             detectTapGestures { tap ->
@@ -225,7 +250,7 @@ private fun Editor(state: EditorState) {
                             val start = if (edge == 2) c.start else c.start + d
                             val length = when (edge) { 1 -> c.duration - d; 2 -> c.duration + d; else -> c.duration }
                             Box(
-                                Modifier.offset(x = (start * perUs).dp, y = 12.dp)
+                                Modifier.offset(x = (start * perUs).dp, y = 40.dp)
                                     .size((length * perUs).dp, 48.dp)
                                     .clip(RoundedCornerShape(6.dp))
                                     .background(Cyan.copy(alpha = 0.4f))
@@ -236,6 +261,15 @@ private fun Editor(state: EditorState) {
                                     Box(Modifier.align(Alignment.CenterStart).width(16.dp).fillMaxHeight().background(Color.White).dragging(1))
                                     Box(Modifier.align(Alignment.CenterEnd).width(16.dp).fillMaxHeight().background(Color.White).dragging(2))
                                 }
+                            }
+                        }
+                        Ruler(state.duration) { x, settled ->
+                            position = x.coerceIn(0, state.duration)
+                            // A weak phone cannot decode every step of a drag: seek a few times a second, then exactly.
+                            val now = SystemClock.uptimeMillis()
+                            if (settled || now - lastSeek > 150) {
+                                lastSeek = now
+                                player.seekTo(position / 1000)
                             }
                         }
                         Box(Modifier.offset(x = (position / 1e6 * DP_PER_SECOND).dp).width(2.dp).fillMaxHeight().background(Amber))
