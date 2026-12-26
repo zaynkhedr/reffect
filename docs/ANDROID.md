@@ -120,7 +120,8 @@ low-resolution proxy file on import and preview that. The 1080p run is still to 
 
 - First editor screen (Compose): preview, one video track, import, tap to select and seek, split, delete, undo.
 - Project saved after every edit; drag to move and trim; 1080×1920 export with the free-tier mark.
-- Left: icons and track cards as on the web, several projects, more tracks, text and effects.
+- Studio icons and track cards; a text track (add, edit, move, trim; drawn in preview and export).
+- Left: Readex Pro, text style, several projects, audio tracks, effects.
 
 ## Open decisions
 

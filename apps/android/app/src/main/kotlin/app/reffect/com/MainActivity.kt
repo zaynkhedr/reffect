@@ -23,6 +23,17 @@ import java.io.File
 import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.os.Bundle
+import app.reffect.engine.Kind
+import app.reffect.engine.Clip
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.Image
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -98,7 +109,9 @@ private fun composition(state: EditorState, height: Int): Composition {
         sequence.addItem(EditedMediaItem.Builder(media).setDurationUs(state.sourceLength(c)).setEffects(effects).build())
         end = c.end
     }
-    return Composition.Builder(sequence.build()).build()
+    val composition = Composition.Builder(sequence.build())
+    if (state.texts.isNotEmpty()) composition.setEffects(Effects(emptyList(), listOf(OverlayEffect(state.texts.map { caption(it, height) }))))
+    return composition.build()
 }
 
 /** Exports at 1080x1920 and copies the file where the gallery sees it. */
@@ -125,10 +138,38 @@ private fun publish(context: Context, file: File) {
 private fun Label(text: String, color: Color = Color.White, size: Int = 12) = BasicText(text, style = TextStyle(color = color, fontSize = size.sp))
 
 @Composable
-private fun Action(label: Int, enabled: Boolean = true, onClick: () -> Unit) =
-    Box(Modifier.heightIn(min = 48.dp).clickable(enabled = enabled, onClick = onClick).padding(horizontal = 10.dp), Alignment.Center) {
-        Label(stringResource(label), if (enabled) Color.White else Raised)
+private fun Action(label: Int, icon: Int, enabled: Boolean = true, caption: Boolean = false, onClick: () -> Unit) {
+    val tint = if (enabled) Color.White else Raised
+    val name = stringResource(label)
+    Column(
+        Modifier.heightIn(min = 48.dp).widthIn(min = 48.dp).clickable(enabled = enabled, onClickLabel = name, onClick = onClick).padding(horizontal = 6.dp),
+        Arrangement.Center, Alignment.CenterHorizontally,
+    ) {
+        Image(painterResource(icon), name, Modifier.size(22.dp), colorFilter = ColorFilter.tint(tint))
+        if (caption) Label(name, tint, 10)
     }
+}
+
+/** The coloured end of a lane, as on the web. */
+@Composable
+private fun TrackCard(icon: Int, color: Color, height: Int) =
+    Box(Modifier.size(40.dp, height.dp).background(color, RoundedCornerShape(topStart = 6.dp, bottomStart = 6.dp)), Alignment.Center) {
+        Image(painterResource(icon), null, Modifier.size(18.dp), colorFilter = ColorFilter.tint(Color.Black))
+    }
+
+/** Text is drawn over the whole edit, at its own times. */
+private fun caption(clip: Clip, height: Int): TextOverlay {
+    val words = clip.extra["text"] as? String ?: ""
+    fun styled(text: String) = SpannableString(text).apply {
+        setSpan(AbsoluteSizeSpan((height * 0.05f).toInt()), 0, length, 0)
+        setSpan(ForegroundColorSpan(android.graphics.Color.WHITE), 0, length, 0)
+    }
+    val shown = styled(words.ifBlank { " " })
+    val hidden = styled(" ")
+    return object : TextOverlay() {
+        override fun getText(presentationTimeUs: Long) = if (presentationTimeUs >= clip.start && presentationTimeUs < clip.end) shown else hidden
+    }
+}
 
 /** Seconds along the top. A drag or a tap here moves the playhead; [seek] is told when the finger lifts. */
 @Composable
@@ -163,7 +204,7 @@ private fun Editor(state: EditorState) {
     var exporting by remember { mutableStateOf(false) }
     var result by remember { mutableStateOf<Int?>(null) }
     DisposableEffect(player) { onDispose { player.release() } }
-    LaunchedEffect(state.clips, exporting) {
+    LaunchedEffect(state.clips, state.texts, exporting) {
         // Weak phones have few codecs: the preview gives them up while exporting.
         if (exporting) return@LaunchedEffect player.stop()
         position = position.coerceAtMost(state.duration)
@@ -204,7 +245,7 @@ private fun Editor(state: EditorState) {
         )
         Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
             Label(result?.let { stringResource(it) }.orEmpty())
-            Action(if (exporting) R.string.exporting else R.string.export, !exporting && state.clips.isNotEmpty()) {
+            Action(if (exporting) R.string.exporting else R.string.export, R.drawable.ic_download, !exporting && state.clips.isNotEmpty(), caption = true) {
                 exporting = true
                 result = null
                 player.stop()
@@ -215,25 +256,32 @@ private fun Editor(state: EditorState) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
             Column(Modifier.fillMaxWidth().background(Bg, RoundedCornerShape(8.dp)).padding(8.dp)) {
                 Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) {
-                    Action(if (playing) R.string.pause else R.string.play, state.clips.isNotEmpty()) { if (playing) player.pause() else player.play() }
-                    Action(R.string.split, state.clips.isNotEmpty()) { state.split(position) }
-                    Action(R.string.delete, state.selected != null) { state.delete() }
-                    Action(R.string.undo) { state.undo() }
-                    Action(R.string.redo) { state.redo() }
+                    Action(if (playing) R.string.pause else R.string.play, if (playing) R.drawable.ic_pause else R.drawable.ic_play, state.clips.isNotEmpty()) { if (playing) player.pause() else player.play() }
+                    Action(R.string.split, R.drawable.ic_split, state.clips.isNotEmpty()) { state.split(position) }
+                    Action(R.string.delete, R.drawable.ic_trash, state.selected != null) { state.delete() }
+                    Action(R.string.undo, R.drawable.ic_undo) { state.undo() }
+                    Action(R.string.redo, R.drawable.ic_redo) { state.redo() }
                 }
                 Label("%.2f / %.2f".format(position / 1e6, state.duration / 1e6))
+                Row {
+                Column(Modifier.padding(top = 36.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    TrackCard(R.drawable.ic_text, Amber, 40)
+                    TrackCard(R.drawable.ic_folder, Cyan, 48)
+                }
                 // A swipe scrolls; a tap selects and moves the playhead.
-                Box(Modifier.fillMaxWidth().height(96.dp).horizontalScroll(rememberScrollState())) {
+                Box(Modifier.fillMaxWidth().height(128.dp).weight(1f).horizontalScroll(rememberScrollState())) {
                     Box(
-                        Modifier.width((state.duration / 1e6 * DP_PER_SECOND).dp + 120.dp).fillMaxHeight().pointerInput(state.clips) {
+                        Modifier.width((state.duration / 1e6 * DP_PER_SECOND).dp + 120.dp).fillMaxHeight().pointerInput(state.clips, state.texts) {
                             detectTapGestures { tap ->
                                 position = (tap.x / DP_PER_SECOND.dp.toPx() * 1e6).toLong().coerceIn(0, state.duration)
-                                state.selected = state.clips.find { position >= it.start && position < it.end }?.id
+                                val row = if (tap.y < 80.dp.toPx()) state.texts else state.clips
+                                state.selected = row.find { position >= it.start && position < it.end }?.id
                                 player.seekTo(position / 1000)
                             }
                         },
                     ) {
-                        for (c in state.clips) key(c) {
+                        for (c in state.texts + state.clips) key(c) {
+                            val words = c.kind == Kind.TEXT
                             var moved by remember { mutableStateOf(0f) }
                             var edge by remember { mutableIntStateOf(0) }
                             val chosen = c.id == state.selected
@@ -250,13 +298,14 @@ private fun Editor(state: EditorState) {
                             val start = if (edge == 2) c.start else c.start + d
                             val length = when (edge) { 1 -> c.duration - d; 2 -> c.duration + d; else -> c.duration }
                             Box(
-                                Modifier.offset(x = (start * perUs).dp, y = 40.dp)
-                                    .size((length * perUs).dp, 48.dp)
+                                Modifier.offset(x = (start * perUs).dp, y = if (words) 36.dp else 80.dp)
+                                    .size((length * perUs).dp, if (words) 40.dp else 48.dp)
                                     .clip(RoundedCornerShape(6.dp))
-                                    .background(Cyan.copy(alpha = 0.4f))
+                                    .background((if (words) Amber else Cyan).copy(alpha = 0.4f))
                                     .border(2.dp, if (chosen) Color.White else Color.Transparent, RoundedCornerShape(6.dp))
                                     .then(if (chosen) Modifier.dragging(0) else Modifier),
                             ) {
+                                if (words) Box(Modifier.padding(horizontal = 20.dp, vertical = 4.dp)) { Label(c.extra["text"] as? String ?: "", size = 11) }
                                 if (chosen) {
                                     Box(Modifier.align(Alignment.CenterStart).width(16.dp).fillMaxHeight().background(Color.White).dragging(1))
                                     Box(Modifier.align(Alignment.CenterEnd).width(16.dp).fillMaxHeight().background(Color.White).dragging(2))
@@ -275,13 +324,32 @@ private fun Editor(state: EditorState) {
                         Box(Modifier.offset(x = (position / 1e6 * DP_PER_SECOND).dp).width(2.dp).fillMaxHeight().background(Amber))
                     }
                 }
+                }
+            }
+        }
+        state.texts.find { it.id == state.selected }?.let { clip ->
+            key(clip.id, clip.extra["text"]) {
+                var words by remember { mutableStateOf(clip.extra["text"] as? String ?: "") }
+                val focus = LocalFocusManager.current
+                // One undo step for the whole edit: kept when "done" is pressed or another clip is chosen.
+                DisposableEffect(Unit) { onDispose { state.setText(clip.id, words) } }
+                BasicTextField(
+                    words, { words = it },
+                    Modifier.fillMaxWidth().background(Bg, RoundedCornerShape(8.dp)).padding(14.dp),
+                    textStyle = TextStyle(color = Color.White, fontSize = 14.sp),
+                    cursorBrush = SolidColor(Color.White),
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                    keyboardActions = KeyboardActions(onDone = { state.setText(clip.id, words); focus.clearFocus() }),
+                )
             }
         }
         Row(Modifier.fillMaxWidth().background(Bg, RoundedCornerShape(8.dp)), Arrangement.SpaceAround) {
-            Action(R.string.media) { pick.launch(arrayOf("video/*")) }
-            Action(R.string.text, false) {}
-            Action(R.string.effects, false) {}
-            Action(R.string.nodes, false) {}
+            val words = stringResource(R.string.text)
+            Action(R.string.media, R.drawable.ic_folder, caption = true) { pick.launch(arrayOf("video/*")) }
+            Action(R.string.text, R.drawable.ic_text, state.clips.isNotEmpty(), caption = true) { state.addText(position, words) }
+            Action(R.string.effects, R.drawable.ic_sparkles, false, caption = true) {}
+            Action(R.string.nodes, R.drawable.ic_nodes, false, caption = true) {}
         }
     }
 }
