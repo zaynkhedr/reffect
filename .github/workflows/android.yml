@@ -2,7 +2,7 @@ name: Android
 
 on:
   push:
-    paths: ['apps/android/**', '.github/workflows/android.yml']
+    paths: ['apps/android/**', 'fixtures/**', '.github/workflows/android.yml']
   workflow_dispatch:
 
 jobs:

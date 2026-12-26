@@ -111,7 +111,9 @@ low-resolution proxy file on import and preview that. The 1080p run is still to 
 
 - Done: Kotlin engine for tracks and clips (add, remove, move, trim, split), undo, group shift, with tests; CI
   runs them; root `android:*` scripts (need Gradle 9.1 and the Android SDK installed).
-- Left: effects, transforms, text style, project JSON, shared fixtures, Gradle Wrapper.
+- Done: reads and writes the web project file (fields not used yet are preserved); `fixtures/edit.json` runs in
+  both engines.
+- Left: editing commands for effects, transforms, text and tracks; Gradle Wrapper.
 - Stage 0 seek time accepted for now; a proxy file is revisited if it gets in the way.
 
 ## Open decisions

@@ -9,14 +9,15 @@ enum class Kind { VIDEO, AUDIO, TEXT, EFFECT }
 data class Clip(
     val id: String, val kind: Kind, val start: Long, val duration: Long,
     val mediaId: String? = null, val sourceStart: Long = 0, val speed: Double = 1.0, val text: String? = null,
+    val extra: Map<String, Any?> = emptyMap(),
 ) {
     val end get() = start + duration
 }
 
-data class Track(val id: String, val kind: Kind, val clips: List<Clip> = emptyList())
+data class Track(val id: String, val kind: Kind, val clips: List<Clip> = emptyList(), val extra: Map<String, Any?> = emptyMap())
 
 /** [media] holds each source's length, or null when it has none (a still picture). */
-data class Project(val tracks: List<Track> = emptyList(), val media: Map<String, Long?> = emptyMap())
+data class Project(val tracks: List<Track> = emptyList(), val media: Map<String, Long?> = emptyMap(), val extra: Map<String, Any?> = emptyMap())
 
 sealed interface Command {
     data class AddTrack(val id: String, val kind: Kind) : Command
@@ -47,7 +48,7 @@ private fun Project.fits(track: Track, clip: Clip) {
 fun Project.apply(command: Command): Project = when (command) {
     is Command.AddTrack -> {
         check(tracks.none { it.id == command.id }, "duplicate-id")
-        copy(tracks = tracks + Track(command.id, command.kind))
+        copy(tracks = tracks + Track(command.id, command.kind, extra = mapOf("muted" to false, "hidden" to false)))
     }
     is Command.RemoveTrack -> { track(command.trackId); copy(tracks = tracks.filter { it.id != command.trackId }) }
     is Command.AddClip -> {
@@ -86,8 +87,9 @@ fun Project.apply(command: Command): Project = when (command) {
         check(!has(command.newClipId), "duplicate-id")
         check(command.at > c.start && command.at < c.end, "invalid-argument")
         val source = if (c.mediaId == null) c.sourceStart else c.sourceStart + ((command.at - c.start) * c.speed).roundToLong()
-        val left = c.copy(duration = command.at - c.start)
-        val right = c.copy(id = command.newClipId, start = command.at, duration = c.end - command.at, sourceStart = source)
+        // A cut is not a fade: the new edges are clean.
+        val left = c.copy(duration = command.at - c.start, extra = if (c.mediaId == null) c.extra else c.extra - "fadeOut")
+        val right = c.copy(id = command.newClipId, start = command.at, duration = c.end - command.at, sourceStart = source, extra = if (c.mediaId == null) c.extra else c.extra - "fadeIn")
         put(track.copy(clips = track.clips.flatMap { if (it.id == c.id) listOf(left, right) else listOf(it) }))
     }
 }

@@ -1,0 +1,194 @@
+{
+  "project": {
+    "schemaVersion": 3,
+    "id": "p",
+    "name": "Fixture",
+    "settings": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30
+    },
+    "media": {
+      "m": {
+        "id": "m",
+        "kind": "video",
+        "name": "a.mp4",
+        "durationUs": 10000000,
+        "width": 1080,
+        "height": 1920,
+        "hasAudio": true
+      }
+    },
+    "tracks": [
+      {
+        "id": "v",
+        "kind": "video",
+        "clips": [
+          {
+            "id": "a",
+            "kind": "video",
+            "start": 0,
+            "duration": 4000000,
+            "mediaId": "m",
+            "sourceStart": 1000000,
+            "speed": 1,
+            "volume": 0.5,
+            "transform": {
+              "x": 0,
+              "y": 0,
+              "scale": 1,
+              "rotation": 0,
+              "opacity": 1
+            },
+            "fadeIn": 200000,
+            "fadeOut": 300000
+          }
+        ],
+        "muted": false,
+        "hidden": false
+      },
+      {
+        "id": "x",
+        "kind": "text",
+        "color": "green",
+        "name": "Titles",
+        "clips": [
+          {
+            "id": "t",
+            "kind": "text",
+            "start": 1000000,
+            "duration": 2000000,
+            "text": "مرحبا \"Reffect\"\n",
+            "style": {
+              "fontFamily": "Readex Pro",
+              "size": 0.05,
+              "weight": 600,
+              "color": "#FFFFFF",
+              "align": "center",
+              "background": null
+            },
+            "transform": {
+              "x": 0,
+              "y": 0,
+              "scale": 1,
+              "rotation": 0,
+              "opacity": 1
+            }
+          }
+        ],
+        "muted": false,
+        "hidden": false
+      }
+    ]
+  },
+  "commands": [
+    {
+      "type": "splitClip",
+      "clipId": "a",
+      "at": 2000000,
+      "newClipId": "b"
+    },
+    {
+      "type": "moveClip",
+      "clipId": "b",
+      "start": 5000000
+    },
+    {
+      "type": "trimClip",
+      "clipId": "b",
+      "edge": "start",
+      "to": 5500000
+    },
+    {
+      "type": "trimClip",
+      "clipId": "t",
+      "edge": "end",
+      "to": 2500000
+    },
+    {
+      "type": "removeClip",
+      "clipId": "a"
+    }
+  ],
+  "expected": {
+    "schemaVersion": 3,
+    "id": "p",
+    "name": "Fixture",
+    "settings": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30
+    },
+    "media": {
+      "m": {
+        "id": "m",
+        "kind": "video",
+        "name": "a.mp4",
+        "durationUs": 10000000,
+        "width": 1080,
+        "height": 1920,
+        "hasAudio": true
+      }
+    },
+    "tracks": [
+      {
+        "id": "v",
+        "kind": "video",
+        "clips": [
+          {
+            "id": "b",
+            "kind": "video",
+            "start": 5500000,
+            "duration": 1500000,
+            "mediaId": "m",
+            "sourceStart": 3500000,
+            "speed": 1,
+            "volume": 0.5,
+            "transform": {
+              "x": 0,
+              "y": 0,
+              "scale": 1,
+              "rotation": 0,
+              "opacity": 1
+            },
+            "fadeOut": 300000
+          }
+        ],
+        "muted": false,
+        "hidden": false
+      },
+      {
+        "id": "x",
+        "kind": "text",
+        "color": "green",
+        "name": "Titles",
+        "clips": [
+          {
+            "id": "t",
+            "kind": "text",
+            "start": 1000000,
+            "duration": 1500000,
+            "text": "مرحبا \"Reffect\"\n",
+            "style": {
+              "fontFamily": "Readex Pro",
+              "size": 0.05,
+              "weight": 600,
+              "color": "#FFFFFF",
+              "align": "center",
+              "background": null
+            },
+            "transform": {
+              "x": 0,
+              "y": 0,
+              "scale": 1,
+              "rotation": 0,
+              "opacity": 1
+            }
+          }
+        ],
+        "muted": false,
+        "hidden": false
+      }
+    ]
+  }
+}
