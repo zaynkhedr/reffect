@@ -1,0 +1,12 @@
+<resources>
+    <string name="media">媒体</string>
+    <string name="text">文字</string>
+    <string name="effects">特效</string>
+    <string name="nodes">节点</string>
+    <string name="split">分割</string>
+    <string name="delete">删除</string>
+    <string name="undo">撤销</string>
+    <string name="redo">重做</string>
+    <string name="play">播放</string>
+    <string name="pause">暂停</string>
+</resources>

@@ -1,0 +1,12 @@
+<resources>
+    <string name="media">Medios</string>
+    <string name="text">Texto</string>
+    <string name="effects">Efectos</string>
+    <string name="nodes">Nodos</string>
+    <string name="split">Dividir</string>
+    <string name="delete">Eliminar</string>
+    <string name="undo">Deshacer</string>
+    <string name="redo">Rehacer</string>
+    <string name="play">Reproducir</string>
+    <string name="pause">Pausa</string>
+</resources>

@@ -1,0 +1,12 @@
+<resources>
+    <string name="media">メディア</string>
+    <string name="text">テキスト</string>
+    <string name="effects">エフェクト</string>
+    <string name="nodes">ノード</string>
+    <string name="split">分割</string>
+    <string name="delete">削除</string>
+    <string name="undo">元に戻す</string>
+    <string name="redo">やり直し</string>
+    <string name="play">再生</string>
+    <string name="pause">一時停止</string>
+</resources>

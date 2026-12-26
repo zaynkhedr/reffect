@@ -1,0 +1,12 @@
+<resources>
+    <string name="media">미디어</string>
+    <string name="text">텍스트</string>
+    <string name="effects">효과</string>
+    <string name="nodes">노드</string>
+    <string name="split">분할</string>
+    <string name="delete">삭제</string>
+    <string name="undo">실행 취소</string>
+    <string name="redo">다시 실행</string>
+    <string name="play">재생</string>
+    <string name="pause">일시정지</string>
+</resources>

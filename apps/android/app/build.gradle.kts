@@ -1,4 +1,7 @@
-plugins { id("com.android.application") }
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.plugin.compose")
+}
 
 android {
     namespace = "app.reffect.com"
@@ -10,10 +13,15 @@ android {
         versionCode = 1
         versionName = "0.0"
     }
+    buildFeatures { compose = true }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
 }
 
 dependencies {
+    implementation(project(":engine"))
+    implementation(platform("androidx.compose:compose-bom:2025.10.01"))
+    implementation("androidx.compose.foundation:foundation")
+    implementation("androidx.activity:activity-compose:1.11.0")
     val media3 = "1.11.2"
     for (m in listOf("common", "effect", "transformer", "ui")) implementation("androidx.media3:media3-$m:$media3")
 }

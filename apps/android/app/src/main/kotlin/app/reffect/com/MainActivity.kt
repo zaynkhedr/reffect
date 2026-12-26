@@ -1,194 +1,164 @@
 package app.reffect.com
 
-import android.app.Activity
-import android.content.ContentValues
-import android.content.Intent
 import android.media.MediaMetadataRetriever
 import android.net.Uri
-import android.os.Build
 import android.os.Bundle
-import android.os.Debug
-import android.os.Handler
-import android.os.Looper
-import android.os.SystemClock
-import android.provider.MediaStore
-import android.text.SpannableString
-import android.view.Gravity
-import android.widget.LinearLayout
-import android.widget.TextView
-import androidx.media3.common.Effect
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts.OpenDocument
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.media3.common.MediaItem
-import androidx.media3.common.MimeTypes
-import androidx.media3.common.PlaybackException
-import androidx.media3.common.Player
-import androidx.media3.effect.OverlayEffect
 import androidx.media3.effect.Presentation
-import androidx.media3.effect.RgbFilter
-import androidx.media3.effect.TextOverlay
 import androidx.media3.transformer.Composition
 import androidx.media3.transformer.CompositionPlayer
 import androidx.media3.transformer.EditedMediaItem
 import androidx.media3.transformer.EditedMediaItemSequence
 import androidx.media3.transformer.Effects
-import androidx.media3.transformer.ExportException
-import androidx.media3.transformer.ExportResult
-import androidx.media3.transformer.Transformer
 import androidx.media3.ui.PlayerView
-import java.io.File
+import kotlinx.coroutines.delay
 
-/** Stage 0 of docs/ANDROID.md: one clip, one text, one effect; preview, seek and export, with numbers. */
-class MainActivity : Activity() {
-    private lateinit var log: TextView
-    private lateinit var view: PlayerView
-    private var player: CompositionPlayer? = null
-    private var source: Uri? = null
-    private var durationUs = 0L
-    private var started = 0L
-    private var waiting: String? = null
-    private var peakKb = 0L
-    private var exporting = false
-    private val main = Handler(Looper.getMainLooper())
+private val Bg = Color(0xFF171717)
+private val Raised = Color(0xFF404040)
+private val Cyan = Color(0xFF00C2FF)
+private val Amber = Color(0xFFFFC200)
+private const val DP_PER_SECOND = 40
 
-    override fun onCreate(state: Bundle?) {
-        super.onCreate(state)
-        view = PlayerView(this).apply { useController = false; setBackgroundResource(R.drawable.card); clipToOutline = true }
-        log = TextView(this).apply { setPadding(24, 16, 24, 16); setTextIsSelectable(true) }
-        val dp = resources.displayMetrics.density
-        fun px(v: Int) = (v * dp).toInt()
-        val buttons = LinearLayout(this).apply { setBackgroundResource(R.drawable.card); setPadding(px(4), px(8), px(4), px(8)) }
-        fun button(label: String, icon: Int, run: () -> Unit) = buttons.addView(TextView(this).apply {
-            text = label
-            textSize = 11f
-            gravity = Gravity.CENTER
-            setCompoundDrawablesWithIntrinsicBounds(0, icon, 0, 0)
-            compoundDrawablePadding = px(4)
-            minHeight = px(48)
-            isClickable = true
-            setOnClickListener { run() }
-        }, LinearLayout.LayoutParams(0, -2, 1f))
-        button("Media", R.drawable.ic_folder) { startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).setType("video/*"), 1) }
-        button("Play", R.drawable.ic_play) { player?.let { if (it.isPlaying) it.pause() else it.play() } }
-        button("Seek", R.drawable.ic_seek) { player?.let { wait("seek"); it.seekTo(durationUs / 2000) } }
-        button("Export", R.drawable.ic_download) { export() }
-        setContentView(LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            fitsSystemWindows = true
-            setPadding(px(8), px(8), px(8), px(8))
-            addView(view, LinearLayout.LayoutParams(-1, 0, 1f))
-            addView(buttons, LinearLayout.LayoutParams(-1, -2).apply { topMargin = px(8) })
-            addView(log)
-        })
-        say("${Build.MODEL}, Android ${Build.VERSION.RELEASE}")
+class MainActivity : ComponentActivity() {
+    private val state by lazy { EditorState() }
+
+    override fun onCreate(saved: Bundle?) {
+        super.onCreate(saved)
+        setContent { Editor(state) }
+    }
+}
+
+private fun composition(state: EditorState): Composition {
+    val items = state.clips.map { c ->
+        val media = MediaItem.Builder().setUri(state.uri(c)).setClippingConfiguration(
+            MediaItem.ClippingConfiguration.Builder().setStartPositionUs(c.sourceStart).setEndPositionUs(c.sourceStart + c.duration).build(),
+        ).build()
+        EditedMediaItem.Builder(media).setDurationUs(state.sourceLength(c))
+            .setEffects(Effects(emptyList(), listOf(Presentation.createForHeight(540)))).build()
+    }
+    return Composition.Builder(EditedMediaItemSequence.withAudioAndVideoFrom(items)).build()
+}
+
+@Composable
+private fun Label(text: String, color: Color = Color.White, size: Int = 12) = BasicText(text, style = TextStyle(color = color, fontSize = size.sp))
+
+@Composable
+private fun Action(label: Int, enabled: Boolean = true, onClick: () -> Unit) =
+    Box(Modifier.heightIn(min = 48.dp).clickable(enabled = enabled, onClick = onClick).padding(horizontal = 10.dp), Alignment.Center) {
+        Label(stringResource(label), if (enabled) Color.White else Raised)
     }
 
-    private fun say(line: String) = log.append("$line\n")
+@Composable
+private fun Editor(state: EditorState) {
+    val context = LocalContext.current
+    val player = remember { CompositionPlayer.Builder(context).build() }
+    var position by remember { mutableLongStateOf(0L) }
+    var playing by remember { mutableStateOf(false) }
+    DisposableEffect(player) { onDispose { player.release() } }
+    LaunchedEffect(state.clips) {
+        position = position.coerceAtMost(state.duration)
+        if (state.clips.isEmpty()) {
+            player.stop()
+        } else {
+            player.setComposition(composition(state), position / 1000)
+            player.prepare()
+        }
+    }
+    LaunchedEffect(player) {
+        while (true) {
+            playing = player.isPlaying
+            if (playing) position = player.currentPosition * 1000
+            delay(50)
+        }
+    }
 
-    private fun wait(what: String) { waiting = what; started = SystemClock.elapsedRealtime() }
-
-    @Deprecated("Enough for a spike")
-    override fun onActivityResult(request: Int, result: Int, data: Intent?) {
-        val uri = data?.data ?: return
+    val pick = rememberLauncherForActivityResult(OpenDocument()) { uri: Uri? ->
+        if (uri == null) return@rememberLauncherForActivityResult
         val info = MediaMetadataRetriever()
         try {
-            info.setDataSource(this, uri)
-            fun read(key: Int) = info.extractMetadata(key)?.toLongOrNull() ?: 0L
-            durationUs = read(MediaMetadataRetriever.METADATA_KEY_DURATION) * 1000
-            say("source ${read(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)}x${read(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT)}, ${durationUs / 1_000_000}s")
-            source = uri
-            preview()
-        } catch (e: RuntimeException) {
-            say("cannot read this file: ${e.message}")
+            info.setDataSource(context, uri)
+            val ms = info.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0
+            if (ms > 0) state.add(uri, ms * 1000)
+        } catch (_: RuntimeException) {
+            // an unreadable file is left out
         } finally {
             info.release()
         }
     }
 
-    /** The same edit for preview and export; only the preview is scaled down (the proxy rule). */
-    private fun composition(height: Int?): Composition {
-        val effects = mutableListOf<Effect>()
-        if (height != null) effects += Presentation.createForHeight(height)
-        effects += RgbFilter.createGrayscaleFilter()
-        effects += OverlayEffect(listOf(TextOverlay.createStaticTextOverlay(SpannableString("Reffect"))))
-        val item = EditedMediaItem.Builder(MediaItem.fromUri(source!!))
-            .setDurationUs(durationUs)
-            .setEffects(Effects(emptyList(), effects))
-            .build()
-        return Composition.Builder(EditedMediaItemSequence.withAudioAndVideoFrom(listOf(item))).build()
-    }
-
-    private fun preview() {
-        player?.release()
-        wait("first frame")
-        player = CompositionPlayer.Builder(this).build().also { p ->
-            view.player = p
-            p.addListener(object : Player.Listener {
-                override fun onPlaybackStateChanged(state: Int) {
-                    val what = waiting ?: return
-                    if (state == Player.STATE_READY) { say("$what: ${SystemClock.elapsedRealtime() - started} ms"); waiting = null }
+    Column(Modifier.fillMaxSize().background(Color.Black).safeDrawingPadding().padding(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        AndroidView(
+            factory = { PlayerView(it).apply { useController = false; this.player = player } },
+            modifier = Modifier.fillMaxWidth().weight(1f).clip(RoundedCornerShape(8.dp)).background(Bg),
+        )
+        // Time runs left to right in every language, as on the web.
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+            Column(Modifier.fillMaxWidth().background(Bg, RoundedCornerShape(8.dp)).padding(8.dp)) {
+                Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) {
+                    Action(if (playing) R.string.pause else R.string.play, state.clips.isNotEmpty()) { if (playing) player.pause() else player.play() }
+                    Action(R.string.split, state.clips.isNotEmpty()) { state.split(position) }
+                    Action(R.string.delete, state.selected != null) { state.delete() }
+                    Action(R.string.undo) { state.undo() }
+                    Action(R.string.redo) { state.redo() }
                 }
-                override fun onPlayerError(error: PlaybackException) = say("preview failed: ${error.errorCodeName}")
-            })
-            p.setComposition(composition(540))
-            p.prepare()
+                Label("%.2f / %.2f".format(position / 1e6, state.duration / 1e6))
+                // A swipe scrolls; a tap selects and moves the playhead.
+                Box(Modifier.fillMaxWidth().height(72.dp).horizontalScroll(rememberScrollState())) {
+                    Box(
+                        Modifier.width((state.duration / 1e6 * DP_PER_SECOND).dp + 120.dp).fillMaxHeight().pointerInput(state.clips) {
+                            detectTapGestures { tap ->
+                                position = (tap.x / DP_PER_SECOND.dp.toPx() * 1e6).toLong().coerceIn(0, state.duration)
+                                state.selected = state.clips.find { position >= it.start && position < it.end }?.id
+                                player.seekTo(position / 1000)
+                            }
+                        },
+                    ) {
+                        for (c in state.clips) {
+                            Box(
+                                Modifier.offset(x = (c.start / 1e6 * DP_PER_SECOND).dp, y = 12.dp)
+                                    .size((c.duration / 1e6 * DP_PER_SECOND).dp, 48.dp)
+                                    .clip(RoundedCornerShape(6.dp))
+                                    .background(Cyan.copy(alpha = 0.4f))
+                                    .border(2.dp, if (c.id == state.selected) Color.White else Color.Transparent, RoundedCornerShape(6.dp)),
+                            )
+                        }
+                        Box(Modifier.offset(x = (position / 1e6 * DP_PER_SECOND).dp).width(2.dp).fillMaxHeight().background(Amber))
+                    }
+                }
+            }
         }
-    }
-
-    private fun sample() {
-        val memory = Debug.MemoryInfo()
-        Debug.getMemoryInfo(memory)
-        peakKb = maxOf(peakKb, memory.totalPss.toLong())
-        if (exporting) main.postDelayed(::sample, 500)
-    }
-
-    private fun export() {
-        if (source == null || exporting) return
-        player?.release() // weak phones have few codec instances: give them all to the export
-        player = null
-        val out = File(getExternalFilesDir(null), "spike.mp4")
-        exporting = true
-        peakKb = 0
-        started = SystemClock.elapsedRealtime()
-        say("exporting…")
-        sample()
-        Transformer.Builder(this)
-            .setVideoMimeType(MimeTypes.VIDEO_H264)
-            .addListener(object : Transformer.Listener {
-                override fun onCompleted(composition: Composition, exportResult: ExportResult) {
-                    exporting = false
-                    val seconds = (SystemClock.elapsedRealtime() - started) / 1000.0
-                    say("export: $seconds s for ${durationUs / 1_000_000} s of video, ${out.length() / 1_000_000} MB, peak ${peakKb / 1024} MB RAM")
-                    publish(out)
-                    preview()
-                }
-                override fun onError(composition: Composition, exportResult: ExportResult, exportException: ExportException) {
-                    exporting = false
-                    say("export failed: ${exportException.errorCodeName}")
-                    preview()
-                }
-            })
-            .build()
-            .start(composition(null), out.absolutePath)
-    }
-
-    /** Copies the result where the gallery sees it, to compare it with the preview. */
-    private fun publish(file: File) {
-        if (Build.VERSION.SDK_INT < 29) { say("saved: ${file.absolutePath}"); return }
-        val values = ContentValues().apply {
-            put(MediaStore.Video.Media.DISPLAY_NAME, "reffect-spike-${System.currentTimeMillis()}.mp4")
-            put(MediaStore.Video.Media.MIME_TYPE, "video/mp4")
+        Row(Modifier.fillMaxWidth().background(Bg, RoundedCornerShape(8.dp)), Arrangement.SpaceAround) {
+            Action(R.string.media) { pick.launch(arrayOf("video/*")) }
+            Action(R.string.text, false) {}
+            Action(R.string.effects, false) {}
+            Action(R.string.nodes, false) {}
         }
-        val target = contentResolver.insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, values) ?: return
-        contentResolver.openOutputStream(target)?.use { output -> file.inputStream().use { it.copyTo(output) } }
-        say("saved to the gallery")
-    }
-
-    override fun onStop() {
-        super.onStop()
-        player?.pause()
-    }
-
-    override fun onDestroy() {
-        player?.release()
-        super.onDestroy()
     }
 }

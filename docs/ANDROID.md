@@ -116,6 +116,11 @@ low-resolution proxy file on import and preview that. The 1080p run is still to 
 - Left: editing commands for effects, transforms, text and tracks; Gradle Wrapper.
 - Stage 0 seek time accepted for now; a proxy file is revisited if it gets in the way.
 
+## Stage 2 progress
+
+- First editor screen (Compose): preview, one video track, import, tap to select and seek, split, delete, undo.
+- Left: trim and move by dragging, saving projects, export, icons as on the web, more tracks.
+
 ## Open decisions
 
 - Distribution: Google Play, direct APK, or both.

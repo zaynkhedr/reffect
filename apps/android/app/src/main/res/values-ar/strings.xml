@@ -1,0 +1,12 @@
+<resources>
+    <string name="media">الوسائط</string>
+    <string name="text">النص</string>
+    <string name="effects">التأثيرات</string>
+    <string name="nodes">العقد</string>
+    <string name="split">تقسيم</string>
+    <string name="delete">حذف</string>
+    <string name="undo">تراجع</string>
+    <string name="redo">إعادة</string>
+    <string name="play">تشغيل</string>
+    <string name="pause">إيقاف</string>
+</resources>
