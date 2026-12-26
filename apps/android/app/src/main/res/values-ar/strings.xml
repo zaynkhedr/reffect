@@ -9,4 +9,8 @@
     <string name="redo">إعادة</string>
     <string name="play">تشغيل</string>
     <string name="pause">إيقاف</string>
+    <string name="export">تصدير</string>
+    <string name="exporting">جارٍ التصدير…</string>
+    <string name="saved">حُفظ في المعرض</string>
+    <string name="failed">فشل التصدير</string>
 </resources>

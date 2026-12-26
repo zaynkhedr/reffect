@@ -9,4 +9,8 @@
     <string name="redo">Rehacer</string>
     <string name="play">Reproducir</string>
     <string name="pause">Pausa</string>
+    <string name="export">Exportar</string>
+    <string name="exporting">Exportando…</string>
+    <string name="saved">Guardado en la galería</string>
+    <string name="failed">Error al exportar</string>
 </resources>

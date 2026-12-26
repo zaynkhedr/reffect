@@ -119,7 +119,8 @@ low-resolution proxy file on import and preview that. The 1080p run is still to 
 ## Stage 2 progress
 
 - First editor screen (Compose): preview, one video track, import, tap to select and seek, split, delete, undo.
-- Left: trim and move by dragging, saving projects, export, icons as on the web, more tracks.
+- Project saved after every edit; drag to move and trim; 1080×1920 export with the free-tier mark.
+- Left: icons and track cards as on the web, several projects, more tracks, text and effects.
 
 ## Open decisions
 

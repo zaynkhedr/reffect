@@ -9,4 +9,8 @@
     <string name="redo">重做</string>
     <string name="play">播放</string>
     <string name="pause">暂停</string>
+    <string name="export">导出</string>
+    <string name="exporting">正在导出…</string>
+    <string name="saved">已保存到相册</string>
+    <string name="failed">导出失败</string>
 </resources>

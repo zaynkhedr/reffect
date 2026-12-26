@@ -9,4 +9,8 @@
     <string name="redo">다시 실행</string>
     <string name="play">재생</string>
     <string name="pause">일시정지</string>
+    <string name="export">내보내기</string>
+    <string name="exporting">내보내는 중…</string>
+    <string name="saved">갤러리에 저장됨</string>
+    <string name="failed">내보내기 실패</string>
 </resources>

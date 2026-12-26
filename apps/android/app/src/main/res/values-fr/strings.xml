@@ -9,4 +9,8 @@
     <string name="redo">Rétablir</string>
     <string name="play">Lecture</string>
     <string name="pause">Pause</string>
+    <string name="export">Exporter</string>
+    <string name="exporting">Exportation…</string>
+    <string name="saved">Enregistré dans la galerie</string>
+    <string name="failed">Échec de l’exportation</string>
 </resources>

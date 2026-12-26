@@ -9,4 +9,8 @@
     <string name="redo">やり直し</string>
     <string name="play">再生</string>
     <string name="pause">一時停止</string>
+    <string name="export">書き出し</string>
+    <string name="exporting">書き出し中…</string>
+    <string name="saved">ギャラリーに保存しました</string>
+    <string name="failed">書き出しに失敗しました</string>
 </resources>

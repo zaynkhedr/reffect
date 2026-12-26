@@ -1,5 +1,24 @@
 package app.reffect.com
 
+import android.content.ContentValues
+import android.content.Context
+import android.content.Intent
+import android.os.Build
+import android.provider.MediaStore
+import android.text.SpannableString
+import android.text.style.AbsoluteSizeSpan
+import android.text.style.ForegroundColorSpan
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.ui.platform.LocalDensity
+import androidx.media3.common.C
+import androidx.media3.common.MimeTypes
+import androidx.media3.effect.OverlayEffect
+import androidx.media3.effect.StaticOverlaySettings
+import androidx.media3.effect.TextOverlay
+import androidx.media3.transformer.ExportException
+import androidx.media3.transformer.ExportResult
+import androidx.media3.transformer.Transformer
+import java.io.File
 import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.os.Bundle
@@ -47,7 +66,7 @@ private val Amber = Color(0xFFFFC200)
 private const val DP_PER_SECOND = 40
 
 class MainActivity : ComponentActivity() {
-    private val state by lazy { EditorState() }
+    private val state by lazy { EditorState(File(filesDir, "project.json")) }
 
     override fun onCreate(saved: Bundle?) {
         super.onCreate(saved)
@@ -55,15 +74,50 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private fun composition(state: EditorState): Composition {
-    val items = state.clips.map { c ->
+private fun composition(state: EditorState, height: Int): Composition {
+    val scale = height / 1920f
+    val mark = SpannableString("Reffect").apply {
+        setSpan(AbsoluteSizeSpan((64 * scale).toInt()), 0, length, 0)
+        setSpan(ForegroundColorSpan(android.graphics.Color.WHITE), 0, length, 0)
+    }
+    val effects = Effects(
+        emptyList(),
+        listOf(
+            Presentation.createForWidthAndHeight(height * 9 / 16, height, Presentation.LAYOUT_SCALE_TO_FIT),
+            OverlayEffect(listOf(TextOverlay.createStaticTextOverlay(mark, StaticOverlaySettings.Builder().setBackgroundFrameAnchor(0.65f, -0.9f).build()))),
+        ),
+    )
+    val sequence = EditedMediaItemSequence.Builder(setOf(C.TRACK_TYPE_AUDIO, C.TRACK_TYPE_VIDEO))
+    var end = 0L
+    for (c in state.clips) {
+        if (c.start > end) sequence.addGap(c.start - end)
         val media = MediaItem.Builder().setUri(state.uri(c)).setClippingConfiguration(
             MediaItem.ClippingConfiguration.Builder().setStartPositionUs(c.sourceStart).setEndPositionUs(c.sourceStart + c.duration).build(),
         ).build()
-        EditedMediaItem.Builder(media).setDurationUs(state.sourceLength(c))
-            .setEffects(Effects(emptyList(), listOf(Presentation.createForHeight(540)))).build()
+        sequence.addItem(EditedMediaItem.Builder(media).setDurationUs(state.sourceLength(c)).setEffects(effects).build())
+        end = c.end
     }
-    return Composition.Builder(EditedMediaItemSequence.withAudioAndVideoFrom(items)).build()
+    return Composition.Builder(sequence.build()).build()
+}
+
+/** Exports at 1080x1920 and copies the file where the gallery sees it. */
+private fun export(context: Context, state: EditorState, done: (Boolean) -> Unit) {
+    val out = File(context.getExternalFilesDir(null), "reffect-${System.currentTimeMillis()}.mp4")
+    Transformer.Builder(context).setVideoMimeType(MimeTypes.VIDEO_H264).addListener(object : Transformer.Listener {
+        override fun onCompleted(composition: Composition, exportResult: ExportResult) = done(runCatching { publish(context, out) }.isSuccess)
+        override fun onError(composition: Composition, exportResult: ExportResult, exportException: ExportException) = done(false)
+    }).build().start(composition(state, 1920), out.absolutePath)
+}
+
+private fun publish(context: Context, file: File) {
+    if (Build.VERSION.SDK_INT < 29) return // stays in the app's own folder
+    val values = ContentValues().apply {
+        put(MediaStore.Video.Media.DISPLAY_NAME, file.name)
+        put(MediaStore.Video.Media.MIME_TYPE, "video/mp4")
+    }
+    val target = context.contentResolver.insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, values)!!
+    context.contentResolver.openOutputStream(target)!!.use { output -> file.inputStream().use { it.copyTo(output) } }
+    file.delete()
 }
 
 @Composable
@@ -81,13 +135,17 @@ private fun Editor(state: EditorState) {
     val player = remember { CompositionPlayer.Builder(context).build() }
     var position by remember { mutableLongStateOf(0L) }
     var playing by remember { mutableStateOf(false) }
+    var exporting by remember { mutableStateOf(false) }
+    var result by remember { mutableStateOf<Int?>(null) }
     DisposableEffect(player) { onDispose { player.release() } }
-    LaunchedEffect(state.clips) {
+    LaunchedEffect(state.clips, exporting) {
+        // Weak phones have few codecs: the preview gives them up while exporting.
+        if (exporting) return@LaunchedEffect player.stop()
         position = position.coerceAtMost(state.duration)
         if (state.clips.isEmpty()) {
             player.stop()
         } else {
-            player.setComposition(composition(state), position / 1000)
+            player.setComposition(composition(state, 960), position / 1000)
             player.prepare()
         }
     }
@@ -101,6 +159,7 @@ private fun Editor(state: EditorState) {
 
     val pick = rememberLauncherForActivityResult(OpenDocument()) { uri: Uri? ->
         if (uri == null) return@rememberLauncherForActivityResult
+        runCatching { context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) }
         val info = MediaMetadataRetriever()
         try {
             info.setDataSource(context, uri)
@@ -118,6 +177,15 @@ private fun Editor(state: EditorState) {
             factory = { PlayerView(it).apply { useController = false; this.player = player } },
             modifier = Modifier.fillMaxWidth().weight(1f).clip(RoundedCornerShape(8.dp)).background(Bg),
         )
+        Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+            Label(result?.let { stringResource(it) }.orEmpty())
+            Action(if (exporting) R.string.exporting else R.string.export, !exporting && state.clips.isNotEmpty()) {
+                exporting = true
+                result = null
+                player.stop()
+                export(context, state) { ok -> exporting = false; result = if (ok) R.string.saved else R.string.failed }
+            }
+        }
         // Time runs left to right in every language, as on the web.
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
             Column(Modifier.fillMaxWidth().background(Bg, RoundedCornerShape(8.dp)).padding(8.dp)) {
@@ -140,14 +208,35 @@ private fun Editor(state: EditorState) {
                             }
                         },
                     ) {
-                        for (c in state.clips) {
+                        for (c in state.clips) key(c) {
+                            var moved by remember { mutableStateOf(0f) }
+                            var edge by remember { mutableIntStateOf(0) }
+                            val chosen = c.id == state.selected
+                            val perUs = DP_PER_SECOND / 1e6f
+                            val pxPerUs = with(LocalDensity.current) { perUs.dp.toPx() }
+                            val d = state.limit(c, edge, (moved / pxPerUs).toLong())
+                            fun Modifier.dragging(which: Int) = pointerInput(c) {
+                                detectHorizontalDragGestures(
+                                    onDragStart = { edge = which },
+                                    onDragEnd = { state.drag(c, which, (moved / pxPerUs).toLong()); moved = 0f },
+                                    onDragCancel = { moved = 0f },
+                                ) { change, amount -> change.consume(); moved += amount }
+                            }
+                            val start = if (edge == 2) c.start else c.start + d
+                            val length = when (edge) { 1 -> c.duration - d; 2 -> c.duration + d; else -> c.duration }
                             Box(
-                                Modifier.offset(x = (c.start / 1e6 * DP_PER_SECOND).dp, y = 12.dp)
-                                    .size((c.duration / 1e6 * DP_PER_SECOND).dp, 48.dp)
+                                Modifier.offset(x = (start * perUs).dp, y = 12.dp)
+                                    .size((length * perUs).dp, 48.dp)
                                     .clip(RoundedCornerShape(6.dp))
                                     .background(Cyan.copy(alpha = 0.4f))
-                                    .border(2.dp, if (c.id == state.selected) Color.White else Color.Transparent, RoundedCornerShape(6.dp)),
-                            )
+                                    .border(2.dp, if (chosen) Color.White else Color.Transparent, RoundedCornerShape(6.dp))
+                                    .then(if (chosen) Modifier.dragging(0) else Modifier),
+                            ) {
+                                if (chosen) {
+                                    Box(Modifier.align(Alignment.CenterStart).width(16.dp).fillMaxHeight().background(Color.White).dragging(1))
+                                    Box(Modifier.align(Alignment.CenterEnd).width(16.dp).fillMaxHeight().background(Color.White).dragging(2))
+                                }
+                            }
                         }
                         Box(Modifier.offset(x = (position / 1e6 * DP_PER_SECOND).dp).width(2.dp).fillMaxHeight().background(Amber))
                     }
