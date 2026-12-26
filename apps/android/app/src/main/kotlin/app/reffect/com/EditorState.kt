@@ -19,6 +19,7 @@ import java.util.UUID
 
 private const val TRACK = "video"
 private const val TEXTS = "text"
+private const val EFFECTS = "effects"
 private const val TEXT_LENGTH = 3_000_000L
 private const val MIN_CLIP = 100_000L
 
@@ -26,11 +27,14 @@ private const val MIN_CLIP = 100_000L
 class EditorState(private val file: File) {
     private val uris = mutableMapOf<String, Uri>()
     private val lengths = mutableMapOf<String, Long>()
-    private val history = History(load().let { p -> if (p.tracks.any { it.id == TEXTS }) p else p.apply(Command.AddTrack(TEXTS, Kind.TEXT)) })
+    private val history = History(load().let { p -> if (p.tracks.any { it.id == TEXTS }) p else p.apply(Command.AddTrack(TEXTS, Kind.TEXT)) }
+        .let { p -> if (p.tracks.any { it.id == EFFECTS }) p else p.apply(Command.AddTrack(EFFECTS, Kind.EFFECT)) })
 
     var clips by mutableStateOf(listOf<Clip>())
         private set
     var texts by mutableStateOf(listOf<Clip>())
+        private set
+    var effects by mutableStateOf(listOf<Clip>())
         private set
     var selected by mutableStateOf<String?>(null)
 
@@ -71,7 +75,8 @@ class EditorState(private val file: File) {
     private fun read() {
         clips = history.present.tracks.firstOrNull { it.id == TRACK }?.clips.orEmpty()
         texts = history.present.tracks.firstOrNull { it.id == TEXTS }?.clips.orEmpty()
-        if ((clips + texts).none { it.id == selected }) selected = null
+        effects = history.present.tracks.firstOrNull { it.id == EFFECTS }?.clips.orEmpty()
+        if ((clips + texts + effects).none { it.id == selected }) selected = null
     }
 
     private fun id() = UUID.randomUUID().toString()
@@ -86,14 +91,14 @@ class EditorState(private val file: File) {
 
     /** Cuts the selected clip, or the one under the playhead. */
     fun split(at: Long) {
-        val clip = (texts + clips).filter { at > it.start && at < it.end }.let { under -> under.find { it.id == selected } ?: under.lastOrNull() } ?: return
+        val clip = (texts + effects + clips).filter { at > it.start && at < it.end }.let { under -> under.find { it.id == selected } ?: under.lastOrNull() } ?: return
         history.commit(Command.SplitClip(clip.id, at, id()))
         refresh()
     }
 
     /** One video track plays end to end for now, so the clips after a deleted one close the gap. */
     fun delete() {
-        if (texts.any { it.id == selected }) {
+        if ((texts + effects).any { it.id == selected }) {
             history.commit(Command.RemoveClip(selected!!))
             return refresh()
         }
@@ -103,7 +108,7 @@ class EditorState(private val file: File) {
         refresh()
     }
 
-    private fun row(c: Clip) = if (c.kind == Kind.TEXT) texts else clips
+    private fun row(c: Clip) = when (c.kind) { Kind.TEXT -> texts; Kind.EFFECT -> effects; else -> clips }
     private fun previousEnd(c: Clip) = row(c).filter { it.end <= c.start }.maxOfOrNull { it.end } ?: 0L
     private fun nextStart(c: Clip) = row(c).filter { it.start >= c.end }.minOfOrNull { it.start }
 
@@ -132,6 +137,17 @@ class EditorState(private val file: File) {
         )
         val clip = Clip(id(), Kind.TEXT, start, TEXT_LENGTH, extra = extra)
         history.commit(Command.AddClip(TEXTS, clip))
+        refresh()
+        selected = clip.id
+    }
+
+    /** A three-second effect layer, as the web adds it. */
+    fun addEffect(name: String, at: Long) {
+        var start = at
+        for (e in effects) if (start < e.end && e.start < start + TEXT_LENGTH) start = e.end
+        val effect = mapOf("id" to id(), "effect" to "reffect.$name", "enabled" to true, "version" to "1.0.0", "params" to mapOf("intensity" to 100L))
+        val clip = Clip(id(), Kind.EFFECT, start, TEXT_LENGTH, extra = mapOf("effects" to listOf(effect)))
+        history.commit(Command.AddClip(EFFECTS, clip))
         refresh()
         selected = clip.id
     }

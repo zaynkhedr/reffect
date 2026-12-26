@@ -13,4 +13,8 @@
     <string name="exporting">書き出し中…</string>
     <string name="saved">ギャラリーに保存しました</string>
     <string name="failed">書き出しに失敗しました</string>
+    <string name="zoom_in">ズームイン</string>
+    <string name="shake">シェイク</string>
+    <string name="flash">フラッシュ</string>
+    <string name="fade">暗転</string>
 </resources>

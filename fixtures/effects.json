@@ -1,0 +1,188 @@
+[
+ {
+  "name": "zoom-in",
+  "intensity": 1.3,
+  "progress": 0,
+  "seconds": 2.5,
+  "expected": {
+   "scale": 1,
+   "dx": 0,
+   "dy": 0,
+   "split": 0,
+   "overlays": []
+  }
+ },
+ {
+  "name": "zoom-in",
+  "intensity": 1.3,
+  "progress": 0.3,
+  "seconds": 2.5,
+  "expected": {
+   "scale": 1.09828,
+   "dx": 0,
+   "dy": 0,
+   "split": 0,
+   "overlays": []
+  }
+ },
+ {
+  "name": "zoom-in",
+  "intensity": 1.3,
+  "progress": 1,
+  "seconds": 2.5,
+  "expected": {
+   "scale": 1.455,
+   "dx": 0,
+   "dy": 0,
+   "split": 0,
+   "overlays": []
+  }
+ },
+ {
+  "name": "shake",
+  "intensity": 1.3,
+  "progress": 0,
+  "seconds": 2.5,
+  "expected": {
+   "scale": 1.0468,
+   "dx": 0.00033572609003914585,
+   "dy": 0.0022316355879482518,
+   "split": 0,
+   "overlays": []
+  }
+ },
+ {
+  "name": "shake",
+  "intensity": 1.3,
+  "progress": 0.3,
+  "seconds": 2.5,
+  "expected": {
+   "scale": 1.0468,
+   "dx": 0.00033572609003914585,
+   "dy": 0.0022316355879482518,
+   "split": 0,
+   "overlays": []
+  }
+ },
+ {
+  "name": "shake",
+  "intensity": 1.3,
+  "progress": 1,
+  "seconds": 2.5,
+  "expected": {
+   "scale": 1.0468,
+   "dx": 0.00033572609003914585,
+   "dy": 0.0022316355879482518,
+   "split": 0,
+   "overlays": []
+  }
+ },
+ {
+  "name": "flash",
+  "intensity": 1.3,
+  "progress": 0,
+  "seconds": 2.5,
+  "expected": {
+   "scale": 1,
+   "dx": 0,
+   "dy": 0,
+   "split": 0,
+   "overlays": [
+    {
+     "color": "#ffffff",
+     "alpha": 1
+    }
+   ]
+  }
+ },
+ {
+  "name": "flash",
+  "intensity": 1.3,
+  "progress": 0.3,
+  "seconds": 2.5,
+  "expected": {
+   "scale": 1,
+   "dx": 0,
+   "dy": 0,
+   "split": 0,
+   "overlays": [
+    {
+     "color": "#ffffff",
+     "alpha": 0.6369999999999999
+    }
+   ]
+  }
+ },
+ {
+  "name": "flash",
+  "intensity": 1.3,
+  "progress": 1,
+  "seconds": 2.5,
+  "expected": {
+   "scale": 1,
+   "dx": 0,
+   "dy": 0,
+   "split": 0,
+   "overlays": [
+    {
+     "color": "#ffffff",
+     "alpha": 0
+    }
+   ]
+  }
+ },
+ {
+  "name": "fade",
+  "intensity": 1.3,
+  "progress": 0,
+  "seconds": 2.5,
+  "expected": {
+   "scale": 1,
+   "dx": 0,
+   "dy": 0,
+   "split": 0,
+   "overlays": [
+    {
+     "color": "#000000",
+     "alpha": 0
+    }
+   ]
+  }
+ },
+ {
+  "name": "fade",
+  "intensity": 1.3,
+  "progress": 0.3,
+  "seconds": 2.5,
+  "expected": {
+   "scale": 1,
+   "dx": 0,
+   "dy": 0,
+   "split": 0,
+   "overlays": [
+    {
+     "color": "#000000",
+     "alpha": 0.39
+    }
+   ]
+  }
+ },
+ {
+  "name": "fade",
+  "intensity": 1.3,
+  "progress": 1,
+  "seconds": 2.5,
+  "expected": {
+   "scale": 1,
+   "dx": 0,
+   "dy": 0,
+   "split": 0,
+   "overlays": [
+    {
+     "color": "#000000",
+     "alpha": 1
+    }
+   ]
+  }
+ }
+]

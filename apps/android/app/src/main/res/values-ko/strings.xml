@@ -13,4 +13,8 @@
     <string name="exporting">내보내는 중…</string>
     <string name="saved">갤러리에 저장됨</string>
     <string name="failed">내보내기 실패</string>
+    <string name="zoom_in">확대</string>
+    <string name="shake">흔들기</string>
+    <string name="flash">섬광</string>
+    <string name="fade">암전</string>
 </resources>

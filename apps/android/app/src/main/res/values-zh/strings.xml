@@ -13,4 +13,8 @@
     <string name="exporting">正在导出…</string>
     <string name="saved">已保存到相册</string>
     <string name="failed">导出失败</string>
+    <string name="zoom_in">缓慢放大</string>
+    <string name="shake">抖动</string>
+    <string name="flash">闪光</string>
+    <string name="fade">渐黑</string>
 </resources>

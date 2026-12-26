@@ -13,4 +13,8 @@
     <string name="exporting">Exporting…</string>
     <string name="saved">Saved to the gallery</string>
     <string name="failed">Export failed</string>
+    <string name="zoom_in">Zoom in</string>
+    <string name="shake">Shake</string>
+    <string name="flash">Flash</string>
+    <string name="fade">Fade to black</string>
 </resources>
