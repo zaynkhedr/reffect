@@ -13,7 +13,10 @@
     "build": "pnpm -r --if-present build",
     "test": "pnpm -r --if-present test",
     "dev:web": "pnpm --filter web dev",
-    "dev:studio": "pnpm --filter studio dev"
+    "dev:studio": "pnpm --filter studio dev",
+    "android:build": "gradle -p apps/android :app:assembleDebug",
+    "android:test": "gradle -p apps/android :engine:test",
+    "android:install": "gradle -p apps/android :app:installDebug"
   },
   "devDependencies": {
     "typescript": "7.0.2",

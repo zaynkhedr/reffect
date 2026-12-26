@@ -14,7 +14,7 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '9.1.0' }
-      - run: gradle -p apps/android :app:assembleDebug --no-daemon
+      - run: gradle -p apps/android :engine:test :app:assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: reffect-apk
