@@ -1,6 +1,14 @@
 package app.reffect.com
 
 import android.text.format.DateUtils
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.ImageBitmap
+import android.net.Uri
+import android.media.MediaMetadataRetriever
+import android.graphics.Bitmap
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -27,6 +35,29 @@ private fun Pill(text: String, back: Long, ink: Long, onClick: () -> Unit) =
         BasicText(text, style = style(14, ink))
     }
 
+/** A frame of the first video, read off the main thread. */
+@Composable
+private fun Thumbnail(uri: String?) {
+    val context = LocalContext.current
+    val frame by produceState<ImageBitmap?>(null, uri) {
+        value = withContext(Dispatchers.IO) {
+            val info = MediaMetadataRetriever()
+            try {
+                info.setDataSource(context, Uri.parse(uri ?: return@withContext null))
+                val full = info.getFrameAtTime(0) ?: return@withContext null
+                Bitmap.createScaledBitmap(full, 112, 112 * full.height / full.width, true).asImageBitmap()
+            } catch (_: RuntimeException) {
+                null // the file is gone: the box stays empty
+            } finally {
+                info.release()
+            }
+        }
+    }
+    Box(Modifier.size(56.dp).background(Color.Black, RoundedCornerShape(8.dp)), Alignment.Center) {
+        frame?.let { Image(it, null, Modifier.fillMaxSize()) }
+    }
+}
+
 /** The first screen, as on the web: every saved project, newest first. */
 @Composable
 fun Projects(store: ProjectStore, open: (String) -> Unit) {
@@ -41,7 +72,9 @@ fun Projects(store: ProjectStore, open: (String) -> Unit) {
             items(projects, key = { it.id }) { p ->
                 Column(Modifier.fillMaxWidth().background(Color(0xFF262626), RoundedCornerShape(12.dp)).clickable { open(p.id) }.padding(16.dp)) {
                     Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-                        Column {
+                        Thumbnail(p.picture)
+                        Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
+                            if (p.name.isNotEmpty()) BasicText(p.name, style = style(16))
                             BasicText(DateUtils.getRelativeTimeSpanString(p.changed).toString(), style = style(15))
                             val seconds = p.lengthUs / 1_000_000
                             BasicText("%d:%02d".format(seconds / 60, seconds % 60), style = style(12, 0xFFD4D4D4))

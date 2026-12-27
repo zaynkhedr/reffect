@@ -1,10 +1,11 @@
 package app.reffect.com
 
+import app.reffect.engine.Kind
 import app.reffect.engine.projectOf
 import java.io.File
 import java.util.UUID
 
-data class ProjectInfo(val id: String, val changed: Long, val lengthUs: Long)
+data class ProjectInfo(val id: String, val changed: Long, val lengthUs: Long, val name: String, val picture: String?)
 
 /** One JSON file per project, in the web's format, inside the app's private folder. */
 class ProjectStore(private val root: File) {
@@ -23,8 +24,11 @@ class ProjectStore(private val root: File) {
     /** Newest first. A file that cannot be read is still listed, so it can be deleted. */
     fun list(): List<ProjectInfo> = folder.listFiles { f -> f.extension == "json" }.orEmpty()
         .map { f ->
-            val length = runCatching { projectOf(f.readText()).tracks.flatMap { it.clips }.maxOfOrNull { it.end } }.getOrNull() ?: 0
-            ProjectInfo(f.nameWithoutExtension, f.lastModified(), length)
+            val project = runCatching { projectOf(f.readText()) }.getOrNull()
+            val clips = project?.tracks?.flatMap { it.clips }.orEmpty()
+            val first = clips.filter { it.kind == Kind.VIDEO }.minByOrNull { it.start }?.mediaId
+            val media = (project?.extra?.get("media") as? Map<*, *>)?.get(first) as? Map<*, *>
+            ProjectInfo(f.nameWithoutExtension, f.lastModified(), clips.maxOfOrNull { it.end } ?: 0, project?.extra?.get("name") as? String ?: "", media?.get("uri") as? String)
         }
         .sortedByDescending { it.changed }
 }

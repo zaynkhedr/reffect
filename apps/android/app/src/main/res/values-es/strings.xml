@@ -21,4 +21,5 @@
     <string name="new_project">Nuevo proyecto</string>
     <string name="delete_project">¿Eliminar este proyecto? No se puede deshacer.</string>
     <string name="cancel">Cancelar</string>
+    <string name="project_name">Nombre del proyecto</string>
 </resources>

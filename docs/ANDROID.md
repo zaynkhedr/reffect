@@ -124,7 +124,8 @@ low-resolution proxy file on import and preview that. The 1080p run is still to 
 - Effect layers: zoom in, shake, flash, fade to black, with the web's formulas (checked by `fixtures/effects.json`).
 - Effect intensity; text size and colour.
 - Projects screen: several projects, newest first, delete.
-- Left: RGB split (needs a shader), Readex Pro, project names and thumbnails, audio tracks.
+- Project names and thumbnails; a sound track (one picker for video and audio), heard up to the end of the picture.
+- Left: RGB split (needs a shader), Readex Pro, volume and fades.
 
 ## Open decisions
 

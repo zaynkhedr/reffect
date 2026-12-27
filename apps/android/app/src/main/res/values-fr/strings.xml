@@ -21,4 +21,5 @@
     <string name="new_project">Nouveau projet</string>
     <string name="delete_project">Supprimer ce projet ? Action irréversible.</string>
     <string name="cancel">Annuler</string>
+    <string name="project_name">Nom du projet</string>
 </resources>
