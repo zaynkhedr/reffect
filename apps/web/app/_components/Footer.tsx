@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import { GITHUB_URL, STUDIO_URL } from '@/lib/config';
+import { STUDIO_URL } from '@/lib/config';
 import { Logo } from './Logo';
 
 const link = 'text-fg-muted hover:text-fg text-sm';
@@ -32,7 +32,6 @@ export function Footer() {
             <Link href="/privacy" className={link}>{t('privacy')}</Link>
           </>)}
           {column(t('project'), <>
-            <a href={GITHUB_URL} target="_blank" rel="noreferrer" className={link}>GitHub</a>
             <a href="/sitemap.xml" className={link}>{t('sitemap')}</a>
           </>)}
         </div>
