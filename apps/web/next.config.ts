@@ -12,7 +12,13 @@ const config: NextConfig = {
     { source: '/studio/:path*', destination: `${studio}/studio/:path*` },
   ],
   // Links from when the studio sat at the root.
-  redirects: async () => [{ source: '/project/:id', destination: '/studio/project/:id', permanent: true }],
+  redirects: async () => [
+    { source: '/project/:id', destination: '/studio/project/:id', permanent: true },
+    // No accounts yet: the sign-up and sign-in pages lead home.
+    ...(process.env.NEXT_PUBLIC_ACCOUNTS === 'on'
+      ? []
+      : ['signin', 'signup'].map((page) => ({ source: `/:locale/${page}`, destination: '/:locale', permanent: false }))),
+  ],
   // The design package ships TypeScript source, so Next must compile it.
   transpilePackages: ['@reffect/design'],
   // Hide the Next.js development indicator badge.

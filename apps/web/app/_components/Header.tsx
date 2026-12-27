@@ -1,3 +1,4 @@
+import { ACCOUNTS } from '@/lib/config';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { LocaleMenu } from './LocaleMenu';
@@ -13,19 +14,23 @@ export function Header() {
       </Link>
       <nav className="flex items-center gap-1">
         <LocaleMenu />
-        {/* On phones only the primary action stays; the sign-up page links to sign in. */}
-        <Link
-          href="/signin"
-          className="text-fg-muted hover:text-fg hidden rounded-md px-3 py-1.5 text-xs xs:inline-flex"
-        >
-          {t('signin')}
-        </Link>
-        <Link
-          href="/signup"
-          className="hover:bg-fg-muted ms-1 rounded-full bg-white px-4 py-1.5 text-xs font-medium text-black"
-        >
-          {t('signup')}
-        </Link>
+        {ACCOUNTS && (
+          <>
+            {/* On phones only the primary action stays; the sign-up page links to sign in. */}
+            <Link
+              href="/signin"
+              className="text-fg-muted hover:text-fg hidden rounded-md px-3 py-1.5 text-xs xs:inline-flex"
+            >
+              {t('signin')}
+            </Link>
+            <Link
+              href="/signup"
+              className="hover:bg-fg-muted ms-1 rounded-full bg-white px-4 py-1.5 text-xs font-medium text-black"
+            >
+              {t('signup')}
+            </Link>
+          </>
+        )}
       </nav>
     </header>
   );

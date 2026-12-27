@@ -21,7 +21,7 @@ in the browser (WebCodecs): no uploads, no install.
 
 ## Beta limitations
 
-- Sign up and sign in are placeholders: no real accounts yet.
+- No accounts yet: sign up and sign in are hidden (`NEXT_PUBLIC_ACCOUNTS=on` shows the preview screens).
 - Projects stay in one browser on one device; there is no cloud sync.
 - One export at a time.
 
