@@ -27,6 +27,8 @@ sealed interface Command {
     data class MoveClip(val clipId: String, val start: Long, val trackId: String? = null) : Command
     data class TrimClip(val clipId: String, val atStart: Boolean, val to: Long) : Command
     data class SetText(val clipId: String, val text: String) : Command
+    /** A field this engine keeps as it is (style, effects): replaced whole. */
+    data class SetField(val clipId: String, val key: String, val value: Any?) : Command
     data class SplitClip(val clipId: String, val at: Long, val newClipId: String) : Command
 }
 
@@ -62,6 +64,9 @@ fun Project.apply(command: Command): Project = when (command) {
     is Command.RemoveClip -> owner(command.clipId).let { t -> put(t.copy(clips = t.clips.filter { it.id != command.clipId })) }
     is Command.SetText -> owner(command.clipId).let { t ->
         put(t.copy(clips = t.clips.map { if (it.id == command.clipId) it.copy(extra = it.extra + ("text" to command.text)) else it }))
+    }
+    is Command.SetField -> owner(command.clipId).let { t ->
+        put(t.copy(clips = t.clips.map { if (it.id == command.clipId) it.copy(extra = it.extra + (command.key to command.value)) else it }))
     }
     is Command.MoveClip -> {
         val from = owner(command.clipId)

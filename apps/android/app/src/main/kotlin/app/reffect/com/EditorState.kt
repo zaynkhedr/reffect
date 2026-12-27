@@ -152,6 +152,24 @@ class EditorState(private val file: File) {
         selected = clip.id
     }
 
+    fun style(clip: Clip) = clip.extra["style"] as? Map<*, *> ?: emptyMap<String, Any?>()
+    fun intensity(clip: Clip) = (((clip.extra["effects"] as? List<*>)?.firstOrNull() as? Map<*, *>)?.get("params") as? Map<*, *>)?.get("intensity").let { (it as? Number)?.toLong() ?: 100 }
+
+    fun setStyle(clip: Clip, key: String, value: Any) {
+        history.commit(Command.SetField(clip.id, "style", style(clip) + (key to value)))
+        refresh()
+    }
+
+    /** 0 to 200 percent, the web's range. */
+    fun setIntensity(clip: Clip, percent: Long) {
+        val effects = (clip.extra["effects"] as? List<*>).orEmpty().map { e ->
+            val effect = e as Map<*, *>
+            effect + ("params" to ((effect["params"] as Map<*, *>) + ("intensity" to percent.coerceIn(0, 200))))
+        }
+        history.commit(Command.SetField(clip.id, "effects", effects))
+        refresh()
+    }
+
     fun setText(clipId: String, words: String) {
         val old = texts.find { it.id == clipId } ?: return
         if (words == old.extra["text"]) return

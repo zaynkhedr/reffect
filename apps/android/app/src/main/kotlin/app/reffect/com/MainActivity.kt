@@ -23,6 +23,8 @@ import java.io.File
 import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.os.Bundle
+import androidx.compose.foundation.shape.CircleShape
+import kotlin.math.roundToInt
 import androidx.media3.common.Player
 import app.reffect.engine.adjustmentAt
 import androidx.media3.effect.RgbMatrix
@@ -186,10 +188,13 @@ private fun adjustments(layers: List<Clip>): List<Effect> {
 
 /** Text is drawn over the whole edit, at its own times. */
 private fun caption(clip: Clip, height: Int): TextOverlay {
+    val style = clip.extra["style"] as? Map<*, *>
+    val size = (style?.get("size") as? Number)?.toFloat() ?: 0.05f
+    val color = runCatching { android.graphics.Color.parseColor(style?.get("color") as String) }.getOrDefault(android.graphics.Color.WHITE)
     val words = clip.extra["text"] as? String ?: ""
     fun styled(text: String) = SpannableString(text).apply {
-        setSpan(AbsoluteSizeSpan((height * 0.05f).toInt()), 0, length, 0)
-        setSpan(ForegroundColorSpan(android.graphics.Color.WHITE), 0, length, 0)
+        setSpan(AbsoluteSizeSpan((height * size).toInt()), 0, length, 0)
+        setSpan(ForegroundColorSpan(color), 0, length, 0)
     }
     val shown = styled(words.ifBlank { " " })
     val hidden = styled(" ")
@@ -220,6 +225,15 @@ private fun Ruler(duration: Long, seek: (Long, Boolean) -> Unit) {
         }
     }
 }
+
+@Composable
+private fun Stepper(value: String, less: () -> Unit, more: () -> Unit, extra: @Composable RowScope.() -> Unit = {}) =
+    Row(Modifier.fillMaxWidth().background(Bg, RoundedCornerShape(8.dp)), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+        Box(Modifier.size(44.dp).clickable(onClick = less), Alignment.Center) { Label("−", size = 18) }
+        Label(value)
+        Box(Modifier.size(44.dp).clickable(onClick = more), Alignment.Center) { Label("+", size = 18) }
+        extra()
+    }
 
 @Composable
 private fun Editor(state: EditorState) {
@@ -370,6 +384,24 @@ private fun Editor(state: EditorState) {
                         Box(Modifier.offset(x = (position / 1e6 * DP_PER_SECOND).dp).width(2.dp).fillMaxHeight().background(Amber))
                     }
                 }
+                }
+            }
+        }
+        state.effects.find { it.id == state.selected }?.let { clip ->
+            val percent = state.intensity(clip)
+            Stepper("$percent%", { state.setIntensity(clip, percent - 25) }, { state.setIntensity(clip, percent + 25) })
+        }
+        state.texts.find { it.id == state.selected }?.let { clip ->
+            val size = (state.style(clip)["size"] as? Number)?.toDouble() ?: 0.05
+            Stepper(
+                "A  ${(size * 100).roundToInt()}",
+                { state.setStyle(clip, "size", (size - 0.01).coerceAtLeast(0.02)) },
+                { state.setStyle(clip, "size", (size + 0.01).coerceAtMost(0.2)) },
+            ) {
+                for (hex in listOf("#FFFFFF", "#000000", "#00C2FF", "#FFC200", "#FF002C", "#00FF2C")) {
+                    Box(Modifier.size(32.dp).clickable { state.setStyle(clip, "color", hex) }, Alignment.Center) {
+                        Box(Modifier.size(20.dp).background(Color(android.graphics.Color.parseColor(hex)), CircleShape).border(1.dp, Raised, CircleShape))
+                    }
                 }
             }
         }
