@@ -25,6 +25,7 @@ dependencies {
     implementation(platform("androidx.compose:compose-bom:2025.10.01"))
     implementation("androidx.compose.foundation:foundation")
     implementation("androidx.activity:activity-compose:1.11.0")
+    implementation("androidx.core:core:1.16.0")
     val media3 = "1.11.2"
     for (m in listOf("common", "effect", "transformer", "ui")) implementation("androidx.media3:media3-$m:$media3")
 }

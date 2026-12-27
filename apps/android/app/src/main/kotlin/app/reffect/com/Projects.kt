@@ -27,7 +27,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-private fun style(size: Int, color: Long = 0xFFFFFFFF) = TextStyle(color = Color(color), fontSize = size.sp)
+private fun style(size: Int, color: Long = 0xFFFFFFFF) = TextStyle(fontFamily = Readex, color = Color(color), fontSize = size.sp)
 
 @Composable
 private fun Pill(text: String, back: Long, ink: Long, onClick: () -> Unit) =
@@ -76,8 +76,7 @@ fun Projects(store: ProjectStore, open: (String) -> Unit) {
                         Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
                             if (p.name.isNotEmpty()) BasicText(p.name, style = style(16))
                             BasicText(DateUtils.getRelativeTimeSpanString(p.changed).toString(), style = style(15))
-                            val seconds = p.lengthUs / 1_000_000
-                            BasicText("%d:%02d".format(seconds / 60, seconds % 60), style = style(12, 0xFFD4D4D4))
+                            BasicText(timecode(p.lengthUs), style = style(12, 0xFFD4D4D4))
                         }
                         Box(Modifier.size(48.dp).clickable { asking = p.id }, Alignment.Center) {
                             Image(painterResource(R.drawable.ic_trash), stringResource(R.string.delete), Modifier.size(20.dp))

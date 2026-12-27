@@ -106,11 +106,12 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private fun composition(state: EditorState, height: Int): Composition {
+private fun composition(state: EditorState, height: Int, font: FontSpan): Composition {
     val scale = height / 1920f
     val mark = SpannableString("Reffect").apply {
         setSpan(AbsoluteSizeSpan((64 * scale).toInt()), 0, length, 0)
         setSpan(ForegroundColorSpan(android.graphics.Color.WHITE), 0, length, 0)
+        setSpan(font, 0, length, 0)
     }
     val effects = Effects(
         emptyList(),
@@ -145,7 +146,7 @@ private fun composition(state: EditorState, height: Int): Composition {
     val composition = Composition.Builder(listOfNotNull(sequence.build(), if (heard > 0) sound.build() else null))
     val over = mutableListOf<Effect>()
     if (state.effects.isNotEmpty()) over += adjustments(state.effects)
-    if (state.texts.isNotEmpty()) over += OverlayEffect(state.texts.map { caption(it, height) })
+    if (state.texts.isNotEmpty()) over += OverlayEffect(state.texts.map { caption(it, height, font) })
     if (over.isNotEmpty()) composition.setEffects(Effects(emptyList(), over))
     return composition.build()
 }
@@ -156,7 +157,7 @@ private fun export(context: Context, state: EditorState, done: (Boolean) -> Unit
     Transformer.Builder(context).setVideoMimeType(MimeTypes.VIDEO_H264).addListener(object : Transformer.Listener {
         override fun onCompleted(composition: Composition, exportResult: ExportResult) = done(runCatching { publish(context, out) }.isSuccess)
         override fun onError(composition: Composition, exportResult: ExportResult, exportException: ExportException) = done(false)
-    }).build().start(composition(state, 1920), out.absolutePath)
+    }).build().start(composition(state, 1920, readexSpan(context)), out.absolutePath)
 }
 
 private fun publish(context: Context, file: File) {
@@ -171,7 +172,7 @@ private fun publish(context: Context, file: File) {
 }
 
 @Composable
-private fun Label(text: String, color: Color = Color.White, size: Int = 12) = BasicText(text, style = TextStyle(color = color, fontSize = size.sp))
+private fun Label(text: String, color: Color = Color.White, size: Int = 12) = BasicText(text, style = TextStyle(fontFamily = Readex, color = color, fontSize = size.sp))
 
 @Composable
 private fun Action(label: Int, icon: Int, enabled: Boolean = true, caption: Boolean = false, onClick: () -> Unit) {
@@ -210,7 +211,7 @@ private fun adjustments(layers: List<Clip>): List<Effect> {
 }
 
 /** Text is drawn over the whole edit, at its own times. */
-private fun caption(clip: Clip, height: Int): TextOverlay {
+private fun caption(clip: Clip, height: Int, font: FontSpan): TextOverlay {
     val style = clip.extra["style"] as? Map<*, *>
     val size = (style?.get("size") as? Number)?.toFloat() ?: 0.05f
     val color = runCatching { android.graphics.Color.parseColor(style?.get("color") as String) }.getOrDefault(android.graphics.Color.WHITE)
@@ -218,6 +219,7 @@ private fun caption(clip: Clip, height: Int): TextOverlay {
     fun styled(text: String) = SpannableString(text).apply {
         setSpan(AbsoluteSizeSpan((height * size).toInt()), 0, length, 0)
         setSpan(ForegroundColorSpan(color), 0, length, 0)
+        setSpan(font, 0, length, 0)
     }
     val shown = styled(words.ifBlank { " " })
     val hidden = styled(" ")
@@ -244,7 +246,7 @@ private fun Ruler(duration: Long, seek: (Long, Boolean) -> Unit) {
             },
     ) {
         for (second in 0..(duration / 1_000_000).toInt()) {
-            Box(Modifier.offset(x = (second * DP_PER_SECOND).dp)) { Label("$second", Color(0xFFD4D4D4), 10) }
+            Box(Modifier.offset(x = (second * DP_PER_SECOND).dp)) { if (second % 2 == 0) Label(timecode(second * 1_000_000L), Color(0xFFD4D4D4), 9) }
         }
     }
 }
@@ -280,7 +282,7 @@ private fun Editor(state: EditorState, onBack: () -> Unit) {
             player.stop()
         } else {
             player.pause()
-            player.setComposition(composition(state, 960), position / 1000)
+            player.setComposition(composition(state, 960, readexSpan(context)), position / 1000)
             player.prepare()
         }
     }
@@ -317,7 +319,7 @@ private fun Editor(state: EditorState, onBack: () -> Unit) {
             if (title.isEmpty()) Label(stringResource(R.string.project_name), Color(0xFFD4D4D4), 15)
             BasicTextField(
                 title, { title = it }, Modifier.fillMaxWidth(),
-                textStyle = TextStyle(color = Color.White, fontSize = 15.sp),
+                textStyle = TextStyle(fontFamily = Readex, color = Color.White, fontSize = 15.sp),
                 cursorBrush = SolidColor(Color.White), singleLine = true,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(onDone = { state.rename(title.trim()) }),
@@ -357,7 +359,7 @@ private fun Editor(state: EditorState, onBack: () -> Unit) {
                     Action(R.string.undo, R.drawable.ic_undo) { state.undo() }
                     Action(R.string.redo, R.drawable.ic_redo) { state.redo() }
                 }
-                Label("%.2f / %.2f".format(position / 1e6, state.duration / 1e6) + if (preparing) " …" else "")
+                Label("${timecode(position)} / ${timecode(state.duration)}" + if (preparing) " …" else "")
                 Row {
                 Column(Modifier.padding(top = 36.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     TrackCard(R.drawable.ic_text, Amber, 40)
@@ -454,7 +456,7 @@ private fun Editor(state: EditorState, onBack: () -> Unit) {
                 BasicTextField(
                     words, { words = it },
                     Modifier.fillMaxWidth().background(Bg, RoundedCornerShape(8.dp)).padding(14.dp),
-                    textStyle = TextStyle(color = Color.White, fontSize = 14.sp),
+                    textStyle = TextStyle(fontFamily = Readex, color = Color.White, fontSize = 14.sp),
                     cursorBrush = SolidColor(Color.White),
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),

@@ -125,7 +125,8 @@ low-resolution proxy file on import and preview that. The 1080p run is still to 
 - Effect intensity; text size and colour.
 - Projects screen: several projects, newest first, delete.
 - Project names and thumbnails; a sound track (one picker for video and audio), heard up to the end of the picture.
-- Left: RGB split (needs a shader), Readex Pro, volume and fades.
+- Readex Pro across the app and in the video; time shown as on the web.
+- Left: RGB split (needs a shader), volume and fades.
 
 ## Open decisions
 
