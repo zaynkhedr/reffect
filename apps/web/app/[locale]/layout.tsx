@@ -1,5 +1,5 @@
 import { LocaleCookie } from '@/app/_components/LocaleCookie';
-import { SITE_URL } from '@/lib/config';
+import { FOUNDER, SITE_URL } from '@/lib/config';
 import type { Metadata, Viewport } from 'next';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -21,6 +21,8 @@ export async function generateMetadata({ params }: Pick<Props, 'params'>): Promi
   const t = await getTranslations({ locale, namespace: 'meta' });
   return {
     metadataBase: new URL(SITE_URL),
+    authors: [{ name: FOUNDER.name }],
+    creator: FOUNDER.name,
     title: t('title'),
     description: t('description'),
     openGraph: { title: t('title'), description: t('description'), siteName: 'Reffect', type: 'website', locale },

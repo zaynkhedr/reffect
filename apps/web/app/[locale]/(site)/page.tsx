@@ -1,3 +1,4 @@
+import { StructuredData } from '@/app/_components/StructuredData';
 import { STUDIO_URL } from '@/lib/config';
 import { hasLocale, useTranslations } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
@@ -21,6 +22,7 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
 
   return (
     <main className="mx-auto flex min-h-[calc(100dvh-4rem)] max-w-3xl flex-col items-center justify-center gap-6 px-6 text-center">
+      <StructuredData locale={locale} description={t('tagline')} />
       <Reveal>
         <h1>
           <Logo size="xl" wordmark />
