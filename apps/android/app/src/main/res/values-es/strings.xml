@@ -17,4 +17,8 @@
     <string name="shake">Sacudida</string>
     <string name="flash">Destello</string>
     <string name="fade">Fundido a negro</string>
+    <string name="projects">Proyectos</string>
+    <string name="new_project">Nuevo proyecto</string>
+    <string name="delete_project">¿Eliminar este proyecto? No se puede deshacer.</string>
+    <string name="cancel">Cancelar</string>
 </resources>

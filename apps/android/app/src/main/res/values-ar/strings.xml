@@ -17,4 +17,8 @@
     <string name="shake">اهتزاز</string>
     <string name="flash">وميض</string>
     <string name="fade">تلاشي إلى الأسود</string>
+    <string name="projects">المشاريع</string>
+    <string name="new_project">مشروع جديد</string>
+    <string name="delete_project">حذف هذا المشروع؟ لا يمكن التراجع.</string>
+    <string name="cancel">إلغاء</string>
 </resources>

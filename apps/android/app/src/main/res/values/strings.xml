@@ -17,4 +17,8 @@
     <string name="shake">Shake</string>
     <string name="flash">Flash</string>
     <string name="fade">Fade to black</string>
+    <string name="projects">Projects</string>
+    <string name="new_project">New project</string>
+    <string name="delete_project">Delete this project? This cannot be undone.</string>
+    <string name="cancel">Cancel</string>
 </resources>

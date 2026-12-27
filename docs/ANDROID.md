@@ -123,7 +123,8 @@ low-resolution proxy file on import and preview that. The 1080p run is still to 
 - Studio icons and track cards; a text track (add, edit, move, trim; drawn in preview and export).
 - Effect layers: zoom in, shake, flash, fade to black, with the web's formulas (checked by `fixtures/effects.json`).
 - Effect intensity; text size and colour.
-- Left: RGB split (needs a shader), Readex Pro, several projects, audio tracks.
+- Projects screen: several projects, newest first, delete.
+- Left: RGB split (needs a shader), Readex Pro, project names and thumbnails, audio tracks.
 
 ## Open decisions
 

@@ -38,7 +38,10 @@ class EditorState(private val file: File) {
         private set
     var selected by mutableStateOf<String?>(null)
 
-    init { read() }
+    init {
+        read()
+        if (!file.exists()) save()
+    }
 
     private fun load(): Project {
         val saved = runCatching { projectOf(file.readText()) }.getOrNull()
@@ -57,7 +60,7 @@ class EditorState(private val file: File) {
         val media = uris.mapValues { (id, uri) ->
             mapOf("id" to id, "kind" to "video", "name" to (uri.lastPathSegment ?: id), "durationUs" to lengths[id], "width" to null, "height" to null, "hasAudio" to true, "uri" to uri.toString())
         }
-        val extra = mapOf("schemaVersion" to SCHEMA_VERSION, "id" to "local", "name" to "Reffect", "settings" to mapOf("width" to 1080L, "height" to 1920L, "fps" to 30L), "media" to media)
+        val extra = mapOf("schemaVersion" to SCHEMA_VERSION, "id" to file.nameWithoutExtension, "name" to (history.present.extra["name"] ?: ""), "settings" to mapOf("width" to 1080L, "height" to 1920L, "fps" to 30L), "media" to media)
         val next = File(file.path + ".tmp")
         next.writeText(history.present.copy(extra = extra).toJson())
         next.renameTo(file)

@@ -23,6 +23,8 @@ import java.io.File
 import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.os.Bundle
+import androidx.activity.compose.BackHandler
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.shape.CircleShape
 import kotlin.math.roundToInt
 import androidx.media3.common.Player
@@ -88,11 +90,18 @@ private val Crimson = Color(0xFFFF002C)
 private val EFFECT_LABELS = mapOf("zoom-in" to R.string.zoom_in, "shake" to R.string.shake, "flash" to R.string.flash, "fade" to R.string.fade)
 
 class MainActivity : ComponentActivity() {
-    private val state by lazy { EditorState(File(filesDir, "project.json")) }
-
     override fun onCreate(saved: Bundle?) {
         super.onCreate(saved)
-        setContent { Editor(state) }
+        val store = ProjectStore(filesDir)
+        setContent {
+            var open by rememberSaveable { mutableStateOf<String?>(null) }
+            val id = open
+            if (id == null) {
+                Projects(store) { open = it }
+            } else {
+                key(id) { Editor(remember { EditorState(store.file(id)) }, onBack = { open = null }) }
+            }
+        }
     }
 }
 
@@ -236,7 +245,7 @@ private fun Stepper(value: String, less: () -> Unit, more: () -> Unit, extra: @C
     }
 
 @Composable
-private fun Editor(state: EditorState) {
+private fun Editor(state: EditorState, onBack: () -> Unit) {
     val context = LocalContext.current
     val player = remember { CompositionPlayer.Builder(context).build() }
     var position by remember { mutableLongStateOf(0L) }
@@ -245,6 +254,8 @@ private fun Editor(state: EditorState) {
     var preparing by remember { mutableStateOf(false) }
     var choosing by remember { mutableStateOf(false) }
     var exporting by remember { mutableStateOf(false) }
+    // Leaving would drop the export's result, so Back waits for it to finish.
+    BackHandler { if (!exporting) onBack() }
     var result by remember { mutableStateOf<Int?>(null) }
     DisposableEffect(player) { onDispose { player.release() } }
     LaunchedEffect(state.clips, state.texts, state.effects, exporting) {

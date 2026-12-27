@@ -17,4 +17,8 @@
     <string name="shake">Secousse</string>
     <string name="flash">Flash</string>
     <string name="fade">Fondu au noir</string>
+    <string name="projects">Projets</string>
+    <string name="new_project">Nouveau projet</string>
+    <string name="delete_project">Supprimer ce projet ? Action irréversible.</string>
+    <string name="cancel">Annuler</string>
 </resources>

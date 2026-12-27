@@ -17,4 +17,8 @@
     <string name="shake">シェイク</string>
     <string name="flash">フラッシュ</string>
     <string name="fade">暗転</string>
+    <string name="projects">プロジェクト</string>
+    <string name="new_project">新規プロジェクト</string>
+    <string name="delete_project">このプロジェクトを削除しますか？元に戻せません。</string>
+    <string name="cancel">キャンセル</string>
 </resources>
