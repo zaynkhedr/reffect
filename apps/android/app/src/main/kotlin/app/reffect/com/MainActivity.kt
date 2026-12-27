@@ -23,6 +23,7 @@ import java.io.File
 import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.os.Bundle
+import androidx.media3.common.Player
 import app.reffect.engine.adjustmentAt
 import androidx.media3.effect.RgbMatrix
 import androidx.media3.effect.MatrixTransformation
@@ -227,6 +228,7 @@ private fun Editor(state: EditorState) {
     var position by remember { mutableLongStateOf(0L) }
     var playing by remember { mutableStateOf(false) }
     var lastSeek by remember { mutableLongStateOf(0L) }
+    var preparing by remember { mutableStateOf(false) }
     var choosing by remember { mutableStateOf(false) }
     var exporting by remember { mutableStateOf(false) }
     var result by remember { mutableStateOf<Int?>(null) }
@@ -238,14 +240,16 @@ private fun Editor(state: EditorState) {
         if (state.clips.isEmpty()) {
             player.stop()
         } else {
+            player.pause()
             player.setComposition(composition(state, 960), position / 1000)
             player.prepare()
         }
     }
     LaunchedEffect(player) {
         while (true) {
-            playing = player.isPlaying
-            if (playing) position = player.currentPosition * 1000
+            playing = player.playWhenReady && player.playbackState != Player.STATE_ENDED
+            preparing = player.playbackState == Player.STATE_BUFFERING
+            if (player.isPlaying) position = player.currentPosition * 1000
             delay(50)
         }
     }
@@ -283,13 +287,24 @@ private fun Editor(state: EditorState) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
             Column(Modifier.fillMaxWidth().background(Bg, RoundedCornerShape(8.dp)).padding(8.dp)) {
                 Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) {
-                    Action(if (playing) R.string.pause else R.string.play, if (playing) R.drawable.ic_pause else R.drawable.ic_play, state.clips.isNotEmpty()) { if (playing) player.pause() else player.play() }
+                    Action(if (playing) R.string.pause else R.string.play, if (playing) R.drawable.ic_pause else R.drawable.ic_play, state.clips.isNotEmpty()) {
+                        if (playing) {
+                            player.pause()
+                        } else {
+                            if (player.playbackState == Player.STATE_ENDED || position >= state.duration) {
+                                position = 0
+                                player.seekTo(0)
+                            }
+                            player.play()
+                        }
+                        playing = !playing
+                    }
                     Action(R.string.split, R.drawable.ic_split, state.clips.isNotEmpty()) { state.split(position) }
                     Action(R.string.delete, R.drawable.ic_trash, state.selected != null) { state.delete() }
                     Action(R.string.undo, R.drawable.ic_undo) { state.undo() }
                     Action(R.string.redo, R.drawable.ic_redo) { state.redo() }
                 }
-                Label("%.2f / %.2f".format(position / 1e6, state.duration / 1e6))
+                Label("%.2f / %.2f".format(position / 1e6, state.duration / 1e6) + if (preparing) " …" else "")
                 Row {
                 Column(Modifier.padding(top = 36.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     TrackCard(R.drawable.ic_text, Amber, 40)
@@ -301,10 +316,9 @@ private fun Editor(state: EditorState) {
                     Box(
                         Modifier.width((state.duration / 1e6 * DP_PER_SECOND).dp + 120.dp).fillMaxHeight().pointerInput(state.clips, state.texts, state.effects) {
                             detectTapGestures { tap ->
-                                position = (tap.x / DP_PER_SECOND.dp.toPx() * 1e6).toLong().coerceIn(0, state.duration)
+                                val at = (tap.x / DP_PER_SECOND.dp.toPx() * 1e6).toLong()
                                 val row = if (tap.y < 78.dp.toPx()) state.texts else if (tap.y < 126.dp.toPx()) state.effects else state.clips
-                                state.selected = row.find { position >= it.start && position < it.end }?.id
-                                player.seekTo(position / 1000)
+                                state.selected = row.find { at >= it.start && at < it.end }?.id
                             }
                         },
                     ) {
