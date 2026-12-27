@@ -5,5 +5,16 @@ export const SITE_URL =
 /** No accounts yet: set NEXT_PUBLIC_ACCOUNTS=on (web and studio) when there are. */
 export const ACCOUNTS = process.env.NEXT_PUBLIC_ACCOUNTS === 'on';
 /** Shown in the footer and told to search engines. Add your profile addresses to `links`. */
-export const FOUNDER = { name: 'Zayn', handle: '@zaynkhedr', links: [] as string[] };
+export const FOUNDER = {
+  name: 'Zayn Khedr',
+  handle: '@zaynkhedr',
+  links: [
+    'https://www.producthunt.com/@zaynkhedr',
+    'https://x.com/ZaynKhedr',
+    'https://www.linkedin.com/in/zaynkhedr',
+    'https://facebook.com/zaynkhedr',
+    'https://www.youtube.com/@zaynkhedr',
+    'https://www.crunchbase.com/people/zayn-khedr',
+  ],
+};
 export const STUDIO_URL = process.env.NEXT_PUBLIC_STUDIO_URL ?? '/studio';
