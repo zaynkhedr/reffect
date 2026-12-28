@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import { STUDIO_URL, FOUNDER } from '@/lib/config';
+import { STUDIO_URL } from '@/lib/config';
 import { Logo } from './Logo';
 
 const link = 'text-fg-muted hover:text-fg text-sm';
@@ -25,6 +25,7 @@ export function Footer() {
           </div>
           {column(t('product'), <>
             <Link href="/" className={link}>{t('home')}</Link>
+            <Link href="/about" className={link}>{t('about')}</Link>
             <a href={STUDIO_URL} className={link}>{t('studio')}</a>
           </>)}
           {column(t('legal'), <>
@@ -35,7 +36,7 @@ export function Footer() {
             <a href="/sitemap.xml" className={link}>{t('sitemap')}</a>
           </>)}
         </div>
-        <p className="text-fg-muted border-white/10 border-t px-8 py-4 text-xs md:px-10"><bdi dir="ltr">© {new Date().getFullYear()} Reffect</bdi> · {t('rights')} · {t('madeBy')} <bdi dir="ltr">{FOUNDER.name} ({FOUNDER.handle})</bdi></p>
+        <p className="text-fg-muted border-white/10 border-t px-8 py-4 text-xs md:px-10"><bdi dir="ltr">© {new Date().getFullYear()} Reffect</bdi> · {t('rights')}</p>
       </div>
     </footer>
   );

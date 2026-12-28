@@ -76,7 +76,7 @@
     "rights": "保留所有权利。",
     "updated": "最后更新：2026年12月25日",
     "project": "项目",
-    "madeBy": "创始人："
+    "about": "关于"
   },
   "legalPages": {
     "terms": [
@@ -123,5 +123,11 @@
         "隐私问题请使用工作室中的“发送反馈”，请勿包含个人数据。"
       ]
     ]
+  },
+  "about": {
+    "title": "关于 Reffect",
+    "product": "Reffect 是面向创作者的视频编辑器：视频、音频、文字和特效，无需注册。文件在你的设备上处理。目前为早期测试版。",
+    "founderTitle": "创始人",
+    "founder": "Zayn Khedr 创立了 Reffect 并主导其开发。"
   }
 }

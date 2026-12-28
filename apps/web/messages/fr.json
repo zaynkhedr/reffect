@@ -76,7 +76,7 @@
     "rights": "Tous droits réservés.",
     "updated": "Mise à jour : 25 décembre 2026",
     "project": "Projet",
-    "madeBy": "Fondé par"
+    "about": "À propos"
   },
   "legalPages": {
     "terms": [
@@ -123,5 +123,11 @@
         "Confidentialité : utilisez « Envoyer un retour » dans le studio, sans données personnelles."
       ]
     ]
+  },
+  "about": {
+    "title": "À propos de Reffect",
+    "product": "Reffect est un éditeur vidéo pour les créateurs : vidéo, son, texte et effets, sans inscription. Vos fichiers sont traités sur votre appareil. Le projet est en bêta précoce.",
+    "founderTitle": "Fondateur",
+    "founder": "Zayn Khedr a fondé Reffect et dirige son développement."
   }
 }
