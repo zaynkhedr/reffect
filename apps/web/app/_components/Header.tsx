@@ -10,9 +10,12 @@ export function Header() {
   const t = useTranslations('nav');
   return (
     <header className="sticky top-0 z-40">
-      {/* Progressive glass, as on iOS, kept inside the ruled column: strongest at the top, gone below the bar. */}
+      {/* Progressive glass, as on iOS, kept 8px clear of the rules: strongest at the top, gone below the bar. */}
       <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between border-x border-[var(--site-line)] px-4 sm:px-8">
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-24">
+        {/* The 8px beside the glass stays plain, so lines scrolling past don't leave stubs there. */}
+        <span aria-hidden className="from-canvas pointer-events-none absolute inset-y-0 start-0 -z-10 w-2 bg-linear-to-b from-75% to-transparent" />
+        <span aria-hidden className="from-canvas pointer-events-none absolute inset-y-0 end-0 -z-10 w-2 bg-linear-to-b from-75% to-transparent" />
+        <div aria-hidden className="pointer-events-none absolute inset-x-2 top-0 -z-10 h-24">
           <div className="absolute inset-0 backdrop-blur-xs [mask-image:linear-gradient(to_bottom,black_50%,transparent)]" />
           <div className="absolute inset-0 backdrop-blur-md [mask-image:linear-gradient(to_bottom,black_25%,transparent_75%)]" />
           <div className="absolute inset-0 backdrop-blur-xl backdrop-saturate-150 [mask-image:linear-gradient(to_bottom,black,transparent_50%)]" />
