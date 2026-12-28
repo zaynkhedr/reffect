@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation';
 import { use } from 'react';
 import { routing } from '@/i18n/routing';
 import { Reveal } from '@/app/_components/Reveal';
+import { EditorPreview } from '@/app/_components/EditorPreview';
 import { ToolStack } from '@/app/_components/ToolStack';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -21,21 +22,12 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
   const t = useTranslations('home');
 
   const button = 'inline-flex h-8 items-center rounded-full bg-white px-6 text-xs font-semibold text-black';
-  // A drawing of the timeline, in greys: lane widths are percentages of the editor.
-  const lanes = [
-    ['bg-white/40', 'ms-[12%] w-[34%]'],
-    ['bg-white/25', 'ms-[40%] w-[28%]'],
-    ['bg-white/60', 'w-[82%]'],
-  ];
-
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-col border-x border-[var(--site-line)] *:border-b *:border-[var(--site-line)]">
+    <main className="mx-auto flex w-full max-w-6xl flex-col border-x border-[var(--site-line)] *:border-b *:border-[var(--site-line)] [&>*:last-child]:border-b-0">
       <StructuredData locale={locale} description={t('tagline')} />
 
       <section className="section-screen flex flex-col items-center gap-6 px-4 py-24 text-center sm:px-8">
-        <Reveal>
-          <ToolStack />
-        </Reveal>
+        <ToolStack />
         <Reveal>
           <h1 className="headline text-fg max-w-3xl text-5xl leading-[1.15] font-semibold sm:text-6xl">{t('headline')}</h1>
         </Reveal>
@@ -47,13 +39,8 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
         </Reveal>
       </section>
 
-      <div aria-hidden dir="ltr" className="section-screen flex flex-col gap-3 bg-[var(--site-raised)] px-4 py-12 sm:px-8">
-        <div className="bg-white/[0.02] mx-auto aspect-video w-full max-w-lg rounded-lg" />
-        {lanes.map(([color, place]) => (
-          <div key={color} className="h-8 rounded-md bg-white/[0.04]">
-            <div className={`${color} ${place} h-full rounded-md`} />
-          </div>
-        ))}
+      <div aria-hidden dir="ltr" className="section-screen flex flex-col bg-[var(--site-raised)] px-4 py-12 sm:px-8">
+        <EditorPreview title={t('closing')} />
       </div>
 
       <section className="section-screen grid divide-y divide-[var(--site-line)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">

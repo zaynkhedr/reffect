@@ -54,3 +54,21 @@ html { background-color: var(--site-ground); }
   min-height: calc(100svh - 4rem - 1px);
   justify-content: center;
 }
+
+/* The effects shown in the landing page's editor preview. */
+@keyframes preview-shake {
+  0%, 100% { translate: 0 0; }
+  25% { translate: -6px 3px; }
+  50% { translate: 5px -4px; }
+  75% { translate: -3px -2px; }
+}
+@keyframes preview-flash {
+  from { opacity: 0.8; }
+  to { opacity: 0; }
+}
+.preview-shake { animation: preview-shake 0.18s linear infinite; scale: 1.08; }
+.preview-flash { animation: preview-flash 0.8s var(--ease-exit) forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .preview-shake { animation: none; }
+  .preview-flash { display: none; }
+}

@@ -1,3 +1,8 @@
+'use client';
+
+import { motion, useReducedMotion } from 'motion/react';
+import { useState } from 'react';
+import { motion as tokens } from '@reffect/design';
 import { Logo } from './Logo';
 
 /** Editing tools drawn as overlapping app icons, fanned around the Reffect mark. */
@@ -11,26 +16,51 @@ const ICONS = {
 const tile =
   'relative flex shrink-0 items-center justify-center rounded-[28%] border border-white/10 bg-linear-to-b from-[#343437] to-[#161618] shadow-[inset_0_1px_0_rgb(255_255_255/0.16),0_16px_32px_rgb(0_0_0/0.6)]';
 
-function Tool({ icon, className }: { icon: keyof typeof ICONS; className: string }) {
+// Where each card rests. `from` is the way back to the centre, in the card's own widths.
+const CARDS = {
+  trim: { from: '200%', y: 16, rotate: -16, order: 1, place: '' },
+  text: { from: '100%', y: 0, rotate: -8, order: 0, place: 'z-10 -ms-2' },
+  effects: { from: '-100%', y: 0, rotate: 8, order: 0, place: 'z-10 -me-2' },
+  audio: { from: '-200%', y: 16, rotate: 16, order: 1, place: '' },
+};
+
+function Tool({ icon, open }: { icon: keyof typeof CARDS; open: boolean }) {
+  const { from, y, rotate, order, place } = CARDS[icon];
+  const closed = { x: from, y: 0, rotate: 0, scale: 0.8 };
   return (
-    <span className={`${tile} size-12 text-white/70 sm:size-16 ${className}`}>
+    <motion.span
+      className={`${tile} size-12 text-white/70 sm:size-16 ${place}`}
+      initial={{ ...closed, opacity: 0 }}
+      animate={open ? { x: '0%', y, rotate, scale: 1, opacity: 1 } : { ...closed, opacity: 1 }}
+      transition={{ ...tokens.spring, stiffness: 260, damping: 24, delay: open ? order * 0.06 : (1 - order) * 0.04 }}
+    >
       <svg viewBox="0 0 24 24" className="size-6 sm:size-8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
         <path d={ICONS[icon]} />
       </svg>
-    </span>
+    </motion.span>
   );
 }
 
+/** The cards come out of the mark when the page opens, and tuck back in while the pointer is on it. */
 export function ToolStack() {
+  const reduce = useReducedMotion();
+  const [tucked, setTucked] = useState(false);
+  const open = !tucked;
   return (
     <div aria-hidden dir="ltr" className="flex items-center justify-center pb-4">
-      <Tool icon="trim" className="translate-y-4 -rotate-16" />
-      <Tool icon="text" className="z-10 -ms-2 -rotate-8" />
-      <span className={`${tile} z-20 -mx-2 size-16 sm:size-24`}>
+      <Tool icon="trim" open={open || !!reduce} />
+      <Tool icon="text" open={open || !!reduce} />
+      <motion.span
+        className={`${tile} z-20 -mx-2 size-16 sm:size-24`}
+        onHoverStart={() => setTucked(true)}
+        onHoverEnd={() => setTucked(false)}
+        whileHover={{ scale: 1.06 }}
+        transition={tokens.spring}
+      >
         <Logo size="lg" />
-      </span>
-      <Tool icon="effects" className="z-10 -me-2 rotate-8" />
-      <Tool icon="audio" className="translate-y-4 rotate-16" />
+      </motion.span>
+      <Tool icon="effects" open={open || !!reduce} />
+      <Tool icon="audio" open={open || !!reduce} />
     </div>
   );
 }
