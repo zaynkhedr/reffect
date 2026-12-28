@@ -680,9 +680,18 @@ const LOADERS: Partial<Record<Locale, () => Promise<{ default: Partial<Strings> 
   de: () => import('./locales/de'),
   es: () => import('./locales/es'),
   fr: () => import('./locales/fr'),
-  ja: () => import('./locales/ja'),
-  ko: () => import('./locales/ko'),
-  zh: () => import('./locales/zh'),
+  ja: () => {
+    void import('@fontsource-variable/noto-sans-jp/index.css');
+    return import('./locales/ja');
+  },
+  ko: () => {
+    void import('@fontsource-variable/noto-sans-kr/index.css');
+    return import('./locales/ko');
+  },
+  zh: () => {
+    void import('@fontsource-variable/noto-sans-sc/index.css');
+    return import('./locales/zh');
+  },
 };
 
 const dictionaries: Partial<Record<Locale, Partial<Strings>>> = { en, ar };

@@ -70,10 +70,21 @@ export const radius = {
   xl: '24px',
 } as const;
 
+// Noto throughout. Each stack is Latin first, then the script it needs, then the system.
+const sans = (...script: string[]) => ['"Noto Sans Variable"', ...script.map((s) => `"${s}"`), 'system-ui, "Segoe UI", Tahoma, sans-serif'].join(', ');
+const serif = (...script: string[]) => ['"Noto Serif Variable"', ...script.map((s) => `"${s}"`), 'Georgia, serif'].join(', ');
+
 export const font = {
-  // Readex Pro covers Arabic and Latin. The web app loads it from @fontsource-variable/readex-pro.
-  sans: '"Readex Pro Variable", "Readex Pro", ui-sans-serif, system-ui, "Segoe UI", Tahoma, sans-serif',
+  sans: sans('Noto Sans Arabic Variable'),
+  serif: serif('Noto Naskh Arabic Variable'),
   mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+} as const;
+
+/** Chinese, Japanese and Korean share code points but draw them differently, so each language names its own face first. */
+export const fontByLang = {
+  ja: { sans: sans('Noto Sans JP Variable'), serif: serif('Noto Serif JP Variable') },
+  ko: { sans: sans('Noto Sans KR Variable'), serif: serif('Noto Serif KR Variable') },
+  zh: { sans: sans('Noto Sans SC Variable'), serif: serif('Noto Serif SC Variable') },
 } as const;
 
 export const motion = {

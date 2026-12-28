@@ -1,7 +1,10 @@
 @import "tailwindcss";
 @import "@reffect/design/theme.css";
 
-/* Readex Pro (variable): Arabic and Latin from the same family. Self-hosted via npm. */
+/* The interface is Noto (CJK faces load with their language, in strings.ts). Readex Pro stays for text
+   in projects that already use it. */
+@import "@fontsource-variable/noto-sans";
+@import "@fontsource-variable/noto-sans-arabic";
 @import "@fontsource-variable/readex-pro";
 
 @layer base {

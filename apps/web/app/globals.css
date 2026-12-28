@@ -1,11 +1,12 @@
 @import "tailwindcss";
 @import "@reffect/design/theme.css";
 
-/* Readex Pro (variable): Arabic and Latin from the same family. Self-hosted via npm. */
-@import "@fontsource-variable/readex-pro";
-/* The serif is for the landing headlines only: Fraunces for Latin, Amiri for Arabic. */
-@import "@fontsource-variable/fraunces";
-@import "@fontsource/amiri/arabic-700.css";
+/* Noto, self-hosted via npm. Latin and Arabic load everywhere; Japanese, Korean and Chinese load with
+   their language (see ScriptFonts). The browser fetches only the subsets a page actually uses. */
+@import "@fontsource-variable/noto-sans";
+@import "@fontsource-variable/noto-sans-arabic";
+@import "@fontsource-variable/noto-serif";
+@import "@fontsource-variable/noto-naskh-arabic";
 
 @layer base {
   :root {
@@ -56,7 +57,7 @@ html {
   --tile-shadow: inset 0 1px 0 #FFFFFF, 0 2px 0 rgb(8 6 10 / 0.08), 0 12px 24px rgb(8 6 10 / 0.14);
 }
 html { background-color: var(--site-ground); }
-.headline { font-family: "Fraunces Variable", "Amiri", Georgia, serif; text-wrap: balance; }
+.headline { font-family: var(--font-serif); text-wrap: balance; }
 
 /* A landing section fills the screen under the header (4rem). */
 @utility section-screen {

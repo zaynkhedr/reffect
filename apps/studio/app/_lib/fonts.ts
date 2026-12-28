@@ -1,5 +1,6 @@
 /** Fonts offered for text. Each is a full CSS stack so the canvas falls back the same way the page does. */
 export const FONTS: { label: string; stack: string }[] = [
+  { label: 'Noto Sans', stack: '"Noto Sans Variable", "Noto Sans Arabic Variable", system-ui, sans-serif' },
   { label: 'Readex Pro', stack: '"Readex Pro Variable", "Readex Pro", system-ui, sans-serif' },
   { label: 'Arial', stack: 'Arial, Helvetica, sans-serif' },
   { label: 'Segoe UI', stack: '"Segoe UI", Tahoma, sans-serif' },

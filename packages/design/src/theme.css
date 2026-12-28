@@ -36,7 +36,8 @@
   --radius-lg: 16px;
   --radius-xl: 24px;
 
-  --font-sans: "Readex Pro Variable", "Readex Pro", ui-sans-serif, system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-sans: "Noto Sans Variable", "Noto Sans Arabic Variable", system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-serif: "Noto Serif Variable", "Noto Naskh Arabic Variable", Georgia, serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
@@ -57,4 +58,22 @@
   --color-fg-subtle: #6B6872;
   --color-logo-core: #08060A;
   --color-focus: #0077A8;
+}
+
+[lang|='ja'] {
+  --font-sans: "Noto Sans Variable", "Noto Sans JP Variable", system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-serif: "Noto Serif Variable", "Noto Serif JP Variable", Georgia, serif;
+  font-family: var(--font-sans);
+}
+
+[lang|='ko'] {
+  --font-sans: "Noto Sans Variable", "Noto Sans KR Variable", system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-serif: "Noto Serif Variable", "Noto Serif KR Variable", Georgia, serif;
+  font-family: var(--font-sans);
+}
+
+[lang|='zh'] {
+  --font-sans: "Noto Sans Variable", "Noto Sans SC Variable", system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-serif: "Noto Serif Variable", "Noto Serif SC Variable", Georgia, serif;
+  font-family: var(--font-sans);
 }

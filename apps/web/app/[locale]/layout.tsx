@@ -6,6 +6,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { direction, routing } from '@/i18n/routing';
+import { ScriptFonts } from '../_components/ScriptFonts';
 import { MotionProvider } from '../_components/MotionProvider';
 import { themeScript } from '../_components/theme-script';
 import '../globals.css';
@@ -50,6 +51,7 @@ export default async function LocaleLayout({ children, params }: Props) {
       <body className="min-h-dvh">
         <NextIntlClientProvider>
           <LocaleCookie />
+          <ScriptFonts />
           <MotionProvider>
             {children}
           </MotionProvider>
