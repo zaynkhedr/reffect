@@ -5,7 +5,16 @@
   },
   "home": {
     "tagline": "Professional video editing for creators.",
-    "openStudio": "Open the studio"
+    "openStudio": "Open the studio",
+    "headline": "Make videos that feel like you",
+    "sub": "A calm, capable video editor for creators. Cut, add text and effects, and export, with no sign-up.",
+    "editTitle": "A real timeline",
+    "editBody": "Video, audio, text and effect tracks, with trimming, splitting and snapping.",
+    "exportTitle": "Export and keep going",
+    "exportBody": "Save as MP4 while you keep editing.",
+    "privateTitle": "Your files stay yours",
+    "privateBody": "They are processed on your device, not uploaded.",
+    "closing": "Your next video starts here"
   },
   "locale": {
     "switchLabel": "Change language"

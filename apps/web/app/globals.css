@@ -3,6 +3,9 @@
 
 /* Readex Pro (variable): Arabic and Latin from the same family. Self-hosted via npm. */
 @import "@fontsource-variable/readex-pro";
+/* The serif is for the landing headlines only: Fraunces for Latin, Amiri for Arabic. */
+@import "@fontsource-variable/fraunces";
+@import "@fontsource/amiri/arabic-700.css";
 
 @layer base {
   :root {
@@ -40,3 +43,8 @@ html {
   scrollbar-width: thin;
   scrollbar-color: rgb(255 255 255 / 0.22) transparent;
 }
+
+/* The site's ground: a deep navy taken from the logo's blue, softer than pure black. */
+:root { --site-ground: #0b1420; --site-raised: #111e2e; --site-line: rgb(255 255 255 / 0.09); }
+html { background-color: var(--site-ground); }
+.headline { font-family: "Fraunces Variable", "Amiri", Georgia, serif; text-wrap: balance; }

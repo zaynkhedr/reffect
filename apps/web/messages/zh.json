@@ -5,7 +5,16 @@
   },
   "home": {
     "tagline": "为创作者打造的专业视频剪辑。",
-    "openStudio": "打开工作室"
+    "openStudio": "打开工作室",
+    "headline": "做出像你的视频",
+    "sub": "为创作者打造的沉稳而强大的视频编辑器。剪辑、添加文字和特效并导出，无需注册。",
+    "editTitle": "真正的时间线",
+    "editBody": "视频、音频、文字和特效轨道，支持修剪、分割和吸附。",
+    "exportTitle": "导出时继续创作",
+    "exportBody": "一边保存 MP4，一边继续编辑。",
+    "privateTitle": "文件始终属于你",
+    "privateBody": "在你的设备上处理，不会上传。",
+    "closing": "下一个视频从这里开始"
   },
   "locale": {
     "switchLabel": "切换语言"
