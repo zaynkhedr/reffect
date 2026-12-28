@@ -3,8 +3,19 @@ import { setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { use } from 'react';
 import { StructuredData } from '@/app/_components/StructuredData';
+import { emphasize, TextPage, TextSection } from '@/app/_components/TextPage';
 import { routing } from '@/i18n/routing';
+import { focusRing } from '@/lib/ui';
 import { FOUNDER } from '@/lib/config';
+
+const SITES: Record<string, string> = {
+  'producthunt.com': 'Product Hunt',
+  'x.com': 'X',
+  'linkedin.com': 'LinkedIn',
+  'facebook.com': 'Facebook',
+  'youtube.com': 'YouTube',
+  'crunchbase.com': 'Crunchbase',
+};
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -20,26 +31,24 @@ export default function About({ params }: { params: Promise<{ locale: string }> 
   const home = useTranslations('home');
 
   return (
-    <main className="mx-auto flex min-h-[60dvh] max-w-2xl flex-col gap-8 px-6 py-12">
+    <TextPage title={t('title')} lead={<p>{emphasize(t('product'))}</p>}>
       <StructuredData locale={locale} description={home('tagline')} />
-      <header className="flex flex-col gap-3">
-        <h1 className="text-fg text-3xl font-semibold">{t('title')}</h1>
-        <p className="text-fg-muted leading-relaxed">{t('product')}</p>
-      </header>
-      <section className="flex flex-col gap-3">
-        <h2 className="text-fg text-lg font-semibold">{t('founderTitle')}</h2>
-        <p className="text-fg"><bdi dir="ltr">{FOUNDER.name}</bdi></p>
-        <p className="text-fg-muted leading-relaxed">{t('founder')}</p>
-        <ul className="flex flex-wrap gap-4 text-sm">
-          {FOUNDER.links.map((url) => (
-            <li key={url}>
-              <a href={url} target="_blank" rel="me noreferrer" className="text-fg-muted hover:text-fg underline">
-                {new URL(url).hostname.replace('www.', '')}
-              </a>
-            </li>
-          ))}
+      <TextSection title={t('founderTitle')}>
+        <p className="text-fg text-xl font-bold"><bdi dir="ltr">{FOUNDER.name}</bdi></p>
+        <p>{emphasize(t('founder'))}</p>
+        <ul className="flex flex-wrap gap-2 text-sm">
+          {FOUNDER.links.map((url) => {
+            const host = new URL(url).hostname.replace('www.', '');
+            return (
+              <li key={url}>
+                <a href={url} target="_blank" rel="me noreferrer" className={`border-line text-fg-muted hover:text-fg hover:bg-panel inline-flex h-8 items-center rounded-full border px-3 ${focusRing}`}>
+                  <bdi dir="ltr">{SITES[host] ?? host}</bdi>
+                </a>
+              </li>
+            );
+          })}
         </ul>
-      </section>
-    </main>
+      </TextSection>
+    </TextPage>
   );
 }
