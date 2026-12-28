@@ -8,8 +8,15 @@ import { Logo } from './Logo';
 export function Header() {
   const t = useTranslations('nav');
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--site-line)] bg-canvas/60 backdrop-blur-xl backdrop-saturate-150">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between border-x border-[var(--site-line)] px-4 sm:px-8">
+    <header className="sticky top-0 z-40">
+      {/* Progressive glass, as on iOS: strongest at the top edge, gone below the bar, with no hard line. */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-24">
+        <div className="absolute inset-0 backdrop-blur-xs [mask-image:linear-gradient(to_bottom,black_50%,transparent)]" />
+        <div className="absolute inset-0 backdrop-blur-md [mask-image:linear-gradient(to_bottom,black_25%,transparent_75%)]" />
+        <div className="absolute inset-0 backdrop-blur-xl backdrop-saturate-150 [mask-image:linear-gradient(to_bottom,black,transparent_50%)]" />
+        <div className="from-canvas via-canvas/60 absolute inset-0 bg-linear-to-b to-transparent" />
+      </div>
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-8">
       <Link href="/" className="flex items-center rounded-md" aria-label="Reffect">
         <Logo size="sm" wordmark />
       </Link>

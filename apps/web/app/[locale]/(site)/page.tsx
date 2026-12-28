@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation';
 import { use } from 'react';
 import { routing } from '@/i18n/routing';
 import { Reveal } from '@/app/_components/Reveal';
+import { ToolStack } from '@/app/_components/ToolStack';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -31,12 +32,15 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
     <main className="mx-auto flex w-full max-w-6xl flex-col border-x border-[var(--site-line)] *:border-b *:border-[var(--site-line)]">
       <StructuredData locale={locale} description={t('tagline')} />
 
-      <section className="section-screen flex flex-col items-start gap-6 px-4 py-24 sm:px-8 sm:py-32">
+      <section className="section-screen flex flex-col items-center gap-6 px-4 py-24 text-center sm:px-8">
+        <Reveal>
+          <ToolStack />
+        </Reveal>
         <Reveal>
           <h1 className="headline text-fg max-w-3xl text-5xl leading-[1.15] font-semibold sm:text-6xl">{t('headline')}</h1>
         </Reveal>
         <Reveal delay={0.08}>
-          <p className="max-w-xl text-lg leading-relaxed text-white/55">{t('sub')}</p>
+          <p className="max-w-xl text-base leading-relaxed font-light text-white/55 sm:text-lg">{t('sub')}</p>
         </Reveal>
         <Reveal delay={0.16}>
           <a href={STUDIO_URL} className={button}>{t('openStudio')}</a>
@@ -52,9 +56,9 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
         ))}
       </div>
 
-      <section className="section-screen grid content-center divide-y divide-[var(--site-line)] sm:grid-cols-3 sm:divide-x sm:divide-y-0 rtl:sm:divide-x-reverse">
+      <section className="section-screen grid divide-y divide-[var(--site-line)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
         {(['edit', 'export', 'private'] as const).map((key) => (
-          <div key={key} className="flex flex-col gap-3 px-4 py-12 sm:px-8">
+          <div key={key} className="flex flex-col justify-center gap-3 px-4 py-12 sm:px-8">
             <h2 className="text-fg text-base font-semibold">{t(`${key}Title`)}</h2>
             <p className="text-sm leading-relaxed text-white/55">{t(`${key}Body`)}</p>
           </div>
