@@ -44,7 +44,7 @@ html {
   scrollbar-color: rgb(255 255 255 / 0.22) transparent;
 }
 
-/* The site's ground: a deep navy taken from the logo's blue, softer than pure black. */
-:root { --site-ground: #0b1420; --site-raised: #111e2e; --site-line: rgb(255 255 255 / 0.09); }
+/* Neutral and monochrome: near-black ground, greys only. */
+:root { --site-ground: #08090a; --site-raised: #0f1011; --site-line: rgb(255 255 255 / 0.08); }
 html { background-color: var(--site-ground); }
 .headline { font-family: "Fraunces Variable", "Amiri", Georgia, serif; text-wrap: balance; }

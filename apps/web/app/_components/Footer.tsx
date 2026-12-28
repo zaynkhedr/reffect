@@ -1,9 +1,9 @@
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import { STUDIO_URL } from '@/lib/config';
+import { STUDIO_URL, FOUNDER } from '@/lib/config';
 import { Logo } from './Logo';
 
-const link = 'text-fg-muted hover:text-fg text-sm';
+const link = 'text-sm text-white/55 hover:text-white';
 
 export function Footer() {
   const t = useTranslations('footer');
@@ -13,10 +13,13 @@ export function Footer() {
       {children}
     </nav>
   );
+  const social = (host: string) => FOUNDER.links.find((url) => url.includes(host))!;
+  const away = (label: string, url: string) => <a href={url} target="_blank" rel="noreferrer" className={link}>{label}</a>;
   return (
-    <footer className="border-t border-[var(--site-line)] bg-[var(--site-raised)]">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid gap-10 py-12 sm:grid-cols-3">
+    <footer className="border-t border-[var(--site-line)]">
+      <div className="mx-auto max-w-6xl px-5 pt-16 pb-12 sm:px-8">
+        <div className="grid grid-cols-2 gap-10 md:grid-cols-[2fr_1fr_1fr_1fr]">
+          <div className="col-span-2 md:col-span-1"><span className="inline-block grayscale brightness-200"><Logo /></span></div>
           {column(t('product'), <>
             <Link href="/" className={link}>{t('home')}</Link>
             <a href={STUDIO_URL} className={link}>{t('studio')}</a>
@@ -25,14 +28,17 @@ export function Footer() {
             <Link href="/about" className={link}>{t('about')}</Link>
             <a href="/sitemap.xml" className={link}>{t('sitemap')}</a>
           </>)}
-          {column(t('legal'), <>
-            <Link href="/terms" className={link}>{t('terms')}</Link>
-            <Link href="/privacy" className={link}>{t('privacy')}</Link>
+          {column(t('connect'), <>
+            {away('X', social('x.com'))}
+            {away('YouTube', social('youtube.com'))}
+            {away('LinkedIn', social('linkedin.com'))}
+            {away('Product Hunt', social('producthunt.com'))}
           </>)}
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--site-line)] py-6">
-          <p className="text-fg-muted text-xs"><bdi dir="ltr">© {new Date().getFullYear()} Reffect</bdi> · {t('rights')}</p>
-          <Logo wordmark />
+        <div className="mt-20 flex flex-wrap items-center gap-x-6 gap-y-2 md:ps-[40%]">
+          <Link href="/privacy" className={link}>{t('privacy')}</Link>
+          <Link href="/terms" className={link}>{t('terms')}</Link>
+          <p className="text-sm text-white/35"><bdi dir="ltr">© {new Date().getFullYear()} Reffect</bdi></p>
         </div>
       </div>
     </footer>
