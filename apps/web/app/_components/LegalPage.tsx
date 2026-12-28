@@ -1,6 +1,6 @@
 import { useFormatter, useMessages, useTranslations } from 'next-intl';
 import { LEGAL } from '@/lib/config';
-import { focusRing } from '@/lib/ui';
+import { Contents } from './Contents';
 import { emphasize, TextPage } from './TextPage';
 
 /** A formal document: publication details, contents, then numbered sections (1.) and clauses (1.1). */
@@ -10,6 +10,7 @@ export function LegalPage({ page }: { page: 'terms' | 'privacy' }) {
   const format = useFormatter();
   // Each section is its title followed by its clauses.
   const sections = (useMessages().legalPages as Record<'terms' | 'privacy', string[][]>)[page];
+  const titles = sections.map(([title]) => title!);
   const date = (iso: string) => (
     <time dateTime={iso}>{format.dateTime(new Date(iso), { dateStyle: 'long', timeZone: 'UTC', numberingSystem: 'latn' })}</time>
   );
@@ -38,21 +39,12 @@ export function LegalPage({ page }: { page: 'terms' | 'privacy' }) {
         <nav aria-label={t('contents')} className="border-b border-[var(--site-line)] px-4 py-8 sm:px-8 md:border-e md:border-b-0 md:py-12">
           <div className="flex flex-col gap-4 md:sticky md:top-24">
             <h2 className="text-fg text-sm font-semibold">{t('contents')}</h2>
-            <ol className="flex flex-col gap-2 text-sm">
-              {sections.map(([title], i) => (
-                <li key={title}>
-                  <a href={`#section-${i + 1}`} className={`text-fg-muted hover:text-fg flex gap-2 rounded-sm ${focusRing}`}>
-                    <bdi dir="ltr" className="tabular-nums">{i + 1}.</bdi>
-                    <span>{title}</span>
-                  </a>
-                </li>
-              ))}
-            </ol>
+            <Contents titles={titles} />
           </div>
         </nav>
         <article className="divide-y divide-[var(--site-line)] md:col-span-2">
           {sections.map(([title, ...clauses], i) => (
-            <section key={title} id={`section-${i + 1}`} className="flex scroll-mt-16 flex-col gap-4 px-4 py-8 sm:px-8 md:py-12">
+            <section key={title} id={`section-${i + 1}`} tabIndex={-1} className="flex scroll-mt-16 outline-none flex-col gap-4 px-4 py-8 sm:px-8 md:py-12">
               <h2 className="text-fg flex gap-2 text-lg font-semibold">
                 <bdi dir="ltr" className="w-8 shrink-0 tabular-nums">{i + 1}.</bdi>
                 <span>{title}</span>

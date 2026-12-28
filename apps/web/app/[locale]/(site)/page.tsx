@@ -38,7 +38,7 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
           <p className="text-fg/55 max-w-xl text-base leading-relaxed font-normal text-balance sm:text-lg">{t('sub')}</p>
         </Reveal>
         <Reveal delay={0.16}>
-          <StudioButton label={t('openStudio')} accent />
+          <StudioButton label={t('openStudio')} />
         </Reveal>
       </section>
 
