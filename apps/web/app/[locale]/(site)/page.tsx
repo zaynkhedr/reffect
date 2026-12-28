@@ -28,10 +28,10 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
   ];
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-col gap-32 px-5 pt-20 pb-32 sm:px-8 sm:pt-32">
+    <main className="mx-auto flex w-full max-w-6xl flex-col border-x border-[var(--site-line)] *:border-b *:border-[var(--site-line)]">
       <StructuredData locale={locale} description={t('tagline')} />
 
-      <section className="flex flex-col items-start gap-6">
+      <section className="flex flex-col items-start gap-6 px-5 py-24 sm:px-8 sm:py-32">
         <Reveal>
           <h1 className="headline text-fg max-w-3xl text-5xl leading-[1.15] font-semibold sm:text-6xl">{t('headline')}</h1>
         </Reveal>
@@ -43,7 +43,7 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
         </Reveal>
       </section>
 
-      <div aria-hidden dir="ltr" className="flex flex-col gap-3 rounded-xl border border-[var(--site-line)] bg-[var(--site-raised)] p-4 sm:p-8">
+      <div aria-hidden dir="ltr" className="flex flex-col gap-3 bg-[var(--site-raised)] px-5 py-12 sm:px-8">
         <div className="bg-white/[0.02] mx-auto aspect-video w-full max-w-lg rounded-lg" />
         {lanes.map(([color, place]) => (
           <div key={color} className="h-8 rounded-md bg-white/[0.04]">
@@ -52,16 +52,16 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
         ))}
       </div>
 
-      <section className="grid gap-x-10 gap-y-12 sm:grid-cols-3">
+      <section className="grid divide-y divide-[var(--site-line)] sm:grid-cols-3 sm:divide-x sm:divide-y-0 rtl:sm:divide-x-reverse">
         {(['edit', 'export', 'private'] as const).map((key) => (
-          <div key={key} className="flex flex-col gap-3 border-t border-[var(--site-line)] pt-6">
+          <div key={key} className="flex flex-col gap-3 px-5 py-12 sm:px-8">
             <h2 className="text-fg text-base font-semibold">{t(`${key}Title`)}</h2>
             <p className="text-sm leading-relaxed text-white/55">{t(`${key}Body`)}</p>
           </div>
         ))}
       </section>
 
-      <section className="flex flex-col items-center gap-8 border-t border-[var(--site-line)] pt-24 text-center">
+      <section className="flex flex-col items-center gap-8 px-5 py-24 text-center">
         <h2 className="text-fg text-3xl font-semibold sm:text-4xl">{t('closing')}</h2>
         <a href={STUDIO_URL} className={button}>{t('openStudio')}</a>
       </section>

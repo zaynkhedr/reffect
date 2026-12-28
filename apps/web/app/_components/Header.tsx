@@ -9,11 +9,11 @@ export function Header() {
   const t = useTranslations('nav');
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--site-line)] bg-[var(--site-ground)]">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between border-x border-[var(--site-line)] px-5 sm:px-8">
       <Link href="/" className="rounded-md" aria-label="Reffect">
-        <span className="inline-block grayscale brightness-200">
+        
         <Logo size="sm" wordmark />
-        </span>
+        
       </Link>
       <nav className="flex items-center gap-1">
         <LocaleMenu />

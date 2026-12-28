@@ -17,9 +17,9 @@ export function Footer() {
   const away = (label: string, url: string) => <a href={url} target="_blank" rel="noreferrer" className={link}>{label}</a>;
   return (
     <footer className="border-t border-[var(--site-line)]">
-      <div className="mx-auto max-w-6xl px-5 pt-16 pb-12 sm:px-8">
+      <div className="mx-auto max-w-6xl border-x border-[var(--site-line)] px-5 pt-16 pb-12 sm:px-8">
         <div className="grid grid-cols-2 gap-10 md:grid-cols-[2fr_1fr_1fr_1fr]">
-          <div className="col-span-2 md:col-span-1"><span className="inline-block grayscale brightness-200"><Logo /></span></div>
+          <div className="col-span-2 md:col-span-1"><Logo wordmark /></div>
           {column(t('product'), <>
             <Link href="/" className={link}>{t('home')}</Link>
             <a href={STUDIO_URL} className={link}>{t('studio')}</a>
@@ -35,7 +35,7 @@ export function Footer() {
             {away('Product Hunt', social('producthunt.com'))}
           </>)}
         </div>
-        <div className="mt-20 flex flex-wrap items-center gap-x-6 gap-y-2 md:ps-[40%]">
+        <div className="-mx-5 mt-16 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[var(--site-line)] px-5 pt-8 sm:-mx-8 sm:px-8 md:ps-[40%]">
           <Link href="/privacy" className={link}>{t('privacy')}</Link>
           <Link href="/terms" className={link}>{t('terms')}</Link>
           <p className="text-sm text-white/35"><bdi dir="ltr">© {new Date().getFullYear()} Reffect</bdi></p>
