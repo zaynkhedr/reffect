@@ -116,7 +116,7 @@ export function AuthCard({ mode }: { mode: Mode }) {
                   <p className="text-fg-muted text-xs">{t(`${mode}.subtitle`)}</p>
                 </div>
 
-                <div className="flex flex-col gap-3">
+                <div className="flex flex-col gap-2">
                   {SOCIAL_PROVIDERS.map((p) => (
                     <button key={p.id} type="button" className={secondaryBtn} onClick={() => setNotice(true)}>
                       <GoogleIcon />
@@ -131,7 +131,7 @@ export function AuthCard({ mode }: { mode: Mode }) {
                   <span className="bg-line h-px flex-1" />
                 </div>
 
-                <form onSubmit={onSubmitEmail} noValidate className="flex flex-col gap-3">
+                <form onSubmit={onSubmitEmail} noValidate className="flex flex-col gap-2">
                   <label htmlFor="email" className="text-fg-muted text-xs">
                     {t('email.label')}
                   </label>

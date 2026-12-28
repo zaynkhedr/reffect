@@ -11,6 +11,6 @@ export const linkFocus = `${focusRing} rounded-md`;
 
 export const primaryBtn = `bg-fg text-canvas hover:bg-fg-muted h-12 w-full rounded-full font-medium disabled:opacity-60 ${focusRing}`;
 // The secondary button keeps its border at rest.
-export const secondaryBtn = `border border-line-strong text-fg hover:bg-raised flex h-12 w-full items-center justify-center gap-3 rounded-full font-medium ${focusRing}`;
+export const secondaryBtn = `border border-line-strong text-fg hover:bg-raised flex h-12 w-full items-center justify-center gap-2 rounded-full font-medium ${focusRing}`;
 export const fieldBase =
   'bg-canvas text-fg placeholder:text-fg-subtle h-12 w-full rounded-lg border px-4 text-start text-base';

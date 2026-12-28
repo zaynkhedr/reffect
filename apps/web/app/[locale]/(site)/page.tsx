@@ -35,7 +35,7 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
         <ToolStack />
         <Reveal className="flex flex-col items-center gap-4">
           <h1 className="headline text-fg max-w-3xl text-5xl leading-[1.15] font-semibold text-balance sm:text-6xl">{t('headline')}</h1>
-          <p className="text-fg/55 max-w-xl text-base leading-relaxed font-light text-balance sm:text-lg">{t('sub')}</p>
+          <p className="text-fg/55 max-w-xl text-base leading-relaxed font-normal text-balance sm:text-lg">{t('sub')}</p>
         </Reveal>
         <Reveal delay={0.16}>
           <StudioButton label={t('openStudio')} />
@@ -48,7 +48,7 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
 
       <section className="grid divide-y divide-[var(--site-line)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
         {(['edit', 'export', 'private'] as const).map((key) => (
-          <div key={key} className="flex flex-col items-start gap-3 px-4 py-16 sm:px-8">
+          <div key={key} className="flex flex-col items-start gap-2 px-4 py-16 sm:px-8">
             <span className="bg-panel text-fg mb-3 inline-flex size-12 items-center justify-center rounded-lg">
               <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <path d={FEATURE_ICONS[key]} />

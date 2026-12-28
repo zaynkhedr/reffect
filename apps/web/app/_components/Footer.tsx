@@ -8,7 +8,7 @@ const link = 'text-sm text-fg-muted hover:text-fg';
 export function Footer() {
   const t = useTranslations('footer');
   const column = (title: string, children: React.ReactNode) => (
-    <nav aria-label={title} className="flex flex-col items-start gap-3">
+    <nav aria-label={title} className="flex flex-col items-start gap-2">
       <h2 className="text-fg text-sm font-semibold">{title}</h2>
       {children}
     </nav>
