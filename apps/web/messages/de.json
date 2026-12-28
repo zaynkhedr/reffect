@@ -5,7 +5,7 @@
   },
   "home": {
     "tagline": "Professioneller Videoschnitt für Creator.",
-    "openStudio": "Web Studio",
+    "openStudio": "Webversion",
     "preview": "Dein Moment, dein Schnitt",
     "headline": "Videos, die nach dir klingen",
     "sub": "Ein ruhiger, leistungsfähiger Videoeditor für Creator. Schneiden, Text und Effekte hinzufügen, exportieren, ohne Anmeldung.",
@@ -85,7 +85,6 @@
     "terms": "Nutzungsbedingungen",
     "privacy": "Datenschutz",
     "rights": "Alle Rechte vorbehalten.",
-    "updated": "Stand: 25. Dezember 2026",
     "project": "Projekt",
     "about": "Über uns",
     "connect": "Kontakt"
@@ -94,11 +93,13 @@
     "terms": [
       [
         "Beta-Dienst",
-        "Reffect ist eine frühe Beta. Funktionen können sich ändern oder entfallen; kostenlose Exporte tragen ein kleines Wasserzeichen."
+        "Reffect ist eine frühe Beta.",
+        "Funktionen können sich ändern oder entfallen; kostenlose Exporte tragen ein kleines Wasserzeichen."
       ],
       [
         "Deine Inhalte",
-        "Deine Videos bleiben deine. Du musst die Rechte an allem haben, was du importierst und veröffentlichst."
+        "Deine Videos bleiben deine.",
+        "Du musst die Rechte an allem haben, was du importierst und veröffentlichst."
       ],
       [
         "Zulässige Nutzung",
@@ -106,7 +107,8 @@
       ],
       [
         "Keine Gewähr",
-        "Der Dienst wird ohne Gewähr bereitgestellt. Bewahre Originaldateien auf; soweit gesetzlich zulässig, haften wir nicht für verlorene Arbeit."
+        "Der Dienst wird ohne Gewähr bereitgestellt.",
+        "Bewahre Originaldateien auf; soweit gesetzlich zulässig, haften wir nicht für verlorene Arbeit."
       ],
       [
         "Kontakt",
@@ -116,15 +118,18 @@
     "privacy": [
       [
         "Deine Dateien",
-        "Videos, Audio und Projekte werden in deinem Browser verarbeitet und gespeichert. Das Studio lädt sie nicht hoch."
+        "Videos, Audio und Projekte werden in deinem Browser verarbeitet und gespeichert.",
+        "Das Studio lädt sie nicht hoch."
       ],
       [
         "Im Browser gespeichert",
-        "Ein Sprach-Cookie, deine Editor-Einstellungen und Projekte. Das Löschen der Websitedaten entfernt sie."
+        "Ein Sprach-Cookie, deine Editor-Einstellungen und Projekte.",
+        "Das Löschen der Websitedaten entfernt sie."
       ],
       [
         "Hosting und Analyse",
-        "Vercel hostet die Website und verarbeitet technische Anfragedaten. Das Studio zählt Seitenaufrufe mit Vercel Web Analytics."
+        "Vercel hostet die Website und verarbeitet technische Anfragedaten.",
+        "Das Studio zählt Seitenaufrufe mit Vercel Web Analytics."
       ],
       [
         "Feedback",
@@ -141,5 +146,12 @@
     "product": "Reffect ist ein Videoeditor für Creator: Video, Audio, Text und Effekte, ohne Anmeldung. Deine Dateien werden auf deinem Gerät verarbeitet. Das Projekt ist in einer frühen Beta.",
     "founderTitle": "Gründer",
     "founder": "Zayn Khedr hat Reffect gegründet und leitet die Entwicklung."
+  },
+  "legalMeta": {
+    "version": "Version",
+    "effective": "Gültig ab",
+    "updated": "Zuletzt aktualisiert",
+    "publisher": "Herausgeber",
+    "contents": "Inhalt"
   }
 }

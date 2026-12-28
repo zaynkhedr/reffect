@@ -5,7 +5,7 @@
   },
   "home": {
     "tagline": "Le montage vidéo professionnel pour les créateurs.",
-    "openStudio": "Web Studio",
+    "openStudio": "Version web",
     "preview": "Votre moment, votre montage",
     "headline": "Des vidéos qui vous ressemblent",
     "sub": "Un éditeur vidéo serein et complet pour les créateurs. Coupez, ajoutez texte et effets, exportez, sans inscription.",
@@ -85,7 +85,6 @@
     "terms": "Conditions d’utilisation",
     "privacy": "Confidentialité",
     "rights": "Tous droits réservés.",
-    "updated": "Mise à jour : 25 décembre 2026",
     "project": "Projet",
     "about": "À propos",
     "connect": "Contact"
@@ -94,11 +93,13 @@
     "terms": [
       [
         "Service bêta",
-        "Reffect est une bêta précoce. Des fonctions peuvent changer ou disparaître, et les exports gratuits portent un petit filigrane."
+        "Reffect est une bêta précoce.",
+        "Des fonctions peuvent changer ou disparaître, et les exports gratuits portent un petit filigrane."
       ],
       [
         "Vos contenus",
-        "Vos vidéos restent les vôtres. Vous devez avoir le droit d’utiliser tout ce que vous importez et publiez."
+        "Vos vidéos restent les vôtres.",
+        "Vous devez avoir le droit d’utiliser tout ce que vous importez et publiez."
       ],
       [
         "Usage acceptable",
@@ -106,7 +107,8 @@
       ],
       [
         "Aucune garantie",
-        "Le service est fourni en l’état. Conservez vos fichiers originaux ; dans les limites de la loi, nous ne sommes pas responsables du travail perdu."
+        "Le service est fourni en l’état.",
+        "Conservez vos fichiers originaux ; dans les limites de la loi, nous ne sommes pas responsables du travail perdu."
       ],
       [
         "Contact",
@@ -116,15 +118,18 @@
     "privacy": [
       [
         "Vos fichiers",
-        "Vidéos, sons et projets sont traités et conservés dans votre navigateur. Le studio ne les envoie pas."
+        "Vidéos, sons et projets sont traités et conservés dans votre navigateur.",
+        "Le studio ne les envoie pas."
       ],
       [
         "Conservé dans le navigateur",
-        "Un cookie de langue, vos préférences et vos projets. Effacer les données du site les supprime."
+        "Un cookie de langue, vos préférences et vos projets.",
+        "Effacer les données du site les supprime."
       ],
       [
         "Hébergement et audience",
-        "Vercel héberge le site et traite les données techniques des requêtes. Le studio compte les visites avec Vercel Web Analytics."
+        "Vercel héberge le site et traite les données techniques des requêtes.",
+        "Le studio compte les visites avec Vercel Web Analytics."
       ],
       [
         "Avis",
@@ -141,5 +146,12 @@
     "product": "Reffect est un éditeur vidéo pour les créateurs : vidéo, son, texte et effets, sans inscription. Vos fichiers sont traités sur votre appareil. Le projet est en bêta précoce.",
     "founderTitle": "Fondateur",
     "founder": "Zayn Khedr a fondé Reffect et dirige son développement."
+  },
+  "legalMeta": {
+    "version": "Version",
+    "effective": "Date d’entrée en vigueur",
+    "updated": "Dernière mise à jour",
+    "publisher": "Publié par",
+    "contents": "Sommaire"
   }
 }
