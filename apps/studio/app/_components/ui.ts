@@ -13,6 +13,9 @@ const pill =
 export const pillPrimary = `${pill} bg-white text-black hover:bg-fg-muted`;
 export const pillSecondary = `${pill} border border-line-strong text-fg hover:bg-raised disabled:text-fg-subtle`;
 
+/** The site's ruled column, used by the projects page. */
+export const column = 'mx-auto w-full max-w-6xl border-x border-[var(--site-line)] px-4 sm:px-8';
+
 /** Drag payload from the Media panel to the timeline. */
 export const MEDIA_MIME = 'application/x-reffect-media';
 

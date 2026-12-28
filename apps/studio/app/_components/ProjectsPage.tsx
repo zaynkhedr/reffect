@@ -10,10 +10,11 @@ import { DEFAULT_PROJECT_NAME, LOCALES, T, useLocale } from '../_lib/strings';
 import { AccountNav } from './AccountNav';
 import { ConfirmModal } from './ConfirmModal';
 import { HelpFeedback } from './HelpFeedback';
-import { FilmIcon, MoreIcon, PlusIcon } from './Icons';
+import { FilmIcon, MoreIcon, PlusIcon, SearchIcon } from './Icons';
 import { Logo } from './Logo';
 import { PromptModal } from './PromptModal';
-import { pillPrimary } from './ui';
+import { ToolTiles } from './ToolTiles';
+import { column } from './ui';
 
 const bytes = (n: number) => (n >= 1e9 ? `${(n / 1e9).toFixed(1)} GB` : n >= 1e6 ? `${Math.round(n / 1e6)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`);
 
@@ -39,6 +40,8 @@ export default function ProjectsPage() {
   const [items, setItems] = useState<ProjectRecord[] | null>(null);
   const [usage, setUsage] = useState<{ usage: number; quota: number } | null>(null);
   const [dialog, setDialog] = useState<Dialog>(null);
+  const [query, setQuery] = useState('');
+  const [sort, setSort] = useState<'recent' | 'name'>('recent');
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -56,65 +59,113 @@ export default function ProjectsPage() {
 
   const create = async () => { router.push(`/project/${await createBlankProject()}`); };
 
+  const title = (p: ProjectRecord) => (p.name === DEFAULT_PROJECT_NAME || p.name === '' ? T.untitled : p.name);
+  const needle = query.trim().toLocaleLowerCase(locale);
+  const shown = (items ?? [])
+    .filter((p) => title(p).toLocaleLowerCase(locale).includes(needle))
+    .sort((x, y) => (sort === 'name' ? title(x).localeCompare(title(y), locale) : y.updatedAt - x.updatedAt));
+  const empty = items?.length === 0;
+
+  const createButton = (
+    <button type="button" onClick={create} className="bg-fg text-canvas hover:bg-fg-muted inline-flex h-12 shrink-0 items-center gap-2 rounded-full px-8 text-base font-bold shadow-[0_8px_24px_rgb(0_0_0/0.16)] outline-2 outline-transparent focus-visible:shadow-[0_0_0_2px_var(--color-focus)]">
+      <PlusIcon size={16} />{T.projectsCreate}
+    </button>
+  );
+
+  // An app shell: the bars stay put and only the middle scrolls (the document itself never does).
   return (
-    <div className="bg-canvas text-fg flex min-h-dvh flex-col">
-      <header className="mx-auto flex h-14 w-full max-w-6xl items-center gap-3 px-4">
-        <Logo size={22} />
-        <span className="ms-auto" />
-        <SettingsButton global />
-        <HelpFeedback />
-        <AccountNav />
+    <div className="bg-canvas text-fg flex h-dvh flex-col">
+      <header className="shrink-0 border-b border-[var(--site-line)]">
+        <div className={`${column} flex h-16 items-center gap-2`}>
+          <Logo size={24} wordmark />
+          <span className="ms-auto" />
+          <SettingsButton global />
+          <HelpFeedback />
+          <AccountNav />
+        </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 pb-10 pt-6">
-        <div className="flex items-center justify-between gap-3">
-          <h1 className="text-xl font-semibold">{T.projectsTitle}</h1>
-          <button type="button" onClick={create} className={pillPrimary}><PlusIcon size={14} />{T.projectsCreate}</button>
+      <main className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+        <div className={`${column} flex flex-1 flex-col !px-0`}>
+          {/* The landing page's first screen, sized for an app: all of it while there is nothing else, a band after. */}
+          <section className={`hero-wash flex shrink-0 border-b border-[var(--site-line)] px-4 sm:px-8 ${empty ? 'flex-1 flex-col items-center justify-center gap-8 py-12 text-center' : 'flex-wrap items-center justify-between gap-6 py-8 sm:py-12'}`}>
+            {empty && <ToolTiles />}
+            <div className={`flex flex-col gap-2 ${empty ? 'items-center' : ''}`}>
+              <h1 className={`headline font-semibold ${empty ? 'text-4xl sm:text-5xl' : 'text-2xl sm:text-3xl'}`}>{empty ? T.projectsEmptyTitle : T.newProject}</h1>
+              <p className="text-fg/55 max-w-xl text-sm leading-relaxed text-balance sm:text-base">{empty ? T.projectsEmptyBody : T.newProjectHint}</p>
+            </div>
+            {createButton}
+          </section>
+
+          {!empty && (
+            <>
+              <div className="bg-canvas sticky top-0 z-10 flex items-center gap-2 border-b border-[var(--site-line)] px-4 py-3 sm:px-8">
+                <h2 className="flex shrink-0 items-center gap-2 text-sm font-semibold">
+                  <span aria-hidden className="size-2 rounded-full bg-[var(--color-focus)]" />
+                  {T.projectsTitle}
+                  {items && <bdi className="text-fg-subtle font-normal tabular-nums">{items.length}</bdi>}
+                </h2>
+                <label className="relative ms-auto flex min-w-0 flex-1 items-center sm:w-64 sm:flex-none">
+                  <span className="text-fg-subtle pointer-events-none absolute start-3"><SearchIcon size={14} /></span>
+                  <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} aria-label={T.projectsSearch} placeholder={T.projectsSearch} className="border-line bg-canvas placeholder:text-fg-subtle h-8 w-full rounded-full border ps-8 pe-3 text-xs outline-2 outline-transparent focus-visible:shadow-[0_0_0_2px_var(--color-focus)]" />
+                </label>
+                <div role="group" aria-label={T.projectsSort} className="border-line flex shrink-0 rounded-full border p-0.5">
+                  {([['recent', T.projectsSortRecent], ['name', T.projectsSortName]] as const).map(([key, label]) => (
+                    <button key={key} type="button" aria-pressed={sort === key} onClick={() => setSort(key)} className="text-fg-muted hover:text-fg aria-pressed:bg-raised aria-pressed:text-fg h-6 rounded-full px-2 whitespace-nowrap sm:px-3 text-xs outline-2 outline-transparent aria-pressed:font-semibold focus-visible:shadow-[0_0_0_2px_var(--color-focus)]">{label}</button>
+                  ))}
+                </div>
+              </div>
+
+              {items === null ? (
+                <GridSkeleton />
+              ) : shown.length === 0 ? (
+                <p role="status" className="text-fg-muted px-4 py-16 text-center text-sm">{T.projectsNoMatch}</p>
+              ) : (
+                // Ruled cells, as on the site. The last column's rule is clipped by the column's own edge.
+                <div className="overflow-x-clip">
+                  <ul className="-me-px grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+                    {shown.map((p) => (
+                      <li key={p.id} className="group relative border-e border-b border-[var(--site-line)]">
+                        <Link href={`/project/${p.id}`} className="hover:bg-bg flex h-full flex-col gap-3 p-3 outline-2 outline-transparent focus-visible:shadow-[inset_0_0_0_2px_var(--color-focus)] sm:p-4">
+                          <div className="bg-bg border-line relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-lg border">
+                            {posters.get(p.id) ? <img src={posters.get(p.id)} alt="" className="size-full object-contain" /> : <FilmIcon size={24} />}
+                            <bdi dir="ltr" className="bg-canvas/80 absolute start-2 bottom-2 rounded-full px-2 py-0.5 text-[11px] tabular-nums">{p.durationUs > 0 ? duration(p.durationUs) : T.projectsEmpty}</bdi>
+                          </div>
+                          <div className="flex flex-col gap-1">
+                            <bdi dir="auto" className="truncate text-sm font-semibold">{title(p)}</bdi>
+                            <span className="text-fg-subtle text-xs">{`${T.projectsEdited} ${ago(p.updatedAt, locale)}`}</span>
+                          </div>
+                        </Link>
+                        <CardMenu
+                          onRename={() => setDialog({ kind: 'rename', project: p })}
+                          onDuplicate={async () => { await duplicateProject(p.id, (n) => `${n} (${T.projectsCopySuffix})`); await reload(); }}
+                          onDelete={() => setDialog({ kind: 'delete', project: p })}
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </>
+          )}
         </div>
-
-        {items === null ? (
-          <GridSkeleton />
-        ) : items.length === 0 ? (
-          <div className="bg-panel flex flex-col items-center gap-3 rounded-sm px-6 py-16 text-center">
-            <FilmIcon size={28} />
-            <h2 className="text-base font-medium">{T.projectsEmptyTitle}</h2>
-            <p className="text-fg-muted max-w-sm text-sm">{T.projectsEmptyBody}</p>
-            <button type="button" onClick={create} className={`${pillPrimary} mt-2`}><PlusIcon size={14} />{T.projectsCreate}</button>
-          </div>
-        ) : (
-          <ul className="bg-bg grid grid-cols-2 gap-4 rounded-xl p-4 md:grid-cols-3 lg:grid-cols-4">
-            {items.map((p) => (
-              <li key={p.id} className="group relative">
-                <Link href={`/project/${p.id}`} className="bg-panel hover:bg-raised shadow-[0_0_0_1px_rgb(255_255_255/0.1)] flex flex-col overflow-hidden rounded-lg outline-2 outline-transparent transition-[background-color,box-shadow] duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_#fff]">
-                  <div className="bg-canvas relative flex aspect-[4/3] items-center justify-center overflow-hidden">
-                    {posters.get(p.id) ? <img src={posters.get(p.id)} alt="" className="size-full object-contain" /> : <FilmIcon size={24} />}
-                  </div>
-                  <div className="flex flex-col gap-1 p-3">
-                    <bdi dir="auto" className="truncate text-sm font-medium">{p.name === DEFAULT_PROJECT_NAME || p.name === '' ? T.untitled : p.name}</bdi>
-                    <span className="text-fg-subtle text-xs">{`${T.projectsEdited} ${ago(p.updatedAt, locale)} · `}<bdi dir="ltr" className="tabular-nums">{p.durationUs > 0 ? duration(p.durationUs) : T.projectsEmpty}</bdi></span>
-                  </div>
-                </Link>
-                <CardMenu
-                  onRename={() => setDialog({ kind: 'rename', project: p })}
-                  onDuplicate={async () => { await duplicateProject(p.id, (n) => `${n} (${T.projectsCopySuffix})`); await reload(); }}
-                  onDelete={() => setDialog({ kind: 'delete', project: p })}
-                />
-              </li>
-            ))}
-          </ul>
-        )}
-
-        {usage && <p className="text-fg-subtle text-xs">{T.projectsStorage.replace('{used}', bytes(usage.usage)).replace('{quota}', bytes(usage.quota))}</p>}
       </main>
 
-      <footer className="border-line border-t">
-        <div className="text-fg-subtle mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-5 text-xs">
-          <Logo size={16} />
-          <span>{T.footerLocal}</span>
+      {/* The app's status bar: where the work is kept and how much room it takes. */}
+      <footer className="text-fg-subtle shrink-0 border-t border-[var(--site-line)] text-xs">
+        <div className={`${column} flex min-h-10 flex-wrap items-center gap-x-4 gap-y-1 py-2`}>
+          {usage && (
+            <span className="flex items-center gap-2">
+              <span aria-hidden className="bg-raised h-1 w-16 overflow-hidden rounded-full">
+                <span className="bg-fg block h-full" style={{ width: `${Math.min(100, Math.max(2, (usage.usage / (usage.quota || 1)) * 100))}%` }} />
+              </span>
+              {T.projectsStorage.replace('{used}', bytes(usage.usage)).replace('{quota}', bytes(usage.quota))}
+            </span>
+          )}
+          <span className="hidden md:inline">{T.footerLocal}</span>
           {/* plain links: these pages belong to the site, outside the studio's /studio base path */}
           <a href={`/${locale}/terms`} className="hover:text-fg ms-auto">{T.termsLink}</a>
           <a href={`/${locale}/privacy`} className="hover:text-fg">{T.privacyLink}</a>
-          <bdi dir="ltr">© {new Date().getFullYear()} Reffect</bdi>
         </div>
       </footer>
 
@@ -150,12 +201,12 @@ function CardMenu({ onRename, onDuplicate, onDelete }: { onRename(): void; onDup
     <button type="button" role="menuitem" onClick={() => { setOpen(false); run(); }} className={`hover:bg-raised flex h-9 w-full items-center rounded-sm px-3 text-start text-xs ${danger ? 'text-crimson' : 'text-fg'}`}>{label}</button>
   );
   return (
-    <div ref={root} className="absolute end-2 top-2">
-      <button type="button" aria-haspopup="menu" aria-expanded={open} aria-label={T.projectMenu} onClick={() => setOpen((o) => !o)} className="bg-canvas/80 text-fg-muted hover:text-fg hover:bg-raised inline-flex size-8 items-center justify-center rounded-sm opacity-0 outline-2 outline-transparent transition-[opacity,box-shadow] duration-200 group-hover:opacity-100 focus-visible:opacity-100 focus-visible:shadow-[0_0_0_2px_#fff] aria-expanded:opacity-100">
+    <div ref={root} className="absolute end-5 top-5">
+      <button type="button" aria-haspopup="menu" aria-expanded={open} aria-label={T.projectMenu} onClick={() => setOpen((o) => !o)} className="bg-canvas/80 text-fg-muted hover:text-fg hover:bg-raised inline-flex size-8 items-center justify-center rounded-sm opacity-0 outline-2 outline-transparent transition-[opacity,box-shadow] duration-200 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 focus-visible:shadow-[0_0_0_2px_#fff] aria-expanded:opacity-100">
         <MoreIcon size={16} />
       </button>
       {open && (
-        <div role="menu" className="bg-panel absolute end-0 top-full z-20 mt-1 flex w-44 flex-col rounded-sm p-1 shadow-[0_12px_40px_rgb(0_0_0/0.7)]">
+        <div role="menu" className="bg-panel absolute end-0 top-full z-20 mt-1 flex w-40 flex-col rounded-sm p-1 shadow-[0_12px_40px_rgb(0_0_0/0.7)]">
           {item(T.renameProject, onRename)}
           {item(T.projectsDuplicate, onDuplicate)}
           {item(T.deleteProject, onDelete, true)}

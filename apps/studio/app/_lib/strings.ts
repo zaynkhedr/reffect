@@ -252,6 +252,11 @@ const en = {
   projectsEdited: 'Edited',
   projectsEmpty: 'Empty',
   projectsStorage: 'Using {used} of {quota} in this browser',
+  projectsSearch: 'Search projects',
+  projectsSort: 'Sort',
+  projectsSortRecent: 'Last edited',
+  projectsSortName: 'Name',
+  projectsNoMatch: 'No projects match your search.',
   renamePromptTitle: 'Rename project',
   save: 'Save',
   backToProjects: 'Back to projects (saved automatically)',
@@ -580,6 +585,11 @@ const ar: Strings = {
   projectsEdited: 'آخر تعديل',
   projectsEmpty: 'فارغ',
   projectsStorage: 'المستخدم {used} من {quota} في هذا المتصفح',
+  projectsSearch: 'ابحث في المشاريع',
+  projectsSort: 'الترتيب',
+  projectsSortRecent: 'آخر تعديل',
+  projectsSortName: 'الاسم',
+  projectsNoMatch: 'لا توجد مشاريع تطابق بحثك.',
   renamePromptTitle: 'تغيير اسم المشروع',
   save: 'حفظ',
   backToProjects: 'العودة إلى المشاريع (يُحفظ تلقائياً)',
@@ -682,14 +692,17 @@ const LOADERS: Partial<Record<Locale, () => Promise<{ default: Partial<Strings> 
   fr: () => import('./locales/fr'),
   ja: () => {
     void import('@fontsource-variable/noto-sans-jp/index.css');
+    void import('@fontsource-variable/noto-serif-jp/index.css');
     return import('./locales/ja');
   },
   ko: () => {
     void import('@fontsource-variable/noto-sans-kr/index.css');
+    void import('@fontsource-variable/noto-serif-kr/index.css');
     return import('./locales/ko');
   },
   zh: () => {
     void import('@fontsource-variable/noto-sans-sc/index.css');
+    void import('@fontsource-variable/noto-serif-sc/index.css');
     return import('./locales/zh');
   },
 };

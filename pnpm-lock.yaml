@@ -194,6 +194,9 @@ importers:
 
   apps/studio:
     dependencies:
+      '@fontsource-variable/noto-naskh-arabic':
+        specifier: 5.3.1
+        version: 5.3.1
       '@fontsource-variable/noto-sans':
         specifier: 5.3.1
         version: 5.3.1
@@ -207,6 +210,18 @@ importers:
         specifier: 5.3.2
         version: 5.3.2
       '@fontsource-variable/noto-sans-sc':
+        specifier: 5.3.2
+        version: 5.3.2
+      '@fontsource-variable/noto-serif':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource-variable/noto-serif-jp':
+        specifier: 5.3.2
+        version: 5.3.2
+      '@fontsource-variable/noto-serif-kr':
+        specifier: 5.3.2
+        version: 5.3.2
+      '@fontsource-variable/noto-serif-sc':
         specifier: 5.3.2
         version: 5.3.2
       '@fontsource-variable/readex-pro':

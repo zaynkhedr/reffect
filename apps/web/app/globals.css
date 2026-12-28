@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@reffect/design/theme.css";
+@import "@reffect/design/wash.css";
 
 /* Noto, self-hosted via npm. Latin and Arabic load everywhere; Japanese, Korean and Chinese load with
    their language (see ScriptFonts). The browser fetches only the subsets a page actually uses. */
@@ -89,23 +90,3 @@ html { background-color: var(--site-ground); }
    Korean: break between words, not inside them. */
 :lang(ja) { line-break: strict; word-break: auto-phrase; }
 :lang(ko) { word-break: keep-all; }
-
-/* The first section's wallpaper: three soft lights in the brand colours with a fine grain. Both are
-   static images painted once: no blur, no filter on the page, no animation. */
-@utility hero-wash {
-  --wash: 11%;
-  position: relative;
-  isolation: isolate;
-  &::before, &::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-  &::before {
-    background:
-      radial-gradient(48% 56% at 18% 8%, color-mix(in oklab, var(--color-cyan) var(--wash), transparent), transparent),
-      radial-gradient(44% 52% at 84% 14%, color-mix(in oklab, var(--color-crimson) var(--wash), transparent), transparent),
-      radial-gradient(52% 48% at 52% 100%, color-mix(in oklab, var(--color-amber) var(--wash), transparent), transparent);
-  }
-  &::after {
-    opacity: 0.08;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-}
-:root[data-theme='light'] .hero-wash { --wash: 13%; }

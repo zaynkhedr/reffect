@@ -1,11 +1,13 @@
+import { column } from './ui';
+
 // Still blocks in the shape of the page that is coming: no shimmer, nothing moves.
 const Block = ({ className }: { className: string }) => <div className={`bg-raised rounded-sm ${className}`} />;
 
 export function GridSkeleton() {
   return (
-    <div aria-busy="true" className="bg-bg grid grid-cols-2 gap-4 rounded-xl p-4 md:grid-cols-3 lg:grid-cols-4">
+    <div aria-busy="true" className="grid grid-cols-2 gap-4 p-4 md:grid-cols-3 lg:grid-cols-4">
       {[0, 1, 2, 3].map((i) => (
-        <div key={i} className="bg-panel flex flex-col gap-2 rounded-lg p-3">
+        <div key={i} className="flex flex-col gap-2">
           <Block className="aspect-[4/3] w-full" />
           <Block className="h-4 w-2/3" />
           <Block className="h-3 w-1/3" />
@@ -17,10 +19,10 @@ export function GridSkeleton() {
 
 export function ProjectsSkeleton() {
   return (
-    <div className="bg-canvas min-h-dvh">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 pt-4">
-        <div className="flex justify-between"><Block className="size-8" /><Block className="h-8 w-48" /></div>
-        <Block className="h-7 w-32" />
+    <div aria-busy="true" className="bg-canvas flex h-dvh flex-col">
+      <div className="h-16 shrink-0 border-b border-[var(--site-line)]" />
+      <div className={`${column} flex-1 !px-0`}>
+        <div className="border-b border-[var(--site-line)] px-4 py-12 sm:px-8"><Block className="h-12 w-48" /></div>
         <GridSkeleton />
       </div>
     </div>
