@@ -31,7 +31,7 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
     <main className="mx-auto flex w-full max-w-6xl flex-col border-x border-[var(--site-line)] *:border-b *:border-[var(--site-line)] [&>*:last-child]:border-b-0">
       <StructuredData locale={locale} description={t('tagline')} />
 
-      <section className="section-screen flex flex-col items-center gap-8 px-4 py-24 text-center sm:px-8">
+      <section className="section-screen hero-wash flex flex-col items-center gap-8 px-4 py-24 text-center sm:px-8">
         <ToolStack />
         <Reveal className="flex flex-col items-center gap-4">
           <h1 className="headline text-fg max-w-3xl text-5xl leading-[1.15] font-semibold text-balance sm:text-6xl">{t('headline')}</h1>
