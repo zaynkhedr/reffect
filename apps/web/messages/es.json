@@ -87,6 +87,7 @@
     "rights": "Todos los derechos reservados.",
     "project": "Proyecto",
     "about": "Acerca de",
+    "changelog": "Novedades",
     "connect": "Contacto"
   },
   "legalPages": {
@@ -153,5 +154,19 @@
     "updated": "Última actualización",
     "publisher": "Publicado por",
     "contents": "Contenido"
+  },
+  "changelog": {
+    "title": "Registro de cambios y hoja de ruta",
+    "lead": "Lo que Reffect ha publicado, lo que está en desarrollo y lo que está previsto.",
+    "status": {
+      "released": "Publicado",
+      "inProgress": "En desarrollo",
+      "planned": "Previsto"
+    },
+    "releases": {
+      "web": "Primera versión del editor de vídeo web: todo se procesa en tu dispositivo para proteger tu privacidad, puedes empezar al momento sin crear una cuenta, con varios idiomas y modo oscuro.",
+      "mobile": "Desarrollo de las aplicaciones móviles para Android e iOS y unificación de la experiencia de edición y proyectos sobre un núcleo de motor común (@reffect/engine).",
+      "next": "Eliminación de la marca de agua mediante anuncios con recompensa, un programa de socios para creadores con reparto de ingresos y membresías junto con una aplicación de escritorio ligera escrita en C++ (Fungus Framework)."
+    }
   }
 }

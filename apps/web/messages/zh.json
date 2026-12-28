@@ -87,6 +87,7 @@
     "rights": "保留所有权利。",
     "project": "项目",
     "about": "关于",
+    "changelog": "更新日志",
     "connect": "关注我们"
   },
   "legalPages": {
@@ -153,5 +154,19 @@
     "updated": "最后更新",
     "publisher": "发布方",
     "contents": "目录"
+  },
+  "changelog": {
+    "title": "更新日志与路线图",
+    "lead": "Reffect 已发布、开发中和计划中的内容。",
+    "status": {
+      "released": "已发布",
+      "inProgress": "开发中",
+      "planned": "计划中"
+    },
+    "releases": {
+      "web": "网页版视频编辑器首次发布：所有处理均在你的设备上完成，保护隐私；无需注册账号即可直接使用，并支持多种语言和深色模式。",
+      "mobile": "开发 Android 和 iOS 移动应用，并基于统一的引擎核心（@reffect/engine）统一剪辑与项目体验。",
+      "next": "通过激励广告移除水印，推出创作者收益分成合作计划，并提供会员体系以及使用 C++ 编写的轻量桌面应用（Fungus Framework）。"
+    }
   }
 }

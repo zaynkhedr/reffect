@@ -87,6 +87,7 @@
     "rights": "All rights reserved.",
     "project": "Project",
     "about": "About",
+    "changelog": "Changelog",
     "connect": "Connect"
   },
   "legalPages": {
@@ -153,5 +154,19 @@
     "updated": "Last updated",
     "publisher": "Published by",
     "contents": "Contents"
+  },
+  "changelog": {
+    "title": "Changelog and roadmap",
+    "lead": "What Reffect has released, what is in development and what is planned.",
+    "status": {
+      "released": "Released",
+      "inProgress": "In progress",
+      "planned": "Planned"
+    },
+    "releases": {
+      "web": "The first release of the web video editor: processing happens entirely on your device to protect your privacy, you can start right away without creating an account, and it supports multiple languages and dark mode.",
+      "mobile": "Building the mobile apps for Android and iOS, and unifying how editing and projects work on top of one shared engine core (@reffect/engine).",
+      "next": "Watermark removal through rewarded ads, a partner program for content creators with revenue sharing, and memberships together with a lightweight desktop app written in C++ (Fungus Framework)."
+    }
   }
 }

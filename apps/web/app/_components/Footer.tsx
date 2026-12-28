@@ -19,13 +19,14 @@ export function Footer() {
     <footer className="border-t border-[var(--site-line)]">
       <div className="mx-auto max-w-6xl border-x border-[var(--site-line)] px-4 pt-16 pb-8 sm:px-8">
         <div className="grid grid-cols-2 gap-8 md:grid-cols-[2fr_1fr_1fr_1fr_1fr]">
-          <div className="col-span-2 md:col-span-1"><Logo wordmark /></div>
+          <div className="col-span-2 md:col-span-1"><Logo /></div>
           {column(t('product'), <>
             <Link href="/" className={link}>{t('home')}</Link>
             <a href={STUDIO_URL} className={link}>{t('studio')}</a>
           </>)}
           {column(t('project'), <>
             <Link href="/about" className={link}>{t('about')}</Link>
+            <Link href="/changelog" className={link}>{t('changelog')}</Link>
             <a href="/sitemap.xml" className={link}>{t('sitemap')}</a>
           </>)}
           {column(t('legal'), <>

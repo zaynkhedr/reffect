@@ -87,6 +87,7 @@
     "rights": "Alle Rechte vorbehalten.",
     "project": "Projekt",
     "about": "Über uns",
+    "changelog": "Änderungen",
     "connect": "Kontakt"
   },
   "legalPages": {
@@ -153,5 +154,19 @@
     "updated": "Zuletzt aktualisiert",
     "publisher": "Herausgeber",
     "contents": "Inhalt"
+  },
+  "changelog": {
+    "title": "Änderungsprotokoll und Roadmap",
+    "lead": "Was Reffect veröffentlicht hat, was in Entwicklung ist und was geplant ist.",
+    "status": {
+      "released": "Veröffentlicht",
+      "inProgress": "In Entwicklung",
+      "planned": "Geplant"
+    },
+    "releases": {
+      "web": "Die erste Version des Videoeditors im Web: Die Verarbeitung findet vollständig auf deinem Gerät statt und schützt so deine Privatsphäre, du kannst ohne Konto sofort loslegen, mit mehreren Sprachen und Dunkelmodus.",
+      "mobile": "Entwicklung der Apps für Android und iOS und Vereinheitlichung von Bearbeitung und Projekten auf einem gemeinsamen Engine-Kern (@reffect/engine).",
+      "next": "Entfernen des Wasserzeichens durch belohnte Werbung, ein Partnerprogramm für Creator mit Umsatzbeteiligung sowie Mitgliedschaften zusammen mit einer schlanken Desktop-App in C++ (Fungus Framework)."
+    }
   }
 }

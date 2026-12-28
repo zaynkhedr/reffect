@@ -87,6 +87,7 @@
     "rights": "모든 권리 보유.",
     "project": "프로젝트",
     "about": "소개",
+    "changelog": "업데이트",
     "connect": "연결"
   },
   "legalPages": {
@@ -153,5 +154,19 @@
     "updated": "최종 업데이트",
     "publisher": "발행자",
     "contents": "목차"
+  },
+  "changelog": {
+    "title": "변경 기록과 로드맵",
+    "lead": "Reffect의 출시된 기능, 개발 중인 기능, 예정된 기능입니다.",
+    "status": {
+      "released": "출시됨",
+      "inProgress": "개발 중",
+      "planned": "예정"
+    },
+    "releases": {
+      "web": "웹 동영상 편집기의 첫 번째 버전입니다. 모든 처리가 사용자의 기기에서 이루어져 개인정보가 보호되며, 계정 없이 바로 사용할 수 있고 여러 언어와 다크 모드를 지원합니다.",
+      "mobile": "Android와 iOS용 모바일 앱을 개발하고, 공통 엔진 코어(@reffect/engine) 위에서 편집과 프로젝트 경험을 통합합니다.",
+      "next": "보상형 광고를 통한 워터마크 제거, 수익을 나누는 크리에이터 파트너 프로그램, 멤버십, 그리고 C++로 만드는 가벼운 데스크톱 앱(Fungus Framework)을 제공합니다."
+    }
   }
 }

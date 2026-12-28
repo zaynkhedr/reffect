@@ -87,6 +87,7 @@
     "rights": "Tous droits réservés.",
     "project": "Projet",
     "about": "À propos",
+    "changelog": "Nouveautés",
     "connect": "Contact"
   },
   "legalPages": {
@@ -153,5 +154,19 @@
     "updated": "Dernière mise à jour",
     "publisher": "Publié par",
     "contents": "Sommaire"
+  },
+  "changelog": {
+    "title": "Journal des modifications et feuille de route",
+    "lead": "Ce que Reffect a publié, ce qui est en développement et ce qui est prévu.",
+    "status": {
+      "released": "Publié",
+      "inProgress": "En développement",
+      "planned": "Prévu"
+    },
+    "releases": {
+      "web": "Première version de l’éditeur vidéo web : tout est traité sur votre appareil pour protéger votre vie privée, vous pouvez commencer immédiatement sans créer de compte, avec plusieurs langues et un mode sombre.",
+      "mobile": "Développement des applications mobiles pour Android et iOS et unification de l’expérience de montage et des projets autour d’un cœur de moteur commun (@reffect/engine).",
+      "next": "Suppression du filigrane grâce à des publicités récompensées, un programme partenaire pour les créateurs avec partage des revenus, et des abonnements accompagnés d’une application de bureau légère écrite en C++ (Fungus Framework)."
+    }
   }
 }
