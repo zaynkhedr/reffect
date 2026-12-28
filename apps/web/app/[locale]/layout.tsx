@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Pick<Props, 'params'>): Promi
 }
 
 export const viewport: Viewport = {
-  themeColor: '#000000',
+  themeColor: '#08060A',
 };
 
 export default async function LocaleLayout({ children, params }: Props) {

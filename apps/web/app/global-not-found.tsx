@@ -21,7 +21,7 @@ export default async function GlobalNotFound() {
       <body className="min-h-dvh">
         <NextIntlClientProvider locale={locale} messages={messages}>
           <header className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-            <a href={`/${locale}`} className="rounded-md" aria-label="Reffect">
+            <a href={`/${locale}`} className="flex items-center rounded-md" aria-label="Reffect">
               <Logo size="sm" wordmark />
             </a>
             <LocaleMenu />

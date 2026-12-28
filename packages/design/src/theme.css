@@ -5,10 +5,10 @@
   --color-*: initial;
   --color-transparent: transparent;
   --color-current: currentColor;
-  --color-canvas: #000000;
-  --color-bg: #171717;
-  --color-panel: #262626;
-  --color-raised: #404040;
+  --color-canvas: #08060A;
+  --color-bg: #110F14;
+  --color-panel: #17141B;
+  --color-raised: #25212B;
   --color-line: rgb(255 255 255 / 0.10);
   --color-line-strong: rgb(255 255 255 / 0.18);
   --color-fg: #FFFFFF;
@@ -20,6 +20,7 @@
   --color-green: #00FF2C;
   --color-on-cyan: #171717;
   --color-on-amber: #171717;
+  --color-on-green: #171717;
   --color-on-crimson: #FFFFFF;
   --color-white: #FFFFFF;
   --color-black: #000000;

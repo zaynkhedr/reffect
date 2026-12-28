@@ -6,7 +6,7 @@ import { Logo } from './Logo';
 export function MinimalHeader() {
   return (
     <header className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-      <Link href="/" className="rounded-md" aria-label="Reffect">
+      <Link href="/" className="flex items-center rounded-md" aria-label="Reffect">
         <Logo size="sm" wordmark />
       </Link>
       <LocaleMenu />

@@ -28,24 +28,27 @@ the product comes from this file.
 
 - Radius: `sm` is 8px, used by the studio for sections, clips and compact controls.
 
-- `canvas` (pure black) is the page background of the marketing site and auth pages. `bg` and `panel`
-  are the studio's surfaces, and serve as card surfaces on the site.
+- `canvas` (`#08060A`) is the base colour of the whole product. `bg`, `panel` and `raised` are
+  lighter steps of it for cards, menus and hover states.
 - Dark-first. A light theme comes later, as a second set of the same semantic names.
-- Brand colors (cyan, amber, crimson) are accents: small touches, not large backgrounds.
+- Brand colors (cyan, amber, crimson, green) are accents: small touches, not large backgrounds.
 - Timeline signals follow the brand document: audio is cyan, text is amber, effects and export are crimson.
 - Contrast ratios are below (WCAG minimum: 4.5 for small text, 3 for large or bold text).
   White text on crimson is 4.0, so use it only for large or bold text (for example the export button label).
-  Cyan and amber take dark text, never white.
+  Cyan, amber and green take dark text, never white.
+- Spacing steps (Tailwind units): 2, 3, 4, 6, 8, 12, 16, 24, 32. Controls in menus are `h-8`.
 
 | Pair | Ratio |
 |---|---|
-| fg on bg | 17.9 |
-| fgMuted on bg | 12.1 |
-| fgSubtle on bg | 7.1 |
-| fgMuted on panel | 10.2 |
-| cyan on bg | 8.7 |
-| amber on bg | 11.1 |
-| crimson on bg | 4.5 |
+| fg on bg | 19.1 |
+| fgMuted on bg | 12.9 |
+| fgSubtle on bg | 7.6 |
+| fgMuted on panel | 12.3 |
+| cyan on bg | 9.2 |
+| amber on bg | 11.8 |
+| crimson on bg | 4.8 |
+| green on bg | 13.9 |
+| onGreen on green | 13.1 |
 | onCyan on cyan | 8.7 |
 | onAmber on amber | 11.1 |
 | onCrimson (white) on crimson | 4.0 |

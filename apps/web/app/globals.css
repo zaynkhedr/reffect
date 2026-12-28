@@ -45,6 +45,12 @@ html {
 }
 
 /* Neutral and monochrome: near-black ground, greys only. */
-:root { --site-ground: #08090a; --site-raised: #0f1011; --site-line: rgb(255 255 255 / 0.08); }
+:root { --site-ground: var(--color-canvas); --site-raised: var(--color-bg); --site-line: rgb(255 255 255 / 0.08); }
 html { background-color: var(--site-ground); }
 .headline { font-family: "Fraunces Variable", "Amiri", Georgia, serif; text-wrap: balance; }
+
+/* A landing section fills the screen under the header (4rem + its 1px line). */
+@utility section-screen {
+  min-height: calc(100svh - 4rem - 1px);
+  justify-content: center;
+}

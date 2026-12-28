@@ -6,14 +6,14 @@
  */
 
 export const color = {
-  // Page background for the marketing site and auth pages (pure black, TikTok-style).
+  // Page background across the product (a near-black with a slight violet tint).
   // The studio keeps bg/panel below; on the site, bg is the card surface above this canvas.
-  canvas: '#000000',
+  canvas: '#08060A', // the app's base colour; bg, panel and raised are lighter steps of it
 
   // Neutral UI (dark-first). Names match the brand document.
-  bg: '#171717', // Neutral-900: main background
-  panel: '#262626', // Neutral-800: panels and timeline
-  raised: '#404040', // Neutral-700: hover / selected surfaces
+  bg: '#110F14', // cards and sections on the canvas
+  panel: '#17141B', // panels, menus and timeline
+  raised: '#25212B', // hover / selected surfaces
   line: 'rgb(255 255 255 / 0.10)', // hairline borders
   lineStrong: 'rgb(255 255 255 / 0.18)',
 
@@ -30,6 +30,7 @@ export const color = {
   // Text placed on top of a brand color (see README for contrast notes).
   onCyan: '#171717',
   onAmber: '#171717',
+  onGreen: '#171717',
   onCrimson: '#FFFFFF',
 
   white: '#FFFFFF',
