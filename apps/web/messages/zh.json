@@ -5,7 +5,8 @@
   },
   "home": {
     "tagline": "为创作者打造的专业视频剪辑。",
-    "openStudio": "打开工作室",
+    "openStudio": "Web Studio",
+    "preview": "你的瞬间，由你剪辑",
     "headline": "做出像你的视频",
     "sub": "为创作者打造的沉稳而强大的视频编辑器。剪辑、添加文字和特效并导出，无需注册。",
     "editTitle": "真正的时间线",

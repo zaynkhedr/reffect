@@ -5,7 +5,8 @@
   },
   "home": {
     "tagline": "Edición de vídeo profesional para creadores.",
-    "openStudio": "Abrir el estudio",
+    "openStudio": "Web Studio",
+    "preview": "Tu momento, tu montaje",
     "headline": "Vídeos que se parecen a ti",
     "sub": "Un editor de vídeo sereno y capaz para creadores. Corta, añade texto y efectos y exporta, sin registro.",
     "editTitle": "Una línea de tiempo real",

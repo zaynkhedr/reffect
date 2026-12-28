@@ -47,7 +47,7 @@ export function ToolStack() {
   const [tucked, setTucked] = useState(false);
   const open = !tucked;
   return (
-    <div aria-hidden dir="ltr" className="flex items-center justify-center pb-4">
+    <div aria-hidden dir="ltr" className="flex items-center justify-center pb-2">
       <Tool icon="trim" open={open || !!reduce} />
       <Tool icon="text" open={open || !!reduce} />
       <motion.span

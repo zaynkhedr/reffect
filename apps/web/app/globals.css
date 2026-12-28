@@ -52,15 +52,15 @@ html {
 }
 :root[data-theme='light'] {
   --menu-shadow: 0 12px 32px rgb(8 6 10 / 0.12);
-  --tile-from: #FFFFFF; --tile-to: #ECEBEF; --tile-edge: rgb(8 6 10 / 0.08);
-  --tile-shadow: inset 0 1px 0 #FFFFFF, 0 12px 24px rgb(8 6 10 / 0.12);
+  --tile-from: #FFFFFF; --tile-to: #EBEAEF; --tile-edge: rgb(8 6 10 / 0.16);
+  --tile-shadow: inset 0 1px 0 #FFFFFF, 0 2px 0 rgb(8 6 10 / 0.08), 0 12px 24px rgb(8 6 10 / 0.14);
 }
 html { background-color: var(--site-ground); }
 .headline { font-family: "Fraunces Variable", "Amiri", Georgia, serif; text-wrap: balance; }
 
-/* A landing section fills the screen under the header (4rem + its 1px line). */
+/* A landing section fills the screen under the header (4rem). */
 @utility section-screen {
-  min-height: calc(100svh - 4rem - 1px);
+  min-height: calc(100svh - 4rem);
   justify-content: center;
 }
 

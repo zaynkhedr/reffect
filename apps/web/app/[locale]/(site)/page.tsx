@@ -1,5 +1,4 @@
 import { StructuredData } from '@/app/_components/StructuredData';
-import { STUDIO_URL } from '@/lib/config';
 import { hasLocale, useTranslations } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
@@ -7,7 +6,14 @@ import { use } from 'react';
 import { routing } from '@/i18n/routing';
 import { Reveal } from '@/app/_components/Reveal';
 import { EditorPreview } from '@/app/_components/EditorPreview';
+import { StudioButton } from '@/app/_components/StudioButton';
 import { ToolStack } from '@/app/_components/ToolStack';
+
+const FEATURE_ICONS = {
+  edit: 'M3 6h10M7 12h14M3 18h12',
+  export: 'M12 4v11m0 0-4-4m4 4 4-4M5 20h14',
+  private: 'M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z',
+};
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -21,40 +27,42 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
   setRequestLocale(locale);
   const t = useTranslations('home');
 
-  const button = 'inline-flex h-8 items-center rounded-full bg-fg px-6 text-xs font-semibold text-canvas';
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-col border-x border-[var(--site-line)] *:border-b *:border-[var(--site-line)] [&>*:last-child]:border-b-0">
       <StructuredData locale={locale} description={t('tagline')} />
 
-      <section className="section-screen flex flex-col items-center gap-6 px-4 py-24 text-center sm:px-8">
+      <section className="section-screen flex flex-col items-center gap-8 px-4 py-24 text-center sm:px-8">
         <ToolStack />
-        <Reveal>
-          <h1 className="headline text-fg max-w-3xl text-5xl leading-[1.15] font-semibold sm:text-6xl">{t('headline')}</h1>
-        </Reveal>
-        <Reveal delay={0.08}>
-          <p className="max-w-xl text-base leading-relaxed font-light text-fg/55 sm:text-lg">{t('sub')}</p>
+        <Reveal className="flex flex-col items-center gap-4">
+          <h1 className="headline text-fg max-w-3xl text-5xl leading-[1.15] font-semibold text-balance sm:text-6xl">{t('headline')}</h1>
+          <p className="text-fg/55 max-w-xl text-base leading-relaxed font-light text-balance sm:text-lg">{t('sub')}</p>
         </Reveal>
         <Reveal delay={0.16}>
-          <a href={STUDIO_URL} className={button}>{t('openStudio')}</a>
+          <StudioButton label={t('openStudio')} />
         </Reveal>
       </section>
 
       <div aria-hidden dir="ltr" className="section-screen flex flex-col bg-[var(--site-raised)] px-4 py-12 sm:px-8">
-        <EditorPreview title={t('closing')} />
+        <EditorPreview title={t('preview')} />
       </div>
 
-      <section className="section-screen grid divide-y divide-[var(--site-line)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+      <section className="grid divide-y divide-[var(--site-line)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
         {(['edit', 'export', 'private'] as const).map((key) => (
-          <div key={key} className="flex flex-col justify-center gap-3 px-4 py-12 sm:px-8">
+          <div key={key} className="flex flex-col items-start gap-3 px-4 py-16 sm:px-8">
+            <span className="bg-panel text-fg mb-3 inline-flex size-12 items-center justify-center rounded-lg">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d={FEATURE_ICONS[key]} />
+              </svg>
+            </span>
             <h2 className="text-fg text-base font-semibold">{t(`${key}Title`)}</h2>
-            <p className="text-sm leading-relaxed text-fg/55">{t(`${key}Body`)}</p>
+            <p className="text-fg/55 text-sm leading-relaxed">{t(`${key}Body`)}</p>
           </div>
         ))}
       </section>
 
-      <section className="flex flex-col section-screen items-center gap-8 px-4 py-24 text-center sm:px-8">
-        <h2 className="text-fg text-3xl font-semibold sm:text-4xl">{t('closing')}</h2>
-        <a href={STUDIO_URL} className={button}>{t('openStudio')}</a>
+      <section className="flex flex-col items-center gap-8 px-4 py-32 text-center sm:px-8">
+        <h2 className="text-fg text-3xl font-semibold text-balance sm:text-4xl">{t('closing')}</h2>
+        <StudioButton label={t('openStudio')} />
       </section>
     </main>
   );
