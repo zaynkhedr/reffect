@@ -61,9 +61,9 @@ html {
 html { background-color: var(--site-ground); }
 .headline { font-family: var(--font-serif); text-wrap: balance; }
 
-/* A landing section fills the screen under the header (4rem). */
+/* A landing section fills the screen under the header (4rem + its 1px line). */
 @utility section-screen {
-  min-height: calc(100svh - 4rem);
+  min-height: calc(100svh - 4rem - 1px);
   justify-content: center;
 }
 

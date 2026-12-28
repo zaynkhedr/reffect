@@ -12,7 +12,7 @@ export function emphasize(text: string): ReactNode {
 /** A text page on the site's ruled column: a title row, then one ruled row per section. */
 export function TextPage({ title, lead, children }: { title: string; lead: ReactNode; children: ReactNode }) {
   return (
-    <main className="mx-auto flex min-h-[calc(100svh-4rem)] w-full max-w-6xl flex-col border-x border-[var(--site-line)] *:border-b *:border-[var(--site-line)] [&>*:last-child]:border-b-0">
+    <main className="mx-auto flex min-h-[calc(100svh-4rem-1px)] w-full max-w-6xl flex-col border-x border-[var(--site-line)] *:border-b *:border-[var(--site-line)] [&>*:last-child]:border-b-0">
       <header className="flex flex-col gap-4 px-4 py-16 sm:px-8 sm:py-24">
         <h1 className="text-fg text-3xl font-bold text-balance sm:text-4xl">{title}</h1>
         <div className="text-fg-muted max-w-2xl leading-relaxed">{lead}</div>
