@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages, getTranslations } from 'next-intl/server';
+import { ThemeToggle } from '@/app/_components/ThemeToggle';
 import { LocaleMenu } from '@/app/_components/LocaleMenu';
 import { Logo } from '@/app/_components/Logo';
 import { ctaClass, NotFoundView } from '@/app/_components/NotFoundView';
 import { direction } from '@/i18n/routing';
+import { themeScript } from '@/app/_components/theme-script';
 import './globals.css';
 
 // Unmatched URLs (for example /ar/nope) land here. It bypasses the layouts, so it supplies
@@ -17,14 +19,20 @@ export default async function GlobalNotFound() {
   const messages = await getMessages({ locale });
 
   return (
-    <html lang={locale} dir={direction(locale)}>
+    <html lang={locale} dir={direction(locale)} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-dvh">
         <NextIntlClientProvider locale={locale} messages={messages}>
           <header className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
             <a href={`/${locale}`} className="flex items-center rounded-md" aria-label="Reffect">
               <Logo size="sm" wordmark />
             </a>
-            <LocaleMenu />
+            <div className="flex items-center gap-2">
+              <ThemeToggle />
+              <LocaleMenu />
+            </div>
           </header>
           <NotFoundView
             title={t('title')}

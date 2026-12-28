@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { color, track, radius, font, motion } from '../src/tokens.ts';
+import { color, light, track, radius, font, motion } from '../src/tokens.ts';
 
 const kebab = (s: string) => s.replace(/[A-Z]/g, (m) => '-' + m.toLowerCase());
 const line = (name: string, value: string) => `  --${name}: ${value};`;
@@ -21,11 +21,18 @@ lines.push(line('font-mono', font.mono));
 lines.push('');
 for (const [k, v] of Object.entries(motion.ease)) lines.push(line(`ease-${k}`, `cubic-bezier(${v.join(', ')})`));
 
+const lightLines = Object.entries(light).map(([k, v]) => line(`color-${kebab(k)}`, v!));
+
 const css = `/* GENERATED from src/tokens.ts. Do not edit by hand. */
 /* Run: pnpm --filter @reffect/design build */
 
 @theme {
 ${lines.join('\n')}
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+${lightLines.join('\n')}
 }
 `;
 

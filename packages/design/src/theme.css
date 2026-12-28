@@ -22,6 +22,8 @@
   --color-on-amber: #171717;
   --color-on-green: #171717;
   --color-on-crimson: #FFFFFF;
+  --color-logo-core: #FFFFFF;
+  --color-focus: #00C2FF;
   --color-white: #FFFFFF;
   --color-black: #000000;
   --color-track-audio: #00C2FF;
@@ -40,4 +42,19 @@
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-enter: cubic-bezier(0, 0, 0.2, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-canvas: #FFFFFF;
+  --color-bg: #F7F6F9;
+  --color-panel: #F4F3F6;
+  --color-raised: #E8E6EC;
+  --color-line: rgb(8 6 10 / 0.10);
+  --color-line-strong: rgb(8 6 10 / 0.18);
+  --color-fg: #08060A;
+  --color-fg-muted: #45424C;
+  --color-fg-subtle: #6B6872;
+  --color-logo-core: #08060A;
+  --color-focus: #0077A8;
 }

@@ -1,4 +1,5 @@
 import { Link } from '@/i18n/navigation';
+import { ThemeToggle } from './ThemeToggle';
 import { LocaleMenu } from './LocaleMenu';
 import { Logo } from './Logo';
 
@@ -9,7 +10,10 @@ export function MinimalHeader() {
       <Link href="/" className="flex items-center rounded-md" aria-label="Reffect">
         <Logo size="sm" wordmark />
       </Link>
-      <LocaleMenu />
+      <div className="flex items-center gap-2">
+        <ThemeToggle />
+        <LocaleMenu />
+      </div>
     </header>
   );
 }

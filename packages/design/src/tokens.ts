@@ -33,9 +33,27 @@ export const color = {
   onGreen: '#171717',
   onCrimson: '#FFFFFF',
 
+  logoCore: '#FFFFFF', // the middle of the mark
+  focus: '#00C2FF', // focus rings and selected marks
+
   white: '#FFFFFF',
   black: '#000000',
 } as const;
+
+/** Light theme: the same semantic names, only the ones that change. Brand accents stay. */
+export const light: Partial<Record<keyof typeof color, string>> = {
+  canvas: '#FFFFFF',
+  bg: '#F7F6F9',
+  panel: '#F4F3F6',
+  raised: '#E8E6EC',
+  line: 'rgb(8 6 10 / 0.10)',
+  lineStrong: 'rgb(8 6 10 / 0.18)',
+  fg: '#08060A',
+  fgMuted: '#45424C',
+  fgSubtle: '#6B6872',
+  logoCore: '#08060A', // the dark base colour, so the middle stays visible on white
+  focus: '#0077A8', // cyan is too faint for a ring on white
+};
 
 /** Signal system from the brand document, applied to the timeline. */
 export const track = {

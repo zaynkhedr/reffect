@@ -20,6 +20,7 @@
     "switchLabel": "切换语言"
   },
   "nav": {
+    "theme": "切换浅色或深色模式",
     "signin": "登录",
     "signup": "注册"
   },

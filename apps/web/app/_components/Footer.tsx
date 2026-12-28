@@ -3,7 +3,7 @@ import { Link } from '@/i18n/navigation';
 import { STUDIO_URL, FOUNDER } from '@/lib/config';
 import { Logo } from './Logo';
 
-const link = 'text-xs text-white/55 hover:text-white';
+const link = 'text-xs text-fg/55 hover:text-fg';
 
 export function Footer() {
   const t = useTranslations('footer');
@@ -40,7 +40,7 @@ export function Footer() {
           </>)}
         </div>
         <div className="-mx-4 mt-16 border-t border-[var(--site-line)] px-4 pt-8 sm:-mx-8 sm:px-8">
-          <p className="text-center text-xs text-white/35"><bdi dir="ltr">© {new Date().getFullYear()} Reffect</bdi></p>
+          <p className="text-center text-xs text-fg/40"><bdi dir="ltr">© {new Date().getFullYear()} Reffect</bdi></p>
         </div>
       </div>
     </footer>

@@ -14,7 +14,7 @@ const ICONS = {
 };
 
 const tile =
-  'relative flex shrink-0 items-center justify-center rounded-[28%] border border-white/10 bg-linear-to-b from-[#343437] to-[#161618] shadow-[inset_0_1px_0_rgb(255_255_255/0.16),0_16px_32px_rgb(0_0_0/0.6)]';
+  'relative flex shrink-0 items-center justify-center rounded-[28%] border border-[var(--tile-edge)] bg-linear-to-b from-[var(--tile-from)] to-[var(--tile-to)] shadow-[var(--tile-shadow)]';
 
 // Where each card rests. `from` is the way back to the centre, in the card's own widths.
 const CARDS = {
@@ -29,7 +29,7 @@ function Tool({ icon, open }: { icon: keyof typeof CARDS; open: boolean }) {
   const closed = { x: from, y: 0, rotate: 0, scale: 0.8 };
   return (
     <motion.span
-      className={`${tile} size-12 text-white/70 sm:size-16 ${place}`}
+      className={`${tile} size-12 text-fg/70 sm:size-16 ${place}`}
       initial={{ ...closed, opacity: 0 }}
       animate={open ? { x: '0%', y, rotate, scale: 1, opacity: 1 } : { ...closed, opacity: 1 }}
       transition={{ ...tokens.spring, stiffness: 260, damping: 24, delay: open ? order * 0.06 : (1 - order) * 0.04 }}

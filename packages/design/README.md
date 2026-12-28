@@ -30,7 +30,9 @@ the product comes from this file.
 
 - `canvas` (`#08060A`) is the base colour of the whole product. `bg`, `panel` and `raised` are
   lighter steps of it for cards, menus and hover states.
-- Dark-first. A light theme comes later, as a second set of the same semantic names.
+- Dark-first. The light theme (`light` in `tokens.ts`) is the same semantic names, switched on by
+  `data-theme="light"` on `<html>`. The marketing site uses it; the studio is dark only for now.
+  Use `fg`, `canvas` and the other names, not `white` or `black`, so both themes work.
 - Brand colors (cyan, amber, crimson, green) are accents: small touches, not large backgrounds.
 - Timeline signals follow the brand document: audio is cyan, text is amber, effects and export are crimson.
 - Contrast ratios are below (WCAG minimum: 4.5 for small text, 3 for large or bold text).

@@ -20,6 +20,7 @@
     "switchLabel": "언어 변경"
   },
   "nav": {
+    "theme": "라이트 모드와 다크 모드 전환",
     "signin": "로그인",
     "signup": "가입하기"
   },

@@ -20,6 +20,7 @@
     "switchLabel": "Changer de langue"
   },
   "nav": {
+    "theme": "Basculer entre mode clair et sombre",
     "signin": "Se connecter",
     "signup": "S’inscrire"
   },

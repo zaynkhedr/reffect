@@ -16,7 +16,7 @@ const TEXT = { start: 0.14, end: 0.82 };
 const WAVE = Array.from({ length: 64 }, (_, i) => 24 + Math.round(Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.45)) * 72));
 
 const span = (start: number, end: number) => ({ left: `${start * 100}%`, width: `${(end - start) * 100}%` });
-const lane = 'relative h-8 rounded-md bg-white/[0.04]';
+const lane = 'relative h-8 rounded-md bg-fg/5';
 const clip = 'absolute inset-y-0 flex items-center justify-center overflow-hidden rounded-md text-xs font-medium whitespace-nowrap';
 
 /** A working miniature of the editor: the playhead runs, and each effect shows on the frame as it passes. */
@@ -100,14 +100,14 @@ export function EditorPreview({ title }: { title: string }) {
         onPointerCancel={release}
       >
         <div className={lane}>
-          <div className={`${clip} bg-white/25`} style={span(0, 1)} />
+          <div className={`${clip} bg-fg/20`} style={span(0, 1)} />
         </div>
         <div className={lane}>
-          <div className={`${clip} ${now.text ? 'bg-amber text-black' : 'bg-white/15'}`} style={span(TEXT.start, TEXT.end)}>T</div>
+          <div className={`${clip} ${now.text ? 'bg-amber text-black' : 'bg-fg/10'}`} style={span(TEXT.start, TEXT.end)}>T</div>
         </div>
         <div className={lane}>
           {EFFECTS.map((e) => (
-            <div key={e.id} className={`${clip} ${is(e.id) ? 'bg-crimson text-on-crimson' : 'bg-white/15 text-white/70'}`} style={span(e.start, e.end)}>
+            <div key={e.id} className={`${clip} ${is(e.id) ? 'bg-crimson text-on-crimson' : 'bg-fg/10 text-fg/70'}`} style={span(e.start, e.end)}>
               {e.label}
             </div>
           ))}
@@ -117,8 +117,8 @@ export function EditorPreview({ title }: { title: string }) {
             <span key={i} className="bg-cyan/50 w-1 rounded-full" style={{ height: `${h}%` }} />
           ))}
         </div>
-        <div className="pointer-events-none absolute -top-2 -bottom-2 left-[var(--p)] w-0.5 -translate-x-1/2 rounded-full bg-white">
-          <span className="absolute -top-1 left-1/2 size-3 -translate-x-1/2 rounded-full bg-white" />
+        <div className="pointer-events-none absolute -top-2 -bottom-2 left-[var(--p)] w-0.5 -translate-x-1/2 rounded-full bg-fg">
+          <span className="absolute -top-1 left-1/2 size-3 -translate-x-1/2 rounded-full bg-fg" />
         </div>
       </div>
     </div>

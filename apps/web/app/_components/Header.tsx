@@ -1,6 +1,7 @@
 import { ACCOUNTS } from '@/lib/config';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
+import { ThemeToggle } from './ThemeToggle';
 import { LocaleMenu } from './LocaleMenu';
 import { Logo } from './Logo';
 
@@ -14,13 +15,13 @@ export function Header() {
         <div className="absolute inset-0 backdrop-blur-xs [mask-image:linear-gradient(to_bottom,black_50%,transparent)]" />
         <div className="absolute inset-0 backdrop-blur-md [mask-image:linear-gradient(to_bottom,black_25%,transparent_75%)]" />
         <div className="absolute inset-0 backdrop-blur-xl backdrop-saturate-150 [mask-image:linear-gradient(to_bottom,black,transparent_50%)]" />
-        <div className="from-canvas via-canvas/60 absolute inset-0 bg-linear-to-b to-transparent" />
       </div>
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-8">
       <Link href="/" className="flex items-center rounded-md" aria-label="Reffect">
         <Logo size="sm" wordmark />
       </Link>
       <nav className="flex items-center gap-2">
+        <ThemeToggle />
         <LocaleMenu />
         {ACCOUNTS && (
           <>
@@ -33,7 +34,7 @@ export function Header() {
             </Link>
             <Link
               href="/signup"
-              className="hover:bg-fg-muted ms-2 inline-flex h-8 items-center rounded-full bg-white px-4 text-xs font-medium text-black"
+              className="hover:bg-fg-muted ms-2 inline-flex h-8 items-center rounded-full bg-fg px-4 text-xs font-medium text-canvas"
             >
               {t('signup')}
             </Link>

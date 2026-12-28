@@ -20,6 +20,7 @@
     "switchLabel": "Change language"
   },
   "nav": {
+    "theme": "Toggle light or dark mode",
     "signin": "Sign in",
     "signup": "Sign up"
   },

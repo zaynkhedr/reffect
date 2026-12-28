@@ -21,7 +21,7 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
   setRequestLocale(locale);
   const t = useTranslations('home');
 
-  const button = 'inline-flex h-8 items-center rounded-full bg-white px-6 text-xs font-semibold text-black';
+  const button = 'inline-flex h-8 items-center rounded-full bg-fg px-6 text-xs font-semibold text-canvas';
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-col border-x border-[var(--site-line)] *:border-b *:border-[var(--site-line)] [&>*:last-child]:border-b-0">
       <StructuredData locale={locale} description={t('tagline')} />
@@ -32,7 +32,7 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
           <h1 className="headline text-fg max-w-3xl text-5xl leading-[1.15] font-semibold sm:text-6xl">{t('headline')}</h1>
         </Reveal>
         <Reveal delay={0.08}>
-          <p className="max-w-xl text-base leading-relaxed font-light text-white/55 sm:text-lg">{t('sub')}</p>
+          <p className="max-w-xl text-base leading-relaxed font-light text-fg/55 sm:text-lg">{t('sub')}</p>
         </Reveal>
         <Reveal delay={0.16}>
           <a href={STUDIO_URL} className={button}>{t('openStudio')}</a>
@@ -47,7 +47,7 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
         {(['edit', 'export', 'private'] as const).map((key) => (
           <div key={key} className="flex flex-col justify-center gap-3 px-4 py-12 sm:px-8">
             <h2 className="text-fg text-base font-semibold">{t(`${key}Title`)}</h2>
-            <p className="text-sm leading-relaxed text-white/55">{t(`${key}Body`)}</p>
+            <p className="text-sm leading-relaxed text-fg/55">{t(`${key}Body`)}</p>
           </div>
         ))}
       </section>

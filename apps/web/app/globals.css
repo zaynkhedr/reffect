@@ -41,11 +41,20 @@
 /* A thin scrollbar with no track behind it. */
 html {
   scrollbar-width: thin;
-  scrollbar-color: rgb(255 255 255 / 0.22) transparent;
+  scrollbar-color: color-mix(in oklab, var(--color-fg) 22%, transparent) transparent;
 }
 
 /* Neutral and monochrome: near-black ground, greys only. */
-:root { --site-ground: var(--color-canvas); --site-raised: var(--color-bg); --site-line: rgb(255 255 255 / 0.08); }
+:root { --site-ground: var(--color-canvas); --site-raised: var(--color-bg); --site-line: color-mix(in oklab, var(--color-fg) 8%, transparent);
+  --menu-shadow: 0 12px 40px rgb(0 0 0 / 0.7);
+  --tile-from: #343437; --tile-to: #161618; --tile-edge: rgb(255 255 255 / 0.1);
+  --tile-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 16px 32px rgb(0 0 0 / 0.6);
+}
+:root[data-theme='light'] {
+  --menu-shadow: 0 12px 32px rgb(8 6 10 / 0.12);
+  --tile-from: #FFFFFF; --tile-to: #ECEBEF; --tile-edge: rgb(8 6 10 / 0.08);
+  --tile-shadow: inset 0 1px 0 #FFFFFF, 0 12px 24px rgb(8 6 10 / 0.12);
+}
 html { background-color: var(--site-ground); }
 .headline { font-family: "Fraunces Variable", "Amiri", Georgia, serif; text-wrap: balance; }
 

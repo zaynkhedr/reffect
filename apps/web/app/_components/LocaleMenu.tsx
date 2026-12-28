@@ -98,7 +98,7 @@ export function LocaleMenu() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: tokens.duration.fast, ease: tokens.ease.standard }}
-            className="bg-panel absolute end-0 top-full z-50 mt-2 min-w-44 rounded-lg border border-line p-2 shadow-[0_12px_40px_rgb(0_0_0/0.7)]"
+            className="bg-panel absolute end-0 top-full z-50 mt-2 min-w-44 rounded-lg p-2 shadow-[var(--menu-shadow)]"
           >
             {routing.locales.map((l, i) => (
               <button
@@ -116,7 +116,7 @@ export function LocaleMenu() {
               >
                 {LANGUAGES[l].label}
                 {l === locale && (
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="text-cyan">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="text-focus">
                     <path d="m5 12 5 5 9-10" />
                   </svg>
                 )}
