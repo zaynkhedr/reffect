@@ -29,7 +29,7 @@ export function Select({ value, onChange, className = '', children }: { value: s
         <span className="truncate">{current?.children ?? value}</span><span aria-hidden className="text-fg-subtle">▾</span>
       </button>
       {at && (
-        <div role="listbox" style={at} className="bg-panel fixed z-[60] max-h-60 overflow-y-auto rounded-md p-1 shadow-[0_12px_40px_rgb(0_0_0/0.7)]">
+        <div role="listbox" style={at} className="bg-panel fixed z-[60] max-h-60 overflow-y-auto rounded-md p-1 shadow-[var(--menu-shadow)]">
           {options.map((o) => (
             <button key={String(o.value)} type="button" role="option" aria-selected={o === current} disabled={o.disabled}
               onClick={() => { setAt(null); onChange({ target: { value: String(o.value) } }); }}

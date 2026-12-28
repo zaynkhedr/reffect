@@ -9,6 +9,7 @@ import { AccountNav } from './AccountNav';
 import { ExportCard } from './ExportCard';
 import { SettingsButton } from './SettingsModal';
 import { ArrowStartIcon, CheckIcon, DownloadIcon, RedoIcon, UndoIcon } from './Icons';
+import { ThemeToggle } from './ThemeToggle';
 import { HelpFeedback } from './HelpFeedback';
 import { Logo } from './Logo';
 import { ProjectName } from './ProjectName';
@@ -71,6 +72,7 @@ export function TopBar({ className = '', onImport, minimal = false }: { classNam
       <header className={`flex h-9 shrink-0 items-center gap-2 ${className}`}>
         <StartCluster onImport={onImport} />
         <span className="ms-auto" />
+        <ThemeToggle />
         <SettingsButton />
         <HelpFeedback />
         <AccountNav compact className="hidden lg:inline-flex" />
@@ -86,6 +88,7 @@ export function TopBar({ className = '', onImport, minimal = false }: { classNam
       <StartCluster onExport={openExport} onImport={onImport} exportDisabled={duration === 0} />
       <bdi dir="ltr" className="bg-bg text-fg-muted pointer-events-none absolute start-1/2 hidden h-7 -translate-x-1/2 items-center rounded-full px-3 text-[11px] tabular-nums lg:flex rtl:translate-x-1/2">{width}×{height} · {fps} fps</bdi>
       <div className="ms-auto flex items-center gap-1">
+        <ThemeToggle />
         <SettingsButton />
         <button type="button" aria-label={T.undo} data-tip={`${T.undo} (Ctrl+Z)`} disabled={!canUndo} onClick={undo} className={iconBtn}><span className="inline-flex rtl:-scale-x-100"><UndoIcon /></span></button>
         <button type="button" aria-label={T.redo} data-tip={`${T.redo} (Ctrl+Shift+Z)`} disabled={!canRedo} onClick={redo} className={iconBtn}><span className="inline-flex rtl:-scale-x-100"><RedoIcon /></span></button>

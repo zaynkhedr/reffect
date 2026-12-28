@@ -20,7 +20,7 @@ const SIZES = [
   { ratio: '21:9', w: 2560, h: 1080 },
 ];
 const FPS = [24, 25, 30, 50, 60];
-const field = 'bg-canvas text-fg h-9 rounded-md px-3 text-sm outline-none transition-shadow duration-200 ease-standard focus:shadow-[0_0_0_2px_#fff]';
+const field = 'bg-canvas text-fg h-9 rounded-md px-3 text-sm outline-none transition-shadow duration-200 ease-standard focus:shadow-[0_0_0_2px_var(--color-fg)]';
 
 type SectionId = 'project' | 'language' | 'media' | 'system' | 'timeline';
 
@@ -84,7 +84,7 @@ function SettingsModal({ onClose, global }: { onClose(): void; global: boolean }
                 role="tab"
                 aria-selected={on}
                 onClick={() => setSection(id)}
-                className={`flex h-8 flex-1 shrink-0 items-center justify-center gap-2 rounded-sm px-2 text-xs outline-2 outline-transparent transition-colors duration-200 focus-visible:shadow-[0_0_0_2px_#fff] ${on ? 'bg-raised text-fg' : 'text-fg-muted hover:text-fg hover:bg-raised'}`}
+                className={`flex h-8 flex-1 shrink-0 items-center justify-center gap-2 rounded-sm px-2 text-xs outline-2 outline-transparent transition-colors duration-200 focus-visible:shadow-[0_0_0_2px_var(--color-fg)] ${on ? 'bg-raised text-fg' : 'text-fg-muted hover:text-fg hover:bg-raised'}`}
               >
                 <Icon size={15} />
                 <span className="truncate">{label}</span>

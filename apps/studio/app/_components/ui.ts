@@ -10,7 +10,7 @@ export const sectionLabel = 'text-fg-muted text-xs font-medium';
 const pill =
   'inline-flex h-8 items-center justify-center gap-1.5 rounded-full px-4 text-xs font-medium transition-shadow duration-200 ease-standard outline-2 outline-transparent focus-visible:shadow-[0_0_0_2px_#fff] disabled:cursor-default disabled:opacity-60';
 /** Same language as the primary and secondary buttons on the site: fully round. */
-export const pillPrimary = `${pill} bg-white text-black hover:bg-fg-muted`;
+export const pillPrimary = `${pill} bg-fg text-canvas hover:bg-fg-muted`;
 export const pillSecondary = `${pill} border border-line-strong text-fg hover:bg-raised disabled:text-fg-subtle`;
 
 /** The site's ruled column, used by the projects page. */

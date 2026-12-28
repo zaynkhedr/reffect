@@ -201,7 +201,7 @@ function Editor() {
       <TooltipLayer />
       <ContextMenu />
       {toast && (
-        <div role="status" className="bg-raised text-fg pointer-events-none fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-sm px-4 py-2 text-xs shadow-[0_12px_40px_rgb(0_0_0/0.7)]">
+        <div role="status" className="bg-raised text-fg pointer-events-none fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-sm px-4 py-2 text-xs shadow-[var(--menu-shadow)]">
           {toast}
         </div>
       )}

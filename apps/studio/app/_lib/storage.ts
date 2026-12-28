@@ -16,7 +16,12 @@ export interface ProjectRecord {
   /** A small picture of the first video frame, for the projects page. */
   poster: Blob | null;
   project: Project;
+  /** Set while the project is in Deleted. It is removed for good TRASH_DAYS after this. */
+  deletedAt?: number;
 }
+
+export const TRASH_DAYS = 30;
+const DAY = 86_400_000;
 
 /** How a media file is kept: a copy inside the browser, or a link to the original file (Chromium only). */
 export type MediaMode = 'copy' | 'link';
@@ -74,8 +79,39 @@ export async function listProjects(): Promise<ProjectRecord[]> {
 
 export const getProject = (id: string) => tx<ProjectRecord>(['projects'], 'readonly', (t) => t.objectStore('projects').get(id));
 
+/** Saves a project. Whether it is in Deleted is not the editor's to change: an open tab cannot bring it back. */
 export async function saveProject(rec: ProjectRecord): Promise<void> {
-  await tx(['projects'], 'readwrite', (t) => t.objectStore('projects').put(rec));
+  await tx(['projects'], 'readwrite', (t) => {
+    const store = t.objectStore('projects');
+    const old = store.get(rec.id);
+    old.onsuccess = () => {
+      const { deletedAt } = (old.result ?? {}) as Partial<ProjectRecord>;
+      store.put(deletedAt ? { ...rec, deletedAt } : rec);
+    };
+  });
+}
+
+async function setDeleted(id: string, deletedAt?: number): Promise<void> {
+  await tx(['projects'], 'readwrite', (t) => {
+    const store = t.objectStore('projects');
+    const get = store.get(id);
+    get.onsuccess = () => {
+      if (!get.result) return;
+      const { deletedAt: _, ...rec } = get.result as ProjectRecord;
+      store.put(deletedAt ? { ...rec, deletedAt } : rec);
+    };
+  });
+}
+
+export const trashProject = (id: string) => setDeleted(id, Date.now());
+export const restoreProject = (id: string) => setDeleted(id);
+
+/** Days a deleted project has left. */
+export const daysLeft = (deletedAt: number) => Math.max(0, Math.ceil((deletedAt + TRASH_DAYS * DAY - Date.now()) / DAY));
+
+/** Removes what has been in Deleted for too long. Runs when the projects page opens: nothing runs while the browser is closed. */
+export async function purgeExpired(): Promise<void> {
+  for (const p of await listProjects()) if (p.deletedAt && daysLeft(p.deletedAt) === 0) await deleteProject(p.id);
 }
 
 /** A new empty project, saved, so that it shows on the projects page even before the first edit. */

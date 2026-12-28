@@ -20,7 +20,7 @@ export function PromptModal({ title, initial, placeholder, onSubmit, onClose }: 
         onFocus={(e) => e.currentTarget.select()}
         onChange={(e) => setValue(e.target.value)}
         onKeyDown={(e) => { if (e.key === 'Enter') submit(); }}
-        className="bg-canvas text-fg h-9 w-full rounded-md px-3 text-sm outline-2 outline-transparent focus-visible:shadow-[0_0_0_2px_#fff]"
+        className="bg-canvas text-fg h-9 w-full rounded-md px-3 text-sm outline-2 outline-transparent focus-visible:shadow-[0_0_0_2px_var(--color-fg)]"
       />
       <div className="mt-5 grid grid-cols-2 gap-2">
         <button type="button" onClick={onClose} className={`${pillSecondary} !h-10`}>{T.confirmCancel}</button>

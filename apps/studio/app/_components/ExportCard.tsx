@@ -283,13 +283,13 @@ export function ExportCard({ onClose, openSignal }: { onClose(): void; openSigna
   return (
     <>
     {minimized && (
-      <div role="status" className="bg-panel fixed end-4 top-14 z-50 flex w-72 flex-col gap-2 rounded-md p-3 text-xs shadow-[0_12px_40px_rgb(0_0_0/0.7)]">
+      <div role="status" className="bg-panel fixed end-4 top-14 z-50 flex w-72 flex-col gap-2 rounded-md p-3 text-xs shadow-[var(--menu-shadow)]">
         <div className="flex justify-between gap-2">
           <bdi dir="auto" className="text-fg truncate font-medium">{fileName}</bdi>
           {running && <bdi className="text-fg tabular-nums">{pct}%</bdi>}
         </div>
         {running ? (
-          <div dir="ltr" className="h-1.5 overflow-hidden rounded-full bg-white/10"><div className="bg-cyan h-full" style={{ width: `${pct}%` }} /></div>
+          <div dir="ltr" className="h-1.5 overflow-hidden rounded-full bg-fg/10"><div className="bg-cyan h-full" style={{ width: `${pct}%` }} /></div>
         ) : <span className="text-fg-muted">{phase === 'done' ? T.exportReady : phase === 'error' ? problem : ''}</span>}
         <div className="grid grid-cols-2 gap-2">
           <button type="button" onClick={() => setMinimized(false)} className="bg-raised text-fg h-8 rounded-sm">{T.show}</button>
@@ -300,7 +300,7 @@ export function ExportCard({ onClose, openSignal }: { onClose(): void; openSigna
     <div role={minimized ? undefined : 'dialog'} aria-modal={minimized ? undefined : true} aria-label={T.exportTitle} className={`fixed inset-0 z-50 items-center justify-center bg-black/70 p-4 ${minimized ? 'hidden' : 'flex'}`}>
       <div ref={box} className="bg-panel flex max-h-full w-full max-w-5xl flex-col overflow-hidden rounded-sm shadow-[0_24px_80px_rgb(0_0_0/0.7)]">
         <header className="flex h-12 shrink-0 items-center gap-2 px-2">
-          <button type="button" onClick={leave} className="text-fg-muted hover:text-fg hover:bg-raised inline-flex h-8 items-center gap-1.5 rounded-sm px-2 text-xs outline-2 outline-transparent transition-[box-shadow,background-color,color] duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_#fff]">
+          <button type="button" onClick={leave} className="text-fg-muted hover:text-fg hover:bg-raised inline-flex h-8 items-center gap-1.5 rounded-sm px-2 text-xs outline-2 outline-transparent transition-[box-shadow,background-color,color] duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_var(--color-fg)]">
             <span className="inline-flex rtl:-scale-x-100"><ArrowStartIcon size={16} /></span>
             {running ? T.exportBackground : T.exportBack}
           </button>
@@ -317,7 +317,7 @@ export function ExportCard({ onClose, openSignal }: { onClose(): void; openSigna
                   <span className="text-fg-muted">{T.exportFileType}</span>
                   <div role="radiogroup" aria-label={T.exportFileType} className="bg-canvas flex gap-1 rounded-md p-1">
                     {EXPORT_FORMATS.map((f) => (
-                      <button key={f.id} type="button" role="radio" aria-checked={format === f.id} onClick={() => setFormat(f.id)} className={`h-8 flex-1 rounded-[calc(var(--radius-md)-4px)] outline-2 outline-transparent focus-visible:shadow-[0_0_0_2px_#fff] ${format === f.id ? 'bg-raised text-fg' : 'text-fg-muted hover:text-fg'}`}>{f.label}</button>
+                      <button key={f.id} type="button" role="radio" aria-checked={format === f.id} onClick={() => setFormat(f.id)} className={`h-8 flex-1 rounded-[calc(var(--radius-md)-4px)] outline-2 outline-transparent focus-visible:shadow-[0_0_0_2px_var(--color-fg)] ${format === f.id ? 'bg-raised text-fg' : 'text-fg-muted hover:text-fg'}`}>{f.label}</button>
                     ))}
                   </div>
                   <span className="text-fg-subtle">{fmt.description()}</span>
@@ -325,7 +325,7 @@ export function ExportCard({ onClose, openSignal }: { onClose(): void; openSigna
 
                 <label className="flex flex-col gap-2 text-xs">
                   <span className="text-fg-muted">{T.exportFileName}</span>
-                  <span dir="ltr" className="bg-canvas flex h-10 items-center rounded-md px-3 outline-2 outline-transparent focus-within:shadow-[0_0_0_2px_#fff]">
+                  <span dir="ltr" className="bg-canvas flex h-10 items-center rounded-md px-3 outline-2 outline-transparent focus-within:shadow-[0_0_0_2px_var(--color-fg)]">
                     <input dir="auto" value={name} disabled={!!handle} maxLength={120} onChange={(e) => setTypedName(e.target.value)} className="text-fg min-w-0 flex-1 bg-transparent text-right text-sm outline-none disabled:opacity-60" />
                     <bdi dir="ltr" className="text-fg-subtle ms-1 text-sm">{fmt.ext}</bdi>
                   </span>
@@ -343,7 +343,7 @@ export function ExportCard({ onClose, openSignal }: { onClose(): void; openSigna
                   <span className="text-fg-muted">{T.exportResolution}</span>
                   <div className="bg-canvas flex gap-1 rounded-md p-1">
                     {SCALES.map((sc) => (
-                      <button key={sc} type="button" role="radio" aria-checked={scale === sc} onClick={() => setScale(sc)} className={`h-8 flex-1 rounded-[calc(var(--radius-md)-4px)] outline-2 outline-transparent focus-visible:shadow-[0_0_0_2px_#fff] ${scale === sc ? 'bg-raised text-fg' : 'text-fg-muted hover:text-fg'}`}>
+                      <button key={sc} type="button" role="radio" aria-checked={scale === sc} onClick={() => setScale(sc)} className={`h-8 flex-1 rounded-[calc(var(--radius-md)-4px)] outline-2 outline-transparent focus-visible:shadow-[0_0_0_2px_var(--color-fg)] ${scale === sc ? 'bg-raised text-fg' : 'text-fg-muted hover:text-fg'}`}>
                         <bdi>{sc === 1 ? T.exportFull : `${Math.round(sc * 100)}%`}</bdi>
                       </button>
                     ))}
@@ -361,7 +361,7 @@ export function ExportCard({ onClose, openSignal }: { onClose(): void; openSigna
                   <p className="text-fg-subtle text-[11px]">{T.exportExpectedTimeNote}</p>
                 </div>
                 <p className="text-fg-subtle text-xs">{duration === 0 ? T.exportEmpty : !supported ? T.exportUnsupported : hasAudio ? T.exportHasAudio : ''}</p>
-                {entitlements.watermark && <p tabIndex={0} data-tip={T.exportWatermarkWhy} className="text-fg-subtle w-fit cursor-help text-xs underline decoration-dotted outline-2 outline-transparent focus-visible:shadow-[0_0_0_2px_#fff]">{T.exportWatermarkNote}</p>}
+                {entitlements.watermark && <p tabIndex={0} data-tip={T.exportWatermarkWhy} className="text-fg-subtle w-fit cursor-help text-xs underline decoration-dotted outline-2 outline-transparent focus-visible:shadow-[0_0_0_2px_var(--color-fg)]">{T.exportWatermarkNote}</p>}
                 <button type="button" disabled={duration === 0 || !supported} onClick={start} className={`${pillPrimary} h-11 w-full text-sm`}>
                   <DownloadIcon size={16} />
                   {T.exportStart}
@@ -387,7 +387,7 @@ export function ExportCard({ onClose, openSignal }: { onClose(): void; openSigna
                     <span className="text-fg-muted text-xs">{T.exportRendering}</span>
                     <bdi className="text-fg text-2xl font-semibold tabular-nums">{pct}%</bdi>
                   </div>
-                  <div role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} dir="ltr" className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                  <div role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} dir="ltr" className="h-1.5 w-full overflow-hidden rounded-full bg-fg/10">
                     <div className="bg-cyan h-full rounded-full transition-[width] duration-150 ease-linear" style={{ width: `${pct}%` }} />
                   </div>
                   <div className="bg-canvas mt-1 flex flex-col gap-1.5 rounded-md p-3">
@@ -454,7 +454,7 @@ function AdSlot({ ad }: { ad: ExportAd }) {
     <aside className="bg-canvas flex flex-col gap-2 rounded-md p-3" aria-label={T.exportAdLabel}>
       <div className="flex items-center justify-between text-[11px]">
         <span className="bg-raised text-fg-muted rounded-sm px-1.5 py-0.5">{T.exportAdLabel}</span>
-        <span tabIndex={0} role="note" aria-label={`${T.exportAdWhy} ${ad.reason}`} data-tip={ad.reason} className="text-fg-subtle hover:text-fg cursor-help underline decoration-dotted outline-2 outline-transparent focus-visible:shadow-[0_0_0_2px_#fff]">{T.exportAdWhy}</span>
+        <span tabIndex={0} role="note" aria-label={`${T.exportAdWhy} ${ad.reason}`} data-tip={ad.reason} className="text-fg-subtle hover:text-fg cursor-help underline decoration-dotted outline-2 outline-transparent focus-visible:shadow-[0_0_0_2px_var(--color-fg)]">{T.exportAdWhy}</span>
       </div>
       {ad.href ? <a href={ad.href} target="_blank" rel="sponsored noopener noreferrer" className="block">{body}</a> : <div>{body}</div>}
     </aside>

@@ -75,7 +75,7 @@ export function ResizeHandle({ orientation, value, min, max, invert = false, lab
       >
         <span className={`flex gap-[3px] ${vertical ? 'flex-col' : 'flex-row'}`}>
           {[0, 1, 2].map((i) => (
-            <span key={i} className={`size-[3px] rounded-full ${hit ? 'bg-crimson' : active ? 'bg-white' : 'bg-white/25 group-hover:bg-white/60 group-focus-visible:bg-white'}`} />
+            <span key={i} className={`size-[3px] rounded-full ${hit ? 'bg-crimson' : active ? 'bg-fg' : 'bg-fg/25 group-hover:bg-fg/60 group-focus-visible:bg-white'}`} />
           ))}
         </span>
       </div>

@@ -58,11 +58,11 @@ export function ContextMenu() {
       role="menu"
       style={{ visibility: 'hidden' }}
       onContextMenu={(e) => e.preventDefault()}
-      className="bg-panel fixed z-[65] min-w-48 rounded-md p-1 shadow-[0_12px_40px_rgb(0_0_0/0.7)]"
+      className="bg-panel fixed z-[65] min-w-48 rounded-md p-1 shadow-[var(--menu-shadow)]"
     >
       {menu.items.map((item, i) =>
         item === 'separator' ? (
-          <div key={i} role="separator" className="my-1 h-px bg-white/10" />
+          <div key={i} role="separator" className="my-1 h-px bg-fg/10" />
         ) : (
           <button
             key={i}

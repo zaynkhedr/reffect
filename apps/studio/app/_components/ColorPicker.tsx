@@ -105,7 +105,7 @@ export function ColorField({ label, value, onCommit }: { label: string; value: s
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-label={label}
-        className="bg-canvas flex h-8 w-24 items-center gap-2 rounded-md px-2 outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_#fff]"
+        className="bg-canvas flex h-8 w-24 items-center gap-2 rounded-md px-2 outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_var(--color-fg)]"
       >
         <span className="size-4 shrink-0 rounded-full shadow-[inset_0_0_0_1px_rgb(255_255_255/0.25)]" style={{ background: value }} />
         <span className="text-fg tabular-nums">{value.toUpperCase()}</span>
@@ -117,7 +117,7 @@ export function ColorField({ label, value, onCommit }: { label: string; value: s
           aria-label={label}
           dir="ltr"
           style={{ left: pos.left, top: pos.top, width: W + 24 }}
-          className="bg-panel fixed z-[60] flex flex-col gap-3 rounded-sm p-3 shadow-[0_12px_40px_rgb(0_0_0/0.7)]"
+          className="bg-panel fixed z-[60] flex flex-col gap-3 rounded-sm p-3 shadow-[var(--menu-shadow)]"
         >
           <div
             ref={square}
@@ -143,7 +143,7 @@ export function ColorField({ label, value, onCommit }: { label: string; value: s
               onBlur={() => applyHex(hex ?? live)}
               onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); e.stopPropagation(); }}
               aria-label="HEX"
-              className="bg-canvas text-fg h-8 min-w-0 flex-1 rounded-md px-2 text-xs tabular-nums outline-none focus:shadow-[0_0_0_2px_#fff]"
+              className="bg-canvas text-fg h-8 min-w-0 flex-1 rounded-md px-2 text-xs tabular-nums outline-none focus:shadow-[0_0_0_2px_var(--color-fg)]"
             />
             {canPick && (
               <button
@@ -170,7 +170,7 @@ export function ColorField({ label, value, onCommit }: { label: string; value: s
                 type="button"
                 aria-label={c}
                 onClick={() => { setHsv(hexToHsv(c)); onCommit(c); }}
-                className={`size-6 rounded-full shadow-[inset_0_0_0_1px_rgb(255_255_255/0.25)] outline-2 outline-transparent focus-visible:shadow-[0_0_0_2px_#fff] ${live === c ? 'shadow-[0_0_0_2px_var(--color-cyan)]' : ''}`}
+                className={`size-6 rounded-full shadow-[inset_0_0_0_1px_rgb(255_255_255/0.25)] outline-2 outline-transparent focus-visible:shadow-[0_0_0_2px_var(--color-fg)] ${live === c ? 'shadow-[0_0_0_2px_var(--color-cyan)]' : ''}`}
                 style={{ background: c }}
               />
             ))}

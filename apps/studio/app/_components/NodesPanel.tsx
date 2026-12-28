@@ -36,7 +36,7 @@ function NumberField(props: { label: string; value: number; min: number; max: nu
     <div className="flex flex-col gap-1.5 text-xs">
       <label className="flex items-center justify-between gap-3">
         <span className="text-fg-muted">{label}</span>
-        <span dir="ltr" className="bg-canvas flex h-8 w-24 items-center gap-1 rounded-md px-2 transition-shadow duration-200 ease-standard focus-within:shadow-[0_0_0_2px_#fff]">
+        <span dir="ltr" className="bg-canvas flex h-8 w-24 items-center gap-1 rounded-md px-2 transition-shadow duration-200 ease-standard focus-within:shadow-[0_0_0_2px_var(--color-fg)]">
           <input
             inputMode="decimal"
             value={draft ?? String(round(shown, digits))}
@@ -88,7 +88,7 @@ function TextAreaField({ label, value, onCommit }: { label: string; value: strin
         onChange={(e) => setDraft(e.target.value)}
         onBlur={() => { if (draft !== null && draft !== value && draft.trim()) onCommit(draft); setDraft(null); }}
         onKeyDown={(e) => e.stopPropagation()}
-        className="bg-canvas text-fg w-full resize-none rounded-md px-2 py-2 text-sm outline-none transition-shadow duration-200 ease-standard focus:shadow-[0_0_0_2px_#fff]"
+        className="bg-canvas text-fg w-full resize-none rounded-md px-2 py-2 text-sm outline-none transition-shadow duration-200 ease-standard focus:shadow-[0_0_0_2px_var(--color-fg)]"
       />
     </label>
   );
@@ -98,7 +98,7 @@ function SelectField({ label, value, options, onChange }: { label: string; value
   return (
     <label className="flex items-center justify-between gap-3 text-xs">
       <span className="text-fg-muted">{label}</span>
-      <select value={value} onChange={(e) => onChange(e.target.value)} className="bg-canvas text-fg h-8 w-32 rounded-md px-2 outline-none focus-visible:shadow-[0_0_0_2px_#fff]">
+      <select value={value} onChange={(e) => onChange(e.target.value)} className="bg-canvas text-fg h-8 w-32 rounded-md px-2 outline-none focus-visible:shadow-[0_0_0_2px_var(--color-fg)]">
         {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
       </select>
     </label>
@@ -204,7 +204,7 @@ function Node({ title, icon, accent, children, portIn = true, portOut = true }: 
 }
 
 /** The wire between two nodes. */
-const Wire = () => <span aria-hidden className="mx-auto block h-4 w-px bg-white/20" />;
+const Wire = () => <span aria-hidden className="mx-auto block h-4 w-px bg-fg/20" />;
 
 const iconFor = (c: Clip) => (c.kind === 'text' ? <TextIcon size={14} /> : c.kind === 'effect' ? <SparklesIcon size={14} /> : <FilmIcon size={14} />);
 const accentFor = (c: Clip) => (c.kind === 'text' ? 'bg-track-text text-on-amber' : c.kind === 'effect' ? 'bg-track-effect text-on-crimson' : 'bg-track-video text-on-cyan');
@@ -288,7 +288,7 @@ export function NodesPanel() {
         <NumberField label={T.fieldFadeIn} value={(c.fadeIn ?? 0) / 1e6} min={0} max={maxFade(c.fadeOut)} step={0.1} digits={1} unit="s" slider onCommit={(v) => patch({ fadeIn: Math.round(v * 1e6) })} />
         <NumberField label={T.fieldFadeOut} value={(c.fadeOut ?? 0) / 1e6} min={0} max={maxFade(c.fadeIn)} step={0.1} digits={1} unit="s" slider onCommit={(v) => patch({ fadeOut: Math.round(v * 1e6) })} />
         {c.kind === 'video' && (
-          <button type="button" onClick={() => extract(c.id)} className="border-line-strong text-fg-muted hover:text-fg hover:bg-raised flex h-9 w-full items-center justify-center gap-2 rounded-xl border border-dashed text-xs outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_#fff]">
+          <button type="button" onClick={() => extract(c.id)} className="border-line-strong text-fg-muted hover:text-fg hover:bg-raised flex h-9 w-full items-center justify-center gap-2 rounded-xl border border-dashed text-xs outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_var(--color-fg)]">
             <SpeakerIcon size={15} />
             {T.extractAudio}
           </button>
@@ -316,7 +316,7 @@ export function NodesPanel() {
           <span className="text-fg-muted">{T.fieldAlign}</span>
           <div dir="ltr" className="bg-canvas flex gap-0.5 rounded-md p-0.5">
             {aligns.map(({ id, Icon, label }) => (
-              <button key={id} type="button" aria-label={label} aria-pressed={st.align === id} data-tip={label} onClick={() => setStyle({ align: id })} className={`inline-flex h-7 w-8 items-center justify-center rounded-[6px] outline-2 outline-transparent focus-visible:shadow-[0_0_0_2px_#fff] ${st.align === id ? 'bg-raised text-fg' : 'text-fg-muted hover:text-fg'}`}>
+              <button key={id} type="button" aria-label={label} aria-pressed={st.align === id} data-tip={label} onClick={() => setStyle({ align: id })} className={`inline-flex h-7 w-8 items-center justify-center rounded-[6px] outline-2 outline-transparent focus-visible:shadow-[0_0_0_2px_var(--color-fg)] ${st.align === id ? 'bg-raised text-fg' : 'text-fg-muted hover:text-fg'}`}>
                 <Icon size={15} />
               </button>
             ))}
@@ -397,7 +397,7 @@ export function NodesPanel() {
               type="button"
               onClick={() => select(c.id)}
               data-tip={T.nodeLinked}
-              className="bg-panel hover:bg-raised relative flex w-full items-center gap-2 rounded-md p-3 text-start text-xs outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_#fff]"
+              className="bg-panel hover:bg-raised relative flex w-full items-center gap-2 rounded-md p-3 text-start text-xs outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_var(--color-fg)]"
             >
               <span className={`inline-flex size-6 shrink-0 items-center justify-center rounded-sm ${accentFor(c)}`}>{iconFor(c)}</span>
               <span className="min-w-0 flex-1 truncate">{labelOf(c)}</span>

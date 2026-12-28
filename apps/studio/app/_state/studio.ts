@@ -671,7 +671,7 @@ export const useStudio = create<StudioState>((set, get) => {
       const rec = await getProject(id).catch(() => undefined);
       if (mine !== session) return;
       const migrated = rec ? migrateProject(rec.project) : null;
-      if (!rec || !migrated?.ok) {
+      if (!rec || rec.deletedAt || !migrated?.ok) {
         set({ loadState: 'notfound' });
         if (migrated && !migrated.ok) get().showToast(migrated.error.message);
         return;

@@ -16,6 +16,12 @@
   --site-line: color-mix(in oklab, var(--color-fg) 8%, var(--color-canvas));
   --tile-from: #343437; --tile-to: #161618; --tile-edge: rgb(255 255 255 / 0.1);
   --tile-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 16px 32px rgb(0 0 0 / 0.6);
+  --menu-shadow: 0 12px 40px rgb(0 0 0 / 0.7);
+}
+:root[data-theme='light'] {
+  --menu-shadow: 0 12px 32px rgb(8 6 10 / 0.12);
+  --tile-from: #FFFFFF; --tile-to: #F4F3F6; --tile-edge: rgb(8 6 10 / 0.1);
+  --tile-shadow: inset 0 -1px 0 rgb(8 6 10 / 0.16), 0 16px 32px rgb(8 6 10 / 0.12);
 }
 .headline { font-family: var(--font-serif); text-wrap: balance; }
 
@@ -58,18 +64,18 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background-color: rgb(255 255 255 / 0.18);
+    background-color: color-mix(in oklab, var(--color-fg) 18%, transparent);
     border: 3px solid transparent; /* leaves a 4px visible thumb */
     background-clip: padding-box;
     border-radius: 999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background-color: rgb(255 255 255 / 0.32);
+    background-color: color-mix(in oklab, var(--color-fg) 32%, transparent);
   }
   @supports not selector(::-webkit-scrollbar) {
     * {
       scrollbar-width: thin;
-      scrollbar-color: rgb(255 255 255 / 0.22) transparent;
+      scrollbar-color: color-mix(in oklab, var(--color-fg) 22%, transparent) transparent;
     }
   }
 
@@ -95,7 +101,7 @@ input[type='range']:focus-visible {
 input[type='range']::-webkit-slider-runnable-track {
   height: 4px;
   border-radius: 999px;
-  background: linear-gradient(to right, var(--color-cyan) var(--p, 50%), rgb(255 255 255 / 0.16) var(--p, 50%));
+  background: linear-gradient(to right, var(--color-cyan) var(--p, 50%), color-mix(in oklab, var(--color-fg) 16%, transparent) var(--p, 50%));
 }
 input[type='range']::-webkit-slider-thumb {
   -webkit-appearance: none;
@@ -110,7 +116,7 @@ input[type='range']::-webkit-slider-thumb {
 input[type='range']::-moz-range-track {
   height: 4px;
   border-radius: 999px;
-  background: rgb(255 255 255 / 0.16);
+  background: color-mix(in oklab, var(--color-fg) 16%, transparent);
 }
 input[type='range']::-moz-range-progress {
   height: 4px;

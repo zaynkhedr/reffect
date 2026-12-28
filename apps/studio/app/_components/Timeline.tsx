@@ -299,10 +299,10 @@ export function Timeline({ className = '', onPick }: { className?: string; onPic
         <div className="flex min-w-0 items-center gap-0.5 sm:ms-3 max-sm:overflow-x-auto">
           <button type="button" aria-label={T.split} data-tip={`${T.split} (S)`} onClick={splitAtPlayhead} className={iconBtn}><SplitIcon /></button>
           <button type="button" aria-label={T.delete} data-tip={`${T.delete} (Delete)`} disabled={selection.length === 0} onClick={() => deleteSelected()} className={iconBtn}><TrashIcon /></button>
-          <button type="button" aria-label={T.selectTool} aria-pressed={selection.length === 0} data-tip={T.selectTool} onClick={() => select(null)} className={selection.length === 0 ? `${iconBtn} bg-raised !text-white` : iconBtn}><PointerIcon size={16} /></button>
-          <button type="button" aria-label={T.ripple} aria-pressed={ripple} data-tip={`${T.ripple} · ${T.rippleHint}`} onClick={toggleRipple} className={ripple ? 'bg-raised text-white inline-flex size-8 shrink-0 items-center justify-center rounded-sm outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_#fff]' : iconBtn}><RippleIcon /></button>
+          <button type="button" aria-label={T.selectTool} aria-pressed={selection.length === 0} data-tip={T.selectTool} onClick={() => select(null)} className={selection.length === 0 ? `${iconBtn} bg-raised !text-fg` : iconBtn}><PointerIcon size={16} /></button>
+          <button type="button" aria-label={T.ripple} aria-pressed={ripple} data-tip={`${T.ripple} · ${T.rippleHint}`} onClick={toggleRipple} className={ripple ? 'bg-raised text-white inline-flex size-8 shrink-0 items-center justify-center rounded-sm outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_var(--color-fg)]' : iconBtn}><RippleIcon /></button>
           <SnapControl />
-          <button type="button" onClick={toggleLoop} aria-pressed={loop} aria-label={T.repeat} data-tip={T.repeat} className={loop ? `${iconBtn} bg-raised !text-white` : iconBtn}><RepeatIcon size={16} /></button>
+          <button type="button" onClick={toggleLoop} aria-pressed={loop} aria-label={T.repeat} data-tip={T.repeat} className={loop ? `${iconBtn} bg-raised !text-fg` : iconBtn}><RepeatIcon size={16} /></button>
         </div>
         <div className="ms-auto flex items-center gap-0.5">
           <button type="button" aria-label={T.zoomOut} data-tip={`${T.zoomOut} (-)`} onClick={() => zoom(0.8)} className={iconBtn}><MinusIcon /></button>
@@ -381,10 +381,10 @@ export function Timeline({ className = '', onPick }: { className?: string; onPic
             {/* minor ticks: one cheap gradient instead of thousands of elements */}
             <div
               className="pointer-events-none absolute inset-x-0 bottom-0 h-1.5"
-              style={{ backgroundImage: `repeating-linear-gradient(to ${rtl ? 'left' : 'right'}, rgb(255 255 255 / 0.14) 0, rgb(255 255 255 / 0.14) 1px, transparent 1px, transparent ${minorPx}px)` }}
+              style={{ backgroundImage: `repeating-linear-gradient(to ${rtl ? 'left' : 'right'}, color-mix(in oklab, var(--color-fg) 14%, transparent) 0, color-mix(in oklab, var(--color-fg) 14%, transparent) 1px, transparent 1px, transparent ${minorPx}px)` }}
             />
             {ticks.map((i) => (
-              <span key={i} className="text-fg-subtle absolute top-0 h-full border-s border-white/15 ps-1.5 pt-1 text-[10px] leading-none whitespace-nowrap tabular-nums" style={{ insetInlineStart: i * step * pps }}>
+              <span key={i} className="text-fg-subtle absolute top-0 h-full border-s border-fg/15 ps-1.5 pt-1 text-[10px] leading-none whitespace-nowrap tabular-nums" style={{ insetInlineStart: i * step * pps }}>
                 <bdi>{formatTime(Math.round(i * step * 1e6))}</bdi>
               </span>
             ))}
@@ -398,7 +398,7 @@ export function Timeline({ className = '', onPick }: { className?: string; onPic
               </div>
             )}
             {!noClips && tracks.map((track) => (
-              <div key={track.id} data-lane={track.id} data-kind={track.kind} className={`relative rounded-sm bg-white/[0.04] ${laneHint === track.id ? 'shadow-[inset_0_0_0_2px_var(--color-cyan)]' : ''}`} style={{ height: TRACK_H }} onPointerDown={(e) => {
+              <div key={track.id} data-lane={track.id} data-kind={track.kind} className={`relative rounded-sm bg-fg/[0.04] ${laneHint === track.id ? 'shadow-[inset_0_0_0_2px_var(--color-cyan)]' : ''}`} style={{ height: TRACK_H }} onPointerDown={(e) => {
                 if (e.pointerType === 'touch') return; if (!(e.shiftKey || e.ctrlKey || e.metaKey)) select(null); }}>
                 {headW > 0 && (
                   <div data-head className="bg-bg sticky z-30" style={{ left: -(headW + PAD), marginLeft: -(headW + PAD), width: headW + PAD, paddingLeft: PAD }} onPointerDown={(e) => e.stopPropagation()}>
@@ -855,7 +855,7 @@ function TrackHeader({ track, label, index, count, color, docked }: {
             else if (e.key === 'Escape') { cancelled.current = true; e.currentTarget.blur(); }
             e.stopPropagation();
           }}
-          className="bg-canvas text-fg w-24 flex-1 rounded-sm px-1.5 py-1 text-xs outline-none focus:shadow-[0_0_0_2px_#fff]"
+          className="bg-canvas text-fg w-24 flex-1 rounded-sm px-1.5 py-1 text-xs outline-none focus:shadow-[0_0_0_2px_var(--color-fg)]"
         />
       ) : (
         <button type="button" dir="auto" data-tip={label} onDoubleClick={() => { cancelled.current = false; setEditing(true); }} className="flex-1 text-start text-xs font-medium whitespace-nowrap max-sm:hidden">

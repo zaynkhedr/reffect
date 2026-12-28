@@ -5,16 +5,17 @@ import { GridSkeleton } from './Skeleton';
 import { SettingsButton } from './SettingsModal';
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { createBlankProject, deleteProject, duplicateProject, listProjects, renameProjectRecord, storageEstimate, type ProjectRecord } from '../_lib/storage';
+import { createBlankProject, daysLeft, deleteProject, duplicateProject, listProjects, purgeExpired, renameProjectRecord, restoreProject, storageEstimate, trashProject, type ProjectRecord } from '../_lib/storage';
 import { DEFAULT_PROJECT_NAME, LOCALES, T, useLocale } from '../_lib/strings';
 import { AccountNav } from './AccountNav';
 import { ConfirmModal } from './ConfirmModal';
 import { HelpFeedback } from './HelpFeedback';
-import { FilmIcon, MoreIcon, PlusIcon, SearchIcon } from './Icons';
+import { FilmIcon, MoreIcon, SearchIcon } from './Icons';
 import { Logo } from './Logo';
 import { PromptModal } from './PromptModal';
 import { ToolTiles } from './ToolTiles';
-import { column } from './ui';
+import { ThemeToggle } from './ThemeToggle';
+import { column, pillSecondary } from './ui';
 
 const bytes = (n: number) => (n >= 1e9 ? `${(n / 1e9).toFixed(1)} GB` : n >= 1e6 ? `${Math.round(n / 1e6)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`);
 
@@ -31,7 +32,17 @@ function ago(ts: number, locale: string): string {
   return rtf.format(0, 'second');
 }
 
-type Dialog = { kind: 'rename' | 'delete'; project: ProjectRecord } | null;
+/** The three places a project can be, each with its colour. */
+const TABS = [
+  { key: 'active', dot: 'bg-cyan' },
+  { key: 'drafts', dot: 'bg-amber' },
+  { key: 'deleted', dot: 'bg-crimson' },
+] as const;
+type Tab = (typeof TABS)[number]['key'];
+/** A draft has no clips yet. */
+const tabOf = (p: ProjectRecord): Tab => (p.deletedAt ? 'deleted' : p.durationUs > 0 ? 'active' : 'drafts');
+
+type Dialog = { kind: 'rename' | 'delete' | 'forever'; project: ProjectRecord } | null;
 
 /** Every saved project of this browser: open, rename, duplicate, delete, start a new one. */
 export default function ProjectsPage() {
@@ -40,6 +51,7 @@ export default function ProjectsPage() {
   const [items, setItems] = useState<ProjectRecord[] | null>(null);
   const [usage, setUsage] = useState<{ usage: number; quota: number } | null>(null);
   const [dialog, setDialog] = useState<Dialog>(null);
+  const [tab, setTab] = useState<Tab>('active');
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState<'recent' | 'name'>('recent');
 
@@ -49,6 +61,7 @@ export default function ProjectsPage() {
   }, [locale]);
 
   const reload = async () => {
+    await purgeExpired().catch(() => undefined);
     setItems(await listProjects().catch(() => []));
     setUsage(await storageEstimate());
   };
@@ -62,13 +75,23 @@ export default function ProjectsPage() {
   const title = (p: ProjectRecord) => (p.name === DEFAULT_PROJECT_NAME || p.name === '' ? T.untitled : p.name);
   const needle = query.trim().toLocaleLowerCase(locale);
   const shown = (items ?? [])
-    .filter((p) => title(p).toLocaleLowerCase(locale).includes(needle))
+    .filter((p) => tabOf(p) === tab && title(p).toLocaleLowerCase(locale).includes(needle))
     .sort((x, y) => (sort === 'name' ? title(x).localeCompare(title(y), locale) : y.updatedAt - x.updatedAt));
   const empty = items?.length === 0;
 
+  const tabName = { active: T.tabActive, drafts: T.tabDrafts, deleted: T.tabDeleted };
+  const count = (key: Tab) => (items ?? []).filter((p) => tabOf(p) === key).length;
+
+  const preview = (p: ProjectRecord) => (
+    <div className="bg-bg border-line relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-lg border">
+      {posters.get(p.id) ? <img src={posters.get(p.id)} alt="" className="size-full object-contain" /> : <FilmIcon size={24} />}
+      <bdi dir="ltr" className="bg-canvas/80 absolute start-2 bottom-2 rounded-full px-2 py-0.5 text-[11px] tabular-nums">{p.durationUs > 0 ? duration(p.durationUs) : T.projectsEmpty}</bdi>
+    </div>
+  );
+
   const createButton = (
-    <button type="button" onClick={create} className="bg-fg text-canvas hover:bg-fg-muted inline-flex h-12 shrink-0 items-center gap-2 rounded-full px-8 text-base font-bold shadow-[0_8px_24px_rgb(0_0_0/0.16)] outline-2 outline-transparent focus-visible:shadow-[0_0_0_2px_var(--color-focus)]">
-      <PlusIcon size={16} />{T.projectsCreate}
+    <button type="button" onClick={create} className="bg-fg text-canvas hover:bg-fg-muted inline-flex h-8 shrink-0 items-center rounded-full px-4 text-sm font-semibold outline-2 outline-transparent focus-visible:shadow-[0_0_0_2px_var(--color-focus)]">
+      {T.projectsCreate}
     </button>
   );
 
@@ -76,9 +99,10 @@ export default function ProjectsPage() {
   return (
     <div className="bg-canvas text-fg flex h-dvh flex-col">
       <header className="shrink-0 border-b border-[var(--site-line)]">
-        <div className={`${column} flex h-16 items-center gap-2`}>
-          <Logo size={24} wordmark />
+        <div className="flex h-16 items-center gap-2 px-4">
+          <Logo size={24} />
           <span className="ms-auto" />
+          <ThemeToggle />
           <SettingsButton global />
           <HelpFeedback />
           <AccountNav />
@@ -99,13 +123,18 @@ export default function ProjectsPage() {
 
           {!empty && (
             <>
-              <div className="bg-canvas sticky top-0 z-10 flex items-center gap-2 border-b border-[var(--site-line)] px-4 py-3 sm:px-8">
-                <h2 className="flex shrink-0 items-center gap-2 text-sm font-semibold">
-                  <span aria-hidden className="size-2 rounded-full bg-[var(--color-focus)]" />
-                  {T.projectsTitle}
-                  {items && <bdi className="text-fg-subtle font-normal tabular-nums">{items.length}</bdi>}
-                </h2>
-                <label className="relative ms-auto flex min-w-0 flex-1 items-center sm:w-64 sm:flex-none">
+              <div className="bg-canvas sticky top-0 z-10 flex flex-wrap items-center gap-x-4 border-b border-[var(--site-line)] px-4 sm:px-8">
+                <div role="group" aria-label={T.projectsTitle} className="flex w-full gap-4 sm:w-auto">
+                  {TABS.map(({ key, dot }) => (
+                    <button key={key} type="button" aria-pressed={tab === key} onClick={() => setTab(key)} className="text-fg-muted hover:text-fg aria-pressed:text-fg aria-pressed:border-fg -mb-px flex h-12 items-center gap-2 border-b-2 border-transparent text-sm whitespace-nowrap outline-2 outline-transparent aria-pressed:font-semibold focus-visible:shadow-[0_0_0_2px_var(--color-focus)]">
+                      <span aria-hidden className={`size-2 rounded-full ${dot}`} />
+                      {tabName[key]}
+                      <bdi className="text-fg-subtle font-normal tabular-nums">{count(key)}</bdi>
+                    </button>
+                  ))}
+                </div>
+                <div className="flex w-full items-center gap-2 py-2 sm:ms-auto sm:w-auto">
+                <label className="relative flex min-w-0 flex-1 items-center sm:w-56 sm:flex-none">
                   <span className="text-fg-subtle pointer-events-none absolute start-3"><SearchIcon size={14} /></span>
                   <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} aria-label={T.projectsSearch} placeholder={T.projectsSearch} className="border-line bg-canvas placeholder:text-fg-subtle h-8 w-full rounded-full border ps-8 pe-3 text-xs outline-2 outline-transparent focus-visible:shadow-[0_0_0_2px_var(--color-focus)]" />
                 </label>
@@ -114,33 +143,47 @@ export default function ProjectsPage() {
                     <button key={key} type="button" aria-pressed={sort === key} onClick={() => setSort(key)} className="text-fg-muted hover:text-fg aria-pressed:bg-raised aria-pressed:text-fg h-6 rounded-full px-2 whitespace-nowrap sm:px-3 text-xs outline-2 outline-transparent aria-pressed:font-semibold focus-visible:shadow-[0_0_0_2px_var(--color-focus)]">{label}</button>
                   ))}
                 </div>
+                </div>
               </div>
 
               {items === null ? (
                 <GridSkeleton />
               ) : shown.length === 0 ? (
-                <p role="status" className="text-fg-muted px-4 py-16 text-center text-sm">{T.projectsNoMatch}</p>
+                <p role="status" className="text-fg-muted px-4 py-16 text-center text-sm">{needle ? T.projectsNoMatch : T.tabEmpty}</p>
               ) : (
                 // Ruled cells, as on the site. The last column's rule is clipped by the column's own edge.
                 <div className="overflow-x-clip">
                   <ul className="-me-px grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
                     {shown.map((p) => (
                       <li key={p.id} className="group relative border-e border-b border-[var(--site-line)]">
-                        <Link href={`/project/${p.id}`} className="hover:bg-bg flex h-full flex-col gap-3 p-3 outline-2 outline-transparent focus-visible:shadow-[inset_0_0_0_2px_var(--color-focus)] sm:p-4">
-                          <div className="bg-bg border-line relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-lg border">
-                            {posters.get(p.id) ? <img src={posters.get(p.id)} alt="" className="size-full object-contain" /> : <FilmIcon size={24} />}
-                            <bdi dir="ltr" className="bg-canvas/80 absolute start-2 bottom-2 rounded-full px-2 py-0.5 text-[11px] tabular-nums">{p.durationUs > 0 ? duration(p.durationUs) : T.projectsEmpty}</bdi>
+                        {p.deletedAt ? (
+                          <div className="flex h-full flex-col gap-3 p-3 sm:p-4">
+                            {preview(p)}
+                            <div className="flex flex-col gap-1">
+                              <bdi dir="auto" className="truncate text-sm font-semibold">{title(p)}</bdi>
+                              <span className="text-fg-subtle text-xs">{T.trashDeletes.replace('{when}', new Intl.RelativeTimeFormat(locale).format(daysLeft(p.deletedAt), 'day'))}</span>
+                            </div>
+                            <div className="mt-auto flex flex-wrap gap-2">
+                              <button type="button" onClick={async () => { await restoreProject(p.id); await reload(); }} className={pillSecondary}>{T.trashRestore}</button>
+                              <button type="button" onClick={() => setDialog({ kind: 'forever', project: p })} className={`${pillSecondary} !text-crimson`}>{T.trashForever}</button>
+                            </div>
                           </div>
-                          <div className="flex flex-col gap-1">
-                            <bdi dir="auto" className="truncate text-sm font-semibold">{title(p)}</bdi>
-                            <span className="text-fg-subtle text-xs">{`${T.projectsEdited} ${ago(p.updatedAt, locale)}`}</span>
-                          </div>
-                        </Link>
-                        <CardMenu
-                          onRename={() => setDialog({ kind: 'rename', project: p })}
-                          onDuplicate={async () => { await duplicateProject(p.id, (n) => `${n} (${T.projectsCopySuffix})`); await reload(); }}
-                          onDelete={() => setDialog({ kind: 'delete', project: p })}
-                        />
+                        ) : (
+                          <>
+                            <Link href={`/project/${p.id}`} className="hover:bg-bg flex h-full flex-col gap-3 p-3 outline-2 outline-transparent focus-visible:shadow-[inset_0_0_0_2px_var(--color-focus)] sm:p-4">
+                              {preview(p)}
+                              <div className="flex flex-col gap-1">
+                                <bdi dir="auto" className="truncate text-sm font-semibold">{title(p)}</bdi>
+                                <span className="text-fg-subtle text-xs">{`${T.projectsEdited} ${ago(p.updatedAt, locale)}`}</span>
+                              </div>
+                            </Link>
+                            <CardMenu
+                              onRename={() => setDialog({ kind: 'rename', project: p })}
+                              onDuplicate={async () => { await duplicateProject(p.id, (n) => `${n} (${T.projectsCopySuffix})`); await reload(); }}
+                              onDelete={() => setDialog({ kind: 'delete', project: p })}
+                            />
+                          </>
+                        )}
                       </li>
                     ))}
                   </ul>
@@ -153,7 +196,7 @@ export default function ProjectsPage() {
 
       {/* The app's status bar: where the work is kept and how much room it takes. */}
       <footer className="text-fg-subtle shrink-0 border-t border-[var(--site-line)] text-xs">
-        <div className={`${column} flex min-h-10 flex-wrap items-center gap-x-4 gap-y-1 py-2`}>
+        <div className="flex min-h-10 flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2">
           {usage && (
             <span className="flex items-center gap-2">
               <span aria-hidden className="bg-raised h-1 w-16 overflow-hidden rounded-full">
@@ -179,7 +222,10 @@ export default function ProjectsPage() {
         />
       )}
       {dialog?.kind === 'delete' && (
-        <ConfirmModal danger title={T.confirmDeleteTitle} body={T.confirmDeleteBody} confirmLabel={T.confirmDelete} onConfirm={async () => { await deleteProject(dialog.project.id); await reload(); }} onClose={() => setDialog(null)} />
+        <ConfirmModal danger title={T.confirmDeleteTitle} body={T.trashBody} confirmLabel={T.confirmDelete} onConfirm={async () => { await trashProject(dialog.project.id); await reload(); }} onClose={() => setDialog(null)} />
+      )}
+      {dialog?.kind === 'forever' && (
+        <ConfirmModal danger title={T.trashForeverTitle} body={T.confirmDeleteBody} confirmLabel={T.trashForever} onConfirm={async () => { await deleteProject(dialog.project.id); await reload(); }} onClose={() => setDialog(null)} />
       )}
     </div>
   );
@@ -202,11 +248,11 @@ function CardMenu({ onRename, onDuplicate, onDelete }: { onRename(): void; onDup
   );
   return (
     <div ref={root} className="absolute end-5 top-5">
-      <button type="button" aria-haspopup="menu" aria-expanded={open} aria-label={T.projectMenu} onClick={() => setOpen((o) => !o)} className="bg-canvas/80 text-fg-muted hover:text-fg hover:bg-raised inline-flex size-8 items-center justify-center rounded-sm opacity-0 outline-2 outline-transparent transition-[opacity,box-shadow] duration-200 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 focus-visible:shadow-[0_0_0_2px_#fff] aria-expanded:opacity-100">
+      <button type="button" aria-haspopup="menu" aria-expanded={open} aria-label={T.projectMenu} onClick={() => setOpen((o) => !o)} className="bg-canvas/80 text-fg-muted hover:text-fg hover:bg-raised inline-flex size-8 items-center justify-center rounded-sm opacity-0 outline-2 outline-transparent transition-[opacity,box-shadow] duration-200 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 focus-visible:shadow-[0_0_0_2px_var(--color-fg)] aria-expanded:opacity-100">
         <MoreIcon size={16} />
       </button>
       {open && (
-        <div role="menu" className="bg-panel absolute end-0 top-full z-20 mt-1 flex w-40 flex-col rounded-sm p-1 shadow-[0_12px_40px_rgb(0_0_0/0.7)]">
+        <div role="menu" className="bg-panel absolute end-0 top-full z-20 mt-1 flex w-40 flex-col rounded-sm p-1 shadow-[var(--menu-shadow)]">
           {item(T.renameProject, onRename)}
           {item(T.projectsDuplicate, onDuplicate)}
           {item(T.deleteProject, onDelete, true)}

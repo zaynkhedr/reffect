@@ -61,7 +61,7 @@ export function ZoomControl({ onFit }: { onFit: () => void }) {
         aria-haspopup="dialog"
         aria-expanded={open}
         data-tip={T.zoom}
-        className="text-fg-muted hover:text-fg hover:bg-raised inline-flex h-8 items-center gap-1.5 rounded-sm px-2 text-xs tabular-nums transition-shadow duration-200 ease-standard outline-2 outline-transparent focus-visible:shadow-[0_0_0_2px_#fff]"
+        className="text-fg-muted hover:text-fg hover:bg-raised inline-flex h-8 items-center gap-1.5 rounded-sm px-2 text-xs tabular-nums transition-shadow duration-200 ease-standard outline-2 outline-transparent focus-visible:shadow-[0_0_0_2px_var(--color-fg)]"
       >
         <SearchIcon size={14} />
         <bdi dir="ltr">{percent}%</bdi>
@@ -72,7 +72,7 @@ export function ZoomControl({ onFit }: { onFit: () => void }) {
           role="dialog"
           aria-label={T.zoom}
           style={{ left: pos.left, bottom: pos.bottom, width: MENU_W }}
-          className="bg-panel fixed z-50 flex flex-col gap-3 rounded-sm p-4 shadow-[0_12px_40px_rgb(0_0_0/0.7)]"
+          className="bg-panel fixed z-50 flex flex-col gap-3 rounded-sm p-4 shadow-[var(--menu-shadow)]"
         >
           <span className={sectionLabel}>{T.zoom}</span>
           <div className="flex items-center gap-3">
@@ -87,7 +87,7 @@ export function ZoomControl({ onFit }: { onFit: () => void }) {
               style={{ '--p': `${(Math.log(pps / ZOOM_MIN) / LOG_RANGE) * 100}%` } as React.CSSProperties}
               className="min-w-0 flex-1"
             />
-            <label dir="ltr" className="bg-canvas text-fg flex h-9 w-20 items-center justify-center gap-0.5 rounded-lg text-sm tabular-nums transition-shadow focus-within:shadow-[0_0_0_2px_#fff]">
+            <label dir="ltr" className="bg-canvas text-fg flex h-9 w-20 items-center justify-center gap-0.5 rounded-lg text-sm tabular-nums transition-shadow focus-within:shadow-[0_0_0_2px_var(--color-fg)]">
               <input
                 inputMode="decimal"
                 value={draft ?? String(percent)}

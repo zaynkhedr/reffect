@@ -58,16 +58,16 @@ export function SnapControl() {
           aria-pressed={snap.enabled}
           data-tip={`${T.snap} · ${T.snapHint}`}
           onClick={() => setSnap({ enabled: !snap.enabled })}
-          className={snap.enabled ? 'bg-raised text-white inline-flex size-8 shrink-0 items-center justify-center rounded-sm outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_#fff]' : iconBtn}
+          className={snap.enabled ? 'bg-raised text-fg inline-flex size-8 shrink-0 items-center justify-center rounded-sm outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_var(--color-fg)]' : iconBtn}
         >
           <MagnetIcon />
         </button>
-        <button ref={arrow} type="button" aria-label={T.snapOptions} aria-haspopup="dialog" aria-expanded={open} data-tip={T.snapOptions} onClick={toggleMenu} className="text-fg-muted hover:text-fg hover:bg-raised inline-flex h-8 w-6 items-center justify-center rounded-sm outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_#fff]">
+        <button ref={arrow} type="button" aria-label={T.snapOptions} aria-haspopup="dialog" aria-expanded={open} data-tip={T.snapOptions} onClick={toggleMenu} className="text-fg-muted hover:text-fg hover:bg-raised inline-flex h-8 w-6 items-center justify-center rounded-sm outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_var(--color-fg)]">
           <ChevronDownIcon size={12} />
         </button>
       </div>
       {open && (
-        <div ref={menu} role="dialog" aria-label={T.snapOptions} style={{ left: pos.left, top: pos.top, width: MENU_W }} className="bg-panel fixed z-50 flex flex-col gap-3 rounded-sm p-4 shadow-[0_12px_40px_rgb(0_0_0/0.7)]">
+        <div ref={menu} role="dialog" aria-label={T.snapOptions} style={{ left: pos.left, top: pos.top, width: MENU_W }} className="bg-panel fixed z-50 flex flex-col gap-3 rounded-sm p-4 shadow-[var(--menu-shadow)]">
           <span className={sectionLabel}>{T.snap}</span>
           {row('clips', T.snapClips)}
           {row('playhead', T.snapPlayhead)}
