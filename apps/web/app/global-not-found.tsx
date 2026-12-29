@@ -6,7 +6,7 @@ import { LocaleMenu } from '@/app/_components/LocaleMenu';
 import { Logo } from '@/app/_components/Logo';
 import { ctaClass, NotFoundView } from '@/app/_components/NotFoundView';
 import { direction } from '@/i18n/routing';
-import { themeScript } from '@/app/_components/theme-script';
+import { themeScript } from '@reffect/design/theme';
 import './globals.css';
 
 // Unmatched URLs (for example /ar/nope) land here. It bypasses the layouts, so it supplies

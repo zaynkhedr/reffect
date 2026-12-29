@@ -69,7 +69,7 @@ export function TopBar({ className = '', onImport, minimal = false }: { classNam
   if (minimal) {
     return (
     <>
-      <header className={`flex h-9 shrink-0 items-center gap-2 ${className}`}>
+      <header className={`flex h-12 shrink-0 items-center gap-2 border-b border-[var(--site-line)] pe-3 ${className}`}>
         <StartCluster onImport={onImport} />
         <span className="ms-auto" />
         <ThemeToggle />
@@ -84,7 +84,7 @@ export function TopBar({ className = '', onImport, minimal = false }: { classNam
 
   return (
     <>
-    <header className={`relative flex h-9 shrink-0 items-center gap-2 ${className}`}>
+    <header className={`relative flex h-12 shrink-0 items-center gap-2 border-b border-[var(--site-line)] pe-3 ${className}`}>
       <StartCluster onExport={openExport} onImport={onImport} exportDisabled={duration === 0} />
       <bdi dir="ltr" className="bg-bg text-fg-muted pointer-events-none absolute start-1/2 hidden h-7 -translate-x-1/2 items-center rounded-full px-3 text-[11px] tabular-nums lg:flex rtl:translate-x-1/2">{width}×{height} · {fps} fps</bdi>
       <div className="ms-auto flex items-center gap-1">

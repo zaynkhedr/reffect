@@ -298,7 +298,7 @@ export function ExportCard({ onClose, openSignal }: { onClose(): void; openSigna
       </div>
     )}
     <div role={minimized ? undefined : 'dialog'} aria-modal={minimized ? undefined : true} aria-label={T.exportTitle} className={`fixed inset-0 z-50 items-center justify-center bg-black/70 p-4 ${minimized ? 'hidden' : 'flex'}`}>
-      <div ref={box} className="bg-panel flex max-h-full w-full max-w-5xl flex-col overflow-hidden rounded-sm shadow-[0_24px_80px_rgb(0_0_0/0.7)]">
+      <div ref={box} className="bg-panel flex max-h-full w-full max-w-5xl flex-col overflow-hidden rounded-sm shadow-[var(--dialog-shadow)]">
         <header className="flex h-12 shrink-0 items-center gap-2 px-2">
           <button type="button" onClick={leave} className="text-fg-muted hover:text-fg hover:bg-raised inline-flex h-8 items-center gap-1.5 rounded-sm px-2 text-xs outline-2 outline-transparent transition-[box-shadow,background-color,color] duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_var(--color-fg)]">
             <span className="inline-flex rtl:-scale-x-100"><ArrowStartIcon size={16} /></span>

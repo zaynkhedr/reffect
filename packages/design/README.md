@@ -31,7 +31,7 @@ the product comes from this file.
 - `canvas` (`#08060A`) is the base colour of the whole product. `bg`, `panel` and `raised` are
   lighter steps of it for cards, menus and hover states.
 - Dark-first. The light theme (`light` in `tokens.ts`) is the same semantic names, switched on by
-  `data-theme="light"` on `<html>`. The marketing site uses it; the studio is dark only for now.
+  `data-theme="light"` on `<html>`. The site and the studio both use it.
   Use `fg`, `canvas` and the other names, not `white` or `black`, so both themes work.
 - Brand colors (cyan, amber, crimson, green) are accents: small touches, not large backgrounds.
 - Timeline signals follow the brand document: audio is cyan, text is amber, effects and export are crimson.
@@ -55,3 +55,10 @@ the product comes from this file.
 | onAmber on amber | 11.1 |
 | onCrimson (white) on crimson | 4.0 |
 | bg-colored text (#171717) on crimson | 4.5 |
+
+## Shared look
+
+`@reffect/design/ui.css` holds what both apps draw the same way: the hairline colour, shadows, raised
+tiles, headlines, and the `menu-surface` / `menu-item` utilities every dropdown uses.
+`@reffect/design/theme` is the one dark/light behaviour: the script for before the first paint,
+`toggleTheme` and `watchTheme`.

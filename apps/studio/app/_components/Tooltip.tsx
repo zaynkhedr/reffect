@@ -74,7 +74,7 @@ export function TooltipLayer() {
       ref={bubble}
       role="tooltip"
       style={{ visibility: 'hidden' }}
-      className="bg-panel text-fg pointer-events-none fixed z-[70] max-w-64 rounded-lg px-2.5 py-1.5 text-xs shadow-[0_8px_24px_rgb(0_0_0/0.6)]"
+      className="bg-panel text-fg pointer-events-none fixed z-[70] max-w-64 rounded-lg px-2.5 py-1.5 text-xs shadow-[var(--menu-shadow)]"
     >
       {tip.text}
     </div>

@@ -36,7 +36,7 @@ function NumberField(props: { label: string; value: number; min: number; max: nu
     <div className="flex flex-col gap-1.5 text-xs">
       <label className="flex items-center justify-between gap-3">
         <span className="text-fg-muted">{label}</span>
-        <span dir="ltr" className="bg-canvas flex h-8 w-24 items-center gap-1 rounded-md px-2 transition-shadow duration-200 ease-standard focus-within:shadow-[0_0_0_2px_var(--color-fg)]">
+        <span dir="ltr" className="bg-bg flex h-8 w-24 items-center gap-1 rounded-md px-2 transition-shadow duration-200 ease-standard focus-within:shadow-[0_0_0_2px_var(--color-fg)]">
           <input
             inputMode="decimal"
             value={draft ?? String(round(shown, digits))}
@@ -88,7 +88,7 @@ function TextAreaField({ label, value, onCommit }: { label: string; value: strin
         onChange={(e) => setDraft(e.target.value)}
         onBlur={() => { if (draft !== null && draft !== value && draft.trim()) onCommit(draft); setDraft(null); }}
         onKeyDown={(e) => e.stopPropagation()}
-        className="bg-canvas text-fg w-full resize-none rounded-md px-2 py-2 text-sm outline-none transition-shadow duration-200 ease-standard focus:shadow-[0_0_0_2px_var(--color-fg)]"
+        className="bg-bg text-fg w-full resize-none rounded-md px-2 py-2 text-sm outline-none transition-shadow duration-200 ease-standard focus:shadow-[0_0_0_2px_var(--color-fg)]"
       />
     </label>
   );
@@ -98,7 +98,7 @@ function SelectField({ label, value, options, onChange }: { label: string; value
   return (
     <label className="flex items-center justify-between gap-3 text-xs">
       <span className="text-fg-muted">{label}</span>
-      <select value={value} onChange={(e) => onChange(e.target.value)} className="bg-canvas text-fg h-8 w-32 rounded-md px-2 outline-none focus-visible:shadow-[0_0_0_2px_var(--color-fg)]">
+      <select value={value} onChange={(e) => onChange(e.target.value)} className="bg-bg text-fg h-8 w-32 rounded-md px-2 outline-none focus-visible:shadow-[0_0_0_2px_var(--color-fg)]">
         {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
       </select>
     </label>
@@ -160,7 +160,7 @@ function EffectsSection({ clipId, list }: { clipId: Id; list: EffectInstance[] }
         const def = registry.get(e.effect);
         const name = def ? localize(def.name, locale) : e.effect;
         return (
-          <div key={e.id} className="bg-canvas flex flex-col gap-3 rounded-md p-2.5">
+          <div key={e.id} className="bg-bg flex flex-col gap-3 rounded-md p-2.5">
             <div className="flex items-center gap-1 text-xs font-medium">
               <span className="min-w-0 flex-1 truncate" title={name}>{name}</span>
               {i > 0 && <button type="button" aria-label={T.effectMoveUp} data-tip={T.effectMoveUp} onClick={() => run({ type: 'moveEffect', clipId, effectId: e.id, index: i - 1 })} className={iconBtn}><ChevronUpIcon size={14} /></button>}
@@ -314,7 +314,7 @@ export function NodesPanel() {
         <NumberField label={T.fieldTextSize} value={st.size * height} min={8} max={height * 0.4} unit="px" slider onCommit={(v) => setStyle({ size: v / height })} />
         <div className="flex items-center justify-between gap-3 text-xs">
           <span className="text-fg-muted">{T.fieldAlign}</span>
-          <div dir="ltr" className="bg-canvas flex gap-0.5 rounded-md p-0.5">
+          <div dir="ltr" className="bg-bg flex gap-0.5 rounded-md p-0.5">
             {aligns.map(({ id, Icon, label }) => (
               <button key={id} type="button" aria-label={label} aria-pressed={st.align === id} data-tip={label} onClick={() => setStyle({ align: id })} className={`inline-flex h-7 w-8 items-center justify-center rounded-[6px] outline-2 outline-transparent focus-visible:shadow-[0_0_0_2px_var(--color-fg)] ${st.align === id ? 'bg-raised text-fg' : 'text-fg-muted hover:text-fg'}`}>
                 <Icon size={15} />

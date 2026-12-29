@@ -1,9 +1,7 @@
 'use client';
 
-import { AnimatePresence, motion } from 'motion/react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
-import { motion as tokens } from '@reffect/design';
 import { LANGUAGES } from '@/i18n/languages';
 import { usePathname, useRouter } from '@/i18n/navigation';
 import { routing, type Locale } from '@/i18n/routing';
@@ -87,18 +85,13 @@ export function LocaleMenu() {
         </svg>
       </button>
 
-      <AnimatePresence>
         {open && (
-          <motion.div
+          <div
             id={menuId}
             role="menu"
             aria-label={t('switchLabel')}
             onKeyDown={onMenuKeyDown}
-            initial={{ opacity: 0, y: -6, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -6, scale: 0.98 }}
-            transition={{ duration: tokens.duration.fast, ease: tokens.ease.standard }}
-            className="bg-panel absolute end-0 top-full z-50 mt-2 min-w-44 rounded-lg p-2 shadow-[var(--menu-shadow)]"
+            className="menu-surface absolute end-0 top-full z-50 mt-2 min-w-44"
           >
             {routing.locales.map((l, i) => (
               <button
@@ -112,7 +105,7 @@ export function LocaleMenu() {
                 lang={l}
                 tabIndex={l === locale ? 0 : -1}
                 onClick={() => select(l)}
-                className="hover:bg-raised focus-visible:bg-raised flex h-8 w-full items-center justify-between gap-6 rounded-sm px-3 text-start text-xs outline-none"
+                className="menu-item"
               >
                 {LANGUAGES[l].label}
                 {l === locale && (
@@ -122,9 +115,8 @@ export function LocaleMenu() {
                 )}
               </button>
             ))}
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
     </div>
   );
 }

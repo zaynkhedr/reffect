@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "@reffect/design/theme.css";
 @import "@reffect/design/wash.css";
+@import "@reffect/design/ui.css";
 
 /* The interface is Noto (CJK faces load with their language, in strings.ts). Readex Pro stays for text
    in projects that already use it. */
@@ -10,20 +11,6 @@
 /* Serif headlines, as on the site. */
 @import "@fontsource-variable/noto-serif";
 @import "@fontsource-variable/noto-naskh-arabic";
-
-/* The site's hairlines and raised tiles, for the projects page. */
-:root {
-  --site-line: color-mix(in oklab, var(--color-fg) 8%, var(--color-canvas));
-  --tile-from: #343437; --tile-to: #161618; --tile-edge: rgb(255 255 255 / 0.1);
-  --tile-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 16px 32px rgb(0 0 0 / 0.6);
-  --menu-shadow: 0 12px 40px rgb(0 0 0 / 0.7);
-}
-:root[data-theme='light'] {
-  --menu-shadow: 0 12px 32px rgb(8 6 10 / 0.12);
-  --tile-from: #FFFFFF; --tile-to: #F4F3F6; --tile-edge: rgb(8 6 10 / 0.1);
-  --tile-shadow: inset 0 -1px 0 rgb(8 6 10 / 0.16), 0 16px 32px rgb(8 6 10 / 0.12);
-}
-.headline { font-family: var(--font-serif); text-wrap: balance; }
 
 @layer base {
   :root {

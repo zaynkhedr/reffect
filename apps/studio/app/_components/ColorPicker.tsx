@@ -117,7 +117,7 @@ export function ColorField({ label, value, onCommit }: { label: string; value: s
           aria-label={label}
           dir="ltr"
           style={{ left: pos.left, top: pos.top, width: W + 24 }}
-          className="bg-panel fixed z-[60] flex flex-col gap-3 rounded-sm p-3 shadow-[var(--menu-shadow)]"
+          className="menu-surface fixed z-[60] flex flex-col gap-3 !p-3"
         >
           <div
             ref={square}

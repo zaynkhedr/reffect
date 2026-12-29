@@ -52,7 +52,7 @@ export function ResizeHandle({ orientation, value, min, max, invert = false, lab
   };
 
   return (
-    <div className={`relative hidden md:block ${className}`}>
+    <div className={`relative hidden bg-[var(--site-line)] md:block ${className}`}>
       <div
         role="separator"
         aria-orientation={vertical ? 'vertical' : 'horizontal'}
@@ -73,9 +73,9 @@ export function ResizeHandle({ orientation, value, min, max, invert = false, lab
           vertical ? '-inset-x-1 inset-y-0 cursor-col-resize flex-col' : '-inset-y-1 inset-x-0 cursor-row-resize'
         }`}
       >
-        <span className={`flex gap-[3px] ${vertical ? 'flex-col' : 'flex-row'}`}>
+        <span className={`bg-canvas flex gap-[3px] rounded-full ${vertical ? 'flex-col py-1' : 'flex-row px-1'}`}>
           {[0, 1, 2].map((i) => (
-            <span key={i} className={`size-[3px] rounded-full ${hit ? 'bg-crimson' : active ? 'bg-fg' : 'bg-fg/25 group-hover:bg-fg/60 group-focus-visible:bg-white'}`} />
+            <span key={i} className={`size-[3px] rounded-full ${hit ? 'bg-crimson' : active ? 'bg-fg' : 'bg-fg/25 group-hover:bg-fg/60 group-focus-visible:bg-fg'}`} />
           ))}
         </span>
       </div>

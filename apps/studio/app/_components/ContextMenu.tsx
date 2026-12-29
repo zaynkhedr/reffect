@@ -58,7 +58,7 @@ export function ContextMenu() {
       role="menu"
       style={{ visibility: 'hidden' }}
       onContextMenu={(e) => e.preventDefault()}
-      className="bg-panel fixed z-[65] min-w-48 rounded-md p-1 shadow-[var(--menu-shadow)]"
+      className="menu-surface fixed z-[65] min-w-48"
     >
       {menu.items.map((item, i) =>
         item === 'separator' ? (
@@ -70,13 +70,13 @@ export function ContextMenu() {
             role="menuitem"
             disabled={item.disabled}
             onClick={() => { close(); item.onSelect(); }}
-            className={`flex h-7 w-full items-center justify-between gap-6 rounded-[calc(var(--radius-md)-4px)] px-2.5 text-start text-xs outline-none hover:bg-raised focus-visible:bg-raised disabled:opacity-40 disabled:hover:bg-transparent ${item.danger ? 'text-crimson' : 'text-fg'}`}
+            className={`menu-item ${item.danger ? 'text-crimson' : 'text-fg'}`}
           >
             <span className="flex items-center gap-2">
               {item.swatch && <span aria-hidden className="size-2.5 rounded-full" style={{ background: item.swatch }} />}
               {item.label}
             </span>
-            {item.checked ? <CheckIcon size={13} /> : item.hint && <bdi className="text-fg-subtle text-[11px]">{item.hint}</bdi>}
+            {item.checked ? <span className="text-focus inline-flex"><CheckIcon size={16} /></span> : item.hint && <bdi className="text-fg-subtle text-[11px]">{item.hint}</bdi>}
           </button>
         ),
       )}

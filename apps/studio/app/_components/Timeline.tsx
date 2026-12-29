@@ -370,14 +370,14 @@ export function Timeline({ className = '', onPick }: { className?: string; onPic
           {/* ruler: press and drag to scrub */}
           <div
             id="ruler"
-            className="bg-bg sticky top-0 z-[31] cursor-col-resize touch-none select-none"
+            className="bg-canvas sticky top-0 z-[31] cursor-col-resize touch-none select-none"
             style={{ height: RULER_H }}
             onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); scrubbing.current = true; seekFrom(e); }}
             onPointerMove={(e) => { if (scrubbing.current) seekFrom(e); }}
             onPointerUp={() => { scrubbing.current = false; }}
             onPointerCancel={() => { scrubbing.current = false; }}
           >
-              {headW > 0 && <span data-head onPointerDown={(e) => e.stopPropagation()} className="bg-bg sticky z-30 block h-full" style={{ left: -(headW + PAD), marginLeft: -(headW + PAD), width: headW + PAD }} />}
+              {headW > 0 && <span data-head onPointerDown={(e) => e.stopPropagation()} className="bg-canvas sticky z-30 block h-full" style={{ left: -(headW + PAD), marginLeft: -(headW + PAD), width: headW + PAD }} />}
             {/* minor ticks: one cheap gradient instead of thousands of elements */}
             <div
               className="pointer-events-none absolute inset-x-0 bottom-0 h-1.5"
@@ -401,7 +401,7 @@ export function Timeline({ className = '', onPick }: { className?: string; onPic
               <div key={track.id} data-lane={track.id} data-kind={track.kind} className={`relative rounded-sm bg-fg/[0.04] ${laneHint === track.id ? 'shadow-[inset_0_0_0_2px_var(--color-cyan)]' : ''}`} style={{ height: TRACK_H }} onPointerDown={(e) => {
                 if (e.pointerType === 'touch') return; if (!(e.shiftKey || e.ctrlKey || e.metaKey)) select(null); }}>
                 {headW > 0 && (
-                  <div data-head className="bg-bg sticky z-30" style={{ left: -(headW + PAD), marginLeft: -(headW + PAD), width: headW + PAD, paddingLeft: PAD }} onPointerDown={(e) => e.stopPropagation()}>
+                  <div data-head className="bg-canvas sticky z-30" style={{ left: -(headW + PAD), marginLeft: -(headW + PAD), width: headW + PAD, paddingLeft: PAD }} onPointerDown={(e) => e.stopPropagation()}>
                     <TrackHeader
                       track={track}
                       label={trackLabel(track)}

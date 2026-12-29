@@ -4,7 +4,7 @@ export const iconBtn =
 
 /** A finger cannot double-click comfortably or drag out of a panel: one tap does it instead. */
 export const isTouch = () => window.matchMedia('(pointer: coarse)').matches;
-export const sectionCard = 'bg-bg flex min-h-0 min-w-0 flex-col overflow-hidden rounded-sm';
+export const sectionCard = 'bg-canvas flex min-h-0 min-w-0 flex-col overflow-hidden';
 export const sectionLabel = 'text-fg-muted text-xs font-medium';
 
 const pill =

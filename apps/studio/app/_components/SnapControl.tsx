@@ -67,7 +67,7 @@ export function SnapControl() {
         </button>
       </div>
       {open && (
-        <div ref={menu} role="dialog" aria-label={T.snapOptions} style={{ left: pos.left, top: pos.top, width: MENU_W }} className="bg-panel fixed z-50 flex flex-col gap-3 rounded-sm p-4 shadow-[var(--menu-shadow)]">
+        <div ref={menu} role="dialog" aria-label={T.snapOptions} style={{ left: pos.left, top: pos.top, width: MENU_W }} className="menu-surface fixed z-50 flex flex-col gap-3 !p-4">
           <span className={sectionLabel}>{T.snap}</span>
           {row('clips', T.snapClips)}
           {row('playhead', T.snapPlayhead)}

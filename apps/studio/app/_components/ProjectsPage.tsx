@@ -98,8 +98,8 @@ export default function ProjectsPage() {
   // An app shell: the bars stay put and only the middle scrolls (the document itself never does).
   return (
     <div className="bg-canvas text-fg flex h-dvh flex-col">
-      <header className="shrink-0 border-b border-[var(--site-line)]">
-        <div className="flex h-16 items-center gap-2 px-4">
+      <header className="shrink-0 overflow-hidden border-b border-[var(--site-line)] [scrollbar-gutter:stable]">
+        <div className={`${column} flex h-16 items-center gap-2`}>
           <Logo size={24} />
           <span className="ms-auto" />
           <ThemeToggle />
@@ -109,7 +109,7 @@ export default function ProjectsPage() {
         </div>
       </header>
 
-      <main className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+      <main className="flex min-h-0 flex-1 flex-col overflow-y-auto [scrollbar-gutter:stable]">
         <div className={`${column} flex flex-1 flex-col !px-0`}>
           {/* The landing page's first screen, sized for an app: all of it while there is nothing else, a band after. */}
           <section className={`hero-wash flex shrink-0 border-b border-[var(--site-line)] px-4 sm:px-8 ${empty ? 'flex-1 flex-col items-center justify-center gap-8 py-12 text-center' : 'flex-wrap items-center justify-between gap-6 py-8 sm:py-12'}`}>
@@ -195,8 +195,8 @@ export default function ProjectsPage() {
       </main>
 
       {/* The app's status bar: where the work is kept and how much room it takes. */}
-      <footer className="text-fg-subtle shrink-0 border-t border-[var(--site-line)] text-xs">
-        <div className="flex min-h-10 flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2">
+      <footer className="text-fg-subtle shrink-0 overflow-hidden border-t border-[var(--site-line)] text-xs [scrollbar-gutter:stable]">
+        <div className={`${column} flex min-h-10 flex-wrap items-center gap-x-4 gap-y-1 py-2`}>
           {usage && (
             <span className="flex items-center gap-2">
               <span aria-hidden className="bg-raised h-1 w-16 overflow-hidden rounded-full">
@@ -244,7 +244,7 @@ function CardMenu({ onRename, onDuplicate, onDelete }: { onRename(): void; onDup
     return () => { document.removeEventListener('pointerdown', away); document.removeEventListener('keydown', key); };
   }, [open]);
   const item = (label: string, run: () => void, danger = false) => (
-    <button type="button" role="menuitem" onClick={() => { setOpen(false); run(); }} className={`hover:bg-raised flex h-9 w-full items-center rounded-sm px-3 text-start text-xs ${danger ? 'text-crimson' : 'text-fg'}`}>{label}</button>
+    <button type="button" role="menuitem" onClick={() => { setOpen(false); run(); }} className={`menu-item ${danger ? 'text-crimson' : 'text-fg'}`}>{label}</button>
   );
   return (
     <div ref={root} className="absolute end-5 top-5">
@@ -252,7 +252,7 @@ function CardMenu({ onRename, onDuplicate, onDelete }: { onRename(): void; onDup
         <MoreIcon size={16} />
       </button>
       {open && (
-        <div role="menu" className="bg-panel absolute end-0 top-full z-20 mt-1 flex w-40 flex-col rounded-sm p-1 shadow-[var(--menu-shadow)]">
+        <div role="menu" className="menu-surface absolute end-0 top-full z-20 mt-2 flex w-40 flex-col">
           {item(T.renameProject, onRename)}
           {item(T.projectsDuplicate, onDuplicate)}
           {item(T.deleteProject, onDelete, true)}

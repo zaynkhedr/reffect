@@ -22,7 +22,7 @@ const TABS: { id: PanelId; label: () => string; Icon: typeof FolderIcon }[] = [
 /** Small screens: the panel tabs as a bar along the bottom, within reach of a thumb. */
 export function PanelTabs({ panel, onPanel }: { panel: PanelId | null; onPanel(id: PanelId): void }) {
   return (
-    <nav data-tabs className="bg-bg grid shrink-0 auto-cols-fr grid-flow-col rounded-sm pb-[env(safe-area-inset-bottom)]">
+    <nav data-tabs className="bg-canvas grid shrink-0 auto-cols-fr grid-flow-col border-t border-[var(--site-line)] pb-[env(safe-area-inset-bottom)]">
       {TABS.map(({ id, label, Icon }) => (
         <button key={id} type="button" aria-pressed={id === panel} onClick={() => onPanel(id)} className={`flex h-13 min-w-0 flex-col items-center justify-center gap-1 rounded-sm text-[10px] ${id === panel ? 'bg-raised text-fg' : 'text-fg-muted'}`}>
           <Icon size={20} />
@@ -35,8 +35,8 @@ export function PanelTabs({ panel, onPanel }: { panel: PanelId | null; onPanel(i
 
 export function SidePanel({ panel, onPanel, onImport, compact = false, className = '' }: { panel: PanelId; onPanel(id: PanelId): void; onImport(): void; compact?: boolean; className?: string }) {
   return (
-    <aside className={`flex min-h-0 min-w-0 gap-2 ${className}`}>
-      <nav role="tablist" aria-orientation="vertical" className={`${sectionCard} ${compact ? 'hidden!' : ''} w-14 shrink-0 items-center gap-1 p-2`}>
+    <aside className={`flex min-h-0 min-w-0 ${className}`}>
+      <nav role="tablist" aria-orientation="vertical" className={`${sectionCard} ${compact ? 'hidden!' : ''} w-14 shrink-0 items-center gap-1 border-e border-[var(--site-line)] p-2`}>
         {TABS.map(({ id, label, Icon }) => {
           const on = id === panel;
           return (

@@ -31,14 +31,14 @@ export function ProjectsSkeleton() {
 
 export function StudioSkeleton() {
   return (
-    <div aria-busy="true" className="bg-canvas flex h-dvh flex-col gap-2 p-2">
-      <div className="flex h-9 items-center justify-between"><Block className="h-6 w-56" /><Block className="h-6 w-72" /></div>
-      <div className="flex min-h-0 flex-1 gap-2">
-        <div className="bg-bg w-14 rounded-sm" />
-        <div className="bg-bg hidden w-72 rounded-sm md:block" />
-        <div className="bg-bg flex flex-1 items-center justify-center rounded-sm"><Block className="aspect-[9/16] h-3/4" /></div>
+    <div aria-busy="true" className="bg-canvas flex h-dvh flex-col">
+      <div className="flex h-12 items-center justify-between border-b border-[var(--site-line)] px-3"><Block className="h-6 w-56" /><Block className="h-6 w-24" /></div>
+      <div className="flex min-h-0 flex-1">
+        <div className="w-14 border-e border-[var(--site-line)]" />
+        <div className="hidden w-62 border-e border-[var(--site-line)] md:block" />
+        <div className="flex flex-1 items-center justify-center p-8"><Block className="aspect-[9/16] h-3/4" /></div>
       </div>
-      <div className="bg-bg flex h-56 flex-col justify-end gap-1 rounded-sm p-3">
+      <div className="flex h-56 flex-col justify-end gap-1 border-t border-[var(--site-line)] p-3">
         {[0, 1, 2].map((i) => <div key={i} className="flex gap-1"><Block className="h-12 w-28" /><Block className="h-12 flex-1" /></div>)}
       </div>
     </div>

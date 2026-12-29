@@ -19,13 +19,13 @@ function isTyping(target: EventTarget | null) {
   return target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
 }
 
-const DEFAULT_MEDIA_W = 304; // the side column: a 56px rail card, an 8px gap and the panel card
+const DEFAULT_MEDIA_W = 304; // the side column: a 56px rail and the panel beside it
 const DEFAULT_TIMELINE_H = 240;
 const MIN_MEDIA_W = 240;
 const MIN_TIMELINE_H = 160;
 const MIN_PREVIEW_W = 320;
 const MIN_PREVIEW_H = 220;
-const CHROME_H = 36 + 8 * 4; // top bar, gutters and outer padding
+const CHROME_H = 48 + 2; // top bar and the hairlines
 const LAYOUT_KEY = 'reffect.studio.layout';
 
 function Editor() {
@@ -154,10 +154,10 @@ function Editor() {
 
   return (
     <div
-      className={`bg-canvas flex h-dvh flex-col gap-2 p-2 ${hasMedia && !compact ? 'grid gap-0!' : ''}`}
+      className={`bg-canvas flex h-dvh flex-col ${hasMedia && !compact ? 'grid' : ''}`}
       style={hasMedia && !compact ? (focus
-        ? { gridTemplateColumns: '0px 0px minmax(0,1fr)', gridTemplateRows: 'auto 8px minmax(0,1fr) 0px 0px' } // full preview: only the picture is left
-        : { gridTemplateColumns: `${mediaW}px 8px minmax(0,1fr)`, gridTemplateRows: `auto 8px minmax(0,1fr) 8px ${timelineH}px` }) : undefined}
+        ? { gridTemplateColumns: '0px 0px minmax(0,1fr)', gridTemplateRows: 'auto 0px minmax(0,1fr) 0px 0px' } // full preview: only the picture is left
+        : { gridTemplateColumns: `${mediaW}px 1px minmax(0,1fr)`, gridTemplateRows: `auto 0px minmax(0,1fr) 1px ${timelineH}px` }) : undefined}
       onDragOver={(e) => { e.preventDefault(); if (hasFiles(e)) setDragging(true); }}
       onDragLeave={(e) => { if (!e.relatedTarget) setDragging(false); }}
       onDrop={onDrop}
@@ -179,9 +179,9 @@ function Editor() {
       {hasMedia && compact ? (
         <>
           <Preview className="flex-1" />
-          <Timeline className={`h-[34dvh] shrink-0 ${focus ? 'hidden!' : ''}`} onPick={() => setPanel('nodes')} />
+          <Timeline className={`border-t border-[var(--site-line)] h-[34dvh] shrink-0 ${focus ? 'hidden!' : ''}`} onPick={() => setPanel('nodes')} />
           {sheet && !focus && (
-            <div data-sheet className="bg-canvas fixed inset-x-0 bottom-[calc(3.75rem+env(safe-area-inset-bottom))] z-40 flex h-[55dvh] flex-col p-2 shadow-[0_-16px_40px_rgb(0_0_0/0.7)]">
+            <div data-sheet className="bg-canvas border-t border-[var(--site-line)] fixed inset-x-0 bottom-[calc(3.75rem+env(safe-area-inset-bottom))] z-40 flex h-[55dvh] flex-col shadow-[var(--dialog-shadow)]">
               <SidePanel compact panel={panel} onPanel={setPanel} onImport={chooseFiles} className="min-h-0 flex-1" />
             </div>
           )}

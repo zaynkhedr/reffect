@@ -8,7 +8,7 @@ import type { ReactNode } from 'react';
 import { direction, routing } from '@/i18n/routing';
 import { ScriptFonts } from '../_components/ScriptFonts';
 import { MotionProvider } from '../_components/MotionProvider';
-import { themeScript } from '../_components/theme-script';
+import { themeScript } from '@reffect/design/theme';
 import '../globals.css';
 
 type Props = { children: ReactNode; params: Promise<{ locale: string }> };

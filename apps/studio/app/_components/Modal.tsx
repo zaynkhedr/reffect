@@ -28,7 +28,7 @@ export function Modal({ title, onClose, children, maxWidth = '32rem', sheet = fa
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" onPointerDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div ref={box} role="dialog" aria-modal="true" aria-label={title} style={{ maxWidth }} className="bg-panel flex max-h-[min(42rem,92vh)] w-full flex-col overflow-hidden rounded-sm shadow-[0_24px_80px_rgb(0_0_0/0.7)]">
+      <div ref={box} role="dialog" aria-modal="true" aria-label={title} style={{ maxWidth }} className="bg-panel flex max-h-[min(42rem,92vh)] w-full flex-col overflow-hidden rounded-sm shadow-[var(--dialog-shadow)]">
         {sheet ? <h2 className="px-6 pt-6 pb-2 text-center text-base font-semibold">{title}</h2> : (
         <header className="flex h-12 shrink-0 items-center gap-2 px-2">
           <button type="button" data-close onClick={onClose} className={ghostBtn}>
