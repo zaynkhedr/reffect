@@ -15,7 +15,8 @@
     "exportBody": "編集を続けながら MP4 で保存できます。",
     "privateTitle": "ファイルはあなたのもの",
     "privateBody": "端末内で処理され、アップロードされません。",
-    "closing": "次の動画はここから"
+    "closing": "次の動画はここから",
+    "demo": {"media": "メディア", "text": "テキスト", "effects": "エフェクト", "preview": "プレビュー", "timeline": "タイムライン", "export": "書き出し", "saved": "保存済み", "play": "再生", "pause": "一時停止"}
   },
   "locale": {
     "switchLabel": "言語を変更"

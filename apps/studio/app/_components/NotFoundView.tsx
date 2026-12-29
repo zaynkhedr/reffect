@@ -3,8 +3,8 @@
 import Link from 'next/link';
 import { useEffect } from 'react';
 import { LOCALES, T, useLocale } from '../_lib/strings';
-import { Logo } from './Logo';
-import { pillPrimary } from './ui';
+import { Logo } from '@reffect/design/react';
+import { pillPrimary } from '@reffect/design/styles';
 
 /**
  * The page for an address that leads nowhere, and for a project this browser does not have. Same look as the

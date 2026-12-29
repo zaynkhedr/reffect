@@ -4,10 +4,11 @@ import { CATEGORY_NAMES, effectTargets, localize, type EffectCategory, type Effe
 import { useEffects } from '../_lib/effects';
 import { T, useLocale } from '../_lib/strings';
 import { useStudio } from '../_state/studio';
-import { FilmIcon, FolderIcon, NodesIcon, SparklesIcon, TextIcon } from './Icons';
+import { FilmIcon, FolderIcon, NodesIcon, SparklesIcon, TextIcon } from '@reffect/design/react';
 import { MediaPanel } from './MediaPanel';
 import { NodesPanel } from './NodesPanel';
-import { sectionCard, sectionLabel, isTouch } from './ui';
+import { panelBar, rail, railButton, sectionCard, sectionLabel } from '@reffect/design/styles';
+import { isTouch } from './ui';
 
 export type PanelId = 'media' | 'text' | 'effects' | 'nodes';
 
@@ -36,7 +37,7 @@ export function PanelTabs({ panel, onPanel }: { panel: PanelId | null; onPanel(i
 export function SidePanel({ panel, onPanel, onImport, compact = false, className = '' }: { panel: PanelId; onPanel(id: PanelId): void; onImport(): void; compact?: boolean; className?: string }) {
   return (
     <aside className={`flex min-h-0 min-w-0 ${className}`}>
-      <nav role="tablist" aria-orientation="vertical" className={`${sectionCard} ${compact ? 'hidden!' : ''} w-14 shrink-0 items-center gap-1 border-e border-[var(--site-line)] p-2`}>
+      <nav role="tablist" aria-orientation="vertical" className={`${rail} ${compact ? 'hidden!' : ''}`}>
         {TABS.map(({ id, label, Icon }) => {
           const on = id === panel;
           return (
@@ -47,8 +48,9 @@ export function SidePanel({ panel, onPanel, onImport, compact = false, className
               aria-selected={on}
               aria-label={label()}
               data-tip={id === 'nodes' ? T.nodesHint : label()}
+              data-tip-side="end"
               onClick={() => onPanel(id)}
-              className={`inline-flex size-10 ${id === 'nodes' ? 'mt-auto' : ''} items-center justify-center rounded-sm outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_var(--color-fg)] ${on ? 'bg-raised text-fg' : 'text-fg-muted hover:text-fg hover:bg-raised'}`}
+              className={`${railButton} ${id === 'nodes' ? 'mt-auto' : ''} ${on ? 'bg-raised text-fg' : 'text-fg-muted hover:text-fg hover:bg-raised'}`}
             >
               <Icon size={20} />
             </button>
@@ -69,7 +71,7 @@ function TextPanel() {
   const addText = useStudio((s) => s.addText);
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex h-10 shrink-0 items-center ps-3 pe-1.5">
+      <div className={panelBar}>
         <h2 className={sectionLabel}>{T.navText}</h2>
       </div>
       <div className="flex flex-col gap-2 px-3 pb-3">
@@ -102,7 +104,7 @@ function EffectsPanel({ onAdded }: { onAdded(): void }) {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex h-10 shrink-0 items-center ps-3 pe-1.5">
+      <div className={panelBar}>
         <h2 className={sectionLabel}>{T.navEffects}</h2>
       </div>
       <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-3 pb-3">

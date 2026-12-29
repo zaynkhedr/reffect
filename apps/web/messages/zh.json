@@ -15,7 +15,8 @@
     "exportBody": "一边保存 MP4，一边继续编辑。",
     "privateTitle": "文件始终属于你",
     "privateBody": "在你的设备上处理，不会上传。",
-    "closing": "下一个视频从这里开始"
+    "closing": "下一个视频从这里开始",
+    "demo": {"media": "媒体", "text": "文字", "effects": "效果", "preview": "预览", "timeline": "时间轴", "export": "导出", "saved": "已保存", "play": "播放", "pause": "暂停"}
   },
   "locale": {
     "switchLabel": "切换语言"

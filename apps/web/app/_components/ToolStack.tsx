@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from 'motion/react';
 import { useState } from 'react';
 import { motion as tokens } from '@reffect/design';
-import { Logo } from './Logo';
+import { Logo } from '@reffect/design/react';
 
 /** Editing tools drawn as overlapping app icons, fanned around the Reffect mark. */
 const ICONS = {

@@ -15,7 +15,8 @@
     "exportBody": "편집을 이어가는 동안 MP4로 저장됩니다.",
     "privateTitle": "파일은 당신의 것",
     "privateBody": "기기에서 처리되며 업로드되지 않습니다.",
-    "closing": "다음 영상은 여기서 시작됩니다"
+    "closing": "다음 영상은 여기서 시작됩니다",
+    "demo": {"media": "미디어", "text": "텍스트", "effects": "효과", "preview": "미리보기", "timeline": "타임라인", "export": "내보내기", "saved": "저장됨", "play": "재생", "pause": "일시정지"}
   },
   "locale": {
     "switchLabel": "언어 변경"

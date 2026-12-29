@@ -15,7 +15,8 @@
     "exportBody": "Als MP4 speichern, während du weiterarbeitest.",
     "privateTitle": "Deine Dateien bleiben deine",
     "privateBody": "Sie werden auf deinem Gerät verarbeitet, nicht hochgeladen.",
-    "closing": "Dein nächstes Video beginnt hier"
+    "closing": "Dein nächstes Video beginnt hier",
+    "demo": {"media": "Medien", "text": "Text", "effects": "Effekte", "preview": "Vorschau", "timeline": "Zeitleiste", "export": "Exportieren", "saved": "Gespeichert", "play": "Wiedergabe", "pause": "Pause"}
   },
   "locale": {
     "switchLabel": "Sprache ändern"

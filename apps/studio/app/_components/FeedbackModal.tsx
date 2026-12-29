@@ -6,7 +6,7 @@ import { FEEDBACK_ISSUES_URL, FEEDBACK_URL } from '../_lib/links';
 import { T, useLocale } from '../_lib/strings';
 import { useStudio } from '../_state/studio';
 import { Modal } from './Modal';
-import { pillPrimary, pillSecondary } from './ui';
+import { pillPrimary, pillSecondary } from '@reffect/design/styles';
 
 const ISSUE_BODY_LIMIT = 5000; // a link that is too long is refused by the browser or the site
 const MAX = 4000;

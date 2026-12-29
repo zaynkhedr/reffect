@@ -3,7 +3,7 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { ThemeToggle } from './ThemeToggle';
 import { LocaleMenu } from './LocaleMenu';
-import { Logo } from './Logo';
+import { Logo } from '@reffect/design/react';
 
 /** Marketing-site header: language, sign in, sign up. */
 export function Header() {

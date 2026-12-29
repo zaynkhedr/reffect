@@ -5,7 +5,7 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { LANGUAGES } from '@/i18n/languages';
 import { usePathname, useRouter } from '@/i18n/navigation';
 import { routing, type Locale } from '@/i18n/routing';
-import { focusRing } from '@/lib/ui';
+import { focusRing } from '@reffect/design/styles';
 
 /** Language menu. Lists every locale in routing.ts, so new languages appear automatically. */
 export function LocaleMenu() {

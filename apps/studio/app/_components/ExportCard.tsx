@@ -11,8 +11,8 @@ import { formatTime, renderPlan } from '../_lib/render';
 import { WATERMARK_LAYOUT, watermarkImage } from '../_lib/watermark';
 import { DEFAULT_PROJECT_NAME, T, useLocale } from '../_lib/strings';
 import { selectProject, useStudio } from '../_state/studio';
-import { ArrowStartIcon, DownloadIcon } from './Icons';
-import { pillPrimary, pillSecondary, sectionLabel } from './ui';
+import { ArrowStartIcon, DownloadIcon } from '@reffect/design/react';
+import { pillPrimary, pillSecondary, sectionLabel } from '@reffect/design/styles';
 
 const SCALES = [1, 0.75, 0.5];
 const PREVIEW_BOX = { w: 480, h: 360 };

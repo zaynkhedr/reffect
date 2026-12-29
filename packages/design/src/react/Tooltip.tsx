@@ -2,11 +2,12 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
-interface Tip { text: string; cx: number; top: number; bottom: number }
+interface Tip { text: string; box: DOMRect; beside: boolean }
 
 /**
- * One tooltip for the whole studio. Any element with data-tip="..." gets it: after a short pause on hover
- * (mouse only) or on keyboard focus. It appears instantly, below the element, or above when there is no room.
+ * One tooltip for a whole app. Any element with data-tip="..." gets it: after a short pause on hover
+ * (mouse only) or on keyboard focus. It appears instantly, below the element, or above when there is no room;
+ * data-tip-side="end" puts it beside the element instead.
  */
 export function TooltipLayer() {
   const [tip, setTip] = useState<Tip | null>(null);
@@ -20,7 +21,7 @@ export function TooltipLayer() {
       timer = window.setTimeout(() => {
         if (!el.isConnected) return;
         const r = el.getBoundingClientRect();
-        setTip({ text: el.dataset.tip ?? '', cx: r.left + r.width / 2, top: r.top, bottom: r.bottom });
+        setTip({ text: el.dataset.tip ?? '', box: r, beside: el.dataset.tipSide === 'end' });
       }, delay);
     };
     const target = (e: Event) => (e.target instanceof Element ? (e.target.closest('[data-tip]') as HTMLElement | null) : null);
@@ -61,10 +62,18 @@ export function TooltipLayer() {
     const el = bubble.current;
     if (!tip || !el) return;
     const { width, height } = el.getBoundingClientRect();
-    const left = Math.min(Math.max(8, tip.cx - width / 2), window.innerWidth - width - 8);
-    const below = tip.bottom + 8 + height <= window.innerHeight - 8;
-    el.style.left = `${left}px`;
-    el.style.top = `${below ? tip.bottom + 8 : tip.top - 8 - height}px`;
+    const { box, beside } = tip;
+    const clampX = (x: number) => Math.min(Math.max(8, x), window.innerWidth - width - 8);
+    if (beside) {
+      // Past the target's inline end, clear of the 56px rail it stands in.
+      const rtl = document.documentElement.dir === 'rtl';
+      el.style.left = `${clampX(rtl ? box.left - 16 - width : box.right + 16)}px`;
+      el.style.top = `${box.top + (box.height - height) / 2}px`;
+    } else {
+      const below = box.bottom + 8 + height <= window.innerHeight - 8;
+      el.style.left = `${clampX(box.left + box.width / 2 - width / 2)}px`;
+      el.style.top = `${below ? box.bottom + 8 : box.top - 8 - height}px`;
+    }
     el.style.visibility = 'visible';
   }, [tip]);
 

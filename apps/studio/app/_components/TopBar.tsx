@@ -8,35 +8,31 @@ import { selectCanRedo, selectCanUndo, selectProject, useStudio } from '../_stat
 import { AccountNav } from './AccountNav';
 import { ExportCard } from './ExportCard';
 import { SettingsButton } from './SettingsModal';
-import { ArrowStartIcon, CheckIcon, DownloadIcon, RedoIcon, UndoIcon } from './Icons';
-import { ThemeToggle } from './ThemeToggle';
+import { CheckIcon, DownloadIcon, RedoIcon, UndoIcon } from '@reffect/design/react';
+import { ThemeToggle } from '@reffect/design/react';
 import { HelpFeedback } from './HelpFeedback';
-import { Logo } from './Logo';
+import { Logo } from '@reffect/design/react';
 import { ProjectName } from './ProjectName';
-import { ghostBtn, iconBtn } from './ui';
+import { appBar, ghostBtn, iconBtn, railButton } from '@reffect/design/styles';
 
 // Leaves the studio, so it is the one thing here that is a real link.
-/** The logo in a box as wide as the side rail beneath it (56px), so the two line up. */
-function LogoBox() {
-  return <div className="flex h-9 w-14 shrink-0 items-center justify-center"><Logo size={20} /></div>;
-}
-
-/** Back to the projects page. The project is saved as it is edited and once more on the way out. */
-function BackButton() {
+/** The logo is the way back to the projects, in a cell as wide as the side rail beneath it so the two line up.
+ *  The project is saved as it is edited and once more on the way out. */
+function HomeLogo() {
   return (
-    <Link href="/" aria-label={T.backToProjects} data-tip={T.backToProjects} className={ghostBtn}>
-      <span className="inline-flex rtl:-scale-x-100"><ArrowStartIcon size={16} /></span>
-      <span className="hidden md:inline">{T.projectsTitle}</span>
-    </Link>
+    <div className="flex h-full w-14 shrink-0 items-center justify-center border-e border-[var(--site-line)]">
+      <Link href="/" aria-label={T.backToProjects} data-tip={T.backToProjects} data-tip-side="end" className={`${railButton} bg-raised`}>
+        <Logo size={20} />
+      </Link>
+    </div>
   );
 }
 
-/** Everything at the start of the header: logo, back, the project's name, and whether it is saved. */
+/** Everything at the start of the header: the logo (back to projects), the project's name, and whether it is saved. */
 function StartCluster({ onExport, onImport, exportDisabled }: { onExport?: () => void; onImport?: () => void; exportDisabled?: boolean }) {
   return (
     <>
-      <LogoBox />
-      <BackButton />
+      <HomeLogo />
       <div className="hidden min-w-0 sm:block"><ProjectName onExport={onExport} onImport={onImport} exportDisabled={exportDisabled} /></div>
       <SaveStatus />
     </>
@@ -69,10 +65,10 @@ export function TopBar({ className = '', onImport, minimal = false }: { classNam
   if (minimal) {
     return (
     <>
-      <header className={`flex h-12 shrink-0 items-center gap-2 border-b border-[var(--site-line)] pe-3 ${className}`}>
+      <header className={`${appBar} ${className}`}>
         <StartCluster onImport={onImport} />
         <span className="ms-auto" />
-        <ThemeToggle />
+        <ThemeToggle aria-label={T.theme} data-tip={T.theme} className={iconBtn} />
         <SettingsButton />
         <HelpFeedback />
         <AccountNav compact className="hidden lg:inline-flex" />
@@ -84,11 +80,11 @@ export function TopBar({ className = '', onImport, minimal = false }: { classNam
 
   return (
     <>
-    <header className={`relative flex h-12 shrink-0 items-center gap-2 border-b border-[var(--site-line)] pe-3 ${className}`}>
+    <header className={`relative ${appBar} ${className}`}>
       <StartCluster onExport={openExport} onImport={onImport} exportDisabled={duration === 0} />
       <bdi dir="ltr" className="bg-bg text-fg-muted pointer-events-none absolute start-1/2 hidden h-7 -translate-x-1/2 items-center rounded-full px-3 text-[11px] tabular-nums lg:flex rtl:translate-x-1/2">{width}×{height} · {fps} fps</bdi>
       <div className="ms-auto flex items-center gap-1">
-        <ThemeToggle />
+        <ThemeToggle aria-label={T.theme} data-tip={T.theme} className={iconBtn} />
         <SettingsButton />
         <button type="button" aria-label={T.undo} data-tip={`${T.undo} (Ctrl+Z)`} disabled={!canUndo} onClick={undo} className={iconBtn}><span className="inline-flex rtl:-scale-x-100"><UndoIcon /></span></button>
         <button type="button" aria-label={T.redo} data-tip={`${T.redo} (Ctrl+Shift+Z)`} disabled={!canRedo} onClick={redo} className={iconBtn}><span className="inline-flex rtl:-scale-x-100"><RedoIcon /></span></button>

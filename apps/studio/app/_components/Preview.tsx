@@ -9,8 +9,9 @@ import { frameStats, reportRenderer } from '../_lib/diagnostics';
 import { formatTime, renderPlan, textBox } from '../_lib/render';
 import { T } from '../_lib/strings';
 import { selectProject, useStudio } from '../_state/studio';
-import { MaximizeIcon, MinimizeIcon, PauseIcon, PlayIcon, SeekIcon, SpeakerIcon, SpeakerOffIcon } from './Icons';
-import { iconBtn, MEDIA_MIME, sectionCard, sectionLabel } from './ui';
+import { MaximizeIcon, MinimizeIcon, PauseIcon, PlayIcon, SeekIcon, SpeakerIcon, SpeakerOffIcon } from '@reffect/design/react';
+import { iconBtn, sectionCard, sectionLabel } from '@reffect/design/styles';
+import { MEDIA_MIME } from './ui';
 
 const PREVIEW_WIDTH = 540;
 const FOCUS_WIDTH = 810; // a bigger picture when it fills the window

@@ -5,7 +5,7 @@ import { use } from 'react';
 import { StructuredData } from '@/app/_components/StructuredData';
 import { emphasize, TextPage, TextSection } from '@/app/_components/TextPage';
 import { routing } from '@/i18n/routing';
-import { focusRing } from '@/lib/ui';
+import { focusRing } from '@reffect/design/styles';
 import { FOUNDER } from '@/lib/config';
 
 const SITES: Record<string, string> = {

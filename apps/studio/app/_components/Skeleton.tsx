@@ -1,4 +1,4 @@
-import { column } from './ui';
+import { column } from '@reffect/design/styles';
 
 // Still blocks in the shape of the page that is coming: no shimmer, nothing moves.
 const Block = ({ className }: { className: string }) => <div className={`bg-raised rounded-sm ${className}`} />;

@@ -1,7 +1,8 @@
 'use client';
 
+import { importBtn } from '@reffect/design/styles';
 import { T } from '../_lib/strings';
-import { UploadIcon } from './Icons';
+import { UploadIcon } from '@reffect/design/react';
 import { useStudio } from '../_state/studio';
 
 /** Shown until the project has at least one video: same card language as the site's sign-in. */
@@ -28,7 +29,7 @@ export function EmptyState({ onImport, dragging, busy }: { onImport: () => void;
           type="button"
           onClick={onImport}
           disabled={busy}
-          className="mt-3 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-fg text-canvas font-medium transition-shadow duration-200 ease-standard outline-2 outline-transparent hover:bg-fg-muted focus-visible:shadow-[0_0_0_2px_var(--color-fg)] disabled:cursor-default disabled:opacity-60"
+          className={`mt-3 ${importBtn}`}
         >
           <UploadIcon size={18} />
           {busy ? T.importing : T.chooseVideo}

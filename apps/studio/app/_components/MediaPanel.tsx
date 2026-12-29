@@ -4,8 +4,9 @@ import { pickMedia } from '../_lib/storage';
 import { T } from '../_lib/strings';
 import { formatTime } from '../_lib/render';
 import { selectProject, useStudio } from '../_state/studio';
-import { FileIcon, FilmIcon, ImageIcon, MusicIcon, UploadIcon } from './Icons';
-import { ghostBtn, MEDIA_MIME, sectionLabel, isTouch } from './ui';
+import { FileIcon, FilmIcon, ImageIcon, MusicIcon, UploadIcon } from '@reffect/design/react';
+import { ghostBtn, sectionLabel } from '@reffect/design/styles';
+import { MEDIA_MIME, isTouch } from './ui';
 
 const KIND = {
   video: { Icon: FilmIcon, label: () => T.kindVideo },

@@ -10,12 +10,13 @@ import { DEFAULT_PROJECT_NAME, LOCALES, T, useLocale } from '../_lib/strings';
 import { AccountNav } from './AccountNav';
 import { ConfirmModal } from './ConfirmModal';
 import { HelpFeedback } from './HelpFeedback';
-import { FilmIcon, MoreIcon, SearchIcon } from './Icons';
-import { Logo } from './Logo';
+import { FilmIcon, MoreIcon, SearchIcon } from '@reffect/design/react';
+import { Logo } from '@reffect/design/react';
 import { PromptModal } from './PromptModal';
 import { ToolTiles } from './ToolTiles';
-import { ThemeToggle } from './ThemeToggle';
-import { column, pillSecondary } from './ui';
+import { ThemeToggle } from '@reffect/design/react';
+import { createBtn, iconBtn } from '@reffect/design/styles';
+import { column, pillSecondary } from '@reffect/design/styles';
 
 const bytes = (n: number) => (n >= 1e9 ? `${(n / 1e9).toFixed(1)} GB` : n >= 1e6 ? `${Math.round(n / 1e6)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`);
 
@@ -90,7 +91,7 @@ export default function ProjectsPage() {
   );
 
   const createButton = (
-    <button type="button" onClick={create} className="bg-fg text-canvas hover:bg-fg-muted inline-flex h-8 shrink-0 items-center rounded-full px-4 text-sm font-semibold outline-2 outline-transparent focus-visible:shadow-[0_0_0_2px_var(--color-focus)]">
+    <button type="button" onClick={create} className={createBtn}>
       {T.projectsCreate}
     </button>
   );
@@ -102,7 +103,7 @@ export default function ProjectsPage() {
         <div className={`${column} flex h-16 items-center gap-2`}>
           <Logo size={24} />
           <span className="ms-auto" />
-          <ThemeToggle />
+          <ThemeToggle aria-label={T.theme} data-tip={T.theme} className={iconBtn} />
           <SettingsButton global />
           <HelpFeedback />
           <AccountNav />

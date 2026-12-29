@@ -5,11 +5,11 @@ import { collectDiagnostics, readLiveMetrics, type DiagnosticsReport } from '../
 import { canLinkMedia, readMediaMode, writeMediaMode, type MediaMode } from '../_lib/storage';
 import { DEFAULT_PROJECT_NAME, LOCALES, setLocale, T, useLocale, type Locale } from '../_lib/strings';
 import { selectProject, useStudio } from '../_state/studio';
-import { SystemIcon, FilmIcon, FolderIcon, GlobeIcon, SettingsIcon } from './Icons';
+import { SystemIcon, FilmIcon, FolderIcon, GlobeIcon, SettingsIcon } from '@reffect/design/react';
 import { Select } from './Select';
 import { SEEK_STEPS, usePrefs } from '../_lib/prefs';
 import { Modal } from './Modal';
-import { iconBtn, pillSecondary } from './ui';
+import { iconBtn, pillSecondary } from '@reffect/design/styles';
 
 const SIZES = [
   { ratio: '16:9', w: 1920, h: 1080 },

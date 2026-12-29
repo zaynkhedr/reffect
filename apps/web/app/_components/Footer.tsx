@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { STUDIO_URL, FOUNDER } from '@/lib/config';
-import { Logo } from './Logo';
+import { Logo } from '@reffect/design/react';
 
 const link = 'text-sm text-fg-muted hover:text-fg';
 

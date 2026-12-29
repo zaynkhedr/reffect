@@ -10,7 +10,16 @@
     "./theme.css": "./src/theme.css",
     "./wash.css": "./src/wash.css",
     "./ui.css": "./src/ui.css",
-    "./theme": "./src/theme.ts"
+    "./theme": "./src/theme.ts",
+    "./styles": "./src/styles.ts",
+    "./react": "./src/react/index.ts"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "react": "19.3.1"
   },
   "scripts": {
     "build": "node scripts/build-css.ts",

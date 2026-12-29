@@ -15,7 +15,8 @@
     "exportBody": "Enregistrez en MP4 tout en poursuivant le montage.",
     "privateTitle": "Vos fichiers restent à vous",
     "privateBody": "Ils sont traités sur votre appareil, sans envoi.",
-    "closing": "Votre prochaine vidéo commence ici"
+    "closing": "Votre prochaine vidéo commence ici",
+    "demo": {"media": "Médias", "text": "Texte", "effects": "Effets", "preview": "Aperçu", "timeline": "Chronologie", "export": "Exporter", "saved": "Enregistré", "play": "Lecture", "pause": "Pause"}
   },
   "locale": {
     "switchLabel": "Changer de langue"

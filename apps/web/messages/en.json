@@ -15,7 +15,8 @@
     "exportBody": "Save as MP4 while you keep editing.",
     "privateTitle": "Your files stay yours",
     "privateBody": "They are processed on your device, not uploaded.",
-    "closing": "Your next video starts here"
+    "closing": "Your next video starts here",
+    "demo": {"media": "Media", "text": "Text", "effects": "Effects", "preview": "Preview", "timeline": "Timeline", "export": "Export", "saved": "Saved", "play": "Play", "pause": "Pause"}
   },
   "locale": {
     "switchLabel": "Change language"

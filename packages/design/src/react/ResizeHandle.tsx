@@ -51,8 +51,9 @@ export function ResizeHandle({ orientation, value, min, max, invert = false, lab
     onChange(clamp(raw));
   };
 
+  const lit = hit ? 'bg-crimson' : active ? 'bg-focus' : 'bg-[var(--site-line)] group-hover:bg-focus group-focus-visible:bg-focus';
   return (
-    <div className={`relative hidden bg-[var(--site-line)] md:block ${className}`}>
+    <div className={`relative hidden md:block ${className}`}>
       <div
         role="separator"
         aria-orientation={vertical ? 'vertical' : 'horizontal'}
@@ -61,7 +62,6 @@ export function ResizeHandle({ orientation, value, min, max, invert = false, lab
         aria-valuemin={Math.round(min)}
         aria-valuemax={Math.round(max)}
         tabIndex={0}
-        data-tip={label}
         onPointerDown={down}
         onPointerMove={move}
         onPointerUp={up}
@@ -69,15 +69,17 @@ export function ResizeHandle({ orientation, value, min, max, invert = false, lab
         onDoubleClick={onReset}
         onKeyDown={key}
         onKeyUp={() => setHit(false)}
-        className={`group absolute z-10 flex touch-none items-center justify-center rounded-full outline-none select-none ${
-          vertical ? '-inset-x-1 inset-y-0 cursor-col-resize flex-col' : '-inset-y-1 inset-x-0 cursor-row-resize'
+        className={`group absolute z-10 flex touch-none items-center justify-center outline-none select-none ${
+          vertical ? '-inset-x-1 inset-y-0 cursor-col-resize' : '-inset-y-1 inset-x-0 cursor-row-resize'
         }`}
       >
-        <span className={`bg-canvas flex gap-[3px] rounded-full ${vertical ? 'flex-col py-1' : 'flex-row px-1'}`}>
-          {[0, 1, 2].map((i) => (
-            <span key={i} className={`size-[3px] rounded-full ${hit ? 'bg-crimson' : active ? 'bg-fg' : 'bg-fg/25 group-hover:bg-fg/60 group-focus-visible:bg-fg'}`} />
-          ))}
-        </span>
+        {/* 1px at rest, 2px while it can be dragged; both ease */}
+        <span
+          aria-hidden
+          className={`ease-standard transition-[width,height,background-color] duration-300 motion-reduce:transition-none ${lit} ${
+            vertical ? `h-full ${active ? 'w-0.5' : 'w-px group-hover:w-0.5 group-focus-visible:w-0.5'}` : `w-full ${active ? 'h-0.5' : 'h-px group-hover:h-0.5 group-focus-visible:h-0.5'}`
+          }`}
+        />
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { primaryBtn } from '@/lib/ui';
-import { Logo } from './Logo';
+import { primaryBtn } from '@reffect/design/styles';
+import { Logo } from '@reffect/design/react';
 import { Reveal } from './Reveal';
 
 type Props = {

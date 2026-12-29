@@ -1,7 +1,7 @@
 import { Link } from '@/i18n/navigation';
 import { ThemeToggle } from './ThemeToggle';
 import { LocaleMenu } from './LocaleMenu';
-import { Logo } from './Logo';
+import { Logo } from '@reffect/design/react';
 
 /** Logo and language only. Used on the auth pages and the not-found page. */
 export function MinimalHeader() {

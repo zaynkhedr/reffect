@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { T } from '../_lib/strings';
 import { Modal } from './Modal';
-import { pillPrimary, pillSecondary } from './ui';
+import { pillPrimary, pillSecondary } from '@reffect/design/styles';
 
 /** Asks for one line of text. Enter saves. */
 export function PromptModal({ title, initial, placeholder, onSubmit, onClose }: { title: string; initial: string; placeholder?: string; onSubmit(value: string): void; onClose(): void }) {

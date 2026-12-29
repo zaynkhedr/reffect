@@ -1,3 +1,7 @@
+/* Tailwind reads the classes of the shared recipes and components from here. */
+@source "./styles.ts";
+@source "./react";
+
 /* The look both apps share beyond the tokens: hairlines, raised tiles, headlines and menus. */
 
 :root {

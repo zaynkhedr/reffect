@@ -8,9 +8,9 @@ import { formatTime } from '../_lib/render';
 import { T, useLocale } from '../_lib/strings';
 import { selectProject, useStudio, type ClipPatch } from '../_state/studio';
 import { ColorField } from './ColorPicker';
-import { AlignCenterIcon, AlignEndIcon, AlignStartIcon, ChevronDownIcon, ChevronUpIcon, FilmIcon, SparklesIcon, SpeakerIcon, TextIcon, TrashIcon, UploadIcon } from './Icons';
-import { Switch } from './Switch';
-import { iconBtn, pillSecondary, sectionLabel } from './ui';
+import { AlignCenterIcon, AlignEndIcon, AlignStartIcon, ChevronDownIcon, ChevronUpIcon, FilmIcon, SparklesIcon, SpeakerIcon, TextIcon, TrashIcon, UploadIcon } from '@reffect/design/react';
+import { Switch } from '@reffect/design/react';
+import { iconBtn, pillSecondary, sectionLabel } from '@reffect/design/styles';
 
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
 const round = (n: number, digits: number) => Math.round(n * 10 ** digits) / 10 ** digits;

@@ -4,8 +4,8 @@ import { useState } from 'react';
 import { HELP_URL } from '../_lib/links';
 import { T } from '../_lib/strings';
 import { FeedbackModal } from './FeedbackModal';
-import { HelpIcon, MessageIcon } from './Icons';
-import { ghostBtn } from './ui';
+import { HelpIcon, MessageIcon } from '@reffect/design/react';
+import { ghostBtn } from '@reffect/design/styles';
 
 /** Help and Send feedback. Icons alone where the header is tight, with their words on wide screens. */
 export function HelpFeedback({ className = '' }: { className?: string }) {

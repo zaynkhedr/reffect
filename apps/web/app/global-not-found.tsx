@@ -3,7 +3,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages, getTranslations } from 'next-intl/server';
 import { ThemeToggle } from '@/app/_components/ThemeToggle';
 import { LocaleMenu } from '@/app/_components/LocaleMenu';
-import { Logo } from '@/app/_components/Logo';
+import { Logo } from '@reffect/design/react';
 import { ctaClass, NotFoundView } from '@/app/_components/NotFoundView';
 import { direction } from '@/i18n/routing';
 import { themeScript } from '@reffect/design/theme';

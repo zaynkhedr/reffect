@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { T } from '../_lib/strings';
 import { useStudio, type SnapSettings } from '../_state/studio';
-import { ChevronDownIcon, MagnetIcon } from './Icons';
-import { Switch } from './Switch';
-import { iconBtn, sectionLabel } from './ui';
+import { ChevronDownIcon, MagnetIcon } from '@reffect/design/react';
+import { Switch } from '@reffect/design/react';
+import { iconBtnOn, iconBtn, sectionLabel } from '@reffect/design/styles';
 
 const MENU_W = 272;
 
@@ -58,7 +58,7 @@ export function SnapControl() {
           aria-pressed={snap.enabled}
           data-tip={`${T.snap} · ${T.snapHint}`}
           onClick={() => setSnap({ enabled: !snap.enabled })}
-          className={snap.enabled ? 'bg-raised text-fg inline-flex size-8 shrink-0 items-center justify-center rounded-sm outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_var(--color-fg)]' : iconBtn}
+          className={snap.enabled ? iconBtnOn : iconBtn}
         >
           <MagnetIcon />
         </button>
