@@ -5,12 +5,12 @@ import { defineRouting } from 'next-intl/routing';
 // First visit to "/" is resolved by: NEXT_LOCALE cookie, then the browser's
 // Accept-Language, then this default.
 export const routing = defineRouting({
-  locales: ['en', 'ar', 'de', 'es', 'fr', 'ja', 'ko', 'zh'],
+  locales: ['en', 'ar', 'de', 'es', 'fr', 'ja', 'ko', 'zh', 'fa', 'he', 'ru'],
   defaultLocale: 'en',
   localePrefix: 'always',
 });
 
 export type Locale = (typeof routing.locales)[number];
 
-const RTL: readonly string[] = ['ar'];
+const RTL: readonly string[] = ['ar', 'fa', 'he'];
 export const direction = (locale: string): 'rtl' | 'ltr' => (RTL.includes(locale) ? 'rtl' : 'ltr');

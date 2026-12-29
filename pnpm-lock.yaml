@@ -203,6 +203,9 @@ importers:
       '@fontsource-variable/noto-sans-arabic':
         specifier: 5.3.1
         version: 5.3.1
+      '@fontsource-variable/noto-sans-hebrew':
+        specifier: 5.3.1
+        version: 5.3.1
       '@fontsource-variable/noto-sans-jp':
         specifier: 5.3.2
         version: 5.3.2
@@ -213,6 +216,9 @@ importers:
         specifier: 5.3.2
         version: 5.3.2
       '@fontsource-variable/noto-serif':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource-variable/noto-serif-hebrew':
         specifier: 5.3.1
         version: 5.3.1
       '@fontsource-variable/noto-serif-jp':
@@ -285,6 +291,9 @@ importers:
       '@fontsource-variable/noto-sans-arabic':
         specifier: 5.3.1
         version: 5.3.1
+      '@fontsource-variable/noto-sans-hebrew':
+        specifier: 5.3.1
+        version: 5.3.1
       '@fontsource-variable/noto-sans-jp':
         specifier: 5.3.2
         version: 5.3.2
@@ -295,6 +304,9 @@ importers:
         specifier: 5.3.2
         version: 5.3.2
       '@fontsource-variable/noto-serif':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource-variable/noto-serif-hebrew':
         specifier: 5.3.1
         version: 5.3.1
       '@fontsource-variable/noto-serif-jp':
@@ -574,6 +586,9 @@ packages:
   '@fontsource-variable/noto-sans-arabic@5.3.1':
     resolution: {integrity: sha512-fNsU9VEq01HZzVZnRr0KBE2RGEFDgTKorjHloJnssqFPxon1edQ5K0IcRyijbe+eFJ351BnzraW4k/VdQmf8fg==}
 
+  '@fontsource-variable/noto-sans-hebrew@5.3.1':
+    resolution: {integrity: sha512-NRqo0+/CXkY4t0RnW/T/yki5OYkvnoKFjDaanbNBO8C2dv9yCfTMRrWSD9wBwkbhfvcZnFTsWmWZctW3MTACXA==}
+
   '@fontsource-variable/noto-sans-jp@5.3.2':
     resolution: {integrity: sha512-cTSTDvPrhRmsn1Ks55chkQ364Tem6a0MVrFhgscMPf62CP6+vK27s3mLSZMyB0hwte7HafZ+g1EBtltPZGaJIA==}
 
@@ -585,6 +600,9 @@ packages:
 
   '@fontsource-variable/noto-sans@5.3.1':
     resolution: {integrity: sha512-0gTcGz9cgdVkek5D/eg611+2tb+cksWMBU76i/FJZmBIUraTDUDJKRiyxWGneubCbOUY1aQURcNzvzMFJBvQug==}
+
+  '@fontsource-variable/noto-serif-hebrew@5.3.1':
+    resolution: {integrity: sha512-x7nnGbeu5e+1zaO2xNMbfhxUhbn7JZI7lF12gaAqCvL3/ciAYGhspIczXJ/taVUXip/owRyY76QqBcUQRuUh2A==}
 
   '@fontsource-variable/noto-serif-jp@5.3.2':
     resolution: {integrity: sha512-WS2yK5Em+pdX4omFmg81VdJwNe6tstdddYFX2tZDF80sFuGa5TEspIUhPpIbQDwEkcdJuanMf0WcoxKLipEBnw==}
@@ -2070,6 +2088,8 @@ snapshots:
 
   '@fontsource-variable/noto-sans-arabic@5.3.1': {}
 
+  '@fontsource-variable/noto-sans-hebrew@5.3.1': {}
+
   '@fontsource-variable/noto-sans-jp@5.3.2': {}
 
   '@fontsource-variable/noto-sans-kr@5.3.2': {}
@@ -2077,6 +2097,8 @@ snapshots:
   '@fontsource-variable/noto-sans-sc@5.3.2': {}
 
   '@fontsource-variable/noto-sans@5.3.1': {}
+
+  '@fontsource-variable/noto-serif-hebrew@5.3.1': {}
 
   '@fontsource-variable/noto-serif-jp@5.3.2': {}
 

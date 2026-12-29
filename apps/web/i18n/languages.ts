@@ -11,4 +11,7 @@ export const LANGUAGES: Record<Locale, { label: string }> = {
   ja: { label: '日本語' },
   ko: { label: '한국어' },
   zh: { label: '中文' },
+  fa: { label: 'فارسی' },
+  he: { label: 'עברית' },
+  ru: { label: 'Русский' },
 };

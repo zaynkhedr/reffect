@@ -17,6 +17,9 @@ export const LOCALES = {
   ja: { label: '日本語', dir: 'ltr' },
   ko: { label: '한국어', dir: 'ltr' },
   zh: { label: '简体中文', dir: 'ltr' },
+  fa: { label: 'فارسی', dir: 'rtl' },
+  he: { label: 'עברית', dir: 'rtl' },
+  ru: { label: 'Русский', dir: 'ltr' },
 } as const satisfies Record<string, { label: string; dir: 'ltr' | 'rtl' }>;
 
 export type Locale = keyof typeof LOCALES;
@@ -719,6 +722,13 @@ const ar: Strings = {
 const LOADERS: Partial<Record<Locale, () => Promise<{ default: Partial<Strings> }>>> = {
   de: () => import('./locales/de'),
   es: () => import('./locales/es'),
+  fa: () => import('./locales/fa'),
+  he: () => {
+    void import('@fontsource-variable/noto-sans-hebrew/index.css');
+    void import('@fontsource-variable/noto-serif-hebrew/index.css');
+    return import('./locales/he');
+  },
+  ru: () => import('./locales/ru'),
   fr: () => import('./locales/fr'),
   ja: () => {
     void import('@fontsource-variable/noto-sans-jp/index.css');
