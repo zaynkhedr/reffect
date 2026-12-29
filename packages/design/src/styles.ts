@@ -50,3 +50,7 @@ export const CLIP_TINT = { cyan: 'bg-cyan/30', amber: 'bg-amber/35', crimson: 'b
 export const createBtn = `bg-fg text-canvas hover:bg-fg-muted inline-flex h-8 shrink-0 items-center rounded-full px-4 text-sm font-semibold ${ease} ${ring}`;
 /** The full-width button that brings the first clip in. */
 export const importBtn = `bg-fg text-canvas hover:bg-fg-muted inline-flex h-12 w-full items-center justify-center gap-2 rounded-full font-medium disabled:opacity-60 ${ease} ${ring}`;
+
+/** A rail button that is the open panel, and one that is not. */
+export const railButtonOn = 'bg-focus/15 text-focus';
+export const railButtonOff = 'text-fg-muted hover:text-fg hover:bg-raised';

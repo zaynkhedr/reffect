@@ -7,6 +7,10 @@ import { usePathname, useRouter } from '@/i18n/navigation';
 import { routing, type Locale } from '@/i18n/routing';
 import { focusRing } from '@reffect/design/styles';
 
+/** Languages in the collation order of their own names: the Latin ones first, then each script in turn. */
+const collator = new Intl.Collator('en');
+const ORDER = [...routing.locales].sort((a, b) => collator.compare(LANGUAGES[a].label, LANGUAGES[b].label));
+
 /** Language menu. Lists every locale in routing.ts, so new languages appear automatically. */
 export function LocaleMenu() {
   const locale = useLocale() as Locale;
@@ -18,7 +22,7 @@ export function LocaleMenu() {
   const triggerRef = useRef<HTMLButtonElement>(null);
   const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const menuId = useId();
-  const count = routing.locales.length;
+  const count = ORDER.length;
 
   // Close on outside press.
   useEffect(() => {
@@ -32,7 +36,7 @@ export function LocaleMenu() {
 
   // Move focus to the current language when the menu opens.
   useEffect(() => {
-    if (open) itemRefs.current[routing.locales.indexOf(locale)]?.focus();
+    if (open) itemRefs.current[ORDER.indexOf(locale)]?.focus();
   }, [open, locale]);
 
   const focusItem = (i: number) => itemRefs.current[(i + count) % count]?.focus();
@@ -93,7 +97,7 @@ export function LocaleMenu() {
             onKeyDown={onMenuKeyDown}
             className="menu-surface absolute end-0 top-full z-50 mt-2 min-w-44"
           >
-            {routing.locales.map((l, i) => (
+            {ORDER.map((l, i) => (
               <button
                 key={l}
                 ref={(el) => {

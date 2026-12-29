@@ -7,7 +7,7 @@ import { useStudio } from '../_state/studio';
 import { FilmIcon, FolderIcon, NodesIcon, SparklesIcon, TextIcon } from '@reffect/design/react';
 import { MediaPanel } from './MediaPanel';
 import { NodesPanel } from './NodesPanel';
-import { panelBar, rail, railButton, sectionCard, sectionLabel } from '@reffect/design/styles';
+import { panelBar, rail, railButton, railButtonOff, railButtonOn, sectionCard, sectionLabel } from '@reffect/design/styles';
 import { isTouch } from './ui';
 
 export type PanelId = 'media' | 'text' | 'effects' | 'nodes';
@@ -25,7 +25,7 @@ export function PanelTabs({ panel, onPanel }: { panel: PanelId | null; onPanel(i
   return (
     <nav data-tabs className="bg-canvas grid shrink-0 auto-cols-fr grid-flow-col border-t border-[var(--site-line)] pb-[env(safe-area-inset-bottom)]">
       {TABS.map(({ id, label, Icon }) => (
-        <button key={id} type="button" aria-pressed={id === panel} onClick={() => onPanel(id)} className={`flex h-13 min-w-0 flex-col items-center justify-center gap-1 rounded-sm text-[10px] ${id === panel ? 'bg-raised text-fg' : 'text-fg-muted'}`}>
+        <button key={id} type="button" aria-pressed={id === panel} onClick={() => onPanel(id)} className={`flex h-13 min-w-0 flex-col items-center justify-center gap-1 rounded-sm text-[10px] ${id === panel ? railButtonOn : railButtonOff}`}>
           <Icon size={20} />
           <span className="max-w-full truncate px-1">{label()}</span>
         </button>
@@ -50,7 +50,7 @@ export function SidePanel({ panel, onPanel, onImport, compact = false, className
               data-tip={id === 'nodes' ? T.nodesHint : label()}
               data-tip-side="end"
               onClick={() => onPanel(id)}
-              className={`${railButton} ${id === 'nodes' ? 'mt-auto' : ''} ${on ? 'bg-raised text-fg' : 'text-fg-muted hover:text-fg hover:bg-raised'}`}
+              className={`${railButton} ${id === 'nodes' ? 'mt-auto' : ''} ${on ? railButtonOn : railButtonOff}`}
             >
               <Icon size={20} />
             </button>

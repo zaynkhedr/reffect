@@ -23,7 +23,7 @@ export function ResizeHandle({ orientation, value, min, max, invert = false, lab
   const vertical = orientation === 'vertical';
   const start = useRef<{ pos: number; value: number } | null>(null);
   const [active, setActive] = useState(false);
-  const [hit, setHit] = useState(false); // pushing against min or max: the grip turns red
+  const [hit, setHit] = useState(false); // pushing against min or max: the line turns red
   const clamp = (n: number) => Math.round(Math.min(max, Math.max(min, n)));
 
   const down = (e: PointerEvent<HTMLDivElement>) => {
@@ -72,14 +72,13 @@ export function ResizeHandle({ orientation, value, min, max, invert = false, lab
           vertical ? '-inset-x-1 inset-y-0 cursor-col-resize' : '-inset-y-1 inset-x-0 cursor-row-resize'
         }`}
       >
-        {/* the hairline stays as it is */}
         <span aria-hidden className={`absolute bg-[var(--site-line)] ${vertical ? 'h-full w-px' : 'h-px w-full'}`} />
-        {/* and the grip grows out of its middle: one movement, already 2px and already blue */}
+        {/* The 2px line lies ready over the hairline and only fades in, so colour and weight arrive together. */}
         <span
           aria-hidden
-          className={`ease-standard absolute rounded-full transition-[scale,opacity] duration-300 motion-reduce:transition-none ${hit ? 'bg-crimson' : 'bg-focus'} ${
-            vertical ? 'h-16 w-0.5' : 'h-0.5 w-16'
-          } ${active ? 'scale-100 opacity-100' : `opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 ${vertical ? 'scale-y-0 group-hover:scale-y-100 group-focus-visible:scale-y-100' : 'scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100'}`}`}
+          className={`ease-standard absolute transition-opacity duration-300 motion-reduce:transition-none ${hit ? 'bg-crimson' : 'bg-focus'} ${
+            vertical ? 'h-full w-0.5' : 'h-0.5 w-full'
+          } ${active ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'}`}
         />
       </div>
     </div>

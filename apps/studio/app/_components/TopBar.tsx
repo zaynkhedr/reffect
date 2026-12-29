@@ -9,6 +9,7 @@ import { AccountNav } from './AccountNav';
 import { ExportCard } from './ExportCard';
 import { SettingsButton } from './SettingsModal';
 import { CheckIcon, DownloadIcon, RedoIcon, UndoIcon } from '@reffect/design/react';
+import { CommandSearch } from './CommandSearch';
 import { ThemeToggle } from '@reffect/design/react';
 import { HelpFeedback } from './HelpFeedback';
 import { Logo } from '@reffect/design/react';
@@ -53,7 +54,6 @@ function SaveStatus() {
 }
 
 export function TopBar({ className = '', onImport, minimal = false }: { className?: string; onImport: () => void; minimal?: boolean }) {
-  const { width, height, fps } = useStudio((s) => selectProject(s).settings);
   const duration = useStudio((s) => projectDuration(selectProject(s)));
   const [exporting, setExporting] = useState(false);
   const [openSignal, setOpenSignal] = useState(0);
@@ -82,7 +82,7 @@ export function TopBar({ className = '', onImport, minimal = false }: { classNam
     <>
     <header className={`relative ${appBar} ${className}`}>
       <StartCluster onExport={openExport} onImport={onImport} exportDisabled={duration === 0} />
-      <bdi dir="ltr" className="bg-bg text-fg-muted pointer-events-none absolute start-1/2 hidden h-7 -translate-x-1/2 items-center rounded-full px-3 text-[11px] tabular-nums lg:flex rtl:translate-x-1/2">{width}×{height} · {fps} fps</bdi>
+      <CommandSearch onImport={onImport} onExport={openExport} />
       <div className="ms-auto flex items-center gap-1">
         <ThemeToggle aria-label={T.theme} data-tip={T.theme} className={iconBtn} />
         <SettingsButton />

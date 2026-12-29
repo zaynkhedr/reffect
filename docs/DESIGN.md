@@ -1,31 +1,31 @@
-# نظام التصميم: `@reffect/design`
+# Design system: `@reffect/design`
 
-المصدر الوحيد لشكل الموقع (`apps/web`) والاستوديو (`apps/studio`). أي تعديل هنا يصل إلى التطبيقين.
+The single source of the look of the site (`apps/web`) and the studio (`apps/studio`). A change made here reaches both.
 
-## 1. أين أعدّل؟
+## 1. Where to make a change
 
-| أريد تغيير | الملف (داخل `packages/design/src`) |
+| To change | File (in `packages/design/src`) |
 |---|---|
-| لون، استدارة، خط، حركة | `tokens.ts` ثم أعد توليد `theme.css` |
-| خط رفيع، ظل، قائمة منسدلة، عنوان | `ui.css` |
-| خلفية القسم الأول الملوّنة | `wash.css` |
-| شكل زر أو حقل أو جزء من شبكة المحرر | `styles.ts` |
-| مكوّن React | `react/` |
-| سلوك الوضع النهاري والليلي | `theme.ts` |
+| Colour, radius, font, motion | `tokens.ts`, then regenerate `theme.css` |
+| Hairline, shadow, menu, tooltip, headline | `ui.css` |
+| The coloured wallpaper of a first screen | `wash.css` |
+| A button, a field, a piece of the editor grid | `styles.ts` |
+| A React component | `react/` |
+| Dark and light behaviour | `theme.ts` |
 
 ```bash
-pnpm --filter @reffect/design build   # يولّد theme.css من tokens.ts (لا تعدّله يدوياً)
-pnpm --filter @reffect/design check   # يفشل إن كان theme.css قديماً
+pnpm --filter @reffect/design build   # writes theme.css from tokens.ts (never edit it by hand)
+pnpm --filter @reffect/design check   # fails when theme.css is stale
 pnpm typecheck
 ```
 
-## 2. الاستخدام في تطبيق
+## 2. Using it in an app
 
 ```css
 @import "tailwindcss";
 @import "@reffect/design/theme.css";
 @import "@reffect/design/wash.css";
-@import "@reffect/design/ui.css";   /* يجعل Tailwind يقرأ أصناف styles.ts و react/ */
+@import "@reffect/design/ui.css";   /* also makes Tailwind read the classes in styles.ts and react/ */
 ```
 
 ```ts
@@ -35,118 +35,122 @@ import { Logo } from '@reffect/design/react';
 import { themeScript } from '@reffect/design/theme';
 ```
 
-الحزمة تُنشر كمصدر TypeScript، لذلك يضيفها كل تطبيق إلى `transpilePackages`.
+The package ships TypeScript source, so each app lists it in `transpilePackages`.
 
-## 3. الرموز (`tokens.ts`)
+## 3. Tokens (`tokens.ts`)
 
-### الألوان
+### Colours
 
-لوحة Tailwind الافتراضية محذوفة، فلا توجد إلا هذه الألوان. الاسم في CSS بصيغة `fg-muted`.
+The default Tailwind palette is removed, so these are the only colours. In CSS the names are written `fg-muted`.
 
-| الاسم | ليلي | نهاري | الاستخدام |
+| Name | Dark | Light | Used for |
 |---|---|---|---|
-| `canvas` | `#08060A` | `#FFFFFF` | خلفية التطبيق |
-| `bg` | `#110F14` | `#F7F6F9` | البطاقات والأقسام |
-| `panel` | `#17141B` | `#F4F3F6` | اللوحات والقوائم |
-| `raised` | `#25212B` | `#E8E6EC` | المرور والتحديد |
-| `line` | أبيض 10% | داكن 10% | الحدود |
-| `line-strong` | أبيض 18% | داكن 18% | حدود أوضح |
-| `fg` | `#FFFFFF` | `#08060A` | النص الأساسي |
-| `fg-muted` | `#D4D4D4` | `#45424C` | النص الثانوي والأيقونات |
-| `fg-subtle` | `#A3A3A3` | `#6B6872` | التلميحات |
-| `focus` | `#00C2FF` | `#0077A8` | حلقة التركيز، النقطة المختارة، الفاصل، تحديد الخط الزمني |
-| `logo-core` | `#FFFFFF` | `#08060A` | منتصف الشعار |
+| `canvas` | `#08060A` | `#FFFFFF` | App background |
+| `bg` | `#110F14` | `#F7F6F9` | Cards and sections |
+| `panel` | `#17141B` | `#F4F3F6` | Panels and menus |
+| `raised` | `#25212B` | `#E8E6EC` | Hover and pressed |
+| `line` | white 10% | ink 10% | Borders |
+| `line-strong` | white 18% | ink 18% | Stronger borders |
+| `fg` | `#FFFFFF` | `#08060A` | Primary text |
+| `fg-muted` | `#D4D4D4` | `#45424C` | Secondary text and icons |
+| `fg-subtle` | `#A3A3A3` | `#6B6872` | Hints |
+| `focus` | `#00C2FF` | `#0077A8` | Focus ring, open panel, menu highlight, separators, timeline selection |
+| `logo-core` | `#FFFFFF` | `#08060A` | Centre of the mark |
 
-ألوان العلامة ثابتة في الوضعين: `cyan #00C2FF`، `amber #FFC200`، `crimson #FF002C`، `green #00FF2C`.
-النص فوقها: `on-cyan` و`on-amber` و`on-green` بقيمة `#171717`، و`on-crimson` أبيض.
-وتوجد `white` و`black` للاستخدام فوق المقاطع فقط. ألوان المسارات (`track`): `audio` سماوي، `text` كهرماني،
-`effect` قرمزي، `video` محايد.
+Brand colours are the same in both themes: `cyan #00C2FF`, `amber #FFC200`, `crimson #FF002C`, `green #00FF2C`.
+Text on them is `on-cyan`, `on-amber` and `on-green` (`#171717`) and `on-crimson` (white). `white` and `black`
+are for drawing over footage only. Timeline signals (`track`): `audio` cyan, `text` amber, `effect` crimson,
+`video` neutral.
 
-### الاستدارة والخطوط والحركة
+### Radius, type and motion
 
-- `radius`: `sm` 8px، `md` 10px، `lg` 16px، `xl` 24px.
-- `font`: `sans` هو Noto Sans، و`serif` هو Noto Serif، مع Noto Arabic وNaskh للعربية، و`mono` خط النظام.
-  `fontByLang` يقدّم خطوط اليابانية والكورية والصينية حسب لغة الصفحة.
-- `motion.duration` بالثواني: `fast` 0.12، `base` 0.2، `slow` 0.36.
-- `motion.ease`: `standard` و`enter` و`exit`. و`motion.spring` للحركات النابضية.
+- `radius`: `sm` 8px, `md` 10px, `lg` 16px, `xl` 24px.
+- `font`: `sans` is Noto Sans and `serif` is Noto Serif, with Noto Sans Arabic and Noto Naskh Arabic; `mono` is the
+  system face. `fontByLang` puts the Japanese, Korean or Chinese face first for that language.
+- `motion.duration` in seconds: `fast` 0.12, `base` 0.2, `slow` 0.36.
+- `motion.ease`: `standard`, `enter`, `exit`. `motion.spring` for springs.
 
-## 4. الشكل المشترك
+## 4. Shared look
 
 ### `ui.css`
 
-| العنصر | وظيفته |
+| Item | Purpose |
 |---|---|
-| `--site-line` | لون خطوط الشبكة (مصمت حتى لا تتراكم الخطوط المتقاطعة) |
-| `--menu-shadow`، `--dialog-shadow` | ظل القوائم وظل النوافذ |
-| `--tile-from/to/edge/shadow` | بطاقات الأدوات البارزة |
-| `.headline` | عنوان بخط Serif |
-| `menu-surface` | لوحة القائمة المنسدلة مع حركة نزول قصيرة. الموضع على من يفتحها |
-| `menu-item` | صف داخل القائمة بارتفاع 32px |
+| `--site-line` | Grid hairlines (opaque, so crossing lines do not add up) |
+| `--menu-edge` | Border of menus and tooltips |
+| `--menu-shadow`, `--dialog-shadow` | Depth of menus and of dialogs |
+| `--tile-from`, `-to`, `-edge`, `-shadow` | Raised tool tiles |
+| `.headline` | Serif headline |
+| `menu-surface` | macOS-style menu: translucent, blurred, hairline border, short drop. The opener positions it |
+| `menu-item` | A 28px row, filled with `focus` under the pointer or keyboard |
+| `tip-surface` | Tooltip with the same material and border |
 
 ### `wash.css`
 
-`hero-wash`: ثلاث إضاءات بألوان العلامة مع حبيبات خفيفة، ثابتة دون حركة.
+`hero-wash`: three soft lights in the brand colours with a fine grain. Static.
 
-## 5. الأنماط (`styles.ts`)
+## 5. Recipes (`styles.ts`)
 
-سلاسل أصناف جاهزة تُمرَّر إلى `className`.
+Class strings for `className`.
 
-| الاسم | الوصف |
+| Name | Description |
 |---|---|
-| `focusRing`، `focusRingError`، `linkFocus` | حلقة التركيز: عادية، وللخطأ، وللروابط |
-| `primaryBtn`، `secondaryBtn` | زرا النماذج بعرض كامل |
-| `fieldBase` | حقل الإدخال |
-| `pillPrimary`، `pillSecondary` | الزر الدائري الصغير (32px): ممتلئ أو بإطار |
-| `ctaClass` | الزر الكبير في الموقع |
-| `createBtn` | زر «مشروع جديد» |
-| `importBtn` | زر استيراد أول مقطع |
-| `iconBtn`، `iconBtnOn` | زر أيقونة: عادي ومُفعّل |
-| `ghostBtn`، `textBtn` | زر نصي هادئ (الاسمان لنفس النمط) |
-| `railButton`، `rail` | زر الشريط الجانبي، والشريط نفسه |
-| `appBar` | ترويسة المحرر |
-| `panelBar`، `timelineBar` | رأس اللوحة، ورأس الخط الزمني |
-| `sectionCard`، `sectionLabel` | قسم في المحرر، وعنوانه |
-| `column` | عمود الموقع المسطّر |
-| `TRACK_FILL`، `CLIP_TINT` | لون زر المسار، ولون المقطع الفاتح: `cyan` `amber` `crimson` `green` |
+| `focusRing`, `focusRingError`, `linkFocus` | Focus ring: default, error, links |
+| `primaryBtn`, `secondaryBtn` | Full-width form buttons |
+| `fieldBase` | Input field |
+| `pillPrimary`, `pillSecondary` | Small 32px pill: filled or outlined |
+| `ctaClass` | The site's large call to action |
+| `createBtn` | "New project" |
+| `importBtn` | Imports the first clip |
+| `iconBtn`, `iconBtnOn` | Icon button, idle and on |
+| `ghostBtn`, `textBtn` | Quiet text button (two names, one recipe) |
+| `railButton`, `rail` | Side rail button and the rail |
+| `railButtonOn`, `railButtonOff` | The open panel (soft blue with a blue icon) and the others |
+| `appBar` | Editor header |
+| `panelBar`, `timelineBar` | Panel header and timeline header |
+| `sectionCard`, `sectionLabel` | Editor section and its title |
+| `column` | The site's ruled column |
+| `TRACK_FILL`, `CLIP_TINT` | Track button fill and clip tint: `cyan` `amber` `crimson` `green` |
 
-## 6. المكوّنات (`react/`)
+## 6. Components (`react/`)
 
-القاعدة: المكوّن يستقبل نصوصه كخصائص، ولا يقرأ حالة أي تطبيق.
+A component takes its text as props and never reads an app's state.
 
-| المكوّن | الخصائص | ملاحظات |
+| Component | Props | Notes |
 |---|---|---|
-| `Logo` | `size` (`xs` `sm` `md` `lg` `xl` `xxl` أو رقم)، `wordmark`، `title`، `className` | يعمل على الخادم |
-| `ThemeToggle` | خصائص `button` العادية | مرّر `aria-label` و`className` |
-| `TooltipLayer` | بلا خصائص | ضعه مرة واحدة. أي عنصر فيه `data-tip` يحصل على تلميح، و`data-tip-side="end"` يضعه بجانب العنصر |
-| `ResizeHandle` | `orientation`، `value`، `min`، `max`، `invert`، `rtl`، `label`، `onChange`، `onReset`، `className` | خط 1px ثابت، ومقبض أزرق 2px يظهر من المنتصف. يدعم الأسهم والنقر المزدوج |
-| `Switch` | `checked`، `onChange`، `label` | |
-| `MacWindow` | `title`، `className`، `children` | إطار نافذة للعرض في الموقع |
-| `tile`، `TOOL_PATHS` | | نمط بطاقة الأداة ورسومات `cut` `text` `effect` `audio` |
+| `Logo` | `size` (`xs` `sm` `md` `lg` `xl` `xxl` or a number), `wordmark`, `title`, `className` | Server safe |
+| `ThemeToggle` | Standard `button` attributes | Pass `aria-label` and `className` |
+| `TooltipLayer` | None | Mount once. Any element with `data-tip` gets a tooltip; `data-tip-side="end"` places it beside |
+| `ResizeHandle` | `orientation`, `value`, `min`, `max`, `invert`, `rtl`, `label`, `onChange`, `onReset`, `className` | A hairline that becomes a 2px blue line on hover, focus or drag. Arrow keys and double-click work |
+| `Switch` | `checked`, `onChange`, `label` | |
+| `MacWindow` | `title`, `className`, `children` | Desktop window frame |
+| `tile`, `TOOL_PATHS` | | Tool tile style and the `cut`, `text`, `effect`, `audio` drawings |
 
-### الأيقونات
+### Icons
 
-كلها تأخذ لون النص، وتقبل `size` (الافتراضي 16) و`className`. الاستثناءات: `PlayIcon` و`PauseIcon` تقبلان `size` فقط،
-و`SeekIcon` يقبل `n` (عدد الثواني) و`forward` و`size` (الافتراضي 18).
+Icons take the text colour and accept `size` (default 16) and `className`. Exceptions: `PlayIcon` and `PauseIcon`
+accept `size` only; `SeekIcon` takes `n` (seconds), `forward` and `size` (default 18).
 
 `UndoIcon` `RedoIcon` `SplitIcon` `TrashIcon` `PlusIcon` `MinusIcon` `UploadIcon` `FolderIcon` `FilmIcon` `PlayIcon` `PauseIcon` `SearchIcon` `HelpIcon` `GlobeIcon` `TextIcon` `SparklesIcon` `NodesIcon` `RepeatIcon` `Back10Icon` `Forward10Icon` `MagnetIcon` `MaximizeIcon` `MinimizeIcon` `SettingsIcon` `ImageIcon` `MusicIcon` `FileIcon` `ChevronUpIcon` `ChevronDownIcon` `MoreIcon` `RippleIcon` `ArrowStartIcon` `CpuIcon` `MessageIcon` `UserIcon` `CheckIcon` `XIcon` `AlignStartIcon` `AlignCenterIcon` `AlignEndIcon` `DownloadIcon` `SpeakerIcon` `SpeakerOffIcon` `SystemIcon` `SeekIcon` `PointerIcon`
 
-## 7. الوضع النهاري والليلي (`theme.ts`)
+## 7. Dark and light (`theme.ts`)
 
-- `themeScript`: يوضع داخل `<body>` قبل أول رسم، ويقرأ المفتاح `theme` من `localStorage` أو إعداد النظام.
-- `toggleTheme()`: يبدّل ويحفظ.
-- `watchTheme()`: يتابع تغيّر النظام، والتبويبات الأخرى، والرجوع بزر Back. يعيد دالة الإلغاء.
+- `themeScript`: inline it in `<body>`; before the first paint it applies the `theme` key of `localStorage`, or the system setting.
+- `toggleTheme()`: switches and saves.
+- `watchTheme()`: follows the system, other tabs and Back navigation. Returns its cleanup.
 
-الموقع والاستوديو على نطاق واحد، لذلك يشتركان في الاختيار.
+The site and the studio share one origin, so they share the choice.
 
-## 8. ما ليس في الحزمة
+## 8. Outside the package
 
-`Modal` و`Select` و`ContextMenu` ومكوّنات المشاريع والخط الزمني تبقى في `apps/studio` لارتباطها بحالته ونصوصه،
-وتأخذ شكلها من `styles.ts` و`ui.css`. والمكوّنات التي تقرأ لغة الموقع تبقى في `apps/web`.
+`Modal`, `Select`, `ContextMenu`, `CommandSearch`, the projects page and the timeline stay in `apps/studio`, because
+they depend on its state and strings. They take their look from `styles.ts` and `ui.css`. Components that read the
+site's language stay in `apps/web`.
 
-## 9. قواعد عند الإضافة
+## 9. Rules for additions
 
-1. استخدم أسماء الألوان (`fg`، `canvas`، `focus`)، ولا تكتب `white` أو `black` إلا فوق مقطع.
-2. اكتب الأصناف كنصوص كاملة، فـ Tailwind لا يرى الأسماء المركّبة أثناء التشغيل.
-3. نمط يتكرر في التطبيقين مكانه `styles.ts`، ومكوّن بلا حالة تطبيق مكانه `react/`.
-4. استخدم الخصائص المنطقية (`start`، `end`، `ps`) حتى تعمل العربية.
-5. حدّث هذا الملف مع كل إضافة.
+1. Use colour names (`fg`, `canvas`, `focus`). Write `white` or `black` only over footage.
+2. Write class names in full; Tailwind cannot see names assembled at run time.
+3. A style used by both apps belongs in `styles.ts`; a component without app state belongs in `react/`.
+4. Use logical properties (`start`, `end`, `ps`) so right-to-left languages work.
+5. Update this document with every addition.

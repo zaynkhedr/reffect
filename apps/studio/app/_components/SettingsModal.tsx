@@ -164,7 +164,7 @@ function LanguagePanel() {
   return (
     <Setting label={T.language} hint={T.settingsLanguageHint}>
       <Select value={locale} onChange={(e) => setLocale(e.target.value as Locale)} className={`${field} w-56`}>
-        {(Object.keys(LOCALES) as Locale[]).map((code) => <option key={code} value={code} lang={code}>{LOCALES[code].label}</option>)}
+        {(Object.keys(LOCALES) as Locale[]).sort((a, b) => LOCALES[a].label.localeCompare(LOCALES[b].label, 'en')).map((code) => <option key={code} value={code} lang={code}>{LOCALES[code].label}</option>)}
       </Select>
     </Setting>
   );

@@ -201,7 +201,10 @@ export function Preview({ className = '' }: { className?: string }) {
     >
       {ambient && <Ambient source={canvas} />}
       <div className="flex h-10 shrink-0 items-center justify-between px-3">
-        <h2 className={sectionLabel}>{T.preview}</h2>
+        <div className="flex min-w-0 items-center gap-2">
+          <h2 className={sectionLabel}>{T.preview}</h2>
+          <bdi dir="ltr" className="border-line text-fg-muted inline-flex h-6 items-center rounded-full border px-2.5 text-[11px] whitespace-nowrap tabular-nums">{width}×{height} · {fps} fps</bdi>
+        </div>
         <div className="flex items-center gap-1">
           <button type="button" onClick={toggleFocus} aria-pressed={focus} aria-label={focus ? T.exitFocus : T.focusPreview} data-tip={focus ? T.exitFocus : T.focusPreview} className={iconBtn}>
             {focus ? <MinimizeIcon size={16} /> : <MaximizeIcon size={16} />}

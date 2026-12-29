@@ -1,7 +1,7 @@
 'use client';
 
 import { FilmIcon, FolderIcon, Logo, MacWindow, MusicIcon, NodesIcon, PauseIcon, PlayIcon, PlusIcon, SparklesIcon, SplitIcon, TextIcon, TrashIcon, UndoIcon, RedoIcon, DownloadIcon } from '@reffect/design/react';
-import { appBar, CLIP_TINT, focusRing, iconBtn, panelBar, rail, railButton, sectionLabel, timelineBar, TRACK_FILL } from '@reffect/design/styles';
+import { appBar, CLIP_TINT, focusRing, iconBtn, panelBar, rail, railButton, railButtonOff, railButtonOn, sectionLabel, timelineBar, TRACK_FILL } from '@reffect/design/styles';
 import { useReducedMotion } from 'motion/react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
@@ -122,7 +122,7 @@ export function EditorPreview({ title }: { title: string }) {
         <div className="flex min-h-0 flex-1">
           <div className={`${rail} max-sm:hidden`}>
             {PANELS.map(({ id, Icon }) => (
-              <button key={id} type="button" aria-label={t(id)} aria-pressed={panel === id} onClick={() => setPanel(id)} className={`${railButton} ${panel === id ? 'bg-raised text-fg' : 'text-fg-muted hover:bg-raised hover:text-fg'}`}>
+              <button key={id} type="button" aria-label={t(id)} aria-pressed={panel === id} onClick={() => setPanel(id)} className={`${railButton} ${panel === id ? railButtonOn : railButtonOff}`}>
                 <Icon size={20} />
               </button>
             ))}
