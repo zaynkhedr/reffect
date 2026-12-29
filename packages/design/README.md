@@ -69,3 +69,5 @@ tiles, headlines, and the `menu-surface` / `menu-item` utilities every dropdown 
 - `@reffect/design/react`: Logo, icons, ThemeToggle, Tooltip layer, ResizeHandle, Switch, MacWindow, tool tiles.
 
 Change a look here and both apps follow. Components here take text as props and never read an app's state.
+
+Full reference: [docs/DESIGN.md](../../docs/DESIGN.md).

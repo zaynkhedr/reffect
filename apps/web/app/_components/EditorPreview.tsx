@@ -20,7 +20,7 @@ const WAVE = Array.from({ length: 64 }, (_, i) => 24 + Math.round(Math.abs(Math.
 
 const span = (start: number, end: number) => ({ left: `${start * 100}%`, width: `${(end - start) * 100}%` });
 const clip = 'absolute inset-y-1 flex items-center overflow-hidden rounded-sm px-2 text-[10px] font-medium whitespace-nowrap';
-const lit = 'shadow-[inset_0_0_0_2px_var(--color-fg)]';
+const lit = 'shadow-[inset_0_0_0_2px_var(--color-focus)]';
 const row = 'grid h-10 grid-cols-[4rem_1fr] border-b border-[var(--site-line)] sm:grid-cols-[7rem_1fr]';
 const head = 'flex items-center gap-2 border-e border-[var(--site-line)] px-2 text-[11px] font-medium sm:px-3';
 const PANELS = [
@@ -108,7 +108,7 @@ export function EditorPreview({ title }: { title: string }) {
       <MacWindow title="Reffect Studio" className="h-full">
         <div className={appBar}>
           <span className="flex h-full w-14 shrink-0 items-center justify-center border-e border-[var(--site-line)]">
-            <span className={`${railButton} bg-raised`}><Logo size={20} /></span>
+            <span className={railButton}><Logo size={20} /></span>
           </span>
           <span className="truncate px-1 text-xs">{title}</span>
           <span className="text-fg-subtle hidden text-[11px] sm:inline">{t('saved')}</span>

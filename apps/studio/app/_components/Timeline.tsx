@@ -684,21 +684,21 @@ function ClipView(props: {
     >
       {list && list.length > 0 && <Strip clip={clip as Extract<Clip, { kind: 'video' }>} list={list} tileW={tileW} widthPx={width} pps={pps} />}
       {props.peaks && (clip.kind === 'audio' || clip.kind === 'video') && (
-        <div aria-hidden className={`pointer-events-none absolute inset-x-0 ${clip.kind === 'audio' ? 'inset-y-1 text-white/70' : 'bottom-[5px] h-4 text-white/45'}`} style={{ transform: rtl ? 'scaleX(-1)' : undefined }}>
+        <div aria-hidden className={`pointer-events-none absolute inset-x-0 ${clip.kind === 'audio' ? 'inset-y-1 text-fg/50' : 'bottom-[5px] h-4 text-white/45'}`} style={{ transform: rtl ? 'scaleX(-1)' : undefined }}>
           <Waveform peaks={props.peaks} from={clip.sourceStart / 1e6} span={(clip.duration * clip.speed) / 1e6} widthPx={width} />
         </div>
       )}
       <span aria-hidden className="pointer-events-none absolute end-1.5 top-1.5 z-[6] flex gap-1">
         {clip.kind !== 'effect' && 'effects' in clip && !!clip.effects?.some((e) => e.enabled) && (
-          <span className="text-fg rounded-sm bg-black/60 p-0.5"><SparklesIcon size={11} /></span>
+          <span className="rounded-sm bg-black/60 p-0.5 text-white"><SparklesIcon size={11} /></span>
         )}
         {(clip.kind === 'audio' || clip.kind === 'video') && props.hasAudio && (clip.muted || clip.volume === 0) && (
-          <span className="text-fg rounded-sm bg-black/60 p-0.5"><SpeakerOffIcon size={11} /></span>
+          <span className="rounded-sm bg-black/60 p-0.5 text-white"><SpeakerOffIcon size={11} /></span>
         )}
       </span>
-      <span className="pointer-events-none absolute inset-x-2 top-1.5 truncate text-[10px] leading-none font-medium text-white drop-shadow-[0_1px_2px_rgb(0_0_0/0.8)]">{label}</span>
+      <span className={`pointer-events-none absolute inset-x-3.5 top-1.5 truncate text-[10px] leading-none font-medium ${clip.kind === 'video' ? 'text-white drop-shadow-[0_1px_2px_rgb(0_0_0/0.8)]' : 'text-fg'}`}>{label}</span>
       {/* outline drawn inside the clip, 2px for hover and selection alike */}
-      <span className={`pointer-events-none absolute inset-0 z-[5] rounded-[inherit] ${selected ? (hot ? 'shadow-[inset_0_0_0_2px_var(--color-crimson)]' : 'shadow-[inset_0_0_0_2px_#fff]') : 'shadow-[inset_0_0_0_1px_rgb(255_255_255/0.2)] group-hover:shadow-[inset_0_0_0_2px_rgb(255_255_255/0.3)]'}`} />
+      <span className={`pointer-events-none absolute inset-0 z-[5] rounded-[inherit] ${selected ? (hot ? 'shadow-[inset_0_0_0_2px_var(--color-crimson)]' : 'shadow-[inset_0_0_0_2px_var(--color-focus)]') : 'shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--color-fg)_14%,transparent)] group-hover:shadow-[inset_0_0_0_2px_color-mix(in_oklab,var(--color-fg)_28%,transparent)]'}`} />
       {/* trim handles: flush with the outline, so the frame reads as one piece */}
       {(['trimStart', 'trimEnd'] as const).map((m) => (
         <span
@@ -708,9 +708,9 @@ function ClipView(props: {
           onPointerMove={move}
           onPointerUp={end}
           onPointerCancel={end}
-          className={`absolute inset-y-0 z-10 w-3 cursor-ew-resize ${selected ? 'touch-none' : 'pointer-coarse:pointer-events-none'} ${selected ? (hot ? 'bg-crimson' : 'bg-white') : 'group-hover:bg-white/30'} ${m === 'trimStart' ? 'start-0' : 'end-0'}`}
+          className={`absolute inset-y-0 z-10 w-3 cursor-ew-resize ${selected ? 'touch-none' : 'pointer-coarse:pointer-events-none'} ${selected ? (hot ? 'bg-crimson' : 'bg-focus') : 'group-hover:bg-fg/20'} ${m === 'trimStart' ? 'start-0' : 'end-0'}`}
         >
-          <span className={`absolute top-1/2 left-1/2 h-4 w-0.5 -translate-x-1/2 -translate-y-1/2 rounded-full ${selected ? 'bg-black/70' : 'group-hover:bg-white/80'}`} />
+          <span className={`absolute top-1/2 left-1/2 h-4 w-0.5 -translate-x-1/2 -translate-y-1/2 rounded-full ${selected ? 'bg-canvas' : 'group-hover:bg-fg/70'}`} />
         </span>
       ))}
     </div>
@@ -784,11 +784,11 @@ function Joint(props: {
         if (to !== cut) props.onCommit(a, b, to);
       }}
       onPointerCancel={() => { startX.current = null; props.onLive(null); props.onGuide(null); }}
-      className={`absolute top-1/2 z-[25] flex h-6 w-4 ${rtl ? 'translate-x-1/2' : '-translate-x-1/2'} -translate-y-1/2 cursor-col-resize touch-none items-center justify-center gap-[3px] rounded-full shadow-[0_0_0_2px_rgb(0_0_0/0.45)] ${live?.limited ? 'bg-crimson' : 'bg-white'}`}
+      className={`absolute top-1/2 z-[25] flex h-6 w-4 ${rtl ? 'translate-x-1/2' : '-translate-x-1/2'} -translate-y-1/2 cursor-col-resize touch-none items-center justify-center gap-[3px] rounded-full shadow-[0_0_0_2px_rgb(0_0_0/0.45)] ${live?.limited ? 'bg-crimson' : 'bg-focus'}`}
       style={{ insetInlineStart: ((live?.to ?? cut) / 1e6) * pps }}
     >
-      <span className="h-3 w-0.5 rounded-full bg-black/60" />
-      <span className="h-3 w-0.5 rounded-full bg-black/60" />
+      <span className="h-3 w-0.5 rounded-full bg-canvas" />
+      <span className="h-3 w-0.5 rounded-full bg-canvas" />
     </span>
   );
 }

@@ -18,12 +18,12 @@ interface Props {
   className?: string;
 }
 
-/** A thin gutter with three dots. Drag it, use the arrow keys, or double-click to reset. */
+/** A hairline between two panes. Drag it, use the arrow keys, or double-click to reset. */
 export function ResizeHandle({ orientation, value, min, max, invert = false, label, rtl = false, onChange, onReset, className = '' }: Props) {
   const vertical = orientation === 'vertical';
   const start = useRef<{ pos: number; value: number } | null>(null);
   const [active, setActive] = useState(false);
-  const [hit, setHit] = useState(false); // pushing against min or max: the dots turn red
+  const [hit, setHit] = useState(false); // pushing against min or max: the grip turns red
   const clamp = (n: number) => Math.round(Math.min(max, Math.max(min, n)));
 
   const down = (e: PointerEvent<HTMLDivElement>) => {
@@ -51,7 +51,6 @@ export function ResizeHandle({ orientation, value, min, max, invert = false, lab
     onChange(clamp(raw));
   };
 
-  const lit = hit ? 'bg-crimson' : active ? 'bg-focus' : 'bg-[var(--site-line)] group-hover:bg-focus group-focus-visible:bg-focus';
   return (
     <div className={`relative hidden md:block ${className}`}>
       <div
@@ -73,12 +72,14 @@ export function ResizeHandle({ orientation, value, min, max, invert = false, lab
           vertical ? '-inset-x-1 inset-y-0 cursor-col-resize' : '-inset-y-1 inset-x-0 cursor-row-resize'
         }`}
       >
-        {/* 1px at rest, 2px while it can be dragged; both ease */}
+        {/* the hairline stays as it is */}
+        <span aria-hidden className={`absolute bg-[var(--site-line)] ${vertical ? 'h-full w-px' : 'h-px w-full'}`} />
+        {/* and the grip grows out of its middle: one movement, already 2px and already blue */}
         <span
           aria-hidden
-          className={`ease-standard transition-[width,height,background-color] duration-300 motion-reduce:transition-none ${lit} ${
-            vertical ? `h-full ${active ? 'w-0.5' : 'w-px group-hover:w-0.5 group-focus-visible:w-0.5'}` : `w-full ${active ? 'h-0.5' : 'h-px group-hover:h-0.5 group-focus-visible:h-0.5'}`
-          }`}
+          className={`ease-standard absolute rounded-full transition-[scale,opacity] duration-300 motion-reduce:transition-none ${hit ? 'bg-crimson' : 'bg-focus'} ${
+            vertical ? 'h-16 w-0.5' : 'h-0.5 w-16'
+          } ${active ? 'scale-100 opacity-100' : `opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 ${vertical ? 'scale-y-0 group-hover:scale-y-100 group-focus-visible:scale-y-100' : 'scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100'}`}`}
         />
       </div>
     </div>
