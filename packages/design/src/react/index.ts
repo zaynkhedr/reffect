@@ -1,3 +1,4 @@
+export * from './Checkbox';
 export * from './icons';
 export * from './Logo';
 export * from './MacWindow';

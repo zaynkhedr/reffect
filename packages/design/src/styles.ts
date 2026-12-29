@@ -54,3 +54,17 @@ export const importBtn = `bg-fg text-canvas hover:bg-fg-muted inline-flex h-12 w
 /** A rail button that is the open panel, and one that is not. */
 export const railButtonOn = 'bg-focus/15 text-focus';
 export const railButtonOff = 'text-fg-muted hover:text-fg hover:bg-raised';
+
+// ---- form controls, macOS style
+const control = 'border border-[var(--site-line)] outline-2 outline-transparent transition-[box-shadow,border-color,background-color] duration-200 ease-standard';
+/** A focused field: an accent edge with a soft halo, not a heavy ring. */
+const halo = 'focus:border-focus focus:shadow-[0_0_0_3px_color-mix(in_oklab,var(--color-focus)_25%,transparent)]';
+/** A multi-line field. */
+export const textArea = `bg-canvas text-fg placeholder:text-fg-subtle w-full resize-none rounded-md p-3 text-sm ${control} ${halo}`;
+/** A search field with a magnifier at its start. */
+export const searchField = `bg-canvas text-fg placeholder:text-fg-subtle h-8 w-full rounded-md ps-8 pe-3 text-xs ${control} ${halo}`;
+/** A segmented control: the track, and one choice in it (mark the chosen one with aria-pressed). */
+export const segmented = 'bg-bg flex h-8 shrink-0 items-center gap-0.5 rounded-md border border-[var(--site-line)] p-0.5';
+export const segment = `text-fg-muted hover:text-fg aria-pressed:bg-raised aria-pressed:text-fg inline-flex h-full items-center gap-1.5 rounded-[6px] px-3 text-xs whitespace-nowrap aria-pressed:font-semibold ${ease} ${ring}`;
+/** The confirming button of a destructive dialog. */
+export const dangerBtn = `bg-crimson text-on-crimson inline-flex h-10 items-center justify-center rounded-full px-4 text-sm font-medium hover:opacity-90 ${ease} ${ring}`;

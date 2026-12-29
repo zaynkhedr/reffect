@@ -246,7 +246,7 @@ const zh: Partial<Strings> = {
   searchNeedsClip: '请先选择片段',
   searchActions: '操作',
   theme: '浅色或深色模式',
-  tabActive: '进行中',
+  tabActive: '当前',
   tabDrafts: '草稿',
   tabDeleted: '已删除',
   tabEmpty: '这里没有内容。',

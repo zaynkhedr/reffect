@@ -246,7 +246,7 @@ const ja: Partial<Strings> = {
   searchNeedsClip: '先にクリップを選択',
   searchActions: '操作',
   theme: 'ライト／ダークモード',
-  tabActive: '作業中',
+  tabActive: '現在',
   tabDrafts: '下書き',
   tabDeleted: '削除済み',
   tabEmpty: 'ここには何もありません。',

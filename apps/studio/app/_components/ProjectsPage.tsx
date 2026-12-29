@@ -15,7 +15,7 @@ import { Logo } from '@reffect/design/react';
 import { PromptModal } from './PromptModal';
 import { ToolTiles } from './ToolTiles';
 import { ThemeToggle } from '@reffect/design/react';
-import { createBtn, iconBtn } from '@reffect/design/styles';
+import { createBtn, iconBtn, searchField, segment, segmented } from '@reffect/design/styles';
 import { column, pillSecondary } from '@reffect/design/styles';
 
 const bytes = (n: number) => (n >= 1e9 ? `${(n / 1e9).toFixed(1)} GB` : n >= 1e6 ? `${Math.round(n / 1e6)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`);
@@ -33,13 +33,9 @@ function ago(ts: number, locale: string): string {
   return rtf.format(0, 'second');
 }
 
-/** The three places a project can be, each with its colour. */
-const TABS = [
-  { key: 'active', dot: 'bg-cyan' },
-  { key: 'drafts', dot: 'bg-amber' },
-  { key: 'deleted', dot: 'bg-crimson' },
-] as const;
-type Tab = (typeof TABS)[number]['key'];
+/** The places a project can be. Drafts and Deleted appear only while they hold something. */
+const TABS = ['active', 'drafts', 'deleted'] as const;
+type Tab = (typeof TABS)[number];
 /** A draft has no clips yet. */
 const tabOf = (p: ProjectRecord): Tab => (p.deletedAt ? 'deleted' : p.durationUs > 0 ? 'active' : 'drafts');
 
@@ -52,7 +48,7 @@ export default function ProjectsPage() {
   const [items, setItems] = useState<ProjectRecord[] | null>(null);
   const [usage, setUsage] = useState<{ usage: number; quota: number } | null>(null);
   const [dialog, setDialog] = useState<Dialog>(null);
-  const [tab, setTab] = useState<Tab>('active');
+  const [picked, setTab] = useState<Tab | null>(null);
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState<'recent' | 'name'>('recent');
 
@@ -74,6 +70,9 @@ export default function ProjectsPage() {
   const create = async () => { router.push(`/project/${await createBlankProject()}`); };
 
   const title = (p: ProjectRecord) => (p.name === DEFAULT_PROJECT_NAME || p.name === '' ? T.untitled : p.name);
+  const count = (key: Tab) => (items ?? []).filter((p) => tabOf(p) === key).length;
+  // The picked tab while it holds something; otherwise the current projects, or the drafts if there are none.
+  const tab: Tab = picked && (picked === 'active' || count(picked) > 0) ? picked : !count('active') && count('drafts') ? 'drafts' : 'active';
   const needle = query.trim().toLocaleLowerCase(locale);
   const shown = (items ?? [])
     .filter((p) => tabOf(p) === tab && title(p).toLocaleLowerCase(locale).includes(needle))
@@ -81,7 +80,6 @@ export default function ProjectsPage() {
   const empty = items?.length === 0;
 
   const tabName = { active: T.tabActive, drafts: T.tabDrafts, deleted: T.tabDeleted };
-  const count = (key: Tab) => (items ?? []).filter((p) => tabOf(p) === key).length;
 
   const preview = (p: ProjectRecord) => (
     <div className="bg-bg border-line relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-lg border">
@@ -125,10 +123,9 @@ export default function ProjectsPage() {
           {!empty && (
             <>
               <div className="bg-canvas sticky top-0 z-10 flex flex-wrap items-center gap-x-4 border-b border-[var(--site-line)] px-4 sm:px-8">
-                <div role="group" aria-label={T.projectsTitle} className="flex w-full gap-4 sm:w-auto">
-                  {TABS.map(({ key, dot }) => (
-                    <button key={key} type="button" aria-pressed={tab === key} onClick={() => setTab(key)} className="text-fg-muted hover:text-fg aria-pressed:text-fg aria-pressed:border-fg -mb-px flex h-12 items-center gap-2 border-b-2 border-transparent text-sm whitespace-nowrap outline-2 outline-transparent aria-pressed:font-semibold focus-visible:shadow-[0_0_0_2px_var(--color-focus)]">
-                      <span aria-hidden className={`size-2 rounded-full ${dot}`} />
+                <div role="group" aria-label={T.projectsTitle} className={`${segmented} my-2`}>
+                  {TABS.filter((key) => key === 'active' || count(key) > 0).map((key) => (
+                    <button key={key} type="button" aria-pressed={tab === key} onClick={() => setTab(key)} className={segment}>
                       {tabName[key]}
                       <bdi className="text-fg-subtle font-normal tabular-nums">{count(key)}</bdi>
                     </button>
@@ -137,11 +134,11 @@ export default function ProjectsPage() {
                 <div className="flex w-full items-center gap-2 py-2 sm:ms-auto sm:w-auto">
                 <label className="relative flex min-w-0 flex-1 items-center sm:w-56 sm:flex-none">
                   <span className="text-fg-subtle pointer-events-none absolute start-3"><SearchIcon size={14} /></span>
-                  <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} aria-label={T.projectsSearch} placeholder={T.projectsSearch} className="border-line bg-canvas placeholder:text-fg-subtle h-8 w-full rounded-full border ps-8 pe-3 text-xs outline-2 outline-transparent focus-visible:shadow-[0_0_0_2px_var(--color-focus)]" />
+                  <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} aria-label={T.projectsSearch} placeholder={T.projectsSearch} className={searchField} />
                 </label>
-                <div role="group" aria-label={T.projectsSort} className="border-line flex shrink-0 rounded-full border p-0.5">
+                <div role="group" aria-label={T.projectsSort} className={segmented}>
                   {([['recent', T.projectsSortRecent], ['name', T.projectsSortName]] as const).map(([key, label]) => (
-                    <button key={key} type="button" aria-pressed={sort === key} onClick={() => setSort(key)} className="text-fg-muted hover:text-fg aria-pressed:bg-raised aria-pressed:text-fg h-6 rounded-full px-2 whitespace-nowrap sm:px-3 text-xs outline-2 outline-transparent aria-pressed:font-semibold focus-visible:shadow-[0_0_0_2px_var(--color-focus)]">{label}</button>
+                    <button key={key} type="button" aria-pressed={sort === key} onClick={() => setSort(key)} className={segment}>{label}</button>
                   ))}
                 </div>
                 </div>
@@ -245,7 +242,7 @@ function CardMenu({ onRename, onDuplicate, onDelete }: { onRename(): void; onDup
     return () => { document.removeEventListener('pointerdown', away); document.removeEventListener('keydown', key); };
   }, [open]);
   const item = (label: string, run: () => void, danger = false) => (
-    <button type="button" role="menuitem" onClick={() => { setOpen(false); run(); }} className={`menu-item ${danger ? 'text-crimson' : 'text-fg'}`}>{label}</button>
+    <button type="button" role="menuitem" onClick={() => { setOpen(false); run(); }} data-danger={danger || undefined} className="menu-item">{label}</button>
   );
   return (
     <div ref={root} className="absolute end-5 top-5">

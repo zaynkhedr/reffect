@@ -70,7 +70,8 @@ export function ContextMenu() {
             role="menuitem"
             disabled={item.disabled}
             onClick={() => { close(); item.onSelect(); }}
-            className={`menu-item ${item.danger ? 'text-crimson' : 'text-fg'}`}
+            data-danger={item.danger || undefined}
+            className="menu-item"
           >
             <span className="flex items-center gap-2">
               {item.swatch && <span aria-hidden className="size-2.5 rounded-full" style={{ background: item.swatch }} />}

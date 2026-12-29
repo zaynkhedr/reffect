@@ -1,5 +1,6 @@
 'use client';
 
+import { LanguageIcon } from '@reffect/design/react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { LANGUAGES } from '@/i18n/languages';
@@ -79,10 +80,7 @@ export function LocaleMenu() {
         onKeyDown={onTriggerKeyDown}
         className={`text-fg-muted hover:text-fg inline-flex items-center gap-2 h-8 rounded-full px-3 text-xs ${focusRing}`}
       >
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="9" />
-          <path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z" />
-        </svg>
+        <LanguageIcon />
         <span lang={locale}>{LANGUAGES[locale].label}</span>
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={`transition-transform duration-200 ${open ? 'rotate-180' : ''}`}>
           <path d="m6 9 6 6 6-6" />

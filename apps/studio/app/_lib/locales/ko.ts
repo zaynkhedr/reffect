@@ -246,7 +246,7 @@ const ko: Partial<Strings> = {
   searchNeedsClip: '먼저 클립을 선택하세요',
   searchActions: '작업',
   theme: '라이트 또는 다크 모드',
-  tabActive: '작업 중',
+  tabActive: '현재',
   tabDrafts: '초안',
   tabDeleted: '삭제됨',
   tabEmpty: '항목이 없습니다.',

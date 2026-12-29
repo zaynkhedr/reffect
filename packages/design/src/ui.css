@@ -64,6 +64,14 @@
   &:disabled {
     opacity: 0.4;
   }
+  /* A destructive row: red at rest, and filled red with white under the pointer. */
+  &[data-danger] {
+    color: var(--color-crimson);
+  }
+  &[data-danger]:not(:disabled):hover, &[data-danger]:not(:disabled):focus-visible {
+    background-color: var(--color-crimson);
+    color: var(--color-white);
+  }
 }
 /* A tooltip: the same material and edge as a menu, smaller. */
 @utility tip-surface {

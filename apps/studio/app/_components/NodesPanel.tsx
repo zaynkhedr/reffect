@@ -10,7 +10,7 @@ import { selectProject, useStudio, type ClipPatch } from '../_state/studio';
 import { ColorField } from './ColorPicker';
 import { AlignCenterIcon, AlignEndIcon, AlignStartIcon, ChevronDownIcon, ChevronUpIcon, FilmIcon, SparklesIcon, SpeakerIcon, TextIcon, TrashIcon, UploadIcon } from '@reffect/design/react';
 import { Switch } from '@reffect/design/react';
-import { iconBtn, pillSecondary, sectionLabel } from '@reffect/design/styles';
+import { iconBtn, pillSecondary, sectionLabel, textArea } from '@reffect/design/styles';
 
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
 const round = (n: number, digits: number) => Math.round(n * 10 ** digits) / 10 ** digits;
@@ -88,7 +88,7 @@ function TextAreaField({ label, value, onCommit }: { label: string; value: strin
         onChange={(e) => setDraft(e.target.value)}
         onBlur={() => { if (draft !== null && draft !== value && draft.trim()) onCommit(draft); setDraft(null); }}
         onKeyDown={(e) => e.stopPropagation()}
-        className="bg-bg text-fg w-full resize-none rounded-md px-2 py-2 text-sm outline-none transition-shadow duration-200 ease-standard focus:shadow-[0_0_0_2px_var(--color-fg)]"
+        className={textArea}
       />
     </label>
   );

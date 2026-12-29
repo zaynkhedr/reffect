@@ -27,7 +27,7 @@ export function CommandSearch({ onImport, onExport }: { onImport(): void; onExpo
 
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} aria-label={T.search} className="border-line text-fg-subtle hover:text-fg hover:bg-raised ease-standard inline-flex size-8 shrink-0 items-center justify-center gap-2 rounded-md border text-xs outline-2 outline-transparent transition-shadow focus-visible:shadow-[0_0_0_2px_var(--color-focus)] lg:absolute lg:start-1/2 lg:w-72 lg:-translate-x-1/2 lg:justify-start lg:px-3 lg:rtl:translate-x-1/2">
+      <button type="button" onClick={() => setOpen(true)} aria-label={T.search} className="border-[var(--site-line)] bg-canvas text-fg-subtle hover:text-fg hover:bg-raised ease-standard inline-flex size-8 shrink-0 items-center justify-center gap-2 rounded-md border text-xs outline-2 outline-transparent transition-shadow focus-visible:shadow-[0_0_0_2px_var(--color-focus)] lg:absolute lg:start-1/2 lg:w-72 lg:-translate-x-1/2 lg:justify-start lg:px-3 lg:rtl:translate-x-1/2">
         <SearchIcon size={14} />
         <span className="hidden lg:inline">{T.search}</span>
         <kbd dir="ltr" className="ms-auto hidden font-sans text-[10px] lg:inline">Ctrl K</kbd>

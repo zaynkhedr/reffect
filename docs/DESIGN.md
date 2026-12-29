@@ -82,7 +82,7 @@ are for drawing over footage only. Timeline signals (`track`): `audio` cyan, `te
 | `--tile-from`, `-to`, `-edge`, `-shadow` | Raised tool tiles |
 | `.headline` | Serif headline |
 | `menu-surface` | macOS-style menu: translucent, blurred, hairline border, short drop. The opener positions it |
-| `menu-item` | A 28px row, filled with `focus` under the pointer or keyboard |
+| `menu-item` | A 28px row, filled with `focus` under the pointer or keyboard; with `data-danger` it is red, and filled red with white text |
 | `tip-surface` | Tooltip with the same material and border |
 
 ### `wash.css`
@@ -110,6 +110,9 @@ Class strings for `className`.
 | `panelBar`, `timelineBar` | Panel header and timeline header |
 | `sectionCard`, `sectionLabel` | Editor section and its title |
 | `column` | The site's ruled column |
+| `textArea`, `searchField` | Multi-line and search fields: hairline edge, accent halo on focus |
+| `segmented`, `segment` | Segmented control; mark the chosen segment with `aria-pressed` |
+| `dangerBtn` | Confirms a destructive dialog |
 | `TRACK_FILL`, `CLIP_TINT` | Track button fill and clip tint: `cyan` `amber` `crimson` `green` |
 
 ## 6. Components (`react/`)
@@ -123,6 +126,7 @@ A component takes its text as props and never reads an app's state.
 | `TooltipLayer` | None | Mount once. Any element with `data-tip` gets a tooltip; `data-tip-side="end"` places it beside |
 | `ResizeHandle` | `orientation`, `value`, `min`, `max`, `invert`, `rtl`, `label`, `onChange`, `onReset`, `className` | A hairline that becomes a 2px blue line on hover, focus or drag. Arrow keys and double-click work |
 | `Switch` | `checked`, `onChange`, `label` | |
+| `Checkbox` | Standard `input` attributes except `type` | macOS-style; wrap it in a `label` |
 | `MacWindow` | `title`, `className`, `children` | Desktop window frame |
 | `tile`, `TOOL_PATHS` | | Tool tile style and the `cut`, `text`, `effect`, `audio` drawings |
 
@@ -131,7 +135,7 @@ A component takes its text as props and never reads an app's state.
 Icons take the text colour and accept `size` (default 16) and `className`. Exceptions: `PlayIcon` and `PauseIcon`
 accept `size` only; `SeekIcon` takes `n` (seconds), `forward` and `size` (default 18).
 
-`UndoIcon` `RedoIcon` `SplitIcon` `TrashIcon` `PlusIcon` `MinusIcon` `UploadIcon` `FolderIcon` `FilmIcon` `PlayIcon` `PauseIcon` `SearchIcon` `HelpIcon` `GlobeIcon` `TextIcon` `SparklesIcon` `NodesIcon` `RepeatIcon` `Back10Icon` `Forward10Icon` `MagnetIcon` `MaximizeIcon` `MinimizeIcon` `SettingsIcon` `ImageIcon` `MusicIcon` `FileIcon` `ChevronUpIcon` `ChevronDownIcon` `MoreIcon` `RippleIcon` `ArrowStartIcon` `CpuIcon` `MessageIcon` `UserIcon` `CheckIcon` `XIcon` `AlignStartIcon` `AlignCenterIcon` `AlignEndIcon` `DownloadIcon` `SpeakerIcon` `SpeakerOffIcon` `SystemIcon` `SeekIcon` `PointerIcon`
+`UndoIcon` `RedoIcon` `SplitIcon` `TrashIcon` `PlusIcon` `MinusIcon` `UploadIcon` `FolderIcon` `FilmIcon` `PlayIcon` `PauseIcon` `SearchIcon` `HelpIcon` `LanguageIcon` `TextIcon` `SparklesIcon` `NodesIcon` `RepeatIcon` `Back10Icon` `Forward10Icon` `MagnetIcon` `MaximizeIcon` `MinimizeIcon` `SettingsIcon` `ImageIcon` `MusicIcon` `FileIcon` `ChevronUpIcon` `ChevronDownIcon` `MoreIcon` `RippleIcon` `ArrowStartIcon` `CpuIcon` `MessageIcon` `UserIcon` `CheckIcon` `XIcon` `AlignStartIcon` `AlignCenterIcon` `AlignEndIcon` `DownloadIcon` `SpeakerIcon` `SpeakerOffIcon` `SystemIcon` `SeekIcon` `PointerIcon`
 
 ## 7. Dark and light (`theme.ts`)
 

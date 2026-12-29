@@ -1,12 +1,13 @@
 'use client';
 
+import { Checkbox } from '@reffect/design/react';
 import { useState } from 'react';
 import { collectDiagnostics } from '../_lib/diagnostics';
 import { FEEDBACK_ISSUES_URL, FEEDBACK_URL } from '../_lib/links';
 import { T, useLocale } from '../_lib/strings';
 import { useStudio } from '../_state/studio';
 import { Modal } from './Modal';
-import { pillPrimary, pillSecondary } from '@reffect/design/styles';
+import { pillPrimary, pillSecondary, textArea } from '@reffect/design/styles';
 
 const ISSUE_BODY_LIMIT = 5000; // a link that is too long is refused by the browser or the site
 const MAX = 4000;
@@ -79,13 +80,13 @@ export function FeedbackModal({ onClose }: { onClose(): void }) {
             placeholder={T.feedbackPlaceholder}
             onChange={(e) => setMessage(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) void send(); }}
-            className="bg-canvas text-fg placeholder:text-fg-subtle focus:bg-raised min-h-40 w-full resize-none rounded-md p-3 pb-7 text-sm outline-none transition-colors duration-200 focus-visible:shadow-[0_0_0_1px_rgb(255_255_255/0.28)]"
+            className={`${textArea} min-h-40 pb-7`}
           />
           <bdi dir="ltr" className="text-fg-subtle pointer-events-none absolute bottom-2 end-3 text-[11px] tabular-nums">{message.length}/{MAX}</bdi>
         </div>
 
         <label className="text-fg-muted flex items-start gap-2.5 text-xs">
-          <input type="checkbox" checked={withDetails} onChange={(e) => setWithDetails(e.target.checked)} className="accent-cyan mt-0.5 size-4 shrink-0" />
+          <Checkbox checked={withDetails} onChange={(e) => setWithDetails(e.target.checked)} />
           {T.feedbackInclude}
         </label>
 

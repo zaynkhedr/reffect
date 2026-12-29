@@ -246,7 +246,7 @@ const fr: Partial<Strings> = {
   searchNeedsClip: 'Sélectionnez d’abord un clip',
   searchActions: 'Actions',
   theme: 'Mode clair ou sombre',
-  tabActive: 'En cours',
+  tabActive: 'Actuels',
   tabDrafts: 'Brouillons',
   tabDeleted: 'Supprimés',
   tabEmpty: 'Rien ici.',

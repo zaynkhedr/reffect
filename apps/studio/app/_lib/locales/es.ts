@@ -246,7 +246,7 @@ const es: Partial<Strings> = {
   searchNeedsClip: 'Selecciona primero un clip',
   searchActions: 'Acciones',
   theme: 'Modo claro u oscuro',
-  tabActive: 'Activos',
+  tabActive: 'Actuales',
   tabDrafts: 'Borradores',
   tabDeleted: 'Eliminados',
   tabEmpty: 'Aquí no hay nada.',

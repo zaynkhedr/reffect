@@ -5,7 +5,7 @@ import { collectDiagnostics, readLiveMetrics, type DiagnosticsReport } from '../
 import { canLinkMedia, readMediaMode, writeMediaMode, type MediaMode } from '../_lib/storage';
 import { DEFAULT_PROJECT_NAME, LOCALES, setLocale, T, useLocale, type Locale } from '../_lib/strings';
 import { selectProject, useStudio } from '../_state/studio';
-import { SystemIcon, FilmIcon, FolderIcon, GlobeIcon, SettingsIcon } from '@reffect/design/react';
+import { SystemIcon, FilmIcon, FolderIcon, LanguageIcon, SettingsIcon } from '@reffect/design/react';
 import { Select } from './Select';
 import { SEEK_STEPS, usePrefs } from '../_lib/prefs';
 import { Modal } from './Modal';
@@ -65,7 +65,7 @@ function SettingsModal({ onClose, global }: { onClose(): void; global: boolean }
   const items: { id: SectionId; label: string; Icon: typeof FilmIcon }[] = [
     { id: 'project', label: T.settingsProject, Icon: FilmIcon },
     { id: 'timeline', label: T.timeline, Icon: FilmIcon },
-    { id: 'language', label: T.language, Icon: GlobeIcon },
+    { id: 'language', label: T.language, Icon: LanguageIcon },
     { id: 'media', label: T.mediaStorage, Icon: FolderIcon },
     { id: 'system', label: T.settingsSystem, Icon: SystemIcon },
   ];
