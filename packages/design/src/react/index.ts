@@ -1,6 +1,7 @@
 export * from './Checkbox';
 export * from './icons';
 export * from './Logo';
+export * from './Disclosure';
 export * from './GlassBackdrop';
 export * from './ResizeHandle';
 export * from './Skeleton';

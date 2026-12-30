@@ -106,3 +106,32 @@
   .glass-backdrop > span { display: none; }
   .glass-backdrop::after { background: var(--color-canvas); }
 }
+
+/* Disclosure: one box for the heading and what it opens. */
+.disclosure { border: 1px solid var(--site-line); border-radius: var(--radius-md); }
+.disclosure[open] { border-color: color-mix(in oklab, var(--color-fg) 18%, var(--color-canvas)); }
+.disclosure > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.875rem 1rem;
+  border-radius: inherit;
+  list-style: none;
+  cursor: pointer;
+  color: var(--color-fg);
+  font-weight: 600;
+  outline: 2px solid transparent;
+}
+.disclosure > summary::-webkit-details-marker { display: none; }
+.disclosure > summary:focus-visible { box-shadow: 0 0 0 2px var(--color-focus); }
+.disclosure-chevron { flex-shrink: 0; color: var(--color-fg-subtle); }
+.disclosure[open] .disclosure-chevron { transform: rotate(180deg); }
+.disclosure-body { margin-inline: 1rem; padding-block: 0.875rem 1rem; border-top: 1px solid var(--site-line); }
+/* The content unfolds where the browser can animate it; elsewhere it simply appears. */
+@media (prefers-reduced-motion: no-preference) {
+  .disclosure { interpolate-size: allow-keywords; }
+  .disclosure::details-content { height: 0; overflow: clip; transition: height 200ms ease, content-visibility 200ms allow-discrete; }
+  .disclosure[open]::details-content { height: auto; }
+  .disclosure-chevron { transition: transform 200ms ease; }
+}

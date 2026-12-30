@@ -5,6 +5,7 @@ import { use } from 'react';
 import { TextPage, TextSection } from '@/app/_components/TextPage';
 import { routing } from '@/i18n/routing';
 import { FOUNDER } from '@/lib/config';
+import { Disclosure } from '@reffect/design/react';
 import { focusRing } from '@reffect/design/styles';
 
 /** Public reports, the same place the studio's feedback dialog opens. */
@@ -45,12 +46,11 @@ export default function Support({ params }: { params: Promise<{ locale: string }
   return (
     <TextPage title={t('title')} lead={<p>{t('lead')}</p>}>
       <TextSection title={t('faqTitle')}>
-        <div className="flex flex-col">
+        <div className="flex flex-col gap-2">
           {QUESTIONS.map((n) => (
-            <details key={n} className="border-b border-[var(--site-line)] py-4 first:pt-0 last:border-b-0 last:pb-0">
-              <summary className={`text-fg rounded-sm font-semibold ${focusRing}`}>{t(`q${n}`)}</summary>
-              <p className="pt-3">{t(`a${n}`)}</p>
-            </details>
+            <Disclosure key={n} name="faq" summary={t(`q${n}`)}>
+              <p>{t(`a${n}`)}</p>
+            </Disclosure>
           ))}
         </div>
       </TextSection>

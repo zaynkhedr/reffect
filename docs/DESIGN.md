@@ -155,6 +155,7 @@ A component takes its text as props and never reads an app's state.
 | `ResizeHandle` | `orientation`, `value`, `min`, `max`, `invert`, `rtl`, `label`, `onChange`, `onReset`, `className` | A hairline that becomes a 2px blue line on hover, focus or drag. Arrow keys and double-click work |
 | `Switch` | `checked`, `onChange`, `label` | |
 | `Checkbox` | Standard `input` attributes except `type` | Rounded square that fills with the accent; wrap it in a `label` |
+| `Disclosure` | `summary`, `name`, `children` | Server safe. A boxed `details`: 1px `site-line` border, `md` corners, a turning chevron, and the content under a hairline. Used by the common questions on the support page |
 | `GlassBackdrop` | none | Server safe. Progressive frosted glass behind a positioned bar. Solid where blur is unsupported or reduced transparency is requested |
 | `WindowFrame` | `title`, `docked`, `className`, `children` | Desktop window frame with `crimson`, `amber` and `green` controls. `docked` removes the bottom edge and corners so that the frame meets the line below |
 | `tile`, `TOOL_PATHS` | | Tool tile style and the `cut`, `text`, `effect`, `audio` drawings |
@@ -188,6 +189,9 @@ The site header is transparent over `GlassBackdrop` and keeps its bottom line.
 
 ### 7.3 Studio editor
 
+- A scrolling panel keeps space above its first control, so that a focus halo is never cut.
+- A field uses `dir="auto"` only once it has text; an empty one follows the page, so that its placeholder reads
+  correctly.
 - Panel actions (extract audio, add text, fit and fill) use `actionBtn`. Dashed borders are kept for drop targets.
 - Effects are listed as `outlineCard`.
 - The text panel offers "Add text" and a grid of templates. A template card shows a sample on a dark frame, and
