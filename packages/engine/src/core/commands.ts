@@ -284,6 +284,11 @@ export function applyCommand(p: Project, cmd: Command): Result<Project> {
           if (!hex(sh.color)) return fail('invalid-argument', 'shadow color must be #RRGGBB');
           if (!(sh.opacity >= 0 && sh.opacity <= 1) || !(sh.blur >= 0 && sh.blur <= 0.2) || Math.abs(sh.x) > 0.2 || Math.abs(sh.y) > 0.2) return fail('invalid-argument', 'shadow values are out of range');
         }
+        if (style.box) {
+          const b = style.box;
+          const within = (v: number, lo: number, hi: number) => v >= lo && v <= hi;
+          if (!(within(b.radius, 0, 4) && within(b.padX, 0, 4) && within(b.padY, 0, 4) && within(b.x, -4, 4) && within(b.y, -4, 4) && within(b.opacity, 0, 1))) return fail('invalid-argument', 'background values are out of range');
+        }
         if (style.stroke) {
           if (!hex(style.stroke.color)) return fail('invalid-argument', 'outline color must be #RRGGBB');
           if (!(style.stroke.width >= 0 && style.stroke.width <= 0.1)) return fail('invalid-argument', 'outline width is out of range');

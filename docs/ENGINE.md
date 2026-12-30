@@ -50,7 +50,7 @@ Clip    { id, start, duration, ...kind fields }                           occupi
 |---|---|
 | video | `mediaId`, `sourceStart`, `speed`, `volume`, `transform` |
 | audio | `mediaId`, `sourceStart`, `speed`, `volume` |
-| text | `text`, `style`, `transform` |
+| text | `text`, `style` (with an optional `box` that shapes its background), `transform` |
 | effect | `effects[]` (an adjustment layer holding any effects) |
 
 Rules enforced by commands and by `validateProject`:
@@ -240,4 +240,6 @@ Settled for v1.0.0. Changing one that affects saved projects needs a migration (
 4. No overlapping clips within a track.
 5. Effect clips act as adjustment layers over everything below them, and hold the same `effects` list as any clip (schema 3).
 6. Undo by snapshots instead of inverse commands.
-7. Text size is a fraction of the frame height (resolution independent).
+7. Text size is a fraction of the frame height (resolution independent). The background box (`style.box`: radius,
+   padding, offset and opacity) is optional and measured in multiples of the font size; without it the background is
+   a square-cornered rectangle around the text. The Android app does not read it yet.

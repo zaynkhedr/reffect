@@ -267,6 +267,9 @@ describe('settings and rich text style', () => {
     expect(good.ok).toBe(true);
     expect(errCode(applyCommand(p, { type: 'updateClip', clipId: 'x', patch: { style: { shadow: { color: 'black', opacity: 1, blur: 0, x: 0, y: 0 } } } }))).toBe('invalid-argument');
     expect(errCode(applyCommand(p, { type: 'updateClip', clipId: 'x', patch: { style: { stroke: { color: '#FFFFFF', width: 0.5 } } } }))).toBe('invalid-argument');
+    const box = { radius: 0.3, padX: 0.5, padY: 0.2, x: 0, y: 0, opacity: 0.6 };
+    expect(errCode(applyCommand(p, { type: 'updateClip', clipId: 'x', patch: { style: { box } } }))).toBe('ok');
+    expect(errCode(applyCommand(p, { type: 'updateClip', clipId: 'x', patch: { style: { box: { ...box, opacity: 2 } } } }))).toBe('invalid-argument');
   });
 });
 

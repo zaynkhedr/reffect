@@ -1,3 +1,4 @@
+import { DEFAULT_TEXT_BOX, type TextBoxStyle } from '../core/types';
 import type { FramePlan } from '../core/timeline';
 import type { Id } from '../core/types';
 import { isNoAdjustment } from '../effects/adjust';
@@ -72,7 +73,7 @@ function keyOut(canvas: AnyCanvas, key: Key): void {
 
 const rgba = (hex: string, a: number) => `rgba(${parseInt(hex.slice(1, 3), 16)}, ${parseInt(hex.slice(3, 5), 16)}, ${parseInt(hex.slice(5, 7), 16)}, ${a})`;
 
-type TextStyleLike = { fontFamily: string; size: number; weight: number; italic?: boolean };
+type TextStyleLike = { fontFamily: string; size: number; weight: number; italic?: boolean; background?: string | null; box?: TextBoxStyle | null };
 export const fontOf = (s: TextStyleLike, frameH: number) => `${s.italic ? 'italic ' : ''}${s.weight} ${s.size * frameH}px ${s.fontFamily}`;
 
 let measurer: Canvas2D | null = null;
@@ -83,7 +84,8 @@ export function textBox(text: string, style: TextStyleLike, frameH: number): { w
   if (!measurer) return { w: px * text.length * 0.5, h: px * 1.25 };
   measurer.font = fontOf(style, frameH);
   const lines = text.split('\n');
-  return { w: Math.max(...lines.map((l) => measurer!.measureText(l).width)) + px * 0.8, h: lines.length * px * 1.25 + px * 0.4 };
+  const { padX, padY } = (style.background && style.box) || DEFAULT_TEXT_BOX;
+  return { w: Math.max(...lines.map((l) => measurer!.measureText(l).width)) + px * padX * 2, h: lines.length * px * 1.25 + px * padY * 2 };
 }
 
 type Placed = { x: number; y: number; scale: number; rotation: number; opacity: number };
@@ -254,9 +256,16 @@ export async function renderPlan(
       const x = align === 'left' ? width / 2 - blockW / 2 : align === 'right' ? width / 2 + blockW / 2 : width / 2;
       ctx.textAlign = align;
       if (style.background) {
-        const w = blockW + px * 0.8;
+        const box = style.box ?? DEFAULT_TEXT_BOX;
+        const w = blockW + px * box.padX * 2;
+        const h = lines.length * lineH + px * box.padY * 2;
+        ctx.save();
+        ctx.globalAlpha *= box.opacity;
         ctx.fillStyle = style.background;
-        ctx.fillRect(width / 2 - w / 2, top - lineH / 2 - px * 0.2, w, lines.length * lineH + px * 0.4);
+        ctx.beginPath();
+        ctx.roundRect(width / 2 - w / 2 + box.x * px, top - lineH / 2 - box.padY * px + box.y * px, w, h, Math.min(box.radius * px, w / 2, h / 2));
+        ctx.fill();
+        ctx.restore();
       }
       if (style.shadow) {
         ctx.shadowColor = rgba(style.shadow.color, style.shadow.opacity);

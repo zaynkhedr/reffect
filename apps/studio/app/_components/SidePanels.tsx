@@ -4,6 +4,8 @@ import { CATEGORY_NAMES, effectTargets, localize, type EffectCategory, type Effe
 import { useEffects } from '../_lib/effects';
 import { T, useLocale } from '../_lib/strings';
 import { useStudio } from '../_state/studio';
+import { DEFAULT_TEXT_BOX, type TextStyle } from '@reffect/engine';
+import { TEXT_TEMPLATES, type TemplateId } from '../_lib/text-templates';
 import { FilmIcon, FolderIcon, NodesIcon, SparklesIcon, TextIcon } from '@reffect/design/react';
 import { MediaPanel } from './MediaPanel';
 import { NodesPanel } from './NodesPanel';
@@ -67,23 +69,56 @@ export function SidePanel({ panel, onPanel, onImport, compact = false, className
   );
 }
 
+/** One template: a sample drawn the way it will look. Selecting the card adds it. */
+function TemplateCard({ id, style, label, onAdd }: { id: TemplateId; style: Partial<TextStyle>; label: string; onAdd(id: TemplateId): void }) {
+  const box = style.background ? (style.box ?? DEFAULT_TEXT_BOX) : null;
+  return (
+    <button type="button" onClick={() => onAdd(id)} className="group flex min-w-0 flex-col gap-1.5 rounded-md text-start outline-2 outline-transparent focus-visible:shadow-[0_0_0_2px_var(--color-focus)]">
+      {/* the sample sits on a dark frame in both themes, like text over video */}
+      <span aria-hidden dir="auto" className="group-hover:border-focus flex aspect-video w-full items-center justify-center overflow-hidden rounded-md border border-[var(--site-line)] bg-[#1a191d]">
+        <span
+          style={{
+            fontSize: id === 'title' || id === 'outline' ? 22 : 15,
+            fontWeight: style.weight ?? 700,
+            color: style.color ?? '#FFFFFF',
+            background: box ? `color-mix(in srgb, ${style.background} ${box.opacity * 100}%, transparent)` : undefined,
+            borderRadius: box ? `${box.radius}em` : undefined,
+            padding: box ? `${box.padY}em ${box.padX}em` : undefined,
+            textShadow: style.shadow === null ? undefined : '1px 1px 4px rgb(0 0 0 / 0.64)',
+            WebkitTextStroke: style.stroke ? `3px ${style.stroke.color}` : undefined,
+            paintOrder: 'stroke fill',
+          }}
+        >
+          {T.textSample}
+        </span>
+      </span>
+      <span className="text-fg-muted group-hover:text-fg truncate px-0.5 text-xs">{label}</span>
+    </button>
+  );
+}
+
 function TextPanel() {
   const addText = useStudio((s) => s.addText);
+  const names: Record<TemplateId, string> = { plain: T.tplPlain, title: T.tplTitle, caption: T.tplCaption, highlight: T.tplHighlight, pill: T.tplPill, outline: T.tplOutline };
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className={panelBar}>
         <h2 className={sectionLabel}>{T.navText}</h2>
       </div>
-      <div className="flex flex-col gap-2 px-3 pb-3">
+      <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-3 pb-3">
         <button
           type="button"
-          onClick={addText}
+          onClick={() => addText()}
           className={actionBtn}
         >
           <TextIcon size={16} />
           {T.addText}
         </button>
         <p className="text-fg-subtle px-1 text-xs">{T.addTextHint}</p>
+        <h3 className={`${sectionLabel} px-1 pt-3`}>{T.textTemplates}</h3>
+        <div className="grid grid-cols-2 gap-2">
+          {TEXT_TEMPLATES.map((t) => <TemplateCard key={t.id} id={t.id} style={t.style} label={names[t.id]} onAdd={addText} />)}
+        </div>
       </div>
     </div>
   );

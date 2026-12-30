@@ -1,9 +1,10 @@
 'use client';
 
-import { containScale, findClip, localize, type Clip, type EffectInstance, type Id, type ParamDef, type ParamValue } from '@reffect/engine';
+import { containScale, DEFAULT_TEXT_BOX, findClip, localize, type Clip, type EffectInstance, type Id, type ParamDef, type ParamValue } from '@reffect/engine';
 import { useRef, useState, type ReactNode } from 'react';
 import { effectClipLabel, useEffects } from '../_lib/effects';
 import { DEFAULT_FONT, FONTS } from '../_lib/fonts';
+import { defaultShadow } from '../_lib/text-templates';
 import { formatTime } from '../_lib/render';
 import { T, useLocale } from '../_lib/strings';
 import { selectProject, useStudio, type ClipPatch } from '../_state/studio';
@@ -119,7 +120,6 @@ function Toggle({ label, on, onChange, children }: { label: string; on: boolean;
   );
 }
 
-const SHADOW = { color: '#000000', opacity: 0.6, blur: 0.008, x: 0.003, y: 0.003 };
 const STROKE = { color: '#000000', width: 0.004 };
 const UNIT_LABEL: Record<string, string> = { px: 'px', '%': '%', deg: '°', x: '×' };
 
@@ -304,7 +304,12 @@ export function NodesPanel() {
     const fonts = FONTS.some((f) => f.stack === st.fontFamily) ? FONTS : [...FONTS, { label: st.fontFamily.split(',')[0]!.replace(/"/g, ''), stack: st.fontFamily }];
     const weights = [400, 500, 700, 900];
     const weightLabel = (w: number) => (w === 400 ? T.weightRegular : w === 500 ? T.weightMedium : w === 700 ? T.weightBold : w === 900 ? T.weightBlack : String(w));
-    const shadow = st.shadow ?? SHADOW;
+    const shadow = st.shadow ?? defaultShadow(height);
+    const box = st.box ?? DEFAULT_TEXT_BOX;
+    const em = st.size * height;
+    const boxField = (label: string, key: 'radius' | 'padX' | 'padY' | 'x' | 'y', min: number, max: number) => (
+      <NumberField label={label} value={box[key] * em} min={min * em} max={max * em} unit="px" slider onCommit={(v) => setStyle({ box: { ...box, [key]: v / em } })} />
+    );
     const stroke = st.stroke ?? STROKE;
     const aligns = [{ id: 'start', Icon: AlignStartIcon, label: T.alignStart }, { id: 'center', Icon: AlignCenterIcon, label: T.alignCenter }, { id: 'end', Icon: AlignEndIcon, label: T.alignEnd }] as const;
     return (
@@ -330,12 +335,18 @@ export function NodesPanel() {
         <ColorField label={T.fieldColor} value={st.color} onCommit={(v) => setStyle({ color: v })} />
         <Toggle label={T.fieldBackground} on={!!st.background} onChange={(v) => setStyle({ background: v ? '#000000' : null })}>
           <ColorField label={T.fieldColor} value={st.background ?? '#000000'} onCommit={(v) => setStyle({ background: v })} />
+          <NumberField label={T.fieldOpacity} value={box.opacity * 100} min={0} max={100} unit="%" slider onCommit={(v) => setStyle({ box: { ...box, opacity: v / 100 } })} />
+          {boxField(T.fieldRadius, 'radius', 0, 1.5)}
+          {boxField(T.fieldPaddingX, 'padX', 0, 2)}
+          {boxField(T.fieldPaddingY, 'padY', 0, 2)}
+          {boxField(T.fieldOffsetX, 'x', -2, 2)}
+          {boxField(T.fieldOffsetY, 'y', -2, 2)}
         </Toggle>
         <Toggle label={T.fieldOutline} on={!!st.stroke} onChange={(v) => setStyle({ stroke: v ? STROKE : null })}>
           <ColorField label={T.fieldColor} value={stroke.color} onCommit={(v) => setStyle({ stroke: { ...stroke, color: v } })} />
           <NumberField label={T.fieldThickness} value={stroke.width * height} min={0} max={height * 0.03} digits={1} unit="px" slider onCommit={(v) => setStyle({ stroke: { ...stroke, width: v / height } })} />
         </Toggle>
-        <Toggle label={T.fieldShadow} on={!!st.shadow} onChange={(v) => setStyle({ shadow: v ? SHADOW : null })}>
+        <Toggle label={T.fieldShadow} on={!!st.shadow} onChange={(v) => setStyle({ shadow: v ? defaultShadow(height) : null })}>
           <ColorField label={T.fieldColor} value={shadow.color} onCommit={(v) => setStyle({ shadow: { ...shadow, color: v } })} />
           <NumberField label={T.fieldOpacity} value={shadow.opacity * 100} min={0} max={100} unit="%" slider onCommit={(v) => setStyle({ shadow: { ...shadow, opacity: v / 100 } })} />
           <NumberField label={T.fieldBlur} value={shadow.blur * height} min={0} max={height * 0.05} digits={1} unit="px" slider onCommit={(v) => setStyle({ shadow: { ...shadow, blur: v / height } })} />

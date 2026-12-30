@@ -7,7 +7,7 @@ import {
 import { openVideoSource, type VideoSource } from '@reffect/engine/host';
 import { displaySize } from '@reffect/engine/media';
 import { computePeaks, decodeAudio, player, playbackClock } from '../_lib/audio';
-import { DEFAULT_FONT } from '../_lib/fonts';
+import { TEXT_TEMPLATES, templateStyle, type TemplateId } from '../_lib/text-templates';
 import { effects } from '../_lib/effects';
 import { newId } from '../_lib/id';
 import { stopPlaybackReaders } from '../_lib/playback';
@@ -141,7 +141,7 @@ interface StudioState {
   updateClip(clipId: Id, patch: ClipPatch): void;
   /** Puts an effect on the selected clip (video or text), with its default settings. Returns false, and says why, when it cannot. */
   addEffectToSelection(definitionId: string): boolean;
-  addText(): void;
+  addText(template?: TemplateId): void;
   play(): void;
   pause(): void;
   togglePlay(): void;
@@ -548,7 +548,7 @@ export const useStudio = create<StudioState>((set, get) => {
       return true;
     },
 
-    addText() {
+    addText(template = 'plain') {
       const { history, playhead } = get();
       const p = history.present;
       const track = p.tracks.find((t) => t.kind === 'text');
@@ -560,8 +560,8 @@ export const useStudio = create<StudioState>((set, get) => {
       }
       const clip: TextClip = {
         id: newId(), kind: 'text', start, duration: d, text: T.textDefault,
-        style: { fontFamily: DEFAULT_FONT, size: 0.06, weight: 700, color: '#FFFFFF', align: 'center', background: null },
-        transform: IDENTITY_TRANSFORM,
+        style: templateStyle(template, p.settings.height),
+        transform: { ...IDENTITY_TRANSFORM, ...TEXT_TEMPLATES.find((t) => t.id === template)?.place },
       };
       const cmds: Command[] = [...(track ? [] : [{ type: 'addTrack', trackId, kind: 'text' } as const]), { type: 'addClip', trackId, clip }];
       if (get().run(cmds)) set({ selection: [clip.id] });

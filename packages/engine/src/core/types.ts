@@ -14,6 +14,18 @@ export interface Transform {
   opacity: number;
 }
 
+export interface TextBoxStyle {
+  radius: number;
+  padX: number;
+  padY: number;
+  /** Offset of the background from the text. */
+  x: number;
+  y: number;
+  opacity: number;
+}
+
+export const DEFAULT_TEXT_BOX: TextBoxStyle = { radius: 0, padX: 0.4, padY: 0.2, x: 0, y: 0, opacity: 1 };
+
 export interface TextStyle {
   fontFamily: string;
   /** Font size as a fraction of the frame height, so it is resolution independent. */
@@ -22,6 +34,8 @@ export interface TextStyle {
   color: string;
   align: 'start' | 'center' | 'end';
   background: string | null;
+  /** How the background is shaped. Lengths are multiples of the font size, so they follow the text. Absent: square corners around the text. */
+  box?: TextBoxStyle | null;
   italic?: boolean;
   /** Offsets and blur are fractions of the frame height, like `size`. Absent or null: no shadow. */
   shadow?: { color: string; opacity: number; blur: number; x: number; y: number } | null;

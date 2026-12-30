@@ -139,7 +139,8 @@ element with `role="group"` and an accessible name.
 ### 5.2 Value fields
 
 Text, number and select fields share the appearance of the search field: a `site-line` hairline on `canvas`, `md`
-corners, and on focus a `focus` edge with a soft halo. Use `valueField` on the control itself, and `valueBox` around
+corners, and on focus a `focus` edge with a soft halo. Fields have no transition, so that they change theme together
+with the surface around them. Use `valueField` on the control itself, and `valueBox` around
 an input that shows a unit. Do not give a field a fill or a ring of its own.
 
 ## 6. Components (`react/`)
@@ -189,6 +190,9 @@ The site header is transparent over `GlassBackdrop` and keeps its bottom line.
 
 - Panel actions (extract audio, add text, fit and fill) use `actionBtn`. Dashed borders are kept for drop targets.
 - Effects are listed as `outlineCard`.
+- The text panel offers "Add text" and a grid of templates. A template card shows a sample on a dark frame, and
+  selecting the card adds the text; there is no second button.
+- New text has a shadow only: black at 64% opacity, blur 24 and offset 6, 6, in pixels of a 1920 px tall frame.
 - Trimming the edge of one selected clip trims the same edge of every selected clip by the same amount. The group
   stops at the first limit any of them reaches, and the change is one undo step.
 - Track buttons are hidden by default. Settings turns them on, and the choice is stored in the browser.
