@@ -42,7 +42,7 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
         </Reveal>
       </section>
 
-      <div className="section-screen flex flex-col overflow-clip bg-[var(--site-raised)] px-4 pt-12 justify-end! sm:px-8">
+      <div className="section-screen hero-wash wash-reverse flex flex-col overflow-clip px-4 pt-12 justify-end! sm:px-8">
         <EditorPreview title={t('preview')} />
       </div>
 
