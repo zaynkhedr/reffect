@@ -84,7 +84,7 @@ export default function ProjectsPage() {
   const preview = (p: ProjectRecord) => (
     <div className="bg-bg border-line relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-lg border">
       {posters.get(p.id) ? <img src={posters.get(p.id)} alt="" className="size-full object-contain" /> : <FilmIcon size={24} />}
-      <bdi dir="ltr" className="bg-canvas/80 absolute start-2 bottom-2 rounded-full px-2 py-0.5 text-[11px] tabular-nums">{p.durationUs > 0 ? duration(p.durationUs) : T.projectsEmpty}</bdi>
+      <span className="bg-canvas/80 absolute start-2 bottom-2 rounded-full px-2 py-0.5 text-[11px] tabular-nums"><bdi>{p.durationUs > 0 ? duration(p.durationUs) : T.projectsEmpty}</bdi></span>
     </div>
   );
 

@@ -82,7 +82,7 @@ export function FeedbackModal({ onClose }: { onClose(): void }) {
             onKeyDown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) void send(); }}
             className={`${textArea} min-h-40 pb-7`}
           />
-          <bdi dir="ltr" className="text-fg-subtle pointer-events-none absolute bottom-2 end-3 text-[11px] tabular-nums">{message.length}/{MAX}</bdi>
+          <span className="text-fg-subtle pointer-events-none absolute bottom-2 end-3 text-[11px] tabular-nums"><bdi dir="ltr">{message.length}/{MAX}</bdi></span>
         </div>
 
         <label className="text-fg-muted flex items-start gap-2.5 text-xs">
