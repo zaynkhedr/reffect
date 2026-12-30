@@ -3,13 +3,14 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { ThemeToggle } from './ThemeToggle';
 import { LocaleMenu } from './LocaleMenu';
-import { Logo } from '@reffect/design/react';
+import { GlassBackdrop, Logo } from '@reffect/design/react';
 
 /** Marketing-site header: language, sign in, sign up. */
 export function Header() {
   const t = useTranslations('nav');
   return (
-    <header className="bg-canvas sticky top-0 z-40 border-b border-[var(--site-line)]">
+    <header className="sticky top-0 z-40 border-b border-[var(--site-line)]">
+      <GlassBackdrop />
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between border-x border-[var(--site-line)] px-4 sm:px-8">
       <Link href="/" className="flex items-center rounded-md" aria-label="Reffect">
         <Logo size="sm" wordmark />

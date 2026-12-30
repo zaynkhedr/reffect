@@ -94,6 +94,8 @@ follow the measurements of the screen that is coming. A screen keeps its own lay
 
 `hero-wash`: three soft lights in the brand colours with a fine grain. Static.
 
+`wash-reverse`, added to `hero-wash`, flips the lights vertically for the section that follows.
+
 ## 5. Recipes (`styles.ts`)
 
 Class strings for `className`.
@@ -143,7 +145,8 @@ A component takes its text as props and never reads an app's state.
 | `ResizeHandle` | `orientation`, `value`, `min`, `max`, `invert`, `rtl`, `label`, `onChange`, `onReset`, `className` | A hairline that becomes a 2px blue line on hover, focus or drag. Arrow keys and double-click work |
 | `Switch` | `checked`, `onChange`, `label` | |
 | `Checkbox` | Standard `input` attributes except `type` | Rounded square that fills with the accent; wrap it in a `label` |
-| `WindowFrame` | `title`, `docked`, `className`, `children` | Desktop window frame. `docked` removes the bottom edge and corners so that the frame meets the line below |
+| `GlassBackdrop` | none | Server safe. Progressive frosted glass behind a positioned bar. Solid where blur is unsupported or reduced transparency is requested |
+| `WindowFrame` | `title`, `docked`, `className`, `children` | Desktop window frame with `crimson`, `amber` and `green` controls. `docked` removes the bottom edge and corners so that the frame meets the line below |
 | `tile`, `TOOL_PATHS` | | Tool tile style and the `cut`, `text`, `effect`, `audio` drawings |
 
 ### Icons
@@ -157,8 +160,12 @@ accept `size` only; `SeekIcon` takes `n` (seconds), `forward` and `size` (defaul
 
 ### 7.1 Landing page editor preview
 
+- The section behind the frame uses `hero-wash wash-reverse`: the first screen's lights upside down, with the
+  same grain.
 - The frame is `docked`: the section has no bottom padding, and the frame ends on the section line.
 - The timeline shows the ruler, the lanes and the playhead. It has no track buttons.
+
+The site header is transparent over `GlassBackdrop` and keeps its bottom line.
 
 ### 7.2 Studio projects page
 
