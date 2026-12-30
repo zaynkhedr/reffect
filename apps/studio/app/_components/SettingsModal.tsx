@@ -9,7 +9,7 @@ import { SystemIcon, FilmIcon, FolderIcon, LanguageIcon, SettingsIcon } from '@r
 import { Select } from './Select';
 import { SEEK_STEPS, usePrefs } from '../_lib/prefs';
 import { Modal } from './Modal';
-import { iconBtn, pillSecondary } from '@reffect/design/styles';
+import { iconBtn, pillSecondary, valueField } from '@reffect/design/styles';
 
 const SIZES = [
   { ratio: '16:9', w: 1920, h: 1080 },
@@ -20,7 +20,7 @@ const SIZES = [
   { ratio: '21:9', w: 2560, h: 1080 },
 ];
 const FPS = [24, 25, 30, 50, 60];
-const field = 'bg-canvas text-fg h-9 rounded-md px-3 text-sm outline-none transition-shadow duration-200 ease-standard focus:shadow-[0_0_0_2px_var(--color-fg)]';
+const field = `${valueField} h-9 text-sm`;
 
 type SectionId = 'project' | 'language' | 'media' | 'system' | 'timeline';
 

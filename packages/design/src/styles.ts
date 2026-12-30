@@ -63,6 +63,14 @@ const halo = 'focus:border-focus focus:shadow-[0_0_0_3px_color-mix(in_oklab,var(
 export const textArea = `bg-canvas text-fg placeholder:text-fg-subtle w-full resize-none rounded-md p-3 text-sm ${control} ${halo}`;
 /** A search field with a magnifier at its start. */
 export const searchField = `bg-canvas text-fg placeholder:text-fg-subtle h-8 w-full rounded-md ps-8 pe-3 text-xs ${control} ${halo}`;
+/** A field that takes a value, drawn like the search field. Add the height, the width and the text size. */
+export const valueField = `bg-canvas text-fg placeholder:text-fg-subtle rounded-md px-3 disabled:opacity-60 ${control} ${halo}`;
+/** The same field as a box around an input and its unit. */
+export const valueBox = `bg-canvas text-fg flex items-center gap-1 rounded-md px-2 ${control} focus-within:border-focus focus-within:shadow-[0_0_0_3px_color-mix(in_oklab,var(--color-focus)_25%,transparent)]`;
+/** A full-width action inside a panel: a solid hairline, no fill. */
+export const actionBtn = `border-line-strong text-fg hover:bg-raised flex h-9 w-full shrink-0 items-center justify-center gap-2 rounded-md border text-xs font-medium ${ease} ${ring}`;
+/** A card inside a panel: a hairline, no fill. */
+export const outlineCard = 'flex flex-col gap-3 rounded-md border border-[var(--site-line)] p-3';
 /** A segmented control: the track, and one choice in it (mark the chosen one with aria-pressed). */
 export const segmented = 'bg-bg flex h-8 shrink-0 items-center gap-0.5 rounded-md border border-[var(--site-line)] p-0.5';
 export const segment = `text-fg-muted hover:text-fg aria-pressed:bg-raised aria-pressed:text-fg inline-flex h-full items-center gap-1.5 rounded-[6px] px-3 text-xs whitespace-nowrap aria-pressed:font-semibold ${ease} ${ring}`;

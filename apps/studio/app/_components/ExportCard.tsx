@@ -12,7 +12,7 @@ import { WATERMARK_LAYOUT, watermarkImage } from '../_lib/watermark';
 import { DEFAULT_PROJECT_NAME, T, useLocale } from '../_lib/strings';
 import { selectProject, useStudio } from '../_state/studio';
 import { ArrowStartIcon, DownloadIcon } from '@reffect/design/react';
-import { pillPrimary, pillSecondary, sectionLabel } from '@reffect/design/styles';
+import { pillPrimary, pillSecondary, sectionLabel, valueBox } from '@reffect/design/styles';
 
 const SCALES = [1, 0.75, 0.5];
 const PREVIEW_BOX = { w: 480, h: 360 };
@@ -325,7 +325,7 @@ export function ExportCard({ onClose, openSignal }: { onClose(): void; openSigna
 
                 <label className="flex flex-col gap-2 text-xs">
                   <span className="text-fg-muted">{T.exportFileName}</span>
-                  <span dir="ltr" className="bg-canvas flex h-10 items-center rounded-md px-3 outline-2 outline-transparent focus-within:shadow-[0_0_0_2px_var(--color-fg)]">
+                  <span dir="ltr" className={`${valueBox} h-10 !px-3`}>
                     <input dir="auto" value={name} disabled={!!handle} maxLength={120} onChange={(e) => setTypedName(e.target.value)} className="text-fg min-w-0 flex-1 bg-transparent text-right text-sm outline-none disabled:opacity-60" />
                     <span className="text-fg-subtle ms-1 text-sm"><bdi dir="ltr">{fmt.ext}</bdi></span>
                   </span>

@@ -7,7 +7,7 @@ import { useStudio } from '../_state/studio';
 import { FilmIcon, FolderIcon, NodesIcon, SparklesIcon, TextIcon } from '@reffect/design/react';
 import { MediaPanel } from './MediaPanel';
 import { NodesPanel } from './NodesPanel';
-import { panelBar, rail, railButton, railButtonOff, railButtonOn, sectionCard, sectionLabel } from '@reffect/design/styles';
+import { actionBtn, panelBar, rail, railButton, railButtonOff, railButtonOn, sectionCard, sectionLabel } from '@reffect/design/styles';
 import { isTouch } from './ui';
 
 export type PanelId = 'media' | 'text' | 'effects' | 'nodes';
@@ -78,7 +78,7 @@ function TextPanel() {
         <button
           type="button"
           onClick={addText}
-          className="border-line-strong text-fg-muted hover:text-fg hover:bg-raised flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-dashed text-xs outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_var(--color-fg)]"
+          className={actionBtn}
         >
           <TextIcon size={16} />
           {T.addText}

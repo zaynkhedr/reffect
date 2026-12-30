@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { T } from '../_lib/strings';
+import { valueField } from '@reffect/design/styles';
 
 const PRESETS = ['#FFFFFF', '#000000', '#00C2FF', '#FFC200', '#FF002C', '#00FF00', '#2563FF', '#FF7A00'];
 const W = 240;
@@ -143,7 +144,7 @@ export function ColorField({ label, value, onCommit }: { label: string; value: s
               onBlur={() => applyHex(hex ?? live)}
               onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); e.stopPropagation(); }}
               aria-label="HEX"
-              className="bg-canvas text-fg h-8 min-w-0 flex-1 rounded-md px-2 text-xs tabular-nums outline-none focus:shadow-[0_0_0_2px_var(--color-fg)]"
+              className={`${valueField} h-8 min-w-0 flex-1 !px-2 text-xs tabular-nums`}
             />
             {canPick && (
               <button

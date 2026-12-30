@@ -118,6 +118,9 @@ Class strings for `className`.
 | `sectionCard`, `sectionLabel` | Editor section and its title |
 | `column` | The site's ruled column |
 | `textArea`, `searchField` | Multi-line and search fields: hairline edge, accent halo on focus |
+| `valueField`, `valueBox` | Every field that takes a value (section 5.2) |
+| `actionBtn` | Full-width action inside a panel: solid hairline, no fill |
+| `outlineCard` | Card inside a panel, such as one effect: hairline, no fill |
 | `tabs`, `tab` | Selection style 1: separate tinted tabs (section 5.1) |
 | `segmented`, `segment` | Selection style 2: segmented control (section 5.1) |
 | `dangerBtn` | Confirms a destructive dialog |
@@ -132,6 +135,12 @@ element with `role="group"` and an accessible name.
 |---|---|---|---|---|
 | 1. Tabs | `tabs`, `tab` | No container. The chosen tab has a soft `focus` tint and `focus` text | Switching between sets of content | Current, Drafts and Deleted on the projects page |
 | 2. Segmented control | `segmented`, `segment` | A bordered track. The chosen segment is raised, with `fg` text | A view option beside a field | Last edited and Name, beside the project search |
+
+### 5.2 Value fields
+
+Text, number and select fields share the appearance of the search field: a `site-line` hairline on `canvas`, `md`
+corners, and on focus a `focus` edge with a soft halo. Use `valueField` on the control itself, and `valueBox` around
+an input that shows a unit. Do not give a field a fill or a ring of its own.
 
 ## 6. Components (`react/`)
 
@@ -178,6 +187,10 @@ The site header is transparent over `GlassBackdrop` and keeps its bottom line.
 
 ### 7.3 Studio editor
 
+- Panel actions (extract audio, add text, fit and fill) use `actionBtn`. Dashed borders are kept for drop targets.
+- Effects are listed as `outlineCard`.
+- Trimming the edge of one selected clip trims the same edge of every selected clip by the same amount. The group
+  stops at the first limit any of them reaches, and the change is one undo step.
 - Track buttons are hidden by default. Settings turns them on, and the choice is stored in the browser.
 - The project name shows a text cursor, because selecting it starts renaming.
 

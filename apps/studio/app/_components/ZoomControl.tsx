@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { T } from '../_lib/strings';
 import { useStudio, ZOOM_DEFAULT, ZOOM_MAX, ZOOM_MIN } from '../_state/studio';
 import { SearchIcon } from '@reffect/design/react';
-import { pillSecondary, sectionLabel } from '@reffect/design/styles';
+import { pillSecondary, sectionLabel, valueBox } from '@reffect/design/styles';
 
 const MENU_W = 288;
 const LOG_RANGE = Math.log(ZOOM_MAX / ZOOM_MIN);
@@ -87,7 +87,7 @@ export function ZoomControl({ onFit }: { onFit: () => void }) {
               style={{ '--p': `${(Math.log(pps / ZOOM_MIN) / LOG_RANGE) * 100}%` } as React.CSSProperties}
               className="min-w-0 flex-1"
             />
-            <label dir="ltr" className="bg-canvas text-fg flex h-9 w-20 items-center justify-center gap-0.5 rounded-lg text-sm tabular-nums transition-shadow focus-within:shadow-[0_0_0_2px_var(--color-fg)]">
+            <label dir="ltr" className={`${valueBox} h-8 w-20 justify-center text-xs tabular-nums`}>
               <input
                 inputMode="decimal"
                 value={draft ?? String(percent)}

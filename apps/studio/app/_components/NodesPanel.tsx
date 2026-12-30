@@ -8,9 +8,10 @@ import { formatTime } from '../_lib/render';
 import { T, useLocale } from '../_lib/strings';
 import { selectProject, useStudio, type ClipPatch } from '../_state/studio';
 import { ColorField } from './ColorPicker';
+import { Select } from './Select';
 import { AlignCenterIcon, AlignEndIcon, AlignStartIcon, ChevronDownIcon, ChevronUpIcon, FilmIcon, SparklesIcon, SpeakerIcon, TextIcon, TrashIcon, UploadIcon } from '@reffect/design/react';
 import { Switch } from '@reffect/design/react';
-import { iconBtn, pillSecondary, sectionLabel, textArea } from '@reffect/design/styles';
+import { actionBtn, iconBtn, outlineCard, sectionLabel, textArea, valueBox, valueField } from '@reffect/design/styles';
 
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
 const round = (n: number, digits: number) => Math.round(n * 10 ** digits) / 10 ** digits;
@@ -36,7 +37,7 @@ function NumberField(props: { label: string; value: number; min: number; max: nu
     <div className="flex flex-col gap-1.5 text-xs">
       <label className="flex items-center justify-between gap-3">
         <span className="text-fg-muted">{label}</span>
-        <span dir="ltr" className="bg-bg flex h-8 w-24 items-center gap-1 rounded-md px-2 transition-shadow duration-200 ease-standard focus-within:shadow-[0_0_0_2px_var(--color-fg)]">
+        <span dir="ltr" className={`${valueBox} h-8 w-24`}>
           <input
             inputMode="decimal"
             value={draft ?? String(round(shown, digits))}
@@ -98,9 +99,9 @@ function SelectField({ label, value, options, onChange }: { label: string; value
   return (
     <label className="flex items-center justify-between gap-3 text-xs">
       <span className="text-fg-muted">{label}</span>
-      <select value={value} onChange={(e) => onChange(e.target.value)} className="bg-bg text-fg h-8 w-32 rounded-md px-2 outline-none focus-visible:shadow-[0_0_0_2px_var(--color-fg)]">
+      <Select value={value} onChange={(e) => onChange(e.target.value)} className={`${valueField} h-8 w-32 !px-2`}>
         {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-      </select>
+      </Select>
     </label>
   );
 }
@@ -160,7 +161,7 @@ function EffectsSection({ clipId, list }: { clipId: Id; list: EffectInstance[] }
         const def = registry.get(e.effect);
         const name = def ? localize(def.name, locale) : e.effect;
         return (
-          <div key={e.id} className="bg-bg flex flex-col gap-3 rounded-md p-2.5">
+          <div key={e.id} className={outlineCard}>
             <div className="flex items-center gap-1 text-xs font-medium">
               <span className="min-w-0 flex-1 truncate" title={name}>{name}</span>
               {i > 0 && <button type="button" aria-label={T.effectMoveUp} data-tip={T.effectMoveUp} onClick={() => run({ type: 'moveEffect', clipId, effectId: e.id, index: i - 1 })} className={iconBtn}><ChevronUpIcon size={14} /></button>}
@@ -257,11 +258,11 @@ export function NodesPanel() {
         <>
           <NumberField label={T.fieldWidth} value={t.scale * natW} min={natW * 0.05} max={natW * 4} unit="px" slider onCommit={(v) => patch({ transform: { scale: v / natW } })} />
           <ReadOut label={T.fieldHeight} value={`${Math.round(t.scale * natH)} px`} />
-          <div className="flex items-center justify-between gap-3 text-xs">
+          <div className="flex flex-col gap-1.5 text-xs">
             <span className="text-fg-muted">{T.fieldCanvasSize}</span>
-            <div className="flex items-center gap-1">
-              <button type="button" onClick={() => patch({ transform: { scale: fitScale } })} className={`${pillSecondary} h-8 px-3 text-xs`}>{T.fitCanvas}</button>
-              <button type="button" onClick={() => patch({ transform: { scale: fillScale } })} className={`${pillSecondary} h-8 px-3 text-xs`}>{T.fillCanvas}</button>
+            <div className="flex flex-wrap gap-2">
+              <button type="button" onClick={() => patch({ transform: { scale: fitScale } })} className={`${actionBtn} !w-auto flex-1 px-2 whitespace-nowrap`}>{T.fitCanvas}</button>
+              <button type="button" onClick={() => patch({ transform: { scale: fillScale } })} className={`${actionBtn} !w-auto flex-1 px-2 whitespace-nowrap`}>{T.fillCanvas}</button>
             </div>
           </div>
         </>
@@ -288,7 +289,7 @@ export function NodesPanel() {
         <NumberField label={T.fieldFadeIn} value={(c.fadeIn ?? 0) / 1e6} min={0} max={maxFade(c.fadeOut)} step={0.1} digits={1} unit="s" slider onCommit={(v) => patch({ fadeIn: Math.round(v * 1e6) })} />
         <NumberField label={T.fieldFadeOut} value={(c.fadeOut ?? 0) / 1e6} min={0} max={maxFade(c.fadeIn)} step={0.1} digits={1} unit="s" slider onCommit={(v) => patch({ fadeOut: Math.round(v * 1e6) })} />
         {c.kind === 'video' && (
-          <button type="button" onClick={() => extract(c.id)} className="border-line-strong text-fg-muted hover:text-fg hover:bg-raised flex h-9 w-full items-center justify-center gap-2 rounded-xl border border-dashed text-xs outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_var(--color-fg)]">
+          <button type="button" onClick={() => extract(c.id)} className={actionBtn}>
             <SpeakerIcon size={15} />
             {T.extractAudio}
           </button>
