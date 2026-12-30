@@ -1,7 +1,7 @@
 'use client';
 
 import { FilmIcon, FolderIcon, Logo, MusicIcon, NodesIcon, PauseIcon, PlayIcon, PlusIcon, SparklesIcon, SplitIcon, TextIcon, TrashIcon, UndoIcon, RedoIcon, DownloadIcon, WindowFrame } from '@reffect/design/react';
-import { appBar, CLIP_TINT, focusRing, iconBtn, panelBar, rail, railButton, railButtonOff, railButtonOn, sectionLabel, timelineBar, TRACK_FILL } from '@reffect/design/styles';
+import { appBar, CLIP_TINT, focusRing, iconBtn, panelBar, rail, railButton, railButtonOff, railButtonOn, sectionLabel, timelineBar } from '@reffect/design/styles';
 import { useReducedMotion } from 'motion/react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
@@ -21,8 +21,7 @@ const WAVE = Array.from({ length: 64 }, (_, i) => 24 + Math.round(Math.abs(Math.
 const span = (start: number, end: number) => ({ left: `${start * 100}%`, width: `${(end - start) * 100}%` });
 const clip = 'absolute inset-y-1 flex items-center overflow-hidden rounded-sm px-2 text-[10px] font-medium whitespace-nowrap';
 const lit = 'shadow-[inset_0_0_0_2px_var(--color-focus)]';
-const row = 'grid h-10 grid-cols-[4rem_1fr] border-b border-[var(--site-line)] sm:grid-cols-[7rem_1fr]';
-const head = 'flex items-center gap-2 border-e border-[var(--site-line)] px-2 text-[11px] font-medium sm:px-3';
+const row = 'relative h-10 border-b border-[var(--site-line)]';
 const PANELS = [
   { id: 'media', Icon: FolderIcon },
   { id: 'text', Icon: TextIcon },
@@ -191,37 +190,25 @@ export function EditorPreview({ title }: { title: string }) {
           </div>
           {/* time runs left to right in every language, as in the editor. Drag anywhere to scrub. */}
           <div dir="ltr" className="relative">
-            <div className="grid h-6 grid-cols-[4rem_1fr] border-b border-[var(--site-line)] sm:grid-cols-[7rem_1fr]">
-              <span className="border-e border-[var(--site-line)]" />
-              <span className="text-fg-subtle flex text-[10px] tabular-nums">
-                {Array.from({ length: LOOP / 1000 }, (_, i) => <span key={i} className="border-fg/15 flex-1 border-s ps-1 pt-1">{`0:0${i}`}</span>)}
-              </span>
+            <div className="text-fg-subtle flex h-6 border-b border-[var(--site-line)] text-[10px] tabular-nums">
+              {Array.from({ length: LOOP / 1000 }, (_, i) => <span key={i} className="border-fg/15 flex-1 border-s ps-1 pt-1">{`0:0${i}`}</span>)}
             </div>
             <div className={row}>
-              <span className={`${head} ${TRACK_FILL.amber}`}><TextIcon size={14} /><span className="max-sm:hidden">{t('text')}</span></span>
-              <div className="relative">
-                <div className={`${clip} ${CLIP_TINT.amber} ${now.text ? lit : ''}`} style={span(TEXT.start, TEXT.end)}><span className="truncate">{title}</span></div>
-              </div>
+              <div className={`${clip} ${CLIP_TINT.amber} ${now.text ? lit : ''}`} style={span(TEXT.start, TEXT.end)}><span className="truncate">{title}</span></div>
             </div>
             <div className={row}>
-              <span className={`${head} ${TRACK_FILL.green}`}><SparklesIcon size={14} /><span className="max-sm:hidden">{t('effects')}</span></span>
-              <div className="relative">
-                {EFFECTS.map((e) => (
-                  <div key={e.id} className={`${clip} ${CLIP_TINT.green} ${is(e.id) ? lit : ''}`} style={span(e.start, e.end)}>{name(e)}</div>
-                ))}
-              </div>
+              {EFFECTS.map((e) => (
+                <div key={e.id} className={`${clip} ${CLIP_TINT.green} ${is(e.id) ? lit : ''}`} style={span(e.start, e.end)}>{name(e)}</div>
+              ))}
             </div>
             <div className={`${row} border-b-0`}>
-              <span className={`${head} ${TRACK_FILL.cyan}`}><FilmIcon size={14} /></span>
-              <div className="relative">
-                <div className={`${clip} inset-x-0 justify-between gap-px bg-black/80`}>
-                  {WAVE.map((h, i) => <span key={i} className="w-0.5 rounded-full bg-white/45" style={{ height: `${h * 0.8}%` }} />)}
-                </div>
+              <div className={`${clip} inset-x-0 justify-between gap-px bg-black/80`}>
+                {WAVE.map((h, i) => <span key={i} className="w-0.5 rounded-full bg-white/45" style={{ height: `${h * 0.8}%` }} />)}
               </div>
             </div>
-            {/* the lane area only: the playhead starts where the track buttons end */}
+            {/* the playhead and its scrubbing area cover the lanes */}
             <div
-              className="absolute inset-y-0 right-0 left-16 cursor-col-resize touch-pan-y sm:left-28"
+              className="absolute inset-0 cursor-col-resize touch-pan-y"
               onPointerDown={(e) => {
                 scrubbing.current = true;
                 e.currentTarget.setPointerCapture(e.pointerId);
