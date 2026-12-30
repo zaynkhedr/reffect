@@ -198,6 +198,7 @@
     "studio": "Der Videoeditor, der im Browser läuft.",
     "android": "Die native Android-App in Kotlin.",
     "engine": "Die Bearbeitungs-Engine ohne UI-Framework.",
-    "design": "Das Designsystem von Website und Studio."
+    "design": "Das Designsystem von Website und Studio.",
+    "closing": "Dein Code könnte die nächste Spur sein"
   }
 }

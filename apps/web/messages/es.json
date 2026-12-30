@@ -198,6 +198,7 @@
     "studio": "El editor de vídeo que funciona en el navegador.",
     "android": "La aplicación nativa de Android, en Kotlin.",
     "engine": "El motor de edición, sin frameworks de interfaz.",
-    "design": "El sistema de diseño compartido por el sitio y el estudio."
+    "design": "El sistema de diseño compartido por el sitio y el estudio.",
+    "closing": "Tu código puede ser la próxima pista"
   }
 }

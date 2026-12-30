@@ -198,6 +198,7 @@
     "studio": "O editor de vídeo que roda no navegador.",
     "android": "O aplicativo Android nativo, em Kotlin.",
     "engine": "O motor de edição, sem framework de interface.",
-    "design": "O sistema de design compartilhado entre o site e o estúdio."
+    "design": "O sistema de design compartilhado entre o site e o estúdio.",
+    "closing": "Seu código pode ser a próxima faixa"
   }
 }

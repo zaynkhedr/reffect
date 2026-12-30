@@ -198,6 +198,7 @@
     "studio": "The video editor that runs in the browser.",
     "android": "The native Android app, in Kotlin.",
     "engine": "The editing engine, with no UI framework.",
-    "design": "The design system shared by the site and the studio."
+    "design": "The design system shared by the site and the studio.",
+    "closing": "Your code could be on the next track"
   }
 }

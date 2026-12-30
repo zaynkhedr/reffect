@@ -198,6 +198,7 @@
     "studio": "L’editor video che gira nel browser.",
     "android": "L’app Android nativa, in Kotlin.",
     "engine": "Il motore di montaggio, senza framework di interfaccia.",
-    "design": "Il design system condiviso da sito e studio."
+    "design": "Il design system condiviso da sito e studio.",
+    "closing": "Il tuo codice può essere la prossima traccia"
   }
 }
