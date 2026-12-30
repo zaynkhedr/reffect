@@ -180,8 +180,8 @@
     }
   },
   "developers": {
-    "title": "Du hältst dich für einen guten Entwickler? Beweise es.",
-    "lead": "Wir suchen einen Entwickler, der den Dienst mit uns weiterbringt: einen Videoeditor, der auf dem Gerät der Nutzer läuft, ohne eine einzige Datei hochzuladen. Leicht ist das nicht.",
+    "title": "Entwickle Reffect mit uns weiter",
+    "lead": "Wir suchen einen Entwickler, der den Dienst mit uns weiterbringt: einen Videoeditor, der Dateien auf dem Gerät der Nutzer verarbeitet.",
     "linkedin": "Schreib uns auf LinkedIn",
     "x": "Schreib uns auf X",
     "areasTitle": "Arbeitsbereiche",
@@ -199,6 +199,6 @@
     "android": "Die native Android-App in Kotlin.",
     "engine": "Die Bearbeitungs-Engine ohne UI-Framework.",
     "design": "Das Designsystem von Website und Studio.",
-    "closing": "Bis hierher gelesen? Zeig uns, was du kannst."
+    "closing": "Wir freuen uns darauf, deine Arbeiten zu sehen."
   }
 }

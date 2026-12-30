@@ -180,8 +180,8 @@
     }
   },
   "developers": {
-    "title": "Think you’re a good developer? Prove it.",
-    "lead": "We are looking for a developer who can help take the service further: a video editor that runs on the user’s device, without uploading a single file. It is not an easy job.",
+    "title": "Help us develop Reffect",
+    "lead": "We are looking for a developer to help take the service further: a video editor that processes files on the user’s own device.",
     "linkedin": "Message us on LinkedIn",
     "x": "Message on X",
     "areasTitle": "Where you can work",
@@ -199,6 +199,6 @@
     "android": "The native Android app, in Kotlin.",
     "engine": "The editing engine, with no UI framework.",
     "design": "The design system shared by the site and the studio.",
-    "closing": "Read this far? Show us what you can do."
+    "closing": "We would be glad to see your work."
   }
 }

@@ -33,7 +33,8 @@ const css = `/* GENERATED from src/tokens.ts. Do not edit by hand. */
 ${lines.join('\n')}
 }
 
-:root[data-theme='light'] {
+:root[data-theme='light'],
+[data-theme='light'] {
   color-scheme: light;
 ${lightLines.join('\n')}
 }

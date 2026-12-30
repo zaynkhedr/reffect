@@ -45,7 +45,8 @@
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
 }
 
-:root[data-theme='light'] {
+:root[data-theme='light'],
+[data-theme='light'] {
   color-scheme: light;
   --color-canvas: #FFFFFF;
   --color-bg: #F7F6F9;

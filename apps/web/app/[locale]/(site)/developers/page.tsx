@@ -37,53 +37,55 @@ export default function Developers({ params }: { params: Promise<{ locale: strin
   );
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-col border-x border-[var(--site-line)] *:border-b *:border-[var(--site-line)] [&>*:last-child]:border-b-0">
-      <section className="section-screen hero-wash flex flex-col items-center gap-8 px-4 py-24 text-center sm:px-8">
-        <h1 className="headline text-fg max-w-4xl text-5xl leading-[1.15] font-bold sm:text-7xl">{t('title')}</h1>
-        <p className="text-fg/55 max-w-xl text-base leading-relaxed text-balance sm:text-lg">{t('lead')}</p>
-        {actions}
-      </section>
+    <div data-theme="light" className="bg-canvas text-fg">
+      <main className="mx-auto flex w-full max-w-6xl flex-col border-x border-[var(--site-line)] *:border-b *:border-[var(--site-line)] [&>*:last-child]:border-b-0">
+        <section className="section-screen flex flex-col items-center gap-8 px-4 py-24 text-center sm:px-8">
+          <h1 className="headline text-fg max-w-4xl text-5xl leading-[1.15] font-bold sm:text-7xl">{t('title')}</h1>
+          <p className="text-fg/55 max-w-xl text-base leading-relaxed text-balance sm:text-lg">{t('lead')}</p>
+          {actions}
+        </section>
 
-      <section className="flex flex-col gap-10 bg-[var(--site-raised)] px-4 py-24 sm:px-8">
-        <h2 className="headline text-fg text-center text-3xl font-bold sm:text-5xl">{t('areasTitle')}</h2>
-        <ul className="bg-canvas flex flex-col overflow-hidden rounded-lg border border-[var(--site-line)]">
-          {TRACKS.map(({ tool, key, label, clip, start }) => (
-            <li key={key} className="flex items-stretch border-b border-[var(--site-line)] last:border-b-0">
-              <bdi dir="ltr" className={`flex w-24 shrink-0 items-center justify-center text-xs font-semibold sm:w-36 sm:text-sm ${label}`}>{tool}</bdi>
-              <div className="min-w-0 flex-1 p-2">
-                <p className={`text-fg rounded-sm border px-3 py-3 text-sm leading-relaxed sm:w-[68%] sm:px-4 ${clip} ${start}`}>{t(key)}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
+        <section className="flex flex-col gap-10 px-4 py-24 sm:px-8">
+          <h2 className="headline text-fg text-center text-3xl font-bold sm:text-5xl">{t('areasTitle')}</h2>
+          <ul className="bg-canvas flex flex-col overflow-hidden rounded-lg border border-[var(--site-line)]">
+            {TRACKS.map(({ tool, key, label, clip, start }) => (
+              <li key={key} className="flex items-stretch border-b border-[var(--site-line)] last:border-b-0">
+                <bdi dir="ltr" className={`flex w-24 shrink-0 items-center justify-center text-xs font-semibold sm:w-36 sm:text-sm ${label}`}>{tool}</bdi>
+                <div className="min-w-0 flex-1 p-2">
+                  <p className={`text-fg rounded-sm border px-3 py-3 text-sm leading-relaxed sm:w-[68%] sm:px-4 ${clip} ${start}`}>{t(key)}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-      <section className="flex flex-col *:border-[var(--site-line)]">
-        <h2 className="headline text-fg border-b px-4 py-16 text-center text-3xl font-bold sm:px-8 sm:text-5xl">{t('lookTitle')}</h2>
-        <ul className="grid divide-y divide-[var(--site-line)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          {(['look1', 'look2', 'look3'] as const).map((key) => (
-            <li key={key} className="text-fg px-4 py-12 text-lg leading-relaxed font-semibold text-balance sm:px-8 sm:py-16">{t(key)}</li>
-          ))}
-        </ul>
-      </section>
+        <section className="flex flex-col *:border-[var(--site-line)]">
+          <h2 className="headline text-fg border-b px-4 py-16 text-center text-3xl font-bold sm:px-8 sm:text-5xl">{t('lookTitle')}</h2>
+          <ul className="grid divide-y divide-[var(--site-line)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            {(['look1', 'look2', 'look3'] as const).map((key) => (
+              <li key={key} className="text-fg px-4 py-12 text-lg leading-relaxed font-semibold text-balance sm:px-8 sm:py-16">{t(key)}</li>
+            ))}
+          </ul>
+        </section>
 
-      <section className="flex flex-col *:border-[var(--site-line)]">
-        <h2 className="headline text-fg border-b px-4 py-16 text-center text-3xl font-bold sm:px-8 sm:text-5xl">{t('joinTitle')}</h2>
-        <ol className="grid divide-y divide-[var(--site-line)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          {(['join1', 'join2', 'join3'] as const).map((key, i) => (
-            <li key={key} className="flex flex-col gap-4 px-4 py-12 sm:px-8 sm:py-16">
-              <span aria-hidden className="headline text-fg text-6xl font-bold">{i + 1}</span>
-              <p className="text-fg/70 leading-relaxed">{t(key)}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
+        <section className="flex flex-col *:border-[var(--site-line)]">
+          <h2 className="headline text-fg border-b px-4 py-16 text-center text-3xl font-bold sm:px-8 sm:text-5xl">{t('joinTitle')}</h2>
+          <ol className="grid divide-y divide-[var(--site-line)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            {(['join1', 'join2', 'join3'] as const).map((key, i) => (
+              <li key={key} className="flex flex-col gap-4 px-4 py-12 sm:px-8 sm:py-16">
+                <span aria-hidden className="headline text-fg text-6xl font-bold">{i + 1}</span>
+                <p className="text-fg/70 leading-relaxed">{t(key)}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
 
-      <section className="hero-wash flex flex-col items-center gap-8 px-4 py-32 text-center sm:px-8">
-        <h2 className="headline text-fg max-w-3xl text-3xl font-bold sm:text-5xl">{t('closing')}</h2>
-        {actions}
-        <p className="text-fg-subtle text-xs">{t('terms')}</p>
-      </section>
-    </main>
+        <section className="flex flex-col items-center gap-8 px-4 py-32 text-center sm:px-8">
+          <h2 className="headline text-fg max-w-3xl text-3xl font-bold sm:text-5xl">{t('closing')}</h2>
+          {actions}
+          <p className="text-fg-subtle text-xs">{t('terms')}</p>
+        </section>
+      </main>
+    </div>
   );
 }

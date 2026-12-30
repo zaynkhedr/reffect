@@ -180,8 +180,8 @@
     }
   },
   "developers": {
-    "title": "Pensi di essere un bravo sviluppatore? Dimostralo.",
-    "lead": "Cerchiamo uno sviluppatore capace di far crescere il servizio con noi: un editor video che funziona sul dispositivo dell’utente, senza caricare un solo file. Non è un lavoro facile.",
+    "title": "Partecipa allo sviluppo di Reffect",
+    "lead": "Cerchiamo uno sviluppatore che aiuti a far crescere il servizio: un editor video che elabora i file sul dispositivo dell’utente.",
     "linkedin": "Scrivici su LinkedIn",
     "x": "Scrivici su X",
     "areasTitle": "Aree di lavoro",
@@ -199,6 +199,6 @@
     "android": "L’app Android nativa, in Kotlin.",
     "engine": "Il motore di montaggio, senza framework di interfaccia.",
     "design": "Il design system condiviso da sito e studio.",
-    "closing": "Hai letto fin qui? Mostraci cosa sai fare."
+    "closing": "Saremo felici di vedere i tuoi lavori."
   }
 }
