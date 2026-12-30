@@ -16,7 +16,17 @@
     "privateTitle": "Deine Dateien bleiben deine",
     "privateBody": "Sie werden auf deinem Gerät verarbeitet, nicht hochgeladen.",
     "closing": "Dein nächstes Video beginnt hier",
-    "demo": {"media": "Medien", "text": "Text", "effects": "Effekte", "preview": "Vorschau", "timeline": "Zeitleiste", "export": "Exportieren", "saved": "Gespeichert", "play": "Wiedergabe", "pause": "Pause"}
+    "demo": {
+      "media": "Medien",
+      "text": "Text",
+      "effects": "Effekte",
+      "preview": "Vorschau",
+      "timeline": "Zeitleiste",
+      "export": "Exportieren",
+      "saved": "Gespeichert",
+      "play": "Wiedergabe",
+      "pause": "Pause"
+    }
   },
   "locale": {
     "switchLabel": "Sprache ändern"
@@ -89,6 +99,7 @@
     "project": "Projekt",
     "about": "Über uns",
     "changelog": "Änderungen",
+    "developers": "Entwickler",
     "connect": "Kontakt"
   },
   "legalPages": {
@@ -145,9 +156,7 @@
   },
   "about": {
     "title": "Über Reffect",
-    "product": "Reffect ist ein Videoeditor für Creator: Video, Audio, Text und Effekte, ohne Anmeldung. Deine Dateien werden auf deinem Gerät verarbeitet. Das Projekt ist in einer frühen Beta.",
-    "founderTitle": "Gründer",
-    "founder": "Zayn Khedr hat Reffect gegründet und leitet die Entwicklung."
+    "product": "Reffect ist ein Videoeditor für Creator: Video, Audio, Text und Effekte, ohne Anmeldung. Deine Dateien werden auf deinem Gerät verarbeitet. Das Projekt ist in einer frühen Beta."
   },
   "legalMeta": {
     "version": "Version",
@@ -169,5 +178,27 @@
       "mobile": "Entwicklung der Apps für Android und iOS und Vereinheitlichung von Bearbeitung und Projekten auf einem gemeinsamen Engine-Kern (@reffect/engine).",
       "next": "Entfernen des Wasserzeichens durch belohnte Werbung, ein Partnerprogramm für Creator mit Umsatzbeteiligung sowie Mitgliedschaften zusammen mit einer schlanken Desktop-App in C++ (Fungus Framework)."
     }
+  },
+  "developers": {
+    "title": "Entwickler",
+    "lead": "Wie Reffect aufgebaut ist und wie du mit uns daran arbeiten kannst.",
+    "repo": "Auf GitHub ansehen",
+    "startTitle": "Loslegen",
+    "requirements": "Du brauchst Node 22.18 oder neuer und pnpm 12.",
+    "layoutTitle": "Projektaufbau",
+    "web": "Die Website, die du gerade liest.",
+    "studio": "Der Videoeditor, der im Browser läuft.",
+    "android": "Die native Android-App in Kotlin.",
+    "engine": "Die Bearbeitungs-Engine ohne UI-Framework.",
+    "design": "Das Designsystem von Website und Studio.",
+    "contributeTitle": "So kannst du beitragen",
+    "issue": "Eröffne vor größeren Änderungen ein Issue, das das Problem oder die Idee beschreibt.",
+    "branch": "Lege einen Branch an und schreibe Commits im Stil von Conventional Commits.",
+    "checks": "Führe die Prüfungen aus und stelle sicher, dass sie bestehen.",
+    "pr": "Öffne einen Pull Request gegen main.",
+    "docsTitle": "Dokumentation",
+    "licenseTitle": "Lizenz und Sicherheit",
+    "license": "Der Code ist proprietär, alle Rechte vorbehalten. Kläre die Bedingungen mit dem Eigentümer, bevor du Größeres beiträgst.",
+    "security": "Melde Sicherheitslücken nicht in öffentlichen Issues, sondern vertraulich an den Eigentümer."
   }
 }

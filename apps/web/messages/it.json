@@ -99,6 +99,7 @@
     "project": "Progetto",
     "about": "Informazioni",
     "changelog": "Novità",
+    "developers": "Sviluppatori",
     "connect": "Contatti"
   },
   "legalPages": {
@@ -155,9 +156,7 @@
   },
   "about": {
     "title": "Informazioni su Reffect",
-    "product": "Reffect è un editor video per creator: video, audio, testo ed effetti, senza registrazione. I tuoi file vengono elaborati sul tuo dispositivo. È in una fase beta iniziale.",
-    "founderTitle": "Fondatore",
-    "founder": "Zayn Khedr ha fondato Reffect e ne guida lo sviluppo."
+    "product": "Reffect è un editor video per creator: video, audio, testo ed effetti, senza registrazione. I tuoi file vengono elaborati sul tuo dispositivo. È in una fase beta iniziale."
   },
   "legalMeta": {
     "version": "Versione",
@@ -179,5 +178,27 @@
       "mobile": "Sviluppo delle app mobili per Android e iOS e unificazione del montaggio e dei progetti su un unico nucleo del motore (@reffect/engine).",
       "next": "Rimozione della filigrana tramite annunci con premio, un programma partner per creator con condivisione dei ricavi e abbonamenti insieme a un’app desktop leggera scritta in C++ (Fungus Framework)."
     }
+  },
+  "developers": {
+    "title": "Sviluppatori",
+    "lead": "Com’è fatto Reffect e come lavorarci insieme a noi.",
+    "repo": "Vedi su GitHub",
+    "startTitle": "Per iniziare",
+    "requirements": "Servono Node 22.18 o successivo e pnpm 12.",
+    "layoutTitle": "Struttura del progetto",
+    "web": "Il sito che stai leggendo.",
+    "studio": "L’editor video che gira nel browser.",
+    "android": "L’app Android nativa, in Kotlin.",
+    "engine": "Il motore di montaggio, senza framework di interfaccia.",
+    "design": "Il design system condiviso da sito e studio.",
+    "contributeTitle": "Come contribuire",
+    "issue": "Prima di modifiche importanti, apri una issue che descriva il problema o l’idea.",
+    "branch": "Crea un branch e scrivi i commit nello stile Conventional Commits.",
+    "checks": "Esegui i controlli e assicurati che passino.",
+    "pr": "Apri una pull request verso main.",
+    "docsTitle": "Documentazione",
+    "licenseTitle": "Licenza e sicurezza",
+    "license": "Il codice è proprietario, tutti i diritti riservati. Concorda i termini con il proprietario prima di contributi sostanziosi.",
+    "security": "Non segnalare vulnerabilità nelle issue pubbliche. Contatta il proprietario in privato."
   }
 }

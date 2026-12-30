@@ -27,6 +27,7 @@ export function Footer() {
           {column(t('project'), <>
             <Link href="/about" className={link}>{t('about')}</Link>
             <Link href="/changelog" className={link}>{t('changelog')}</Link>
+            <Link href="/developers" className={link}>{t('developers')}</Link>
             <a href="/sitemap.xml" className={link}>{t('sitemap')}</a>
           </>)}
           {column(t('legal'), <>

@@ -27,7 +27,7 @@ export function TextSection({ title, children }: { title: string; children: Reac
   return (
     <section className="grid gap-4 px-4 py-8 sm:px-8 md:grid-cols-3 md:gap-8 md:py-12">
       <h2 className="text-fg text-lg font-semibold">{title}</h2>
-      <div className="text-fg-muted flex max-w-2xl flex-col gap-4 leading-relaxed md:col-span-2">{children}</div>
+      <div className="text-fg-muted flex max-w-2xl min-w-0 flex-col gap-4 leading-relaxed md:col-span-2">{children}</div>
     </section>
   );
 }

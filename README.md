@@ -69,6 +69,10 @@ Two projects from this repository:
 Redeploy web after changing a variable. Keep the public domain on **web**: saved projects
 belong to the domain the visitor used.
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Conventions
 
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org/).

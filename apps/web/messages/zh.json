@@ -16,7 +16,17 @@
     "privateTitle": "文件始终属于你",
     "privateBody": "在你的设备上处理，不会上传。",
     "closing": "下一个视频从这里开始",
-    "demo": {"media": "媒体", "text": "文字", "effects": "效果", "preview": "预览", "timeline": "时间轴", "export": "导出", "saved": "已保存", "play": "播放", "pause": "暂停"}
+    "demo": {
+      "media": "媒体",
+      "text": "文字",
+      "effects": "效果",
+      "preview": "预览",
+      "timeline": "时间轴",
+      "export": "导出",
+      "saved": "已保存",
+      "play": "播放",
+      "pause": "暂停"
+    }
   },
   "locale": {
     "switchLabel": "切换语言"
@@ -89,6 +99,7 @@
     "project": "项目",
     "about": "关于",
     "changelog": "更新日志",
+    "developers": "开发者",
     "connect": "关注我们"
   },
   "legalPages": {
@@ -145,9 +156,7 @@
   },
   "about": {
     "title": "关于 Reffect",
-    "product": "Reffect 是面向创作者的视频编辑器：视频、音频、文字和特效，无需注册。文件在你的设备上处理。目前为早期测试版。",
-    "founderTitle": "创始人",
-    "founder": "Zayn Khedr 创立了 Reffect 并主导其开发。"
+    "product": "Reffect 是面向创作者的视频编辑器：视频、音频、文字和特效，无需注册。文件在你的设备上处理。目前为早期测试版。"
   },
   "legalMeta": {
     "version": "版本",
@@ -169,5 +178,27 @@
       "mobile": "开发 Android 和 iOS 移动应用，并基于统一的引擎核心（@reffect/engine）统一剪辑与项目体验。",
       "next": "通过激励广告移除水印，推出创作者收益分成合作计划，并提供会员体系以及使用 C++ 编写的轻量桌面应用（Fungus Framework）。"
     }
+  },
+  "developers": {
+    "title": "开发者",
+    "lead": "了解 Reffect 的构成，以及如何与我们一起开发。",
+    "repo": "在 GitHub 上查看",
+    "startTitle": "快速开始",
+    "requirements": "需要 Node 22.18 或更高版本，以及 pnpm 12。",
+    "layoutTitle": "项目结构",
+    "web": "你正在浏览的网站。",
+    "studio": "在浏览器中运行的视频编辑器。",
+    "android": "使用 Kotlin 编写的原生 Android 应用。",
+    "engine": "不依赖任何 UI 框架的剪辑引擎。",
+    "design": "网站与工作室共用的设计系统。",
+    "contributeTitle": "如何参与贡献",
+    "issue": "进行较大改动前，请先提交 issue 说明问题或想法。",
+    "branch": "新建分支，并按 Conventional Commits 规范编写提交信息。",
+    "checks": "运行检查并确保全部通过。",
+    "pr": "向 main 分支发起 pull request。",
+    "docsTitle": "文档",
+    "licenseTitle": "许可与安全",
+    "license": "代码为专有软件，保留所有权利。在贡献较大的工作之前，请先与所有者商定条款。",
+    "security": "请勿在公开 issue 中报告漏洞，请私下联系所有者。"
   }
 }

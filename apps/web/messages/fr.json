@@ -16,7 +16,17 @@
     "privateTitle": "Vos fichiers restent à vous",
     "privateBody": "Ils sont traités sur votre appareil, sans envoi.",
     "closing": "Votre prochaine vidéo commence ici",
-    "demo": {"media": "Médias", "text": "Texte", "effects": "Effets", "preview": "Aperçu", "timeline": "Chronologie", "export": "Exporter", "saved": "Enregistré", "play": "Lecture", "pause": "Pause"}
+    "demo": {
+      "media": "Médias",
+      "text": "Texte",
+      "effects": "Effets",
+      "preview": "Aperçu",
+      "timeline": "Chronologie",
+      "export": "Exporter",
+      "saved": "Enregistré",
+      "play": "Lecture",
+      "pause": "Pause"
+    }
   },
   "locale": {
     "switchLabel": "Changer de langue"
@@ -89,6 +99,7 @@
     "project": "Projet",
     "about": "À propos",
     "changelog": "Nouveautés",
+    "developers": "Développeurs",
     "connect": "Contact"
   },
   "legalPages": {
@@ -145,9 +156,7 @@
   },
   "about": {
     "title": "À propos de Reffect",
-    "product": "Reffect est un éditeur vidéo pour les créateurs : vidéo, son, texte et effets, sans inscription. Vos fichiers sont traités sur votre appareil. Le projet est en bêta précoce.",
-    "founderTitle": "Fondateur",
-    "founder": "Zayn Khedr a fondé Reffect et dirige son développement."
+    "product": "Reffect est un éditeur vidéo pour les créateurs : vidéo, son, texte et effets, sans inscription. Vos fichiers sont traités sur votre appareil. Le projet est en bêta précoce."
   },
   "legalMeta": {
     "version": "Version",
@@ -169,5 +178,27 @@
       "mobile": "Développement des applications mobiles pour Android et iOS et unification de l’expérience de montage et des projets autour d’un cœur de moteur commun (@reffect/engine).",
       "next": "Suppression du filigrane grâce à des publicités récompensées, un programme partenaire pour les créateurs avec partage des revenus, et des abonnements accompagnés d’une application de bureau légère écrite en C++ (Fungus Framework)."
     }
+  },
+  "developers": {
+    "title": "Développeurs",
+    "lead": "Comment Reffect est construit et comment y travailler avec nous.",
+    "repo": "Voir sur GitHub",
+    "startTitle": "Pour commencer",
+    "requirements": "Il vous faut Node 22.18 ou plus récent et pnpm 12.",
+    "layoutTitle": "Organisation du projet",
+    "web": "Le site web que vous lisez.",
+    "studio": "L’éditeur vidéo qui fonctionne dans le navigateur.",
+    "android": "L’application Android native, en Kotlin.",
+    "engine": "Le moteur de montage, sans framework d’interface.",
+    "design": "Le système de design commun au site et au studio.",
+    "contributeTitle": "Comment contribuer",
+    "issue": "Avant tout changement important, ouvrez un ticket qui décrit le problème ou l’idée.",
+    "branch": "Créez une branche et rédigez vos commits selon Conventional Commits.",
+    "checks": "Lancez les vérifications et assurez-vous qu’elles réussissent.",
+    "pr": "Ouvrez une pull request vers main.",
+    "docsTitle": "Documentation",
+    "licenseTitle": "Licence et sécurité",
+    "license": "Le code est propriétaire, tous droits réservés. Convenez des conditions avec le propriétaire avant toute contribution importante.",
+    "security": "Ne signalez pas de failles dans les tickets publics. Contactez le propriétaire en privé."
   }
 }

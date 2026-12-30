@@ -1,0 +1,50 @@
+[
+  {
+    "id": "zayn-khedr",
+    "name": "Zayn Khedr",
+    "handle": "@zaynkhedr",
+    "photo": "/team/zayn-khedr.jpg",
+    "links": [
+      "https://www.producthunt.com/@zaynkhedr",
+      "https://x.com/ZaynKhedr",
+      "https://www.linkedin.com/in/zaynkhedr",
+      "https://facebook.com/zaynkhedr",
+      "https://www.youtube.com/@zaynkhedr",
+      "https://www.crunchbase.com/people/zayn-khedr"
+    ],
+    "role": {
+      "en": "Founder",
+      "ar": "المؤسس",
+      "de": "Gründer",
+      "es": "Fundador",
+      "fr": "Fondateur",
+      "ja": "創業者",
+      "ko": "창업자",
+      "zh": "创始人",
+      "fa": "بنیان‌گذار",
+      "he": "מייסד",
+      "ru": "Основатель",
+      "it": "Fondatore",
+      "pt-BR": "Fundador",
+      "pt-PT": "Fundador",
+      "hi": "संस्थापक"
+    },
+    "bio": {
+      "en": "{name} founded Reffect and leads its development.",
+      "ar": "‏{name} هو مؤسس Reffect ويقود تطويره.",
+      "de": "{name} hat Reffect gegründet und leitet die Entwicklung.",
+      "es": "{name} fundó Reffect y dirige su desarrollo.",
+      "fr": "{name} a fondé Reffect et dirige son développement.",
+      "ja": "{name} は Reffect を創業し、開発を率いています。",
+      "ko": "{name}는 Reffect를 창업하고 개발을 이끌고 있습니다.",
+      "zh": "{name} 创立了 Reffect 并主导其开发。",
+      "fa": "{name} بنیان‌گذار Reffect است و توسعهٔ آن را رهبری می‌کند.",
+      "he": "{name} ייסד את Reffect ומוביל את פיתוחו.",
+      "ru": "{name} основал Reffect и руководит его разработкой.",
+      "it": "{name} ha fondato Reffect e ne guida lo sviluppo.",
+      "pt-BR": "{name} fundou o Reffect e lidera seu desenvolvimento.",
+      "pt-PT": "{name} fundou o Reffect e lidera seu desenvolvimento.",
+      "hi": "{name} ने Reffect की स्थापना की और वे इसके विकास का नेतृत्व करते हैं।"
+    }
+  }
+]

@@ -16,7 +16,17 @@
     "privateTitle": "ファイルはあなたのもの",
     "privateBody": "端末内で処理され、アップロードされません。",
     "closing": "次の動画はここから",
-    "demo": {"media": "メディア", "text": "テキスト", "effects": "エフェクト", "preview": "プレビュー", "timeline": "タイムライン", "export": "書き出し", "saved": "保存済み", "play": "再生", "pause": "一時停止"}
+    "demo": {
+      "media": "メディア",
+      "text": "テキスト",
+      "effects": "エフェクト",
+      "preview": "プレビュー",
+      "timeline": "タイムライン",
+      "export": "書き出し",
+      "saved": "保存済み",
+      "play": "再生",
+      "pause": "一時停止"
+    }
   },
   "locale": {
     "switchLabel": "言語を変更"
@@ -89,6 +99,7 @@
     "project": "プロジェクト",
     "about": "概要",
     "changelog": "更新履歴",
+    "developers": "開発者",
     "connect": "つながる"
   },
   "legalPages": {
@@ -145,9 +156,7 @@
   },
   "about": {
     "title": "Reffect について",
-    "product": "Reffect はクリエイター向けの動画エディターです。動画・音声・テキスト・エフェクトを登録なしで使えます。ファイルはお使いの端末で処理されます。現在は初期ベータ版です。",
-    "founderTitle": "創業者",
-    "founder": "Zayn Khedr は Reffect を創業し、開発を率いています。"
+    "product": "Reffect はクリエイター向けの動画エディターです。動画・音声・テキスト・エフェクトを登録なしで使えます。ファイルはお使いの端末で処理されます。現在は初期ベータ版です。"
   },
   "legalMeta": {
     "version": "バージョン",
@@ -169,5 +178,27 @@
       "mobile": "Android と iOS 向けのモバイルアプリを開発し、共通のエンジンコア（@reffect/engine）の上で編集とプロジェクトの体験を統一します。",
       "next": "リワード広告による透かしの削除、クリエイター向けの収益分配型パートナープログラム、メンバーシップ、C++ で開発する軽量デスクトップアプリ（Fungus Framework）を提供します。"
     }
+  },
+  "developers": {
+    "title": "開発者向け",
+    "lead": "Reffect の構成と、開発に参加する方法です。",
+    "repo": "GitHub で見る",
+    "startTitle": "はじめに",
+    "requirements": "Node 22.18 以降と pnpm 12 が必要です。",
+    "layoutTitle": "プロジェクト構成",
+    "web": "今ご覧の Web サイト。",
+    "studio": "ブラウザで動く動画エディター。",
+    "android": "Kotlin で書かれた Android ネイティブアプリ。",
+    "engine": "UI フレームワークに依存しない編集エンジン。",
+    "design": "サイトとスタジオが共有するデザインシステム。",
+    "contributeTitle": "貢献の方法",
+    "issue": "大きな変更の前に、問題やアイデアを説明する Issue を作成してください。",
+    "branch": "ブランチを作成し、Conventional Commits の形式でコミットしてください。",
+    "checks": "チェックを実行し、すべて通ることを確認してください。",
+    "pr": "main に向けて Pull Request を作成してください。",
+    "docsTitle": "ドキュメント",
+    "licenseTitle": "ライセンスとセキュリティ",
+    "license": "コードはプロプライエタリで、すべての権利を保有しています。大きな貢献の前に、所有者と条件を取り決めてください。",
+    "security": "脆弱性は公開 Issue に書かず、所有者に直接連絡してください。"
   }
 }

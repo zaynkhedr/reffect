@@ -1,12 +1,13 @@
 import { hasLocale, useTranslations } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { use } from 'react';
 import { StructuredData } from '@/app/_components/StructuredData';
 import { emphasize, TextPage, TextSection } from '@/app/_components/TextPage';
 import { routing } from '@/i18n/routing';
 import { focusRing } from '@reffect/design/styles';
-import { FOUNDER } from '@/lib/config';
+import { localized, TEAM } from '@/lib/team';
 
 const SITES: Record<string, string> = {
   'producthunt.com': 'Product Hunt',
@@ -33,22 +34,25 @@ export default function About({ params }: { params: Promise<{ locale: string }> 
   return (
     <TextPage title={t('title')} lead={<p>{emphasize(t('product'))}</p>}>
       <StructuredData locale={locale} description={home('tagline')} />
-      <TextSection title={t('founderTitle')}>
-        <p className="text-fg text-xl font-bold"><bdi dir="ltr">{FOUNDER.name}</bdi></p>
-        <p>{emphasize(t('founder'))}</p>
-        <ul className="flex flex-wrap gap-2 text-sm">
-          {FOUNDER.links.map((url) => {
-            const host = new URL(url).hostname.replace('www.', '');
-            return (
-              <li key={url}>
-                <a href={url} target="_blank" rel="me noreferrer" className={`border-line text-fg-muted hover:text-fg hover:bg-panel inline-flex h-8 items-center rounded-full border px-3 ${focusRing}`}>
-                  <bdi dir="ltr">{SITES[host] ?? host}</bdi>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </TextSection>
+      {TEAM.map((member) => (
+        <TextSection key={member.id} title={localized(member.role, locale)}>
+          <Image src={member.photo} alt={member.name} width={1024} height={1024} sizes="(min-width: 640px) 18rem, 100vw" className="aspect-square w-full max-w-72 rounded-xl border border-[var(--site-line)] object-cover" />
+          <h3 className="headline text-fg text-4xl font-bold sm:text-5xl"><bdi dir="ltr">{member.name}</bdi></h3>
+          <p>{emphasize(localized(member.bio, locale).replace('{name}', member.name))}</p>
+          <ul className="flex flex-wrap gap-2 text-sm">
+            {member.links.map((url) => {
+              const host = new URL(url).hostname.replace('www.', '');
+              return (
+                <li key={url}>
+                  <a href={url} target="_blank" rel="me noreferrer" className={`border-line text-fg-muted hover:text-fg hover:bg-panel inline-flex h-8 items-center rounded-full border px-3 ${focusRing}`}>
+                    <bdi dir="ltr">{SITES[host] ?? host}</bdi>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </TextSection>
+      ))}
     </TextPage>
   );
 }

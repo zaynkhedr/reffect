@@ -1,0 +1,49 @@
+# Contributing to Reffect
+
+Thank you for your interest in Reffect.
+
+**License.** The code is proprietary (see the License section of the README). Publishing the source does not
+grant a right to reuse or redistribute it. Agree on terms with the owner (@zaynkhedr) before contributing
+substantial work.
+
+## Setup
+
+Node 22.18 or later and pnpm 12.
+
+```bash
+pnpm install
+pnpm dev:web      # http://localhost:3000
+pnpm dev:studio   # http://localhost:3001/studio
+```
+
+## Workflow
+
+1. Open an issue describing the problem or idea before a large change.
+2. Branch from `main`.
+3. Write commits in the [Conventional Commits](https://www.conventionalcommits.org/) style.
+4. Run the checks below.
+5. Open a pull request against `main`.
+
+```bash
+pnpm typecheck
+pnpm test
+pnpm build
+pnpm --filter @reffect/design check
+```
+
+## Standards
+
+- Looks and shared components come from `@reffect/design` ([docs/DESIGN.md](docs/DESIGN.md)).
+- `@reffect/engine` imports no UI framework ([docs/ENGINE.md](docs/ENGINE.md)).
+- Text shown to people is translated in every language; code, comments and documentation are in English.
+- Use logical CSS properties so right-to-left languages work.
+- UTF-8 with LF line endings.
+
+## People on the About page
+
+Add an entry to `apps/web/content/team.json` (`en` is required; other languages fall back to it) and a square
+photo to `apps/web/public/team/`. Only add someone who has agreed to be listed.
+
+## Security
+
+Do not report vulnerabilities in public issues. See [SECURITY.md](SECURITY.md).

@@ -99,6 +99,7 @@
     "project": "Projeto",
     "about": "Sobre",
     "changelog": "Novidades",
+    "developers": "Desenvolvedores",
     "connect": "Contato"
   },
   "legalPages": {
@@ -155,9 +156,7 @@
   },
   "about": {
     "title": "Sobre o Reffect",
-    "product": "O Reffect é um editor de vídeo para criadores: vídeo, áudio, texto e efeitos, sem cadastro. Seus arquivos são processados no seu dispositivo. Está em fase beta inicial.",
-    "founderTitle": "Fundador",
-    "founder": "Zayn Khedr fundou o Reffect e lidera seu desenvolvimento."
+    "product": "O Reffect é um editor de vídeo para criadores: vídeo, áudio, texto e efeitos, sem cadastro. Seus arquivos são processados no seu dispositivo. Está em fase beta inicial."
   },
   "legalMeta": {
     "version": "Versão",
@@ -179,5 +178,27 @@
       "mobile": "Criação dos aplicativos móveis para Android e iOS e unificação da edição e dos projetos sobre um núcleo de motor compartilhado (@reffect/engine).",
       "next": "Remoção da marca d’água por meio de anúncios recompensados, um programa de parceiros para criadores com divisão de receita e assinaturas junto a um aplicativo leve para computador escrito em C++ (Fungus Framework)."
     }
+  },
+  "developers": {
+    "title": "Desenvolvedores",
+    "lead": "Como o Reffect é construído e como trabalhar nele com a gente.",
+    "repo": "Ver no GitHub",
+    "startTitle": "Primeiros passos",
+    "requirements": "Você precisa do Node 22.18 ou mais recente e do pnpm 12.",
+    "layoutTitle": "Estrutura do projeto",
+    "web": "O site que você está lendo.",
+    "studio": "O editor de vídeo que roda no navegador.",
+    "android": "O aplicativo Android nativo, em Kotlin.",
+    "engine": "O motor de edição, sem framework de interface.",
+    "design": "O sistema de design compartilhado entre o site e o estúdio.",
+    "contributeTitle": "Como contribuir",
+    "issue": "Abra uma issue descrevendo o problema ou a ideia antes de grandes mudanças.",
+    "branch": "Crie um branch e escreva os commits no estilo Conventional Commits.",
+    "checks": "Rode as verificações e confirme que passam.",
+    "pr": "Abra um pull request para a main.",
+    "docsTitle": "Documentação",
+    "licenseTitle": "Licença e segurança",
+    "license": "O código é proprietário, todos os direitos reservados. Combine os termos com o proprietário antes de contribuições grandes.",
+    "security": "Não relate vulnerabilidades em issues públicas. Fale com o proprietário em particular."
   }
 }

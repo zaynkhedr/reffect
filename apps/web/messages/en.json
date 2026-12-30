@@ -16,7 +16,17 @@
     "privateTitle": "Your files stay yours",
     "privateBody": "They are processed on your device, not uploaded.",
     "closing": "Your next video starts here",
-    "demo": {"media": "Media", "text": "Text", "effects": "Effects", "preview": "Preview", "timeline": "Timeline", "export": "Export", "saved": "Saved", "play": "Play", "pause": "Pause"}
+    "demo": {
+      "media": "Media",
+      "text": "Text",
+      "effects": "Effects",
+      "preview": "Preview",
+      "timeline": "Timeline",
+      "export": "Export",
+      "saved": "Saved",
+      "play": "Play",
+      "pause": "Pause"
+    }
   },
   "locale": {
     "switchLabel": "Change language"
@@ -89,6 +99,7 @@
     "project": "Project",
     "about": "About",
     "changelog": "Changelog",
+    "developers": "Developers",
     "connect": "Connect"
   },
   "legalPages": {
@@ -145,9 +156,7 @@
   },
   "about": {
     "title": "About Reffect",
-    "product": "Reffect is a video editor for creators: video, audio, text and effects, with no sign-up. Your files are processed on your device. It is in early beta.",
-    "founderTitle": "Founder",
-    "founder": "Zayn Khedr founded Reffect and leads its development."
+    "product": "Reffect is a video editor for creators: video, audio, text and effects, with no sign-up. Your files are processed on your device. It is in early beta."
   },
   "legalMeta": {
     "version": "Version",
@@ -169,5 +178,27 @@
       "mobile": "Building the mobile apps for Android and iOS, and unifying how editing and projects work on top of one shared engine core (@reffect/engine).",
       "next": "Watermark removal through rewarded ads, a partner program for content creators with revenue sharing, and memberships together with a lightweight desktop app written in C++ (Fungus Framework)."
     }
+  },
+  "developers": {
+    "title": "Developers",
+    "lead": "How Reffect is built and how to work on it with us.",
+    "repo": "View on GitHub",
+    "startTitle": "Get started",
+    "requirements": "You need Node 22.18 or later and pnpm 12.",
+    "layoutTitle": "Project layout",
+    "web": "The website you are reading.",
+    "studio": "The video editor that runs in the browser.",
+    "android": "The native Android app, in Kotlin.",
+    "engine": "The editing engine, with no UI framework.",
+    "design": "The design system shared by the site and the studio.",
+    "contributeTitle": "How to contribute",
+    "issue": "Open an issue that describes the problem or idea before large changes.",
+    "branch": "Create a branch and write commits in the Conventional Commits style.",
+    "checks": "Run the checks and make sure they pass.",
+    "pr": "Open a pull request against main.",
+    "docsTitle": "Documentation",
+    "licenseTitle": "License and security",
+    "license": "The code is proprietary, all rights reserved. Agree on terms with the owner before contributing substantial work.",
+    "security": "Do not report vulnerabilities in public issues. Contact the owner privately."
   }
 }

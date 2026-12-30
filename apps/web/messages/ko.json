@@ -16,7 +16,17 @@
     "privateTitle": "파일은 당신의 것",
     "privateBody": "기기에서 처리되며 업로드되지 않습니다.",
     "closing": "다음 영상은 여기서 시작됩니다",
-    "demo": {"media": "미디어", "text": "텍스트", "effects": "효과", "preview": "미리보기", "timeline": "타임라인", "export": "내보내기", "saved": "저장됨", "play": "재생", "pause": "일시정지"}
+    "demo": {
+      "media": "미디어",
+      "text": "텍스트",
+      "effects": "효과",
+      "preview": "미리보기",
+      "timeline": "타임라인",
+      "export": "내보내기",
+      "saved": "저장됨",
+      "play": "재생",
+      "pause": "일시정지"
+    }
   },
   "locale": {
     "switchLabel": "언어 변경"
@@ -89,6 +99,7 @@
     "project": "프로젝트",
     "about": "소개",
     "changelog": "업데이트",
+    "developers": "개발자",
     "connect": "연결"
   },
   "legalPages": {
@@ -145,9 +156,7 @@
   },
   "about": {
     "title": "Reffect 소개",
-    "product": "Reffect는 크리에이터를 위한 동영상 편집기입니다. 가입 없이 영상, 오디오, 텍스트, 효과를 편집할 수 있고 파일은 사용자의 기기에서 처리됩니다. 현재 초기 베타입니다.",
-    "founderTitle": "창업자",
-    "founder": "Zayn Khedr는 Reffect를 창업하고 개발을 이끌고 있습니다."
+    "product": "Reffect는 크리에이터를 위한 동영상 편집기입니다. 가입 없이 영상, 오디오, 텍스트, 효과를 편집할 수 있고 파일은 사용자의 기기에서 처리됩니다. 현재 초기 베타입니다."
   },
   "legalMeta": {
     "version": "버전",
@@ -169,5 +178,27 @@
       "mobile": "Android와 iOS용 모바일 앱을 개발하고, 공통 엔진 코어(@reffect/engine) 위에서 편집과 프로젝트 경험을 통합합니다.",
       "next": "보상형 광고를 통한 워터마크 제거, 수익을 나누는 크리에이터 파트너 프로그램, 멤버십, 그리고 C++로 만드는 가벼운 데스크톱 앱(Fungus Framework)을 제공합니다."
     }
+  },
+  "developers": {
+    "title": "개발자",
+    "lead": "Reffect의 구성과 함께 개발하는 방법입니다.",
+    "repo": "GitHub에서 보기",
+    "startTitle": "시작하기",
+    "requirements": "Node 22.18 이상과 pnpm 12가 필요합니다.",
+    "layoutTitle": "프로젝트 구조",
+    "web": "지금 보고 있는 웹사이트입니다.",
+    "studio": "브라우저에서 실행되는 동영상 편집기입니다.",
+    "android": "Kotlin으로 만든 네이티브 Android 앱입니다.",
+    "engine": "UI 프레임워크에 의존하지 않는 편집 엔진입니다.",
+    "design": "사이트와 스튜디오가 공유하는 디자인 시스템입니다.",
+    "contributeTitle": "기여 방법",
+    "issue": "큰 변경을 하기 전에 문제나 아이디어를 설명하는 이슈를 열어 주세요.",
+    "branch": "브랜치를 만들고 Conventional Commits 형식으로 커밋하세요.",
+    "checks": "검사를 실행하고 모두 통과하는지 확인하세요.",
+    "pr": "main 브랜치로 Pull Request를 여세요.",
+    "docsTitle": "문서",
+    "licenseTitle": "라이선스와 보안",
+    "license": "코드는 독점 소유이며 모든 권리를 보유합니다. 큰 작업을 기여하기 전에 소유자와 조건을 합의하세요.",
+    "security": "취약점은 공개 이슈에 올리지 말고 소유자에게 비공개로 알려 주세요."
   }
 }
