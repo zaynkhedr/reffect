@@ -1,6 +1,6 @@
 'use client';
 
-import { projectDuration, snapToFrame, type Clip, type Id, type TrackColor, groupShift } from '@reffect/engine';
+import { projectDuration, snapToFrame, type Clip, type Id, type MediaRef, type TrackColor, groupShift, groupTrim } from '@reffect/engine';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
 import { formatTime } from '../_lib/render';
 import { PEAKS_PER_SECOND } from '../_lib/audio';
@@ -208,7 +208,13 @@ export function Timeline({ className = '', onPick }: { className?: string; onPic
   };
   // Several selected clips dragged as one: every one of them is drawn shifted by the same amount.
   const [group, setGroup] = useState<Group | null>(null);
-  const moveGroup = ({ ids, delta, to }: Group) => {
+  const moveGroup = ({ ids, delta, to, edge }: Group) => {
+    if (edge) {
+      // one command list, so one undo step
+      const clips = project.tracks.flatMap((t) => t.clips).filter((c) => ids.includes(c.id));
+      if (delta !== 0) run(clips.map((c) => ({ type: 'trimClip' as const, clipId: c.id, edge, to: (edge === 'start' ? c.start : c.start + c.duration) + delta })));
+      return;
+    }
     if (delta === 0 && !Object.keys(to).length) return;
     const moving = project.tracks.flatMap((t, lane) => t.clips.filter((c) => ids.includes(c.id)).map((c) => ({ c, lane })));
     // Whoever leads goes first, by lane and then by time, so no step lands on a clip that has not moved yet.
@@ -432,6 +438,7 @@ export function Timeline({ className = '', onPick }: { className?: string; onPic
                     allTracks={project.tracks}
                     onLaneHint={setLaneHint}
                     group={group?.ids.includes(clip.id) ? group : null}
+                    media={project.media}
                     onGroup={setGroup}
                     onGroupEnd={moveGroup}
                     onGuide={setGuide}
@@ -482,10 +489,12 @@ function mediaAspect(m?: { width: number | null; height: number | null }): numbe
 
 type Mode = 'move' | 'trimStart' | 'trimEnd';
 
-type Group = { ids: Id[]; delta: number; dy: Record<Id, number>; to: Record<Id, Id> };
+/** Several clips dragged as one: moved, or (with `edge`) trimmed on that side. */
+type Group = { ids: Id[]; delta: number; dy: Record<Id, number>; to: Record<Id, Id>; edge?: 'start' | 'end'; limited?: boolean };
 
 function ClipView(props: {
   group: Group | null;
+  media: Record<Id, MediaRef>;
   onGroup(g: Group | null): void;
   onGroupEnd(g: Group): void;
   clip: Clip;
@@ -521,7 +530,7 @@ function ClipView(props: {
     if (e.shiftKey || e.ctrlKey || e.metaKey) { props.onSelect('toggle'); return; } // add to / remove from the selection
     e.currentTarget.setPointerCapture(e.pointerId);
     const { selection } = useStudio.getState();
-    const ids = mode === 'move' && selection.length > 1 && selection.includes(clip.id) ? selection : undefined;
+    const ids = selection.length > 1 && selection.includes(clip.id) ? selection : undefined;
     drag.current = { mode, startX: e.clientX, moved: false, ids };
     if (!ids) props.onSelect('replace'); // grabbing one of several selected clips keeps them all
   };
@@ -531,6 +540,18 @@ function ClipView(props: {
     const dx = (e.clientX - d.startX) * (rtl ? -1 : 1); // towards the end of time is the same way in both directions
     if (Math.abs(dx) > 3) d.moved = true;
     if (!d.moved) return;
+    if (d.ids && d.mode !== 'move') {
+      const edge = d.mode === 'trimStart' ? 'start' : 'end';
+      const from = edge === 'start' ? clip.start : clip.start + clip.duration;
+      const framed = snapToFrame(from + Math.round((dx / pps) * 1e6), fps);
+      const hit = e.altKey ? null : trySnap(framed, [0], d.ids, pps);
+      const want = (hit ? hit.start : framed) - from;
+      const delta = groupTrim(props.allTracks, props.media, d.ids, edge, want, Math.round(1e6 / fps));
+      d.last = { ids: d.ids, delta, to: {}, dy: {}, edge, limited: delta !== want };
+      props.onGroup(d.last);
+      props.onGuide(hit && delta === want ? hit.target : null);
+      return;
+    }
     if (d.ids) {
       const ids = d.ids;
       // Clips of the grabbed clip's kind change lane together, by the same number of lanes, and stop at the last one.
@@ -638,7 +659,12 @@ function ClipView(props: {
   };
 
   const r = props.group
-    ? { start: clip.start + props.group.delta, end: clip.start + props.group.delta + clip.duration, limited: false, snap: null }
+    ? {
+        start: clip.start + (props.group.edge === 'end' ? 0 : props.group.delta),
+        end: clip.start + clip.duration + (props.group.edge === 'start' ? 0 : props.group.delta),
+        limited: !!props.group.limited,
+        snap: null,
+      }
     : live
     ? resolve(live.mode, live.dx, live.target, live.alt)
     : edgeOverride
