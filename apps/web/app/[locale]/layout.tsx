@@ -9,6 +9,7 @@ import { direction, routing } from '@/i18n/routing';
 import { ScriptFonts } from '../_components/ScriptFonts';
 import { MotionProvider } from '../_components/MotionProvider';
 import { themeScript } from '@reffect/design/theme';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import '../globals.css';
 
 type Props = { children: ReactNode; params: Promise<{ locale: string }> };
@@ -56,6 +57,7 @@ export default async function LocaleLayout({ children, params }: Props) {
             {children}
           </MotionProvider>
         </NextIntlClientProvider>
+        <SpeedInsights />
       </body>
     </html>
   );
