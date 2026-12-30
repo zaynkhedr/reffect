@@ -1,5 +1,5 @@
 import { hasLocale, useTranslations } from 'next-intl';
-import { setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { use } from 'react';
@@ -7,6 +7,7 @@ import { StructuredData } from '@/app/_components/StructuredData';
 import { emphasize, TextPage, TextSection } from '@/app/_components/TextPage';
 import { routing } from '@/i18n/routing';
 import { focusRing } from '@reffect/design/styles';
+import { FOUNDER } from '@/lib/config';
 import { localized, TEAM } from '@/lib/team';
 
 const SITES: Record<string, string> = {
@@ -21,7 +22,19 @@ const SITES: Record<string, string> = {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const languages = Object.fromEntries(routing.locales.map((l) => [l, `/${l}/about`]));
-  return { alternates: { canonical: `/${locale}/about`, languages: { ...languages, 'x-default': `/${routing.defaultLocale}/about` } } };
+  if (!hasLocale(routing.locales, locale)) notFound();
+  const t = await getTranslations({ locale, namespace: 'about' });
+  // Search results and link previews name the founder, with the photo.
+  const title = `${t('title')} | ${FOUNDER.name}`;
+  const description = `${localized(FOUNDER.bio, locale).replace('{name}', FOUNDER.name)} ${t('product')}`;
+  const image = { url: FOUNDER.photo, width: 1024, height: 1024, alt: FOUNDER.name };
+  return {
+    title,
+    description,
+    alternates: { canonical: `/${locale}/about`, languages: { ...languages, 'x-default': `/${routing.defaultLocale}/about` } },
+    openGraph: { title, description, url: `/${locale}/about`, siteName: 'Reffect', locale, type: 'profile', images: [image] },
+    twitter: { card: 'summary', title, description, images: [image] },
+  };
 }
 
 export default function About({ params }: { params: Promise<{ locale: string }> }) {
@@ -33,7 +46,7 @@ export default function About({ params }: { params: Promise<{ locale: string }> 
 
   return (
     <TextPage title={t('title')} lead={<p>{emphasize(t('product'))}</p>}>
-      <StructuredData locale={locale} description={home('tagline')} />
+      <StructuredData locale={locale} description={home('tagline')} profile />
       {TEAM.map((member) => (
         <TextSection key={member.id} title={localized(member.role, locale)}>
           {/* A window-like frame: even padding, a hairline stroke and concentric corners. */}
