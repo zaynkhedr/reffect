@@ -180,8 +180,8 @@
     }
   },
   "developers": {
-    "title": "Construisez Reffect avec nous",
-    "lead": "Nous cherchons des développeurs pour créer un éditeur vidéo qui traite les fichiers sur votre propre appareil.",
+    "title": "Vous pensez être un bon développeur ? Prouvez-le.",
+    "lead": "Nous cherchons un développeur capable de faire avancer le service avec nous : un éditeur vidéo qui fonctionne sur l’appareil de l’utilisateur, sans envoyer un seul fichier. La tâche n’est pas facile.",
     "linkedin": "Écrivez-nous sur LinkedIn",
     "x": "Écrivez-nous sur X",
     "areasTitle": "Domaines de travail",
@@ -199,6 +199,6 @@
     "android": "L’application Android native, en Kotlin.",
     "engine": "Le moteur de montage, sans framework d’interface.",
     "design": "Le système de design commun au site et au studio.",
-    "closing": "Votre code pourrait être la prochaine piste"
+    "closing": "Vous avez lu jusqu’ici ? Montrez-nous ce que vous savez faire."
   }
 }

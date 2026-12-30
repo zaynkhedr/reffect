@@ -180,8 +180,8 @@
     }
   },
   "developers": {
-    "title": "Costruisci Reffect con noi",
-    "lead": "Cerchiamo programmatori per creare un editor video che elabora i file sul tuo dispositivo.",
+    "title": "Pensi di essere un bravo sviluppatore? Dimostralo.",
+    "lead": "Cerchiamo uno sviluppatore capace di far crescere il servizio con noi: un editor video che funziona sul dispositivo dell’utente, senza caricare un solo file. Non è un lavoro facile.",
     "linkedin": "Scrivici su LinkedIn",
     "x": "Scrivici su X",
     "areasTitle": "Aree di lavoro",
@@ -199,6 +199,6 @@
     "android": "L’app Android nativa, in Kotlin.",
     "engine": "Il motore di montaggio, senza framework di interfaccia.",
     "design": "Il design system condiviso da sito e studio.",
-    "closing": "Il tuo codice può essere la prossima traccia"
+    "closing": "Hai letto fin qui? Mostraci cosa sai fare."
   }
 }
