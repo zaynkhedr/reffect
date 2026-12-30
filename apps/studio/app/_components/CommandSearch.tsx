@@ -9,7 +9,7 @@ import { selectProject, useStudio } from '../_state/studio';
 
 interface Result { id: string; section: string; kind?: string; label: string; alias?: string; icon: ReactNode; disabled?: boolean; run(): void }
 
-/** Search for anything in the editor: effects, clips on the timeline, media and actions. Ctrl/⌘ + K opens it. */
+/** Search for anything in the editor: effects, clips on the timeline, media and actions. Ctrl + K (or Meta + K) opens it. */
 export function CommandSearch({ onImport, onExport }: { onImport(): void; onExport(): void }) {
   const [open, setOpen] = useState(false);
 

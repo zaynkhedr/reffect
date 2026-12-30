@@ -55,7 +55,7 @@ export const importBtn = `bg-fg text-canvas hover:bg-fg-muted inline-flex h-12 w
 export const railButtonOn = 'bg-focus/15 text-focus';
 export const railButtonOff = 'text-fg-muted hover:text-fg hover:bg-raised';
 
-// ---- form controls, macOS style
+// ---- form controls
 const control = 'border border-[var(--site-line)] outline-2 outline-transparent transition-[box-shadow,border-color,background-color] duration-200 ease-standard';
 /** A focused field: an accent edge with a soft halo, not a heavy ring. */
 const halo = 'focus:border-focus focus:shadow-[0_0_0_3px_color-mix(in_oklab,var(--color-focus)_25%,transparent)]';

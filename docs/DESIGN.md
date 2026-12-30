@@ -81,7 +81,7 @@ are for drawing over footage only. Timeline signals (`track`): `audio` cyan, `te
 | `--menu-shadow`, `--dialog-shadow` | Depth of menus and of dialogs |
 | `--tile-from`, `-to`, `-edge`, `-shadow` | Raised tool tiles |
 | `.headline` | Serif headline |
-| `menu-surface` | macOS-style menu: translucent, blurred, hairline border, short drop. The opener positions it |
+| `menu-surface` | Menu surface: translucent, blurred, hairline border, short drop. The opener positions it |
 | `menu-item` | A 28px row, filled with `focus` under the pointer or keyboard; with `data-danger` it is red, and filled red with white text |
 | `tip-surface` | Tooltip with the same material and border |
 
@@ -126,8 +126,8 @@ A component takes its text as props and never reads an app's state.
 | `TooltipLayer` | None | Mount once. Any element with `data-tip` gets a tooltip; `data-tip-side="end"` places it beside |
 | `ResizeHandle` | `orientation`, `value`, `min`, `max`, `invert`, `rtl`, `label`, `onChange`, `onReset`, `className` | A hairline that becomes a 2px blue line on hover, focus or drag. Arrow keys and double-click work |
 | `Switch` | `checked`, `onChange`, `label` | |
-| `Checkbox` | Standard `input` attributes except `type` | macOS-style; wrap it in a `label` |
-| `MacWindow` | `title`, `className`, `children` | Desktop window frame |
+| `Checkbox` | Standard `input` attributes except `type` | Rounded square that fills with the accent; wrap it in a `label` |
+| `WindowFrame` | `title`, `className`, `children` | Desktop window frame |
 | `tile`, `TOOL_PATHS` | | Tool tile style and the `cut`, `text`, `effect`, `audio` drawings |
 
 ### Icons

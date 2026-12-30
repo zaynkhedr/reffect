@@ -1,6 +1,6 @@
 import type { InputHTMLAttributes } from 'react';
 
-/** A macOS-style checkbox: a small rounded square that fills with the accent. A real input underneath. */
+/** A checkbox: a small rounded square that fills with the accent. A real input underneath. */
 export function Checkbox({ className = '', ...props }: Omit<InputHTMLAttributes<HTMLInputElement>, 'type'>) {
   return (
     <span className={`relative inline-flex size-4 shrink-0 ${className}`}>
