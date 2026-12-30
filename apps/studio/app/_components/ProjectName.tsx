@@ -70,7 +70,7 @@ export function ProjectName({ onExport, onImport, exportDisabled = false }: { on
             className="text-fg inline-flex h-8 min-w-24 max-w-[16rem] bg-transparent px-2 text-xs shadow-none outline-none [field-sizing:content]"
           />
         ) : (
-          <button type="button" onClick={start} data-tip={T.renameProject} className={`${seg} hover:bg-raised max-w-[16rem] rounded-sm px-2`}>
+          <button type="button" onClick={start} data-tip={T.renameProject} className={`${seg} hover:bg-raised max-w-[16rem] cursor-text rounded-sm px-2`}>
             <span className="truncate">{shown}</span>
           </button>
         )}
