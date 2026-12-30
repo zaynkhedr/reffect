@@ -85,6 +85,11 @@ are for drawing over footage only. Timeline signals (`track`): `audio` cyan, `te
 | `menu-item` | A 28px row, filled with `focus` under the pointer or keyboard; with `data-danger` it is red, and filled red with white text |
 | `tip-surface` | Tooltip with the same material and border |
 
+### Loading
+
+`Skeleton`, `SkeletonText` and `SkeletonRegion` from `@reffect/design/react`. Blocks are still and flat, and
+follow the measurements of the screen that is coming. A screen keeps its own layout next to its components.
+
 ### `wash.css`
 
 `hero-wash`: three soft lights in the brand colours with a fine grain. Static.

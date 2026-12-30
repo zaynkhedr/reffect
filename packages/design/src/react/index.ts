@@ -2,6 +2,7 @@ export * from './Checkbox';
 export * from './icons';
 export * from './Logo';
 export * from './ResizeHandle';
+export * from './Skeleton';
 export * from './Switch';
 export * from './ThemeToggle';
 export * from './Tooltip';

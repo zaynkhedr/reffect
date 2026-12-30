@@ -145,7 +145,7 @@ export default function ProjectsPage() {
               </div>
 
               {items === null ? (
-                <GridSkeleton />
+                <GridSkeleton label={T.projectsLoading} />
               ) : shown.length === 0 ? (
                 <p role="status" className="text-fg-muted px-4 py-16 text-center text-sm">{needle ? T.projectsNoMatch : T.tabEmpty}</p>
               ) : (
