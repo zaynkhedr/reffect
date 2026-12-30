@@ -60,6 +60,12 @@
   --color-focus: #0077A8;
 }
 
+[lang|='hi'] {
+  --font-sans: "Noto Sans Variable", "Noto Sans Devanagari Variable", system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-serif: "Noto Serif Variable", "Noto Serif Devanagari Variable", Georgia, serif;
+  font-family: var(--font-sans);
+}
+
 [lang|='he'] {
   --font-sans: "Noto Sans Variable", "Noto Sans Hebrew Variable", system-ui, "Segoe UI", Tahoma, sans-serif;
   --font-serif: "Noto Serif Variable", "Noto Serif Hebrew Variable", Georgia, serif;

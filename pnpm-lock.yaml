@@ -203,6 +203,9 @@ importers:
       '@fontsource-variable/noto-sans-arabic':
         specifier: 5.3.1
         version: 5.3.1
+      '@fontsource-variable/noto-sans-devanagari':
+        specifier: 5.3.0
+        version: 5.3.0
       '@fontsource-variable/noto-sans-hebrew':
         specifier: 5.3.1
         version: 5.3.1
@@ -218,6 +221,9 @@ importers:
       '@fontsource-variable/noto-serif':
         specifier: 5.3.1
         version: 5.3.1
+      '@fontsource-variable/noto-serif-devanagari':
+        specifier: 5.3.0
+        version: 5.3.0
       '@fontsource-variable/noto-serif-hebrew':
         specifier: 5.3.1
         version: 5.3.1
@@ -291,6 +297,9 @@ importers:
       '@fontsource-variable/noto-sans-arabic':
         specifier: 5.3.1
         version: 5.3.1
+      '@fontsource-variable/noto-sans-devanagari':
+        specifier: 5.3.0
+        version: 5.3.0
       '@fontsource-variable/noto-sans-hebrew':
         specifier: 5.3.1
         version: 5.3.1
@@ -306,6 +315,9 @@ importers:
       '@fontsource-variable/noto-serif':
         specifier: 5.3.1
         version: 5.3.1
+      '@fontsource-variable/noto-serif-devanagari':
+        specifier: 5.3.0
+        version: 5.3.0
       '@fontsource-variable/noto-serif-hebrew':
         specifier: 5.3.1
         version: 5.3.1
@@ -586,6 +598,9 @@ packages:
   '@fontsource-variable/noto-sans-arabic@5.3.1':
     resolution: {integrity: sha512-fNsU9VEq01HZzVZnRr0KBE2RGEFDgTKorjHloJnssqFPxon1edQ5K0IcRyijbe+eFJ351BnzraW4k/VdQmf8fg==}
 
+  '@fontsource-variable/noto-sans-devanagari@5.3.0':
+    resolution: {integrity: sha512-52XBcJS3jRvZ5ugFXJvdKgffXPYnN08LeodXkgCbepOdMKVRVTQu1yj071cq8S3zmUwT6w6XKKXRSQlQkwwNNg==}
+
   '@fontsource-variable/noto-sans-hebrew@5.3.1':
     resolution: {integrity: sha512-NRqo0+/CXkY4t0RnW/T/yki5OYkvnoKFjDaanbNBO8C2dv9yCfTMRrWSD9wBwkbhfvcZnFTsWmWZctW3MTACXA==}
 
@@ -600,6 +615,9 @@ packages:
 
   '@fontsource-variable/noto-sans@5.3.1':
     resolution: {integrity: sha512-0gTcGz9cgdVkek5D/eg611+2tb+cksWMBU76i/FJZmBIUraTDUDJKRiyxWGneubCbOUY1aQURcNzvzMFJBvQug==}
+
+  '@fontsource-variable/noto-serif-devanagari@5.3.0':
+    resolution: {integrity: sha512-84YrMomsQD13XgFj2fzFUthEI7v1gfzY7zABt61TF7lmkVg+w6ej8LznaDhS3P+ZisBHNhzE3xuvkGhFhWh53w==}
 
   '@fontsource-variable/noto-serif-hebrew@5.3.1':
     resolution: {integrity: sha512-x7nnGbeu5e+1zaO2xNMbfhxUhbn7JZI7lF12gaAqCvL3/ciAYGhspIczXJ/taVUXip/owRyY76QqBcUQRuUh2A==}
@@ -2088,6 +2106,8 @@ snapshots:
 
   '@fontsource-variable/noto-sans-arabic@5.3.1': {}
 
+  '@fontsource-variable/noto-sans-devanagari@5.3.0': {}
+
   '@fontsource-variable/noto-sans-hebrew@5.3.1': {}
 
   '@fontsource-variable/noto-sans-jp@5.3.2': {}
@@ -2097,6 +2117,8 @@ snapshots:
   '@fontsource-variable/noto-sans-sc@5.3.2': {}
 
   '@fontsource-variable/noto-sans@5.3.1': {}
+
+  '@fontsource-variable/noto-serif-devanagari@5.3.0': {}
 
   '@fontsource-variable/noto-serif-hebrew@5.3.1': {}
 

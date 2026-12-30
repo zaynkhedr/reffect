@@ -14,4 +14,8 @@ export const LANGUAGES: Record<Locale, { label: string }> = {
   fa: { label: 'فارسی' },
   he: { label: 'עברית' },
   ru: { label: 'Русский' },
+  it: { label: 'Italiano' },
+  'pt-BR': { label: 'Português (Brasil)' },
+  'pt-PT': { label: 'Português (Portugal)' },
+  hi: { label: 'हिन्दी' },
 };

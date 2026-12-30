@@ -1,0 +1,183 @@
+{
+  "meta": {
+    "title": "Reffect",
+    "description": "Edição de vídeo profissional para criadores."
+  },
+  "home": {
+    "tagline": "Edição de vídeo profissional para criadores.",
+    "openStudio": "Versão web",
+    "preview": "Seu momento, sua edição",
+    "headline": "Faça vídeos com a sua cara",
+    "sub": "Um editor de vídeo tranquilo e capaz para criadores. Corte, adicione texto e efeitos e exporte, sem cadastro.",
+    "editTitle": "Uma linha do tempo de verdade",
+    "editBody": "Faixas de vídeo, áudio, texto e efeitos, com aparo, divisão e encaixe.",
+    "exportTitle": "Exporte e continue",
+    "exportBody": "Salve em MP4 enquanto continua editando.",
+    "privateTitle": "Seus arquivos continuam seus",
+    "privateBody": "Eles são processados no seu dispositivo, sem upload.",
+    "closing": "Seu próximo vídeo começa aqui",
+    "demo": {
+      "media": "Mídia",
+      "text": "Texto",
+      "effects": "Efeitos",
+      "preview": "Prévia",
+      "timeline": "Linha do tempo",
+      "export": "Exportar",
+      "saved": "Salvo",
+      "play": "Reproduzir",
+      "pause": "Pausar"
+    }
+  },
+  "locale": {
+    "switchLabel": "Mudar idioma"
+  },
+  "nav": {
+    "theme": "Alternar entre modo claro e escuro",
+    "signin": "Entrar",
+    "signup": "Criar conta"
+  },
+  "auth": {
+    "signin": {
+      "title": "Bem-vindo de volta",
+      "subtitle": "Entre para retomar seus projetos.",
+      "switchPrompt": "Novo no Reffect?",
+      "switchAction": "Criar uma conta"
+    },
+    "signup": {
+      "title": "Comece a editar em segundos",
+      "subtitle": "Crie uma conta para salvar projetos e trabalhar de qualquer dispositivo.",
+      "switchPrompt": "Já tem uma conta?",
+      "switchAction": "Entrar"
+    },
+    "google": "Continuar com o Google",
+    "or": "ou",
+    "email": {
+      "label": "E-mail",
+      "placeholder": "name@example.com",
+      "submit": "Continuar com e-mail"
+    },
+    "code": {
+      "title": "Digite seu código",
+      "subtitle": "Enviamos um código de 6 dígitos para",
+      "label": "Código de verificação",
+      "resend": "Reenviar código",
+      "resendIn": "Reenviar em {seconds} s",
+      "change": "Usar outro e-mail"
+    },
+    "guest": {
+      "label": "Experimente sem conta",
+      "hint": "Comece a editar agora e cadastre-se depois, só se precisar."
+    },
+    "done": {
+      "title": "Verificação concluída",
+      "body": "Tudo pronto. Abra o estúdio para começar.",
+      "cta": "Abrir o estúdio"
+    },
+    "errors": {
+      "emailInvalid": "Digite um e-mail válido.",
+      "codeInvalid": "Esse código não está certo. Tente de novo.",
+      "generic": "Algo deu errado. Tente de novo."
+    },
+    "preview": "Apenas prévia: o login ainda não está conectado a um servidor.",
+    "legal": "Ao continuar, você aceita os Termos de Uso e a Política de Privacidade."
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "body": "O link pode estar quebrado ou a página pode ter sido removida.",
+    "cta": "Voltar ao início"
+  },
+  "footer": {
+    "service": "Editor de vídeo para criadores",
+    "product": "Produto",
+    "legal": "Jurídico",
+    "home": "Início",
+    "studio": "Estúdio",
+    "sitemap": "Mapa do site",
+    "terms": "Termos de Uso",
+    "privacy": "Política de Privacidade",
+    "rights": "Todos os direitos reservados.",
+    "project": "Projeto",
+    "about": "Sobre",
+    "changelog": "Novidades",
+    "connect": "Contato"
+  },
+  "legalPages": {
+    "terms": [
+      [
+        "Serviço em beta",
+        "O Reffect está em fase beta inicial.",
+        "Recursos podem mudar ou ser encerrados, e exportações gratuitas levam uma pequena marca d’água."
+      ],
+      [
+        "Seu conteúdo",
+        "Seus vídeos continuam sendo seus.",
+        "Você é responsável por ter o direito de usar tudo o que importa e publica."
+      ],
+      [
+        "Uso aceitável",
+        "Não use o Reffect para nada ilegal, para violar direitos de terceiros ou para prejudicar o serviço."
+      ],
+      [
+        "Sem garantia",
+        "O serviço é fornecido como está, sem garantia.",
+        "Guarde cópias dos arquivos originais; na medida permitida por lei, não nos responsabilizamos por trabalho perdido."
+      ],
+      [
+        "Contato",
+        "Dúvidas: use “Enviar feedback” no estúdio."
+      ]
+    ],
+    "privacy": [
+      [
+        "Seus arquivos",
+        "Vídeos, áudios e projetos são processados e armazenados no seu navegador.",
+        "O estúdio não os envia a servidores."
+      ],
+      [
+        "Armazenado no seu navegador",
+        "Um cookie de idioma, suas preferências do editor e seus projetos salvos.",
+        "Limpar os dados do site os apaga."
+      ],
+      [
+        "Hospedagem e análise",
+        "A Vercel hospeda o site e trata os dados técnicos das requisições.",
+        "O estúdio usa o Vercel Web Analytics para contar visitas às páginas."
+      ],
+      [
+        "Feedback",
+        "O feedback enviado pelo GitHub é público."
+      ],
+      [
+        "Contato",
+        "Dúvidas sobre privacidade: use “Enviar feedback” no estúdio, sem dados pessoais."
+      ]
+    ]
+  },
+  "about": {
+    "title": "Sobre o Reffect",
+    "product": "O Reffect é um editor de vídeo para criadores: vídeo, áudio, texto e efeitos, sem cadastro. Seus arquivos são processados no seu dispositivo. Está em fase beta inicial.",
+    "founderTitle": "Fundador",
+    "founder": "Zayn Khedr fundou o Reffect e lidera seu desenvolvimento."
+  },
+  "legalMeta": {
+    "version": "Versão",
+    "effective": "Data de vigência",
+    "updated": "Última atualização",
+    "publisher": "Publicado por",
+    "contents": "Sumário"
+  },
+  "changelog": {
+    "title": "Novidades e roteiro",
+    "lead": "O que o Reffect já lançou, o que está em desenvolvimento e o que está planejado.",
+    "status": {
+      "released": "Lançado",
+      "inProgress": "Em desenvolvimento",
+      "planned": "Planejado"
+    },
+    "releases": {
+      "web": "A primeira versão do editor de vídeo web: o processamento acontece inteiramente no seu dispositivo para proteger sua privacidade, você começa na hora sem criar conta, com vários idiomas e modo escuro.",
+      "mobile": "Criação dos aplicativos móveis para Android e iOS e unificação da edição e dos projetos sobre um núcleo de motor compartilhado (@reffect/engine).",
+      "next": "Remoção da marca d’água por meio de anúncios recompensados, um programa de parceiros para criadores com divisão de receita e assinaturas junto a um aplicativo leve para computador escrito em C++ (Fungus Framework)."
+    }
+  }
+}

@@ -82,6 +82,7 @@ export const font = {
 
 /** Chinese, Japanese and Korean share code points but draw them differently, so each language names its own face first. */
 export const fontByLang = {
+  hi: { sans: sans('Noto Sans Devanagari Variable'), serif: serif('Noto Serif Devanagari Variable') },
   he: { sans: sans('Noto Sans Hebrew Variable'), serif: serif('Noto Serif Hebrew Variable') },
   ja: { sans: sans('Noto Sans JP Variable'), serif: serif('Noto Serif JP Variable') },
   ko: { sans: sans('Noto Sans KR Variable'), serif: serif('Noto Serif KR Variable') },

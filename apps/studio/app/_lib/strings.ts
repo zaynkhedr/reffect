@@ -20,6 +20,10 @@ export const LOCALES = {
   fa: { label: 'فارسی', dir: 'rtl' },
   he: { label: 'עברית', dir: 'rtl' },
   ru: { label: 'Русский', dir: 'ltr' },
+  it: { label: 'Italiano', dir: 'ltr' },
+  'pt-BR': { label: 'Português (Brasil)', dir: 'ltr' },
+  'pt-PT': { label: 'Português (Portugal)', dir: 'ltr' },
+  hi: { label: 'हिन्दी', dir: 'ltr' },
 } as const satisfies Record<string, { label: string; dir: 'ltr' | 'rtl' }>;
 
 export type Locale = keyof typeof LOCALES;
@@ -729,6 +733,14 @@ const LOADERS: Partial<Record<Locale, () => Promise<{ default: Partial<Strings> 
     return import('./locales/he');
   },
   ru: () => import('./locales/ru'),
+  it: () => import('./locales/it'),
+  'pt-BR': () => import('./locales/pt-BR'),
+  'pt-PT': () => import('./locales/pt-PT'),
+  hi: () => {
+    void import('@fontsource-variable/noto-sans-devanagari/index.css');
+    void import('@fontsource-variable/noto-serif-devanagari/index.css');
+    return import('./locales/hi');
+  },
   fr: () => import('./locales/fr'),
   ja: () => {
     void import('@fontsource-variable/noto-sans-jp/index.css');
@@ -761,10 +773,14 @@ const COOKIE = 'NEXT_LOCALE';
 const STORE_KEY = 'reffect.studio.locale';
 const isLocale = (v: unknown): v is Locale => typeof v === 'string' && Object.prototype.hasOwnProperty.call(LOCALES, v);
 
-/** The language from a browser language tag: "de-AT" gives de, "zh-Hans-CN" gives zh. */
+/** The language from a browser language tag: "de-AT" gives de, "zh-Hans-CN" gives zh, "pt" gives pt-BR and "pt-AO" pt-PT. */
 export function matchLocale(tags: readonly string[] | undefined): Locale | null {
   for (const tag of tags ?? []) {
-    const base = tag.toLowerCase().split('-')[0];
+    const lower = tag.toLowerCase();
+    const exact = (Object.keys(LOCALES) as Locale[]).find((l) => l.toLowerCase() === lower);
+    if (exact) return exact;
+    const base = lower.split('-')[0];
+    if (base === 'pt') return lower === 'pt' ? 'pt-BR' : 'pt-PT';
     if (isLocale(base)) return base;
   }
   return null;

@@ -93,7 +93,7 @@ export function LocaleMenu() {
             role="menu"
             aria-label={t('switchLabel')}
             onKeyDown={onMenuKeyDown}
-            className="menu-surface absolute end-0 top-full z-50 mt-2 min-w-44"
+            className="menu-surface absolute end-0 top-full z-50 mt-2 max-h-[70dvh] min-w-44 overflow-y-auto"
           >
             {ORDER.map((l, i) => (
               <button
