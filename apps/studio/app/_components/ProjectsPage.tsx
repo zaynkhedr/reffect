@@ -99,7 +99,7 @@ export default function ProjectsPage() {
     <div className="bg-canvas text-fg flex h-dvh flex-col">
       <header className="shrink-0 overflow-hidden border-b border-[var(--site-line)] [scrollbar-gutter:stable]">
         <div className={`${column} flex h-16 items-center gap-2`}>
-          <Logo size={24} wordmark product="Studio" />
+          <Logo size={24} wordmark product="Web" />
           <span className="ms-auto" />
           <ThemeToggle aria-label={T.theme} data-tip={T.theme} className={iconBtn} />
           <SettingsButton global />

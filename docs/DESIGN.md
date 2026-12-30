@@ -137,7 +137,7 @@ A component takes its text as props and never reads an app's state.
 
 | Component | Props | Notes |
 |---|---|---|
-| `Logo` | `size` (`xs` `sm` `md` `lg` `xl` `xxl` or a number), `wordmark`, `product`, `title`, `className` | Server safe. With `wordmark`, `product` adds a serif name of the same size and weight |
+| `Logo` | `size` (`xs` `sm` `md` `lg` `xl` `xxl` or a number), `wordmark`, `product`, `title`, `className` | Server safe. With `wordmark`, `product` adds a serif, crimson name of the same size and weight |
 | `ThemeToggle` | Standard `button` attributes | Pass `aria-label` and `className` |
 | `TooltipLayer` | None | Mount once. Any element with `data-tip` gets a tooltip; `data-tip-side="end"` places it beside |
 | `ResizeHandle` | `orientation`, `value`, `min`, `max`, `invert`, `rtl`, `label`, `onChange`, `onReset`, `className` | A hairline that becomes a 2px blue line on hover, focus or drag. Arrow keys and double-click work |
@@ -162,8 +162,8 @@ accept `size` only; `SeekIcon` takes `n` (seconds), `forward` and `size` (defaul
 
 ### 7.2 Studio projects page
 
-- Header: the mark, then "Reffect" in the sans face and "Studio" in the serif face (`Logo` with `product`). The
-  product name is not translated.
+- Header: the mark, then "Reffect" in the sans face and "Web" in the serif face and `crimson` (`Logo` with
+  `product`). "Web" names the edition and is not translated.
 - Toolbar: selection style 1 for the project sets; the search field followed by selection style 2 for sorting.
 - Cards are separate, without ruled cells: a 16:9 thumbnail with a `line` border and `xl` corners, then the name and
   date, with the menu beside them. The duration sits at the end corner of the thumbnail.

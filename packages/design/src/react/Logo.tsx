@@ -9,7 +9,7 @@ type Props = {
   size?: LogoSize;
   /** Show the "Reffect" wordmark next to the mark. */
   wordmark?: boolean;
-  /** A product name after the wordmark, in the serif face at the same size and weight, as in "Reffect Studio". */
+  /** A product name after the wordmark, in the serif face and crimson at the same size and weight, as in "Reffect Web". */
   product?: string;
   /** Accessible name when only the mark is shown. */
   title?: string;
@@ -43,7 +43,7 @@ export function Logo({ size = 'md', wordmark = false, product, title = 'Reffect'
       {mark}
       <span className="font-semibold tracking-tight" style={{ fontSize: px * 0.64, lineHeight: 1 }}>
         Reffect
-        {product && <span className="font-serif"> {product}</span>}
+        {product && <span className="text-crimson font-serif"> {product}</span>}
       </span>
     </span>
   );
