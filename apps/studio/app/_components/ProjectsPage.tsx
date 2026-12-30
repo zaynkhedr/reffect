@@ -15,7 +15,7 @@ import { Logo } from '@reffect/design/react';
 import { PromptModal } from './PromptModal';
 import { ToolTiles } from './ToolTiles';
 import { ThemeToggle } from '@reffect/design/react';
-import { createBtn, iconBtn, searchField, tab as tabStyle, tabs } from '@reffect/design/styles';
+import { createBtn, iconBtn, searchField, segment, segmented, tab as tabStyle, tabs } from '@reffect/design/styles';
 import { column, pillSecondary } from '@reffect/design/styles';
 
 const bytes = (n: number) => (n >= 1e9 ? `${(n / 1e9).toFixed(1)} GB` : n >= 1e6 ? `${Math.round(n / 1e6)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`);
@@ -82,7 +82,7 @@ export default function ProjectsPage() {
   const tabName = { active: T.tabActive, drafts: T.tabDrafts, deleted: T.tabDeleted };
 
   const preview = (p: ProjectRecord) => (
-    <div className="bg-bg relative flex aspect-video items-center justify-center overflow-hidden rounded-xl">
+    <div className="bg-bg border-line relative flex aspect-video items-center justify-center overflow-hidden rounded-xl border">
       {posters.get(p.id) ? <img src={posters.get(p.id)} alt="" className="size-full object-contain" /> : <FilmIcon size={24} />}
       <span className="bg-canvas/85 absolute end-2 bottom-2 rounded-sm px-2 py-0.5 text-[11px] tabular-nums"><bdi>{p.durationUs > 0 ? duration(p.durationUs) : T.projectsEmpty}</bdi></span>
     </div>
@@ -99,7 +99,7 @@ export default function ProjectsPage() {
     <div className="bg-canvas text-fg flex h-dvh flex-col">
       <header className="shrink-0 overflow-hidden border-b border-[var(--site-line)] [scrollbar-gutter:stable]">
         <div className={`${column} flex h-16 items-center gap-2`}>
-          <Logo size={24} wordmark />
+          <Logo size={24} wordmark product="Studio" />
           <span className="ms-auto" />
           <ThemeToggle aria-label={T.theme} data-tip={T.theme} className={iconBtn} />
           <SettingsButton global />
@@ -136,9 +136,9 @@ export default function ProjectsPage() {
                   <span className="text-fg-subtle pointer-events-none absolute start-3"><SearchIcon size={14} /></span>
                   <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} aria-label={T.projectsSearch} placeholder={T.projectsSearch} className={searchField} />
                 </label>
-                <div role="group" aria-label={T.projectsSort} className={tabs}>
+                <div role="group" aria-label={T.projectsSort} className={segmented}>
                   {([['recent', T.projectsSortRecent], ['name', T.projectsSortName]] as const).map(([key, label]) => (
-                    <button key={key} type="button" aria-pressed={sort === key} onClick={() => setSort(key)} className={tabStyle}>{label}</button>
+                    <button key={key} type="button" aria-pressed={sort === key} onClick={() => setSort(key)} className={segment}>{label}</button>
                   ))}
                 </div>
                 </div>

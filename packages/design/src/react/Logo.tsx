@@ -9,13 +9,15 @@ type Props = {
   size?: LogoSize;
   /** Show the "Reffect" wordmark next to the mark. */
   wordmark?: boolean;
+  /** A product name after the wordmark, in the serif face at the same size and weight, as in "Reffect Studio". */
+  product?: string;
   /** Accessible name when only the mark is shown. */
   title?: string;
   className?: string;
 };
 
 /** The Reffect mark (and optional wordmark). Server-safe: no hooks, no client code. */
-export function Logo({ size = 'md', wordmark = false, title = 'Reffect', className = '' }: Props): ReactNode {
+export function Logo({ size = 'md', wordmark = false, product, title = 'Reffect', className = '' }: Props): ReactNode {
   const px = typeof size === 'number' ? size : SIZES[size];
 
   const mark = (
@@ -41,6 +43,7 @@ export function Logo({ size = 'md', wordmark = false, title = 'Reffect', classNa
       {mark}
       <span className="font-semibold tracking-tight" style={{ fontSize: px * 0.64, lineHeight: 1 }}>
         Reffect
+        {product && <span className="font-serif"> {product}</span>}
       </span>
     </span>
   );

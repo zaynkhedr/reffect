@@ -9,7 +9,7 @@ export function GridSkeleton({ label }: { label?: string }) {
     <SkeletonRegion label={label} className="grid grid-cols-1 gap-x-4 gap-y-8 px-4 py-6 min-[30rem]:grid-cols-2 sm:px-8 md:grid-cols-3 lg:grid-cols-4">
       {[0, 1, 2, 3].map((i) => (
         <div key={i} className="flex flex-col gap-3">
-          <Skeleton rounded="rounded-xl" className="aspect-video w-full" />
+          <Skeleton rounded="rounded-xl" className="border-line aspect-video w-full border" />
           <SkeletonText className="w-3/4" />
         </div>
       ))}
@@ -23,7 +23,7 @@ export function ProjectsSkeleton() {
       <div className="shrink-0 border-b border-[var(--site-line)]">
         <div className={`${column} flex h-16 items-center gap-2`}>
           <Skeleton className="size-6" />
-          <Skeleton className="h-4 w-16" />
+          <Skeleton className="h-4 w-28" />
           <span className="ms-auto" />
           {[0, 1, 2].map((i) => <Skeleton key={i} className="size-8" />)}
         </div>
