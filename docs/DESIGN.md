@@ -8,7 +8,7 @@ The single source of the look of the site (`apps/web`) and the studio (`apps/stu
 |---|---|
 | Colour, radius, font, motion | `tokens.ts`, then regenerate `theme.css` |
 | Hairline, shadow, menu, tooltip, headline | `ui.css` |
-| The coloured wallpaper of a first screen | `wash.css` |
+| The coloured wallpaper of a first screen (site only) | `wash.css` |
 | A button, a field, a piece of the editor grid | `styles.ts` |
 | A React component | `react/` |
 | Dark and light behaviour | `theme.ts` |
@@ -24,7 +24,7 @@ pnpm typecheck
 ```css
 @import "tailwindcss";
 @import "@reffect/design/theme.css";
-@import "@reffect/design/wash.css";
+@import "@reffect/design/wash.css";   /* site only: the studio uses flat surfaces */
 @import "@reffect/design/ui.css";   /* also makes Tailwind read the classes in styles.ts and react/ */
 ```
 
@@ -116,9 +116,20 @@ Class strings for `className`.
 | `sectionCard`, `sectionLabel` | Editor section and its title |
 | `column` | The site's ruled column |
 | `textArea`, `searchField` | Multi-line and search fields: hairline edge, accent halo on focus |
-| `segmented`, `segment` | Segmented control; mark the chosen segment with `aria-pressed` |
+| `tabs`, `tab` | Selection style 1: separate tinted tabs (section 5.1) |
+| `segmented`, `segment` | Selection style 2: segmented control (section 5.1) |
 | `dangerBtn` | Confirms a destructive dialog |
 | `TRACK_FILL`, `CLIP_TINT` | Track button fill and clip tint: `cyan` `amber` `crimson` `green` |
+
+### 5.1 Selection controls
+
+The system provides two styles. Both mark the chosen option with `aria-pressed`, and both group their options in an
+element with `role="group"` and an accessible name.
+
+| Style | Recipes | Appearance | Use | Current use |
+|---|---|---|---|---|
+| 1. Tabs | `tabs`, `tab` | No container. The chosen tab has a soft `focus` tint and `focus` text | Switching between sets of content | Current, Drafts and Deleted on the projects page |
+| 2. Segmented control | `segmented`, `segment` | A bordered track. The chosen segment is raised, with `fg` text | A view option beside a field | Last edited and Name, beside the project search |
 
 ## 6. Components (`react/`)
 
@@ -126,13 +137,13 @@ A component takes its text as props and never reads an app's state.
 
 | Component | Props | Notes |
 |---|---|---|
-| `Logo` | `size` (`xs` `sm` `md` `lg` `xl` `xxl` or a number), `wordmark`, `title`, `className` | Server safe |
+| `Logo` | `size` (`xs` `sm` `md` `lg` `xl` `xxl` or a number), `wordmark`, `product`, `title`, `className` | Server safe. With `wordmark`, `product` adds a serif name of the same size and weight |
 | `ThemeToggle` | Standard `button` attributes | Pass `aria-label` and `className` |
 | `TooltipLayer` | None | Mount once. Any element with `data-tip` gets a tooltip; `data-tip-side="end"` places it beside |
 | `ResizeHandle` | `orientation`, `value`, `min`, `max`, `invert`, `rtl`, `label`, `onChange`, `onReset`, `className` | A hairline that becomes a 2px blue line on hover, focus or drag. Arrow keys and double-click work |
 | `Switch` | `checked`, `onChange`, `label` | |
 | `Checkbox` | Standard `input` attributes except `type` | Rounded square that fills with the accent; wrap it in a `label` |
-| `WindowFrame` | `title`, `className`, `children` | Desktop window frame |
+| `WindowFrame` | `title`, `docked`, `className`, `children` | Desktop window frame. `docked` removes the bottom edge and corners so that the frame meets the line below |
 | `tile`, `TOOL_PATHS` | | Tool tile style and the `cut`, `text`, `effect`, `audio` drawings |
 
 ### Icons
@@ -142,7 +153,28 @@ accept `size` only; `SeekIcon` takes `n` (seconds), `forward` and `size` (defaul
 
 `UndoIcon` `RedoIcon` `SplitIcon` `TrashIcon` `PlusIcon` `MinusIcon` `UploadIcon` `FolderIcon` `FilmIcon` `PlayIcon` `PauseIcon` `SearchIcon` `HelpIcon` `LanguageIcon` `TextIcon` `SparklesIcon` `NodesIcon` `RepeatIcon` `Back10Icon` `Forward10Icon` `MagnetIcon` `MaximizeIcon` `MinimizeIcon` `SettingsIcon` `ImageIcon` `MusicIcon` `FileIcon` `ChevronUpIcon` `ChevronDownIcon` `MoreIcon` `RippleIcon` `ArrowStartIcon` `CpuIcon` `MessageIcon` `UserIcon` `CheckIcon` `XIcon` `AlignStartIcon` `AlignCenterIcon` `AlignEndIcon` `DownloadIcon` `SpeakerIcon` `SpeakerOffIcon` `SystemIcon` `SeekIcon` `PointerIcon`
 
-## 7. Dark and light (`theme.ts`)
+## 7. Screen specifications
+
+### 7.1 Landing page editor preview
+
+- The frame is `docked`: the section has no bottom padding, and the frame ends on the section line.
+- The timeline shows the ruler, the lanes and the playhead. It has no track buttons.
+
+### 7.2 Studio projects page
+
+- Header: the mark, then "Reffect" in the sans face and "Studio" in the serif face (`Logo` with `product`). The
+  product name is not translated.
+- Toolbar: selection style 1 for the project sets; the search field followed by selection style 2 for sorting.
+- Cards are separate, without ruled cells: a 16:9 thumbnail with a `line` border and `xl` corners, then the name and
+  date, with the menu beside them. The duration sits at the end corner of the thumbnail.
+- The loading placeholder follows the same grid and proportions.
+
+### 7.3 Studio editor
+
+- Track buttons are hidden by default. Settings turns them on, and the choice is stored in the browser.
+- The project name shows a text cursor, because selecting it starts renaming.
+
+## 8. Dark and light (`theme.ts`)
 
 - `themeScript`: inline it in `<body>`; before the first paint it applies the `theme` key of `localStorage`, or the system setting.
 - `toggleTheme()`: switches and saves.
@@ -150,13 +182,13 @@ accept `size` only; `SeekIcon` takes `n` (seconds), `forward` and `size` (defaul
 
 The site and the studio share one origin, so they share the choice.
 
-## 8. Outside the package
+## 9. Outside the package
 
 `Modal`, `Select`, `ContextMenu`, `CommandSearch`, the projects page and the timeline stay in `apps/studio`, because
 they depend on its state and strings. They take their look from `styles.ts` and `ui.css`. Components that read the
 site's language stay in `apps/web`.
 
-## 9. Rules for additions
+## 10. Rules for additions
 
 1. Use colour names (`fg`, `canvas`, `focus`). Write `white` or `black` only over footage.
 2. Write class names in full; Tailwind cannot see names assembled at run time.

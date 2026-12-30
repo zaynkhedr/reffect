@@ -66,7 +66,8 @@ tiles, headlines, and the `menu-surface` / `menu-item` utilities every dropdown 
 ## Components and recipes
 
 - `@reffect/design/styles`: every shared class recipe (buttons, fields, the editor's grid, timeline colours).
-- `@reffect/design/react`: Logo, icons, ThemeToggle, Tooltip layer, ResizeHandle, Switch, WindowFrame, tool tiles.
+- `@reffect/design/react`: Logo, icons, ThemeToggle, Tooltip layer, ResizeHandle, Switch, WindowFrame, loading placeholders, tool tiles.
+- Selection controls come in two styles: separate tabs (`tabs`, `tab`) and the segmented control (`segmented`, `segment`).
 
 Change a look here and both apps follow. Components here take text as props and never read an app's state.
 
