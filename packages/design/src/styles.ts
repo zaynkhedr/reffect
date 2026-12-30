@@ -21,7 +21,7 @@ const pill = `inline-flex h-8 items-center justify-center gap-1.5 rounded-full p
 export const pillPrimary = `${pill} bg-fg text-canvas hover:bg-fg-muted`;
 export const pillSecondary = `${pill} border border-line-strong text-fg hover:bg-raised disabled:text-fg-subtle`;
 /** The large call to action of the site. */
-export const ctaClass = `bg-fg text-canvas hover:bg-fg-muted inline-flex h-12 items-center rounded-full px-8 text-base font-bold shadow-[0_8px_24px_rgb(0_0_0/0.16)] ${focusRing}`;
+export const ctaClass = `bg-fg text-canvas hover:bg-fg-muted inline-flex h-12 items-center rounded-full px-8 text-base font-bold ${focusRing}`;
 
 export const iconBtn = `text-fg-muted hover:text-fg hover:bg-raised inline-flex size-8 shrink-0 items-center justify-center rounded-sm disabled:pointer-events-none disabled:opacity-35 ${ease} ${ring}`;
 /** An icon button that is switched on. */
