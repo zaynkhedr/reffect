@@ -100,7 +100,8 @@
     "about": "About",
     "changelog": "Changelog",
     "developers": "Developers",
-    "connect": "Connect"
+    "connect": "Connect",
+    "support": "Support"
   },
   "legalPages": {
     "terms": [
@@ -200,5 +201,33 @@
     "engine": "The editing engine, with no UI framework.",
     "design": "The design system shared by the site and the studio.",
     "closing": "We would be glad to see your work."
+  },
+  "support": {
+    "title": "Support",
+    "lead": "Answers to common questions about Reffect, and how to reach us.",
+    "faqTitle": "Common questions",
+    "q1": "Are my files uploaded?",
+    "a1": "No. Your files are processed on your device and are not uploaded.",
+    "q2": "Do I need an account?",
+    "a2": "No. You can open the studio and start editing.",
+    "q3": "Where are my projects saved?",
+    "a3": "In this browser, on this device. Clearing the site’s data removes them, so export what you want to keep.",
+    "q4": "Can I restore a deleted project?",
+    "a4": "Yes. It stays in “Deleted” for 30 days.",
+    "q5": "Which format is the export?",
+    "a5": "MP4.",
+    "q6": "The preview or export does not work. What can I do?",
+    "a6": "Update your browser first. If the problem remains, open “Settings” in the studio, choose “Copy report” and include it in your message.",
+    "keysTitle": "Keyboard shortcuts",
+    "kSearch": "Search the editor",
+    "kPlay": "Play or pause",
+    "kSplit": "Split at the playhead",
+    "kDelete": "Delete the selection",
+    "kUndo": "Undo",
+    "contactTitle": "Contact us",
+    "contact": "Report a problem or suggest an improvement. Reports are public and need a GitHub account, so do not include private information.",
+    "report": "Send a report",
+    "x": "Message on X",
+    "linkedin": "Message on LinkedIn"
   }
 }

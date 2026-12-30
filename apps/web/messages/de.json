@@ -100,7 +100,8 @@
     "about": "Über uns",
     "changelog": "Änderungen",
     "developers": "Entwickler",
-    "connect": "Kontakt"
+    "connect": "Kontakt",
+    "support": "Support"
   },
   "legalPages": {
     "terms": [
@@ -200,5 +201,33 @@
     "engine": "Die Bearbeitungs-Engine ohne UI-Framework.",
     "design": "Das Designsystem von Website und Studio.",
     "closing": "Wir freuen uns darauf, deine Arbeiten zu sehen."
+  },
+  "support": {
+    "title": "Support",
+    "lead": "Antworten auf häufige Fragen zu Reffect und wie du uns erreichst.",
+    "faqTitle": "Häufige Fragen",
+    "q1": "Werden meine Dateien hochgeladen?",
+    "a1": "Nein. Deine Dateien werden auf deinem Gerät verarbeitet und nicht hochgeladen.",
+    "q2": "Brauche ich ein Konto?",
+    "a2": "Nein. Du kannst das Studio öffnen und direkt schneiden.",
+    "q3": "Wo werden meine Projekte gespeichert?",
+    "a3": "In diesem Browser auf diesem Gerät. Wenn du die Websitedaten löschst, gehen sie verloren. Exportiere, was du behalten willst.",
+    "q4": "Kann ich ein gelöschtes Projekt wiederherstellen?",
+    "a4": "Ja. Es bleibt 30 Tage unter „Gelöscht“.",
+    "q5": "In welchem Format wird exportiert?",
+    "a5": "MP4.",
+    "q6": "Vorschau oder Export funktionieren nicht. Was kann ich tun?",
+    "a6": "Aktualisiere zuerst deinen Browser. Bleibt das Problem, öffne im Studio „Einstellungen“, wähle „Bericht kopieren“ und füge den Bericht deiner Nachricht bei.",
+    "keysTitle": "Tastenkürzel",
+    "kSearch": "Im Editor suchen",
+    "kPlay": "Wiedergabe oder Pause",
+    "kSplit": "Am Abspielkopf teilen",
+    "kDelete": "Auswahl löschen",
+    "kUndo": "Rückgängig",
+    "contactTitle": "Kontakt",
+    "contact": "Melde ein Problem oder schlage eine Verbesserung vor. Meldungen sind öffentlich und erfordern ein GitHub-Konto; gib keine privaten Daten an.",
+    "report": "Meldung senden",
+    "x": "Schreib uns auf X",
+    "linkedin": "Schreib uns auf LinkedIn"
   }
 }

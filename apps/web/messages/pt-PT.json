@@ -100,7 +100,8 @@
     "about": "Sobre",
     "changelog": "Novidades",
     "developers": "Programadores",
-    "connect": "Contacto"
+    "connect": "Contacto",
+    "support": "Apoio"
   },
   "legalPages": {
     "terms": [
@@ -200,5 +201,33 @@
     "engine": "O motor de edição, sem framework de interface.",
     "design": "O sistema de design partilhado pelo site e pelo estúdio.",
     "closing": "Teremos todo o gosto em conhecer o seu trabalho."
+  },
+  "support": {
+    "title": "Apoio",
+    "lead": "Respostas a perguntas frequentes sobre o Reffect e como nos contactar.",
+    "faqTitle": "Perguntas frequentes",
+    "q1": "Os meus ficheiros são carregados?",
+    "a1": "Não. Os ficheiros são processados no seu dispositivo e não são carregados.",
+    "q2": "Preciso de uma conta?",
+    "a2": "Não. Basta abrir o estúdio e começar a editar.",
+    "q3": "Onde são guardados os meus projetos?",
+    "a3": "Neste navegador, neste dispositivo. Limpar os dados do site elimina-os, por isso exporte o que quiser guardar.",
+    "q4": "Posso recuperar um projeto eliminado?",
+    "a4": "Sim. Fica em «Eliminados» durante 30 dias.",
+    "q5": "Qual é o formato de exportação?",
+    "a5": "MP4.",
+    "q6": "A pré-visualização ou a exportação não funciona. O que fazer?",
+    "a6": "Atualize primeiro o navegador. Se o problema persistir, abra «Definições» no estúdio, escolha «Copiar relatório» e inclua-o na mensagem.",
+    "keysTitle": "Atalhos de teclado",
+    "kSearch": "Pesquisar no editor",
+    "kPlay": "Reproduzir ou pausar",
+    "kSplit": "Dividir no cursor de reprodução",
+    "kDelete": "Eliminar a seleção",
+    "kUndo": "Anular",
+    "contactTitle": "Contacte-nos",
+    "contact": "Comunique um problema ou sugira uma melhoria. Os relatos são públicos e exigem uma conta GitHub; não inclua dados privados.",
+    "report": "Enviar um relato",
+    "x": "Contacte-nos no X",
+    "linkedin": "Contacte-nos no LinkedIn"
   }
 }

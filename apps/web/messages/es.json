@@ -100,7 +100,8 @@
     "about": "Acerca de",
     "changelog": "Novedades",
     "developers": "Desarrolladores",
-    "connect": "Contacto"
+    "connect": "Contacto",
+    "support": "Soporte"
   },
   "legalPages": {
     "terms": [
@@ -200,5 +201,33 @@
     "engine": "El motor de edición, sin frameworks de interfaz.",
     "design": "El sistema de diseño compartido por el sitio y el estudio.",
     "closing": "Nos encantará conocer tu trabajo."
+  },
+  "support": {
+    "title": "Soporte",
+    "lead": "Respuestas a preguntas frecuentes sobre Reffect y cómo contactarnos.",
+    "faqTitle": "Preguntas frecuentes",
+    "q1": "¿Se suben mis archivos?",
+    "a1": "No. Los archivos se procesan en tu dispositivo y no se suben.",
+    "q2": "¿Necesito una cuenta?",
+    "a2": "No. Puedes abrir el estudio y empezar a editar.",
+    "q3": "¿Dónde se guardan mis proyectos?",
+    "a3": "En este navegador y en este dispositivo. Si borras los datos del sitio se eliminan, así que exporta lo que quieras conservar.",
+    "q4": "¿Puedo recuperar un proyecto eliminado?",
+    "a4": "Sí. Permanece en «Eliminados» durante 30 días.",
+    "q5": "¿En qué formato se exporta?",
+    "a5": "MP4.",
+    "q6": "La vista previa o la exportación no funcionan. ¿Qué hago?",
+    "a6": "Actualiza primero el navegador. Si el problema sigue, abre «Ajustes» en el estudio, elige «Copiar informe» e inclúyelo en tu mensaje.",
+    "keysTitle": "Atajos de teclado",
+    "kSearch": "Buscar en el editor",
+    "kPlay": "Reproducir o pausar",
+    "kSplit": "Dividir en el cabezal",
+    "kDelete": "Eliminar la selección",
+    "kUndo": "Deshacer",
+    "contactTitle": "Contacto",
+    "contact": "Informa de un problema o sugiere una mejora. Los informes son públicos y requieren una cuenta de GitHub; no incluyas datos privados.",
+    "report": "Enviar un informe",
+    "x": "Escríbenos en X",
+    "linkedin": "Escríbenos en LinkedIn"
   }
 }

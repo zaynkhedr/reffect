@@ -100,7 +100,8 @@
     "about": "À propos",
     "changelog": "Nouveautés",
     "developers": "Développeurs",
-    "connect": "Contact"
+    "connect": "Contact",
+    "support": "Assistance"
   },
   "legalPages": {
     "terms": [
@@ -200,5 +201,33 @@
     "engine": "Le moteur de montage, sans framework d’interface.",
     "design": "Le système de design commun au site et au studio.",
     "closing": "Nous serions ravis de découvrir vos réalisations."
+  },
+  "support": {
+    "title": "Assistance",
+    "lead": "Les réponses aux questions fréquentes sur Reffect et les moyens de nous joindre.",
+    "faqTitle": "Questions fréquentes",
+    "q1": "Mes fichiers sont-ils envoyés ?",
+    "a1": "Non. Vos fichiers sont traités sur votre appareil et ne sont pas envoyés.",
+    "q2": "Ai-je besoin d’un compte ?",
+    "a2": "Non. Ouvrez le studio et commencez à monter.",
+    "q3": "Où sont enregistrés mes projets ?",
+    "a3": "Dans ce navigateur, sur cet appareil. Effacer les données du site les supprime : exportez ce que vous voulez garder.",
+    "q4": "Puis-je restaurer un projet supprimé ?",
+    "a4": "Oui. Il reste dans « Supprimés » pendant 30 jours.",
+    "q5": "Quel est le format d’export ?",
+    "a5": "MP4.",
+    "q6": "L’aperçu ou l’export ne fonctionne pas. Que faire ?",
+    "a6": "Mettez d’abord votre navigateur à jour. Si le problème persiste, ouvrez « Réglages » dans le studio, choisissez « Copier le rapport » et joignez-le à votre message.",
+    "keysTitle": "Raccourcis clavier",
+    "kSearch": "Rechercher dans l’éditeur",
+    "kPlay": "Lecture ou pause",
+    "kSplit": "Couper à la tête de lecture",
+    "kDelete": "Supprimer la sélection",
+    "kUndo": "Annuler",
+    "contactTitle": "Nous contacter",
+    "contact": "Signalez un problème ou proposez une amélioration. Les signalements sont publics et demandent un compte GitHub : n’y mettez aucune information privée.",
+    "report": "Envoyer un signalement",
+    "x": "Écrivez-nous sur X",
+    "linkedin": "Écrivez-nous sur LinkedIn"
   }
 }

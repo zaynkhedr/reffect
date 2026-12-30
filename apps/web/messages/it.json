@@ -100,7 +100,8 @@
     "about": "Informazioni",
     "changelog": "Novità",
     "developers": "Sviluppatori",
-    "connect": "Contatti"
+    "connect": "Contatti",
+    "support": "Assistenza"
   },
   "legalPages": {
     "terms": [
@@ -200,5 +201,33 @@
     "engine": "Il motore di montaggio, senza framework di interfaccia.",
     "design": "Il design system condiviso da sito e studio.",
     "closing": "Saremo felici di vedere i tuoi lavori."
+  },
+  "support": {
+    "title": "Assistenza",
+    "lead": "Risposte alle domande frequenti su Reffect e come contattarci.",
+    "faqTitle": "Domande frequenti",
+    "q1": "I miei file vengono caricati?",
+    "a1": "No. I file vengono elaborati sul tuo dispositivo e non vengono caricati.",
+    "q2": "Serve un account?",
+    "a2": "No. Puoi aprire lo studio e iniziare a montare.",
+    "q3": "Dove vengono salvati i progetti?",
+    "a3": "In questo browser, su questo dispositivo. Cancellando i dati del sito si eliminano: esporta ciò che vuoi conservare.",
+    "q4": "Posso recuperare un progetto eliminato?",
+    "a4": "Sì. Rimane in «Eliminati» per 30 giorni.",
+    "q5": "In che formato si esporta?",
+    "a5": "MP4.",
+    "q6": "L’anteprima o l’esportazione non funzionano. Che cosa posso fare?",
+    "a6": "Aggiorna prima il browser. Se il problema resta, apri «Impostazioni» nello studio, scegli «Copia rapporto» e allegalo al messaggio.",
+    "keysTitle": "Scorciatoie da tastiera",
+    "kSearch": "Cerca nell’editor",
+    "kPlay": "Riproduci o metti in pausa",
+    "kSplit": "Dividi alla testina",
+    "kDelete": "Elimina la selezione",
+    "kUndo": "Annulla",
+    "contactTitle": "Contattaci",
+    "contact": "Segnala un problema o suggerisci un miglioramento. Le segnalazioni sono pubbliche e richiedono un account GitHub: non inserire dati privati.",
+    "report": "Invia una segnalazione",
+    "x": "Scrivici su X",
+    "linkedin": "Scrivici su LinkedIn"
   }
 }

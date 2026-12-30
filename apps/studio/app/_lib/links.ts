@@ -1,5 +1,5 @@
-/** Where Help leads. */
-export const HELP_URL = process.env.NEXT_PUBLIC_HELP_URL ?? 'https://github.com/zaynkhedr/reffect-feedback#readme';
+/** Where Help leads: the site's support page, outside the studio's /studio base path. */
+export const helpUrl = (locale: string) => process.env.NEXT_PUBLIC_HELP_URL ?? `/${locale}/support`;
 
 /**
  * Where feedback goes. With NEXT_PUBLIC_FEEDBACK_URL set, the message is posted there as JSON. Without it, the
