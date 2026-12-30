@@ -1,6 +1,5 @@
 @import "tailwindcss";
 @import "@reffect/design/theme.css";
-@import "@reffect/design/wash.css";
 @import "@reffect/design/ui.css";
 
 /* The interface is Noto (CJK faces load with their language, in strings.ts). Readex Pro stays for text

@@ -1,6 +1,6 @@
 /** The raised tile, and the four tools fanned around the mark (24x24 stroke paths, left to right). */
 export const tile =
-  'flex shrink-0 items-center justify-center rounded-[28%] border border-[var(--tile-edge)] bg-linear-to-b from-[var(--tile-from)] to-[var(--tile-to)] shadow-[var(--tile-shadow)]';
+  'flex shrink-0 items-center justify-center rounded-[28%] border border-[var(--tile-edge)] bg-[var(--tile-from)] shadow-[var(--tile-shadow)]';
 
 export const TOOL_PATHS = {
   cut: 'M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12',
