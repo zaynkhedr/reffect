@@ -4,32 +4,18 @@ import { notFound } from 'next/navigation';
 import { use } from 'react';
 import { emphasize, TextPage, TextSection } from '@/app/_components/TextPage';
 import { routing } from '@/i18n/routing';
-import { REPO_URL } from '@/lib/config';
-import { ctaClass, linkFocus } from '@reffect/design/styles';
+import { FOUNDER } from '@/lib/config';
+import { ctaClass, focusRing } from '@reffect/design/styles';
 
-const SETUP = `git clone ${REPO_URL}.git
-cd reffect
-pnpm install
-pnpm dev:web      # http://localhost:3000
-pnpm dev:studio   # http://localhost:3001/studio`;
-const CHECKS = 'pnpm typecheck && pnpm test && pnpm build';
-
-const PACKAGES = [
-  ['apps/web', 'web'],
-  ['apps/studio', 'studio'],
-  ['apps/android', 'android'],
-  ['packages/engine', 'engine'],
-  ['packages/design', 'design'],
+const AREAS = [
+  ['TypeScript', 'engine'],
+  ['React', 'studio'],
+  ['Next.js', 'web'],
+  ['Kotlin', 'android'],
+  ['CSS', 'design'],
 ] as const;
-const DOCS = ['README.md', 'CONTRIBUTING.md', 'docs/ENGINE.md', 'docs/DESIGN.md', 'docs/BUILD-MAP.md', 'docs/DEPLOYMENT.md'];
-
-/** Commands and paths read left to right in every language. */
-const Code = ({ children }: { children: string }) => (
-  <pre dir="ltr" className="bg-bg text-fg overflow-x-auto rounded-md border border-[var(--site-line)] p-4 font-mono text-xs leading-relaxed">
-    <code>{children}</code>
-  </pre>
-);
-const link = `text-fg underline decoration-[var(--color-line-strong)] underline-offset-4 hover:decoration-current ${linkFocus}`;
+/** Where applications are received: the founder's profiles from content/team.json. */
+const contact = (host: string) => FOUNDER.links.find((url) => new URL(url).hostname.replace('www.', '') === host)!;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -49,45 +35,33 @@ export default function Developers({ params }: { params: Promise<{ locale: strin
       lead={
         <div className="flex flex-col items-start gap-6">
           <p>{emphasize(t('lead'))}</p>
-          <a href={REPO_URL} target="_blank" rel="noreferrer" className={ctaClass}>{t('repo')}</a>
+          <div className="flex flex-wrap items-center gap-3">
+            <a href={contact('linkedin.com')} target="_blank" rel="noreferrer" className={ctaClass}>{t('linkedin')}</a>
+            <a href={contact('x.com')} target="_blank" rel="noreferrer" className={`border-line text-fg-muted hover:text-fg hover:bg-panel inline-flex h-10 items-center rounded-full border px-4 text-sm ${focusRing}`}>{t('x')}</a>
+          </div>
         </div>
       }
     >
-      <TextSection title={t('startTitle')}>
-        <p>{t('requirements')}</p>
-        <Code>{SETUP}</Code>
-      </TextSection>
-      <TextSection title={t('layoutTitle')}>
+      <TextSection title={t('areasTitle')}>
         <ul className="flex flex-col">
-          {PACKAGES.map(([path, key]) => (
-            <li key={path} className="flex flex-col gap-1 border-b border-[var(--site-line)] py-3 first:pt-0 last:border-b-0 sm:flex-row sm:gap-4">
-              <bdi dir="ltr" className="text-fg w-40 shrink-0 font-mono text-sm">{path}</bdi>
+          {AREAS.map(([tool, key]) => (
+            <li key={key} className="flex flex-col gap-1 border-b border-[var(--site-line)] py-3 first:pt-0 last:border-b-0 sm:flex-row sm:gap-4">
+              <bdi dir="ltr" className="text-fg w-28 shrink-0 font-mono text-sm">{tool}</bdi>
               <span>{t(key)}</span>
             </li>
           ))}
         </ul>
       </TextSection>
-      <TextSection title={t('contributeTitle')}>
-        <ol className="flex list-decimal flex-col gap-2 ps-5">
-          {(['issue', 'branch', 'checks', 'pr'] as const).map((step) => <li key={step}>{t(step)}</li>)}
-        </ol>
-        <Code>{CHECKS}</Code>
-      </TextSection>
-      <TextSection title={t('docsTitle')}>
-        <ul className="flex flex-col items-start gap-2">
-          {DOCS.map((path) => (
-            <li key={path}>
-              <a href={`${REPO_URL}/blob/main/${path}`} target="_blank" rel="noreferrer" className={`${link} font-mono text-sm`}><bdi dir="ltr">{path}</bdi></a>
-            </li>
-          ))}
+      <TextSection title={t('lookTitle')}>
+        <ul className="flex list-disc flex-col gap-2 ps-5">
+          {(['look1', 'look2', 'look3'] as const).map((key) => <li key={key}>{t(key)}</li>)}
         </ul>
       </TextSection>
-      <TextSection title={t('licenseTitle')}>
-        <p>{emphasize(t('license'))}</p>
-        <p>
-          {t('security')}{' '}
-          <a href={`${REPO_URL}/blob/main/SECURITY.md`} target="_blank" rel="noreferrer" className={link}><bdi dir="ltr">SECURITY.md</bdi></a>
-        </p>
+      <TextSection title={t('joinTitle')}>
+        <ol className="flex list-decimal flex-col gap-2 ps-5">
+          {(['join1', 'join2', 'join3'] as const).map((key) => <li key={key}>{t(key)}</li>)}
+        </ol>
+        <p className="text-sm">{t('terms')}</p>
       </TextSection>
     </TextPage>
   );

@@ -8,7 +8,6 @@ export const SITE_URL =
 export const ACCOUNTS = process.env.NEXT_PUBLIC_ACCOUNTS === 'on';
 /** Shown in the footer and told to search engines: the first person in content/team.json. */
 export const FOUNDER = TEAM[0]!;
-export const REPO_URL = 'https://github.com/zaynkhedr/reffect';
 export const STUDIO_URL = process.env.NEXT_PUBLIC_STUDIO_URL ?? '/studio';
 
 /** Publication details printed at the head of the terms and privacy pages. Update them with the text. */
