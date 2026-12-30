@@ -1,9 +1,12 @@
 import type { ReactNode } from 'react';
 
-/** A desktop window frame: three window controls, an optional title, and whatever runs inside. */
-export function WindowFrame({ title, className = '', children }: { title?: string; className?: string; children: ReactNode }) {
+/**
+ * A desktop window frame: three window controls, an optional title, and whatever runs inside. A docked one has no
+ * bottom edge, so that it runs into the line below it.
+ */
+export function WindowFrame({ title, docked = false, className = '', children }: { title?: string; docked?: boolean; className?: string; children: ReactNode }) {
   return (
-    <div className={`bg-canvas flex min-h-0 flex-col overflow-hidden rounded-lg border border-[var(--site-line)] shadow-[var(--dialog-shadow)] ${className}`}>
+    <div className={`bg-canvas flex min-h-0 flex-col overflow-hidden border border-[var(--site-line)] shadow-[var(--dialog-shadow)] ${docked ? 'rounded-t-lg border-b-0' : 'rounded-lg'} ${className}`}>
       {/* the title bar keeps one direction in every language */}
       <div dir="ltr" className="bg-bg grid h-9 shrink-0 grid-cols-[1fr_auto_1fr] items-center border-b border-[var(--site-line)] px-3">
         <span aria-hidden className="flex gap-2">
