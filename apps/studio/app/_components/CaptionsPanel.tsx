@@ -32,8 +32,8 @@ export function CaptionsPanel() {
       <div className={panelBar}>
         <h2 className={sectionLabel}>{T.navCaptions}</h2>
       </div>
-      <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-3 pb-3">
-        <textarea dir="auto" rows={5} value={input} onChange={(e) => setInput(e.target.value)} placeholder={T.capText} aria-label={T.capText} className={`${valueField} shrink-0 resize-y py-2 text-sm`} />
+      <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-3 pt-1 pb-3">
+        <textarea dir={input ? 'auto' : undefined} rows={5} value={input} onChange={(e) => setInput(e.target.value)} placeholder={T.capText} aria-label={T.capText} className={`${valueField} shrink-0 resize-y py-2 text-sm`} />
         <p className="text-fg-subtle px-1 text-xs">{T.capHint}</p>
         <input ref={file} type="file" accept=".srt,.vtt,text/vtt" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void f.text().then(setInput); }} />
         <button type="button" className={actionBtn} onClick={() => file.current?.click()}>{T.capImport}</button>

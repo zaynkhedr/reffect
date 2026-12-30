@@ -132,7 +132,7 @@ function ProjectPanel() {
   return (
     <>
       <Setting label={T.projectName}>
-        <input dir="auto" maxLength={80} value={name ?? (project.name === DEFAULT_PROJECT_NAME ? '' : project.name)} placeholder={T.untitled} onChange={(e) => setName(e.target.value)} onBlur={commitName} onKeyDown={enter} className={`${field} w-56`} />
+        <input dir={(name ?? (project.name === DEFAULT_PROJECT_NAME ? '' : project.name)) ? 'auto' : undefined} maxLength={80} value={name ?? (project.name === DEFAULT_PROJECT_NAME ? '' : project.name)} placeholder={T.untitled} onChange={(e) => setName(e.target.value)} onBlur={commitName} onKeyDown={enter} className={`${field} w-56`} />
       </Setting>
       <Setting label={T.settingsRatio}>
         <Select

@@ -109,7 +109,7 @@ function TextPanel() {
       <div className={panelBar}>
         <h2 className={sectionLabel}>{T.navText}</h2>
       </div>
-      <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-3 pb-3">
+      <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-3 pt-1 pb-3">
         <button
           type="button"
           onClick={() => addText()}
@@ -161,7 +161,7 @@ function EffectsPanel({ onAdded }: { onAdded(): void }) {
       <div className={panelBar}>
         <h2 className={sectionLabel}>{T.navEffects}</h2>
       </div>
-      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-3 pb-3">
+      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-3 pt-1 pb-3">
         <p className="text-fg-subtle px-1 text-xs">{T.effectsHint}</p>
         {[...groups].map(([category, defs]) => (
           <section key={category} className="flex flex-col gap-1.5">
