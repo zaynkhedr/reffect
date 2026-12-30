@@ -3,18 +3,16 @@ import { appBar, column, rail } from '@reffect/design/styles';
 
 // The studio's screens while they load, built from the design system's blocks and measured like the real ones.
 
-/** Project cards in the same ruled cells as the list itself. */
+/** Project cards, spaced like the list itself. */
 export function GridSkeleton({ label }: { label?: string }) {
   return (
-    <SkeletonRegion label={label} className="overflow-x-clip">
-      <div className="-me-px grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-        {[0, 1, 2, 3].map((i) => (
-          <div key={i} className="flex flex-col gap-3 border-e border-b border-[var(--site-line)] p-3 sm:p-4">
-            <Skeleton rounded="rounded-lg" className="aspect-[4/3] w-full" />
-            <SkeletonText className="w-3/4" />
-          </div>
-        ))}
-      </div>
+    <SkeletonRegion label={label} className="grid grid-cols-1 gap-x-4 gap-y-8 px-4 py-6 min-[30rem]:grid-cols-2 sm:px-8 md:grid-cols-3 lg:grid-cols-4">
+      {[0, 1, 2, 3].map((i) => (
+        <div key={i} className="flex flex-col gap-3">
+          <Skeleton rounded="rounded-xl" className="aspect-video w-full" />
+          <SkeletonText className="w-3/4" />
+        </div>
+      ))}
     </SkeletonRegion>
   );
 }
@@ -25,6 +23,7 @@ export function ProjectsSkeleton() {
       <div className="shrink-0 border-b border-[var(--site-line)]">
         <div className={`${column} flex h-16 items-center gap-2`}>
           <Skeleton className="size-6" />
+          <Skeleton className="h-4 w-16" />
           <span className="ms-auto" />
           {[0, 1, 2].map((i) => <Skeleton key={i} className="size-8" />)}
         </div>
@@ -38,7 +37,7 @@ export function ProjectsSkeleton() {
           <Skeleton rounded="rounded-full" className="h-8 w-28" />
         </div>
         <div className="flex items-center justify-between border-b border-[var(--site-line)] px-4 py-2 sm:px-8">
-          <Skeleton rounded="rounded-md" className="h-8 w-40" />
+          <Skeleton rounded="rounded-full" className="h-8 w-40" />
           <Skeleton rounded="rounded-md" className="h-8 w-32 sm:w-56" />
         </div>
         <GridSkeleton />
@@ -50,7 +49,7 @@ export function ProjectsSkeleton() {
   );
 }
 
-/** The editor: top bar, rail and panel, preview, and the timeline with its track heads. */
+/** The editor: top bar, rail and panel, preview, and the timeline. */
 export function StudioSkeleton() {
   return (
     <SkeletonRegion className="bg-canvas flex h-dvh flex-col">
@@ -80,7 +79,6 @@ export function StudioSkeleton() {
         </div>
         {['w-3/5', 'w-2/5', 'w-4/5'].map((width) => (
           <div key={width} dir="ltr" className="flex h-12 shrink-0 border-b border-[var(--site-line)]">
-            <div className="flex w-24 shrink-0 items-center border-e border-[var(--site-line)] px-3"><Skeleton className="h-3 w-14" /></div>
             <div className="min-w-0 flex-1 px-3 py-2"><Skeleton className={`h-full ${width}`} /></div>
           </div>
         ))}

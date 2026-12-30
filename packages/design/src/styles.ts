@@ -66,5 +66,8 @@ export const searchField = `bg-canvas text-fg placeholder:text-fg-subtle h-8 w-f
 /** A segmented control: the track, and one choice in it (mark the chosen one with aria-pressed). */
 export const segmented = 'bg-bg flex h-8 shrink-0 items-center gap-0.5 rounded-md border border-[var(--site-line)] p-0.5';
 export const segment = `text-fg-muted hover:text-fg aria-pressed:bg-raised aria-pressed:text-fg inline-flex h-full items-center gap-1.5 rounded-[6px] px-3 text-xs whitespace-nowrap aria-pressed:font-semibold ${ease} ${ring}`;
+/** Separate tabs with no track behind them: the chosen one is tinted like the rail's (mark it with aria-pressed). */
+export const tabs = 'flex shrink-0 items-center gap-1';
+export const tab = `text-fg-muted hover:text-fg hover:bg-raised aria-pressed:bg-focus/15 aria-pressed:text-focus inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs whitespace-nowrap aria-pressed:font-semibold ${ease} ${ring}`;
 /** The confirming button of a destructive dialog. */
 export const dangerBtn = `bg-crimson text-on-crimson inline-flex h-10 items-center justify-center rounded-full px-4 text-sm font-medium hover:opacity-90 ${ease} ${ring}`;

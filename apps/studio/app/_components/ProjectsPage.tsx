@@ -15,7 +15,7 @@ import { Logo } from '@reffect/design/react';
 import { PromptModal } from './PromptModal';
 import { ToolTiles } from './ToolTiles';
 import { ThemeToggle } from '@reffect/design/react';
-import { createBtn, iconBtn, searchField, segment, segmented } from '@reffect/design/styles';
+import { createBtn, iconBtn, searchField, tab as tabStyle, tabs } from '@reffect/design/styles';
 import { column, pillSecondary } from '@reffect/design/styles';
 
 const bytes = (n: number) => (n >= 1e9 ? `${(n / 1e9).toFixed(1)} GB` : n >= 1e6 ? `${Math.round(n / 1e6)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`);
@@ -82,9 +82,9 @@ export default function ProjectsPage() {
   const tabName = { active: T.tabActive, drafts: T.tabDrafts, deleted: T.tabDeleted };
 
   const preview = (p: ProjectRecord) => (
-    <div className="bg-bg border-line relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-lg border">
+    <div className="bg-bg relative flex aspect-video items-center justify-center overflow-hidden rounded-xl">
       {posters.get(p.id) ? <img src={posters.get(p.id)} alt="" className="size-full object-contain" /> : <FilmIcon size={24} />}
-      <span className="bg-canvas/80 absolute start-2 bottom-2 rounded-full px-2 py-0.5 text-[11px] tabular-nums"><bdi>{p.durationUs > 0 ? duration(p.durationUs) : T.projectsEmpty}</bdi></span>
+      <span className="bg-canvas/85 absolute end-2 bottom-2 rounded-sm px-2 py-0.5 text-[11px] tabular-nums"><bdi>{p.durationUs > 0 ? duration(p.durationUs) : T.projectsEmpty}</bdi></span>
     </div>
   );
 
@@ -99,7 +99,7 @@ export default function ProjectsPage() {
     <div className="bg-canvas text-fg flex h-dvh flex-col">
       <header className="shrink-0 overflow-hidden border-b border-[var(--site-line)] [scrollbar-gutter:stable]">
         <div className={`${column} flex h-16 items-center gap-2`}>
-          <Logo size={24} />
+          <Logo size={24} wordmark />
           <span className="ms-auto" />
           <ThemeToggle aria-label={T.theme} data-tip={T.theme} className={iconBtn} />
           <SettingsButton global />
@@ -123,11 +123,11 @@ export default function ProjectsPage() {
           {!empty && (
             <>
               <div className="bg-canvas sticky top-0 z-10 flex flex-wrap items-center gap-x-4 border-b border-[var(--site-line)] px-4 sm:px-8">
-                <div role="group" aria-label={T.projectsTitle} className={`${segmented} my-2`}>
+                <div role="group" aria-label={T.projectsTitle} className={`${tabs} my-2`}>
                   {TABS.filter((key) => key === 'active' || count(key) > 0).map((key) => (
-                    <button key={key} type="button" aria-pressed={tab === key} onClick={() => setTab(key)} className={segment}>
+                    <button key={key} type="button" aria-pressed={tab === key} onClick={() => setTab(key)} className={tabStyle}>
                       {tabName[key]}
-                      <bdi className="text-fg-subtle font-normal tabular-nums">{count(key)}</bdi>
+                      <bdi className="font-normal tabular-nums">{count(key)}</bdi>
                     </button>
                   ))}
                 </div>
@@ -136,9 +136,9 @@ export default function ProjectsPage() {
                   <span className="text-fg-subtle pointer-events-none absolute start-3"><SearchIcon size={14} /></span>
                   <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} aria-label={T.projectsSearch} placeholder={T.projectsSearch} className={searchField} />
                 </label>
-                <div role="group" aria-label={T.projectsSort} className={segmented}>
+                <div role="group" aria-label={T.projectsSort} className={tabs}>
                   {([['recent', T.projectsSortRecent], ['name', T.projectsSortName]] as const).map(([key, label]) => (
-                    <button key={key} type="button" aria-pressed={sort === key} onClick={() => setSort(key)} className={segment}>{label}</button>
+                    <button key={key} type="button" aria-pressed={sort === key} onClick={() => setSort(key)} className={tabStyle}>{label}</button>
                   ))}
                 </div>
                 </div>
@@ -149,43 +149,39 @@ export default function ProjectsPage() {
               ) : shown.length === 0 ? (
                 <p role="status" className="text-fg-muted px-4 py-16 text-center text-sm">{needle ? T.projectsNoMatch : T.tabEmpty}</p>
               ) : (
-                // Ruled cells, as on the site. The last column's rule is clipped by the column's own edge.
-                <div className="overflow-x-clip">
-                  <ul className="-me-px grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-                    {shown.map((p) => (
-                      <li key={p.id} className="group relative border-e border-b border-[var(--site-line)]">
-                        {p.deletedAt ? (
-                          <div className="flex h-full flex-col gap-3 p-3 sm:p-4">
-                            {preview(p)}
-                            <div className="flex flex-col gap-1">
-                              <bdi dir="auto" className="truncate text-sm font-semibold">{title(p)}</bdi>
-                              <span className="text-fg-subtle text-xs">{T.trashDeletes.replace('{when}', new Intl.RelativeTimeFormat(locale).format(daysLeft(p.deletedAt), 'day'))}</span>
-                            </div>
-                            <div className="mt-auto flex flex-wrap gap-2">
-                              <button type="button" onClick={async () => { await restoreProject(p.id); await reload(); }} className={pillSecondary}>{T.trashRestore}</button>
-                              <button type="button" onClick={() => setDialog({ kind: 'forever', project: p })} className={`${pillSecondary} !text-crimson`}>{T.trashForever}</button>
-                            </div>
+                // Separate cards: the picture, then its name and its menu beside it.
+                <ul className="grid grid-cols-1 gap-x-4 gap-y-8 px-4 py-6 min-[30rem]:grid-cols-2 sm:px-8 md:grid-cols-3 lg:grid-cols-4">
+                  {shown.map((p) => (
+                    <li key={p.id} className="group relative flex min-w-0 flex-col gap-3">
+                      {preview(p)}
+                      {p.deletedAt ? (
+                        <>
+                          <div className="flex flex-col gap-1">
+                            <bdi dir="auto" className="truncate text-sm font-semibold">{title(p)}</bdi>
+                            <span className="text-fg-subtle text-xs">{T.trashDeletes.replace('{when}', new Intl.RelativeTimeFormat(locale).format(daysLeft(p.deletedAt), 'day'))}</span>
                           </div>
-                        ) : (
-                          <>
-                            <Link href={`/project/${p.id}`} className="hover:bg-bg flex h-full flex-col gap-3 p-3 outline-2 outline-transparent focus-visible:shadow-[inset_0_0_0_2px_var(--color-focus)] sm:p-4">
-                              {preview(p)}
-                              <div className="flex flex-col gap-1">
-                                <bdi dir="auto" className="truncate text-sm font-semibold">{title(p)}</bdi>
-                                <span className="text-fg-subtle text-xs">{`${T.projectsEdited} ${ago(p.updatedAt, locale)}`}</span>
-                              </div>
-                            </Link>
-                            <CardMenu
-                              onRename={() => setDialog({ kind: 'rename', project: p })}
-                              onDuplicate={async () => { await duplicateProject(p.id, (n) => `${n} (${T.projectsCopySuffix})`); await reload(); }}
-                              onDelete={() => setDialog({ kind: 'delete', project: p })}
-                            />
-                          </>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                          <div className="flex flex-wrap gap-2">
+                            <button type="button" onClick={async () => { await restoreProject(p.id); await reload(); }} className={pillSecondary}>{T.trashRestore}</button>
+                            <button type="button" onClick={() => setDialog({ kind: 'forever', project: p })} className={`${pillSecondary} !text-crimson`}>{T.trashForever}</button>
+                          </div>
+                        </>
+                      ) : (
+                        <div className="flex items-start gap-2">
+                          {/* the link's cover makes the whole card open the project */}
+                          <Link href={`/project/${p.id}`} className="flex min-w-0 flex-1 flex-col gap-1 outline-2 outline-transparent after:absolute after:-inset-1 after:rounded-xl focus-visible:after:shadow-[0_0_0_2px_var(--color-focus)]">
+                            <bdi dir="auto" className="truncate text-sm font-semibold">{title(p)}</bdi>
+                            <span className="text-fg-subtle truncate text-xs">{`${T.projectsEdited} ${ago(p.updatedAt, locale)}`}</span>
+                          </Link>
+                          <CardMenu
+                            onRename={() => setDialog({ kind: 'rename', project: p })}
+                            onDuplicate={async () => { await duplicateProject(p.id, (n) => `${n} (${T.projectsCopySuffix})`); await reload(); }}
+                            onDelete={() => setDialog({ kind: 'delete', project: p })}
+                          />
+                        </div>
+                      )}
+                    </li>
+                  ))}
+                </ul>
               )}
             </>
           )}
@@ -245,8 +241,8 @@ function CardMenu({ onRename, onDuplicate, onDelete }: { onRename(): void; onDup
     <button type="button" role="menuitem" onClick={() => { setOpen(false); run(); }} data-danger={danger || undefined} className="menu-item">{label}</button>
   );
   return (
-    <div ref={root} className="absolute end-5 top-5">
-      <button type="button" aria-haspopup="menu" aria-expanded={open} aria-label={T.projectMenu} onClick={() => setOpen((o) => !o)} className="bg-canvas/80 text-fg-muted hover:text-fg hover:bg-raised inline-flex size-8 items-center justify-center rounded-sm opacity-0 outline-2 outline-transparent transition-[opacity,box-shadow] duration-200 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 focus-visible:shadow-[0_0_0_2px_var(--color-fg)] aria-expanded:opacity-100">
+    <div ref={root} className="relative z-10 shrink-0">
+      <button type="button" aria-haspopup="menu" aria-expanded={open} aria-label={T.projectMenu} onClick={() => setOpen((o) => !o)} className="text-fg-muted hover:text-fg hover:bg-raised inline-flex size-8 items-center justify-center rounded-sm opacity-0 outline-2 outline-transparent transition-[opacity,box-shadow] duration-200 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 focus-visible:shadow-[0_0_0_2px_var(--color-fg)] aria-expanded:opacity-100">
         <MoreIcon size={16} />
       </button>
       {open && (
