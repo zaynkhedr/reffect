@@ -40,7 +40,7 @@ export default function About({ params }: { params: Promise<{ locale: string }> 
           <div className="border-line w-full max-w-72 rounded-xl border p-2">
             <Image src={member.photo} alt={member.name} width={1024} height={1024} sizes="(min-width: 640px) 17rem, 100vw" className="aspect-square w-full rounded-lg object-cover" />
           </div>
-          <h3 className="text-fg text-2xl font-bold"><bdi dir="ltr">{member.name}</bdi></h3>
+          <h3 className="headline text-fg text-2xl font-bold"><bdi dir="ltr">{member.name}</bdi></h3>
           <p>{emphasize(localized(member.bio, locale).replace('{name}', member.name))}</p>
           <ul className="flex flex-wrap gap-2 text-sm">
             {member.links.map((url) => {
