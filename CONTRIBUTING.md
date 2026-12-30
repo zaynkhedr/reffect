@@ -3,7 +3,7 @@
 Thank you for your interest in Reffect.
 
 **License.** The code is proprietary (see the License section of the README). Publishing the source does not
-grant a right to reuse or redistribute it. Agree on terms with the owner (@zaynkhedr) before contributing
+grant a right to reuse or redistribute it. Agree on terms with the owner (@zaynovich) before contributing
 substantial work.
 
 ## Setup

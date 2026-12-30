@@ -8,7 +8,7 @@ import { FOUNDER } from '@/lib/config';
 import { focusRing } from '@reffect/design/styles';
 
 /** Public reports, the same place the studio's feedback dialog opens. */
-const REPORT_URL = 'https://github.com/zaynkhedr/reffect-feedback/issues/new';
+const REPORT_URL = 'https://github.com/zaynovich/reffect-feedback/issues/new';
 const QUESTIONS = [1, 2, 3, 4, 5, 6] as const;
 const SHORTCUTS = [
   ['Ctrl + K', 'kSearch'],

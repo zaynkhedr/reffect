@@ -2,5 +2,5 @@
 
 Only the latest release receives fixes.
 
-Please do not put details of a vulnerability in a public issue. Contact the owner privately (@zaynkhedr)
+Please do not put details of a vulnerability in a public issue. Contact the owner privately (@zaynovich)
 rather than posting it.
