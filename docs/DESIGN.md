@@ -192,6 +192,12 @@ The site header is transparent over `GlassBackdrop` and keeps its bottom line.
 - Effects are listed as `outlineCard`.
 - The text panel offers "Add text" and a grid of templates. A template card shows a sample on a dark frame, and
   selecting the card adds the text; there is no second button.
+- Saved templates appear under "My templates", with a delete control on each card.
+- Alignment is a 3 by 3 grid of anchors, a margin for all sides and one for each side. The grid does not mirror in
+  right-to-left languages, because it pictures the frame.
+- Captions have their own panel: a text area, subtitle import, a template choice and the list of captions.
+- Settings, Media and storage, shows what is stored and offers to empty Deleted and to remove unused files. Resetting
+  and deleting all data are offered on the projects page only. Every action asks for confirmation.
 - New text has a shadow only: black at 64% opacity, blur 24 and offset 6, 6, in pixels of a 1920 px tall frame.
 - Trimming the edge of one selected clip trims the same edge of every selected clip by the same amount. The group
   stops at the first limit any of them reaches, and the change is one undo step.

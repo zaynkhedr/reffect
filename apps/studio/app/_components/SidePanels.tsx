@@ -5,18 +5,20 @@ import { useEffects } from '../_lib/effects';
 import { T, useLocale } from '../_lib/strings';
 import { useStudio } from '../_state/studio';
 import { DEFAULT_TEXT_BOX, type TextStyle } from '@reffect/engine';
-import { TEXT_TEMPLATES, type TemplateId } from '../_lib/text-templates';
-import { FilmIcon, FolderIcon, NodesIcon, SparklesIcon, TextIcon } from '@reffect/design/react';
+import { removeTemplate, TEXT_TEMPLATES, useSavedTemplates } from '../_lib/text-templates';
+import { builtInNames, CaptionsPanel } from './CaptionsPanel';
+import { FilmIcon, FolderIcon, NodesIcon, SparklesIcon, CaptionsIcon, TextIcon, TrashIcon } from '@reffect/design/react';
 import { MediaPanel } from './MediaPanel';
 import { NodesPanel } from './NodesPanel';
-import { actionBtn, panelBar, rail, railButton, railButtonOff, railButtonOn, sectionCard, sectionLabel } from '@reffect/design/styles';
+import { actionBtn, panelBar, rail, railButton, railButtonOff, railButtonOn, sectionCard, sectionLabel, iconBtn } from '@reffect/design/styles';
 import { isTouch } from './ui';
 
-export type PanelId = 'media' | 'text' | 'effects' | 'nodes';
+export type PanelId = 'media' | 'text' | 'captions' | 'effects' | 'nodes';
 
 const TABS: { id: PanelId; label: () => string; Icon: typeof FolderIcon }[] = [
   { id: 'media', label: () => T.media, Icon: FolderIcon },
   { id: 'text', label: () => T.navText, Icon: TextIcon },
+  { id: 'captions', label: () => T.navCaptions, Icon: CaptionsIcon },
   { id: 'effects', label: () => T.navEffects, Icon: SparklesIcon },
   { id: 'nodes', label: () => T.navNodes, Icon: NodesIcon },
 ];
@@ -62,6 +64,7 @@ export function SidePanel({ panel, onPanel, onImport, compact = false, className
       <div role="tabpanel" className={`${sectionCard} flex-1`}>
         {panel === 'media' && <MediaPanel onImport={onImport} />}
         {panel === 'text' && <TextPanel />}
+        {panel === 'captions' && <CaptionsPanel />}
         {panel === 'effects' && <EffectsPanel onAdded={() => onPanel('nodes')} />}
         {panel === 'nodes' && <NodesPanel />}
       </div>
@@ -70,7 +73,7 @@ export function SidePanel({ panel, onPanel, onImport, compact = false, className
 }
 
 /** One template: a sample drawn the way it will look. Selecting the card adds it. */
-function TemplateCard({ id, style, label, onAdd }: { id: TemplateId; style: Partial<TextStyle>; label: string; onAdd(id: TemplateId): void }) {
+function TemplateCard({ id, style, label, onAdd }: { id: string; style: Partial<TextStyle>; label: string; onAdd(id: string): void }) {
   const box = style.background ? (style.box ?? DEFAULT_TEXT_BOX) : null;
   return (
     <button type="button" onClick={() => onAdd(id)} className="group flex min-w-0 flex-col gap-1.5 rounded-md text-start outline-2 outline-transparent focus-visible:shadow-[0_0_0_2px_var(--color-focus)]">
@@ -99,7 +102,8 @@ function TemplateCard({ id, style, label, onAdd }: { id: TemplateId; style: Part
 
 function TextPanel() {
   const addText = useStudio((s) => s.addText);
-  const names: Record<TemplateId, string> = { plain: T.tplPlain, title: T.tplTitle, caption: T.tplCaption, highlight: T.tplHighlight, pill: T.tplPill, outline: T.tplOutline };
+  const names = builtInNames();
+  const saved = useSavedTemplates();
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className={panelBar}>
@@ -119,6 +123,21 @@ function TextPanel() {
         <div className="grid grid-cols-2 gap-2">
           {TEXT_TEMPLATES.map((t) => <TemplateCard key={t.id} id={t.id} style={t.style} label={names[t.id]} onAdd={addText} />)}
         </div>
+        {saved.length > 0 && (
+          <>
+            <h3 className={`${sectionLabel} px-1 pt-3`}>{T.tplMine}</h3>
+            <div className="grid grid-cols-2 gap-2">
+              {saved.map((t) => (
+                <div key={t.id} className="relative min-w-0">
+                  <TemplateCard id={t.id} style={t.style} label={t.name ?? ''} onAdd={addText} />
+                  <button type="button" aria-label={T.tplDelete} data-tip={T.tplDelete} onClick={() => removeTemplate(t.id)} className={`${iconBtn} bg-canvas/85 absolute end-1 top-1 !size-7`}>
+                    <TrashIcon size={14} />
+                  </button>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
       </div>
     </div>
   );

@@ -7,6 +7,7 @@ import { DEFAULT_PROJECT_NAME, LOCALES, setLocale, T, useLocale, type Locale } f
 import { selectProject, useStudio } from '../_state/studio';
 import { SystemIcon, FilmIcon, FolderIcon, LanguageIcon, SettingsIcon } from '@reffect/design/react';
 import { Select } from './Select';
+import { StorageCleanup } from './StorageCleanup';
 import { SEEK_STEPS, usePrefs } from '../_lib/prefs';
 import { Modal } from './Modal';
 import { iconBtn, pillSecondary, valueField } from '@reffect/design/styles';
@@ -98,7 +99,7 @@ function SettingsModal({ onClose, global }: { onClose(): void; global: boolean }
             {section === 'project' && <ProjectPanel />}
             {section === 'timeline' && <TimelinePanel />}
             {section === 'language' && <LanguagePanel />}
-            {section === 'media' && <MediaPanel />}
+            {section === 'media' && <><MediaPanel /><StorageCleanup global={global} /></>}
             {section === 'system' && <SystemPanel />}
           </div>
         </div>

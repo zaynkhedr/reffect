@@ -1,13 +1,13 @@
 import { create } from 'zustand';
 import {
-  canRedo, canUndo, commit, commitAll, containScale, createEffectInstance, createHistory, createProject, effectTargets, findClip, IDENTITY_TRANSFORM, migrateProject,
+  canRedo, canUndo, commit, commitAll, containScale, createEffectInstance, createHistory, createProject, effectTargets, findClip, IDENTITY_TRANSFORM, migrateProject, parseCaptions,
   planAudio, projectDuration, redo, seconds, snapToFrame, undo,
   type AudioClip, type Clip, type Command, type History, type Id, type Project, type TextClip, type Us, type VideoClip,
 } from '@reffect/engine';
 import { openVideoSource, type VideoSource } from '@reffect/engine/host';
 import { displaySize } from '@reffect/engine/media';
 import { computePeaks, decodeAudio, player, playbackClock } from '../_lib/audio';
-import { TEXT_TEMPLATES, templateStyle, type TemplateId } from '../_lib/text-templates';
+import { resolveTemplate } from '../_lib/text-templates';
 import { effects } from '../_lib/effects';
 import { newId } from '../_lib/id';
 import { stopPlaybackReaders } from '../_lib/playback';
@@ -141,7 +141,10 @@ interface StudioState {
   updateClip(clipId: Id, patch: ClipPatch): void;
   /** Puts an effect on the selected clip (video or text), with its default settings. Returns false, and says why, when it cannot. */
   addEffectToSelection(definitionId: string): boolean;
-  addText(template?: TemplateId): void;
+  addText(template?: string): void;
+  /** Captions from pasted or imported text, in the given template's look, on their own track. Returns how many. */
+  addCaptions(input: string, template: string): number;
+  removeCaptions(): void;
   play(): void;
   pause(): void;
   togglePlay(): void;
@@ -548,6 +551,34 @@ export const useStudio = create<StudioState>((set, get) => {
       return true;
     },
 
+    addCaptions(input, template) {
+      const { history, playhead } = get();
+      const p = history.present;
+      const { fps, height } = p.settings;
+      const frame = Math.round(1e6 / fps);
+      const track = p.tracks.find((t) => t.clips.some((c) => c.kind === 'text' && c.caption));
+      const trackId = track?.id ?? newId();
+      const { style, place } = resolveTemplate(template, height);
+      const taken = [...(track?.clips ?? [])].sort((a, b) => a.start - b.start);
+      const clips: TextClip[] = [];
+      let end = 0;
+      for (const cue of parseCaptions(input, playhead)) {
+        let start = snapToFrame(Math.max(cue.start, end), fps);
+        const duration = Math.max(frame, snapToFrame(cue.start + cue.duration, fps) - start);
+        for (const c of taken) if (start < c.start + c.duration && start + duration > c.start) start = c.start + c.duration;
+        end = start + duration;
+        clips.push({ id: newId(), kind: 'text', start, duration, text: cue.text, style, transform: { ...IDENTITY_TRANSFORM, ...place }, caption: { template } });
+      }
+      if (!clips.length) return 0;
+      const setup: Command[] = track ? [] : [{ type: 'addTrack', trackId, kind: 'text' }, { type: 'renameTrack', trackId, name: T.navCaptions }];
+      return get().run([...setup, ...clips.map((clip) => ({ type: 'addClip' as const, trackId, clip }))]) ? clips.length : 0;
+    },
+
+    removeCaptions() {
+      const clips = get().history.present.tracks.flatMap((t) => t.clips).filter((c) => c.kind === 'text' && c.caption);
+      if (clips.length) get().run(clips.map((c) => ({ type: 'removeClip' as const, clipId: c.id })));
+    },
+
     addText(template = 'plain') {
       const { history, playhead } = get();
       const p = history.present;
@@ -560,8 +591,8 @@ export const useStudio = create<StudioState>((set, get) => {
       }
       const clip: TextClip = {
         id: newId(), kind: 'text', start, duration: d, text: T.textDefault,
-        style: templateStyle(template, p.settings.height),
-        transform: { ...IDENTITY_TRANSFORM, ...TEXT_TEMPLATES.find((t) => t.id === template)?.place },
+        style: resolveTemplate(template, p.settings.height).style,
+        transform: { ...IDENTITY_TRANSFORM, ...resolveTemplate(template, p.settings.height).place },
       };
       const cmds: Command[] = [...(track ? [] : [{ type: 'addTrack', trackId, kind: 'text' } as const]), { type: 'addClip', trackId, clip }];
       if (get().run(cmds)) set({ selection: [clip.id] });

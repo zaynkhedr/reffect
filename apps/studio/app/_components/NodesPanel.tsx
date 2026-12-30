@@ -1,10 +1,14 @@
 'use client';
 
-import { containScale, DEFAULT_TEXT_BOX, findClip, localize, type Clip, type EffectInstance, type Id, type ParamDef, type ParamValue } from '@reffect/engine';
+import { containScale, DEFAULT_TEXT_BOX, alignInFrame, findClip, localize, type Clip, type EffectInstance, type Id, type ParamDef, type ParamValue } from '@reffect/engine';
+import type { AlignX, AlignY, Margins } from '@reffect/engine';
 import { useRef, useState, type ReactNode } from 'react';
 import { effectClipLabel, useEffects } from '../_lib/effects';
 import { DEFAULT_FONT, FONTS } from '../_lib/fonts';
+import { textBox } from '../_lib/render';
 import { defaultShadow } from '../_lib/text-templates';
+import { AlignControl } from './AlignControl';
+import { TemplateActions } from './TemplateActions';
 import { formatTime } from '../_lib/render';
 import { T, useLocale } from '../_lib/strings';
 import { selectProject, useStudio, type ClipPatch } from '../_state/studio';
@@ -252,6 +256,12 @@ export function NodesPanel() {
   const fitScale = mw && mh ? containScale(width, height, mw, mh) : 1;
   const fillScale = mw && mh ? Math.max(width / mw, height / mh) : 1;
 
+  // The element's size on the canvas, in its pixels, which is what alignment places against the edges.
+  const align = (t: { scale: number; rotation: number }) => (x: AlignX, y: AlignY, margins: Margins) => {
+    const size = clip.kind === 'text' ? textBox(clip.text, clip.style, height) : { w: natW, h: natH };
+    patch({ transform: alignInFrame({ w: width, h: height }, { w: size.w * t.scale, h: size.h * t.scale }, x, y, margins, t.rotation) });
+  };
+
   const transformFields = (t: { x: number; y: number; scale: number; rotation: number; opacity: number }, withSize: boolean) => (
     <>
       {withSize && (
@@ -267,6 +277,7 @@ export function NodesPanel() {
           </div>
         </>
       )}
+      <AlignControl key={clip.id} onAlign={align(t)} />
       <NumberField label={T.fieldX} value={t.x * width} min={-width} max={width} unit="px" slider onCommit={(v) => patch({ transform: { x: v / width } })} />
       <NumberField label={T.fieldY} value={t.y * height} min={-height} max={height} unit="px" slider onCommit={(v) => patch({ transform: { y: v / height } })} />
       <NumberField label={T.fieldRotation} value={t.rotation} min={-180} max={180} unit="°" slider onCommit={(v) => patch({ transform: { rotation: v } })} />
@@ -314,6 +325,7 @@ export function NodesPanel() {
     const aligns = [{ id: 'start', Icon: AlignStartIcon, label: T.alignStart }, { id: 'center', Icon: AlignCenterIcon, label: T.alignCenter }, { id: 'end', Icon: AlignEndIcon, label: T.alignEnd }] as const;
     return (
       <>
+        <TemplateActions clip={c} />
         <TextAreaField label={T.fieldContent} value={c.text} onCommit={(v) => patch({ text: v })} />
         <SelectField label={T.fieldFont} value={st.fontFamily || DEFAULT_FONT} options={fonts.map((f) => ({ value: f.stack, label: f.label }))} onChange={(v) => setStyle({ fontFamily: v })} />
         <SelectField label={T.fieldWeight} value={String(st.weight)} options={(weights.includes(st.weight) ? weights : [...weights, st.weight]).map((w) => ({ value: String(w), label: weightLabel(w) }))} onChange={(v) => setStyle({ weight: Number(v) })} />

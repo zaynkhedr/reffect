@@ -172,6 +172,63 @@ export async function deleteMedia(projectId: string, mediaId: string): Promise<v
   await tx(['media'], 'readwrite', (t) => t.objectStore('media').delete(mediaKey(projectId, mediaId)));
 }
 
+// ---- cleaning up
+
+export interface StorageReport {
+  projects: number;
+  /** Bytes of media copied into the browser. Linked files take none. */
+  mediaBytes: number;
+  trash: { count: number; bytes: number };
+  unused: { count: number; bytes: number; keys: string[] };
+}
+
+/**
+ * What is stored, and what nothing uses any more: media of a missing project, or media its project no longer lists.
+ * The open project is skipped, because undo can still bring a removed file back.
+ */
+export async function storageReport(openId?: string): Promise<StorageReport> {
+  const projects = await listProjects();
+  const media = (await tx<MediaRecord[]>(['media'], 'readonly', (t) => t.objectStore('media').getAll())) ?? [];
+  const byId = new Map(projects.map((p) => [p.id, p]));
+  const report: StorageReport = { projects: projects.filter((p) => !p.deletedAt).length, mediaBytes: 0, trash: { count: projects.filter((p) => p.deletedAt).length, bytes: 0 }, unused: { count: 0, bytes: 0, keys: [] } };
+  for (const m of media) {
+    const bytes = m.blob?.size ?? 0;
+    const owner = byId.get(m.projectId);
+    report.mediaBytes += bytes;
+    if (owner?.deletedAt) report.trash.bytes += bytes;
+    else if (!owner || (m.projectId !== openId && !(m.mediaId in owner.project.media))) {
+      report.unused.count++;
+      report.unused.bytes += bytes;
+      report.unused.keys.push(m.key);
+    }
+  }
+  return report;
+}
+
+export async function emptyTrash(): Promise<void> {
+  for (const p of await listProjects()) if (p.deletedAt) await deleteProject(p.id);
+}
+
+export async function removeUnused(openId?: string): Promise<void> {
+  const { unused } = await storageReport(openId); // measured again: the shown numbers may be old
+  await tx(['media'], 'readwrite', (t) => { for (const key of unused.keys) t.objectStore('media').delete(key); });
+}
+
+/** Every project and every stored file. Original files on the device are never touched. */
+export async function deleteAllData(): Promise<void> {
+  await tx(['projects', 'media'], 'readwrite', (t) => {
+    t.objectStore('projects').clear();
+    t.objectStore('media').clear();
+  });
+}
+
+/** The studio's own preferences and saved templates, back to how a first visit finds them. */
+export function resetPreferences(): void {
+  try {
+    for (const key of Object.keys(localStorage)) if (key.startsWith('reffect.')) localStorage.removeItem(key);
+  } catch { /* storage is blocked, so there is nothing kept */ }
+}
+
 // ---- how media is kept
 
 const PREF_KEY = 'reffect.studio.media-storage';

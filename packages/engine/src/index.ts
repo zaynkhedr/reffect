@@ -1,6 +1,8 @@
 // The engine's only public entry. Anything not exported here is internal.
 export * from './core/time';
 export * from './core/types';
+export * from './core/align';
+export * from './core/captions';
 export * from './core/errors';
 export { createProject } from './core/project';
 export { applyCommand, type Command, type ClipPatch } from './core/commands';

@@ -110,6 +110,8 @@ export interface TextClip extends ClipBase {
   style: TextStyle;
   transform: Transform;
   effects?: EffectInstance[];
+  /** Set on captions. `template` names the text template the clip follows. */
+  caption?: { template: string } | null;
 }
 
 /**

@@ -11,6 +11,7 @@ export interface ClipPatch {
   volume?: number;
   transform?: Partial<Transform>;
   text?: string;
+  caption?: { template: string } | null;
   style?: Partial<TextStyle>;
   muted?: boolean;
   fadeIn?: Us;
@@ -244,7 +245,7 @@ export function applyCommand(p: Project, cmd: Command): Result<Project> {
       const f = locate(p, cmd.clipId);
       if (!f) return fail('not-found', `clip "${cmd.clipId}" not found`);
       const c = f.clip;
-      const { speed, volume, transform, text, style, muted, fadeIn, fadeOut } = cmd.patch;
+      const { speed, volume, transform, text, style, caption, muted, fadeIn, fadeOut } = cmd.patch;
       let next: Clip = c;
       const bad = (what: string) => fail('invalid-argument', `${what} does not apply to a ${c.kind} clip`);
       if (speed !== undefined) {
@@ -274,6 +275,7 @@ export function applyCommand(p: Project, cmd: Command): Result<Project> {
         next = { ...next, fadeIn: fi, fadeOut: fo } as Clip;
       }
       if (text !== undefined) { if (c.kind !== 'text') return bad('text'); next = { ...next, text } as Clip; }
+      if (caption !== undefined) { if (c.kind !== 'text') return bad('caption'); next = { ...next, caption } as Clip; }
       if (style !== undefined) {
         if (c.kind !== 'text') return bad('style');
         const hex = (v: string) => /^#[0-9a-fA-F]{6}$/.test(v);

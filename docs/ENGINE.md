@@ -50,7 +50,7 @@ Clip    { id, start, duration, ...kind fields }                           occupi
 |---|---|
 | video | `mediaId`, `sourceStart`, `speed`, `volume`, `transform` |
 | audio | `mediaId`, `sourceStart`, `speed`, `volume` |
-| text | `text`, `style` (with an optional `box` that shapes its background), `transform` |
+| text | `text`, `style` (with an optional `box` that shapes its background), `transform`, optional `caption.template` |
 | effect | `effects[]` (an adjustment layer holding any effects) |
 
 Rules enforced by commands and by `validateProject`:
@@ -243,3 +243,13 @@ Settled for v1.0.0. Changing one that affects saved projects needs a migration (
 7. Text size is a fraction of the frame height (resolution independent). The background box (`style.box`: radius,
    padding, offset and opacity) is optional and measured in multiples of the font size; without it the background is
    a square-cornered rectangle around the text. The Android app does not read it yet.
+
+## Captions and alignment
+
+- A caption is a text clip with `caption: { template }`. The id names a built-in or saved text template; the clip
+  keeps its own full style, so a project does not depend on the template being present.
+- Saved templates live in the browser, not in the project. Updating one restyles the linked clips of the open
+  project in a single undo step.
+- `parseCaptions` reads SubRip, WebVTT or plain lines, and returns cues that never overlap. There is no automatic
+  transcription.
+- `alignInFrame` places an element's box at one of nine anchors within margins, and returns a `transform` position.
