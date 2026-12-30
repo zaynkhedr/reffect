@@ -56,7 +56,8 @@ export const railButtonOn = 'bg-focus/15 text-focus';
 export const railButtonOff = 'text-fg-muted hover:text-fg hover:bg-raised';
 
 // ---- form controls
-const control = 'border border-[var(--site-line)] outline-2 outline-transparent transition-[box-shadow,border-color,background-color] duration-200 ease-standard';
+// No transition: a field must change with the theme at the same moment as the surface around it.
+const control = 'border border-[var(--site-line)] outline-2 outline-transparent';
 /** A focused field: an accent edge with a soft halo, not a heavy ring. */
 const halo = 'focus:border-focus focus:shadow-[0_0_0_3px_color-mix(in_oklab,var(--color-focus)_25%,transparent)]';
 /** A multi-line field. */
