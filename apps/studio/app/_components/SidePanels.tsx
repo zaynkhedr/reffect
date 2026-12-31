@@ -10,7 +10,7 @@ import { builtInNames, CaptionsPanel } from './CaptionsPanel';
 import { FilmIcon, FolderIcon, NodesIcon, SparklesIcon, CaptionsIcon, TextIcon, TrashIcon } from '@reffect/design/react';
 import { MediaPanel } from './MediaPanel';
 import { NodesPanel } from './NodesPanel';
-import { actionBtn, panelBar, rail, railButton, railButtonOff, railButtonOn, sectionCard, sectionLabel, iconBtn } from '@reffect/design/styles';
+import { actionBtn, panelBar, rail, railButton, railButtonOff, railButtonOn, sectionCard, sectionLabel, iconBtn, tileCell, tileGrid } from '@reffect/design/styles';
 import { isTouch } from './ui';
 
 export type PanelId = 'media' | 'text' | 'captions' | 'effects' | 'nodes';
@@ -164,27 +164,29 @@ function EffectsPanel({ onAdded }: { onAdded(): void }) {
       <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-3 pt-1 pb-3">
         <p className="text-fg-subtle px-1 text-xs">{T.effectsHint}</p>
         {[...groups].map(([category, defs]) => (
-          <section key={category} className="flex flex-col gap-1.5">
+          <section key={category} className="flex shrink-0 flex-col gap-1.5">
             <h3 className="text-fg-subtle px-1 text-[11px] font-medium">{groupName(category)}</h3>
-            {defs.map((d) => {
-              const targets = effectTargets(d);
-              const usable = kinds === null ? targets.includes('adjustment') : kinds === 'effect' ? targets.includes('adjustment') : (kinds === 'video' || kinds === 'text') && targets.includes(kinds);
-              const go = () => { if (add(d.id)) onAdded(); };
-              return (
-                <button
-                  key={d.id}
-                  type="button"
-                  onClick={() => { if (isTouch()) go(); }}
-                  onDoubleClick={() => { if (!isTouch()) go(); }}
-                  onKeyDown={(e) => { if (e.key === 'Enter') go(); }}
-                  data-tip={d.description ? localize(d.description, locale) : undefined}
-                  className={`bg-canvas hover:bg-raised flex h-10 w-full items-center gap-2 rounded-md px-3 text-start text-xs outline-2 outline-transparent transition-shadow duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_var(--color-fg)] ${usable ? 'text-fg' : 'text-fg-subtle'}`}
-                >
-                  <SparklesIcon size={14} />
-                  <span className="min-w-0 flex-1 truncate">{localize(d.name, locale)}</span>
-                </button>
-              );
-            })}
+            <div className={tileGrid}>
+              {defs.map((d) => {
+                const targets = effectTargets(d);
+                const usable = kinds === null ? targets.includes('adjustment') : kinds === 'effect' ? targets.includes('adjustment') : (kinds === 'video' || kinds === 'text') && targets.includes(kinds);
+                const go = () => { if (add(d.id)) onAdded(); };
+                return (
+                  <button
+                    key={d.id}
+                    type="button"
+                    onClick={() => { if (isTouch()) go(); }}
+                    onDoubleClick={() => { if (!isTouch()) go(); }}
+                    onKeyDown={(e) => { if (e.key === 'Enter') go(); }}
+                    data-tip={d.description ? localize(d.description, locale) : undefined}
+                    className={`${tileCell} ${usable ? 'text-fg' : 'text-fg-subtle'}`}
+                  >
+                    <SparklesIcon size={14} />
+                    <span className="line-clamp-2 max-w-full leading-tight break-words">{localize(d.name, locale)}</span>
+                  </button>
+                );
+              })}
+            </div>
           </section>
         ))}
       </div>

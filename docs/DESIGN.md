@@ -122,6 +122,7 @@ Class strings for `className`.
 | `actionBtn` | Full-width action inside a panel: solid hairline, no fill |
 | `outlineCard` | Card inside a panel, such as one effect: hairline, no fill |
 | `tabs`, `tab` | Selection style 1: separate tinted tabs (section 5.1) |
+| `tileGrid`, `tileCell` | Choices merged into one ruled box, two to a row (the effects panel); an odd last cell spans the row |
 | `segmented`, `segment` | Selection style 2: segmented control (section 5.1) |
 | `dangerBtn` | Confirms a destructive dialog |
 | `TRACK_FILL`, `CLIP_TINT` | Track button fill and clip tint: `cyan` `amber` `crimson` `green` |
