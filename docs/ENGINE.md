@@ -198,6 +198,9 @@ identified exactly; `sandbox/media-check` runs the same ideas on your own videos
 | M5 | Player: audio master clock, continuous decode for playback | done: `PlaybackClock` and `ForwardFrameReader` in the engine, loop in the host adapter |
 | M6 | Worker hosting and `capabilities()` | done for export: it runs in a worker (`export.worker.ts`) with the page as a fallback; `capabilities()` is in the engine. Preview stays on the page |
 
+The strengths of the engine, its present limits and the planned performance work are recorded in
+[ENGINE-PERFORMANCE.md](ENGINE-PERFORMANCE.md).
+
 ## 14. Clients
 
 The studio (`apps/studio`, Next.js, client-only) is the first client. How it uses the engine:

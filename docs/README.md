@@ -1,6 +1,7 @@
 # Documentation
 
 - [ENGINE.md](ENGINE.md): the engine's contract: schema, commands, rendering, media, versioning.
+- [ENGINE-PERFORMANCE.md](ENGINE-PERFORMANCE.md): what the engine does well, what limits it, and the plan to make it faster.
 - [DESIGN.md](DESIGN.md): the design system (`@reffect/design`): tokens, recipes, components.
 - [BUILD-MAP.md](BUILD-MAP.md): what exists, what is next, decisions.
 - [ANDROID.md](ANDROID.md): plan for the native Android app.
