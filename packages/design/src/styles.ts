@@ -80,3 +80,7 @@ export const tabs = 'flex shrink-0 items-center gap-1';
 export const tab = `text-fg-muted hover:text-fg hover:bg-raised aria-pressed:bg-focus/15 aria-pressed:text-focus inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs whitespace-nowrap aria-pressed:font-semibold ${ease} ${ring}`;
 /** The confirming button of a destructive dialog. */
 export const dangerBtn = `bg-crimson text-on-crimson inline-flex h-10 items-center justify-center rounded-full px-4 text-sm font-medium hover:opacity-90 ${ease} ${ring}`;
+/** Choices merged into one ruled box, two to a row. The 1px gaps over a line colour draw the rules. */
+export const tileGrid = 'bg-line-strong border-line-strong grid shrink-0 grid-cols-2 gap-px overflow-hidden rounded-md border bg-clip-padding';
+/** One choice in a tileGrid. An odd last one takes the whole row. The focus ring is inset, so the box cannot clip it. */
+export const tileCell = `bg-canvas hover:bg-raised flex h-16 min-w-0 flex-col items-center justify-center gap-1.5 px-2 text-center text-xs font-medium last:odd:col-span-2 ${ease} focus-visible:shadow-[inset_0_0_0_2px_var(--color-fg)]`;
