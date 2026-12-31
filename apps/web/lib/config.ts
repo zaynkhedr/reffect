@@ -11,4 +11,4 @@ export const FOUNDER = TEAM[0]!;
 export const STUDIO_URL = process.env.NEXT_PUBLIC_STUDIO_URL ?? '/studio';
 
 /** Publication details printed at the head of the terms and privacy pages. Update them with the text. */
-export const LEGAL = { version: '1.0', effective: '2026-12-25', updated: '2026-12-25', publisher: 'Reffect' } as const;
+export const LEGAL = { version: '1.0', effective: '2026-12-25', updated: '2026-12-31', publisher: 'Reffect' } as const;

@@ -143,7 +143,8 @@
       [
         "호스팅과 분석",
         "Vercel이 사이트를 호스팅하며 요청의 기술 정보를 처리합니다.",
-        "스튜디오는 Vercel Web Analytics로 방문 수를 셉니다."
+        "스튜디오는 Vercel Web Analytics로 방문 수를 셉니다.",
+        "사이트는 페이지 로딩 속도를 측정하기 위해 Vercel Speed Insights를 사용합니다."
       ],
       [
         "피드백",

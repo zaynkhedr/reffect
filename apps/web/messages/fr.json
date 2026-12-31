@@ -143,7 +143,8 @@
       [
         "Hébergement et audience",
         "Vercel héberge le site et traite les données techniques des requêtes.",
-        "Le studio compte les visites avec Vercel Web Analytics."
+        "Le studio compte les visites avec Vercel Web Analytics.",
+        "Le site utilise Vercel Speed Insights pour mesurer la vitesse de chargement de ses pages."
       ],
       [
         "Avis",

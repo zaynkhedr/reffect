@@ -143,7 +143,8 @@
       [
         "Hosting and analytics",
         "Vercel hosts the site and handles technical request data.",
-        "The studio uses Vercel Web Analytics to count page visits."
+        "The studio uses Vercel Web Analytics to count page visits.",
+        "The site uses Vercel Speed Insights to measure how fast its pages load."
       ],
       [
         "Feedback",

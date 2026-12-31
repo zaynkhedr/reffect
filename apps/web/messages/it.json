@@ -143,7 +143,8 @@
       [
         "Hosting e statistiche",
         "Vercel ospita il sito e gestisce i dati tecnici delle richieste.",
-        "Lo studio usa Vercel Web Analytics per contare le visite alle pagine."
+        "Lo studio usa Vercel Web Analytics per contare le visite alle pagine.",
+        "Il sito usa Vercel Speed Insights per misurare la velocità di caricamento delle pagine."
       ],
       [
         "Feedback",

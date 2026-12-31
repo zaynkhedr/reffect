@@ -143,7 +143,8 @@
       [
         "Hosting und Analyse",
         "Vercel hostet die Website und verarbeitet technische Anfragedaten.",
-        "Das Studio zählt Seitenaufrufe mit Vercel Web Analytics."
+        "Das Studio zählt Seitenaufrufe mit Vercel Web Analytics.",
+        "Die Website verwendet Vercel Speed Insights, um die Ladegeschwindigkeit ihrer Seiten zu messen."
       ],
       [
         "Feedback",
