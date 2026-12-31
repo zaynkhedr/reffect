@@ -7,3 +7,8 @@ body:
     validations: { required: true }
   - type: textarea
     attributes: { label: Proposal }
+  - type: textarea
+    attributes: { label: Done when, description: "A short list that a reviewer can check." }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Out of scope }

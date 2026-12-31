@@ -18,8 +18,10 @@ pnpm dev:studio   # http://localhost:3001/studio
 
 ## Workflow
 
-1. Open an issue describing the problem or idea before a large change.
-2. Branch from `main`.
+The full process, including branches, patches and code review, is in [docs/PATCHES.md](docs/PATCHES.md).
+
+1. Open an issue before making a change (typo fixes excepted).
+2. Create one branch per issue, from `main`.
 3. Write commits in the [Conventional Commits](https://www.conventionalcommits.org/) style.
 4. Run the checks below.
 5. Open a pull request against `main`.
