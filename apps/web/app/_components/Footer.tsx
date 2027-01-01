@@ -16,8 +16,8 @@ export function Footer() {
   const social = (host: string) => FOUNDER.links.find((url) => url.includes(host))!;
   const away = (label: string, url: string) => <a href={url} target="_blank" rel="noreferrer" className={link}>{label}</a>;
   return (
-    <footer className="border-t border-[var(--site-line)]">
-      <div className="mx-auto max-w-6xl border-x border-[var(--site-line)] px-4 pt-16 pb-8 sm:px-8">
+    <footer className="mx-auto w-full max-w-6xl pb-3">
+      <div className="bg-bg rounded-xl px-4 pt-16 pb-8 sm:px-8">
         <div className="grid grid-cols-2 gap-8 md:grid-cols-[2fr_1fr_1fr_1fr_1fr]">
           <div className="col-span-2 md:col-span-1"><Logo /></div>
           {column(t('product'), <>
@@ -42,7 +42,7 @@ export function Footer() {
             {away('Product Hunt', social('producthunt.com'))}
           </>)}
         </div>
-        <div className="-mx-4 mt-16 border-t border-[var(--site-line)] px-4 pt-8 sm:-mx-8 sm:px-8">
+        <div className="mt-16">
           <p className="text-center text-xs text-fg-subtle"><bdi dir="ltr">© {new Date().getFullYear()} Reffect</bdi></p>
         </div>
       </div>

@@ -87,7 +87,7 @@
 
 /* GlassBackdrop: four layers, each blurring more and ending higher, all fading to nothing below the bar. The fade
    is on each layer, not on the wrapper: a translucent wrapper would cut the layers off from the page behind it. */
-.glass-backdrop { position: absolute; inset: 0 1px -1.5rem; z-index: -1; pointer-events: none; }
+.glass-backdrop { position: absolute; inset: 0 0 -1.5rem; z-index: -1; pointer-events: none; }
 .glass-backdrop > span { position: absolute; inset: 0; }
 .glass-backdrop > span { opacity: 0; transition: opacity 0.2s ease; }
 .glass-backdrop[data-scrolled] > span { opacity: 1; }
@@ -97,16 +97,22 @@
 .glass-backdrop > span:nth-child(4) { -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); -webkit-mask-image: linear-gradient(#000 5%, transparent 50%); mask-image: linear-gradient(#000 5%, transparent 50%); }
 /* The ripple, on its own layer: where a browser cannot bend the backdrop, the blur layers still work. */
 .glass-backdrop > span:nth-child(5) { backdrop-filter: url(#glass-wave); -webkit-mask-image: linear-gradient(#000 40%, transparent 95%); mask-image: linear-gradient(#000 40%, transparent 95%); }
-/* Blur only, no fill. A solid bar replaces it where blur is missing or the reader asked for less transparency. */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass-backdrop[data-scrolled]::after { content: ""; position: absolute; inset: 0 0 1.5rem; background: var(--color-canvas); }
+/* The tint: the page colour at the top edge, clear at the bottom. */
+.glass-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--color-canvas), transparent);
+  opacity: 0;
+  transition: opacity 0.2s ease;
 }
-@media (prefers-reduced-transparency: reduce) {
-  .glass-backdrop > span { display: none; }
-  .glass-backdrop[data-scrolled]::after { content: ""; position: absolute; inset: 0 0 1.5rem; background: var(--color-canvas); }
+.glass-backdrop[data-scrolled]::after { opacity: 1; }
+/* Solid only where the browser cannot blur. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-backdrop::after { bottom: 1.5rem; background: var(--color-canvas); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .glass-backdrop > span { transition: none; }
+  .glass-backdrop > span, .glass-backdrop::after { transition: none; }
 }
 
 /* Disclosure: one box for the heading and what it opens. */
