@@ -10,7 +10,7 @@ import { builtInNames, CaptionsPanel } from './CaptionsPanel';
 import { FilmIcon, FolderIcon, NodesIcon, SparklesIcon, CaptionsIcon, TextIcon, TrashIcon } from '@reffect/design/react';
 import { MediaPanel } from './MediaPanel';
 import { NodesPanel } from './NodesPanel';
-import { actionBtn, panelBar, rail, railButton, railButtonOff, railButtonOn, sectionCard, sectionLabel, iconBtn, tileCell, tileGrid } from '@reffect/design/styles';
+import { actionBtn, rail, railButton, railButtonOff, railButtonOn, sectionCard, sectionLabel, iconBtn, tileCell, tileGrid, panelHead, panelTools } from '@reffect/design/styles';
 import { isTouch } from './ui';
 
 export type PanelId = 'media' | 'text' | 'captions' | 'effects' | 'nodes';
@@ -106,18 +106,16 @@ function TextPanel() {
   const saved = useSavedTemplates();
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className={panelBar}>
+      <div className={panelHead}>
         <h2 className={sectionLabel}>{T.navText}</h2>
       </div>
-      <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-3 pt-1 pb-3">
-        <button
-          type="button"
-          onClick={() => addText()}
-          className={actionBtn}
-        >
+      <div className={panelTools}>
+        <button type="button" onClick={() => addText()} className={actionBtn}>
           <TextIcon size={16} />
           {T.addText}
         </button>
+      </div>
+      <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-3 py-2">
         <p className="text-fg-subtle px-1 text-xs">{T.addTextHint}</p>
         <h3 className={`${sectionLabel} px-1 pt-3`}>{T.textTemplates}</h3>
         <div className="grid grid-cols-2 gap-2">
@@ -158,7 +156,7 @@ function EffectsPanel({ onAdded }: { onAdded(): void }) {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className={panelBar}>
+      <div className={panelHead}>
         <h2 className={sectionLabel}>{T.navEffects}</h2>
       </div>
       <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-3 pt-1 pb-3">

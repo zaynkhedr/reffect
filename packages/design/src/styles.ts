@@ -36,6 +36,9 @@ export const railButton = `inline-flex size-10 shrink-0 items-center justify-cen
 export const rail = 'flex w-14 shrink-0 flex-col items-center gap-1 border-e border-[var(--site-line)] p-2';
 export const appBar = 'flex h-12 shrink-0 items-center gap-2 border-b border-[var(--site-line)] pe-3';
 export const panelBar = 'flex h-10 shrink-0 items-center ps-3 pe-1.5';
+/** A side panel's fixed head, and the main tools fixed under it: both stay while the list scrolls. */
+export const panelHead = `${panelBar} border-b border-[var(--site-line)]`;
+export const panelTools = 'flex shrink-0 gap-2 border-b border-[var(--site-line)] p-2 *:flex-1';
 export const timelineBar = `${panelBar} border-b border-[var(--site-line)]`;
 export const sectionCard = 'bg-canvas flex min-h-0 min-w-0 flex-col overflow-hidden';
 export const sectionLabel = 'text-fg-muted text-xs font-medium';

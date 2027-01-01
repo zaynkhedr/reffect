@@ -1,6 +1,6 @@
 'use client';
 
-import { actionBtn, panelBar, sectionLabel, valueField } from '@reffect/design/styles';
+import { actionBtn, sectionLabel, valueField, panelHead, panelTools } from '@reffect/design/styles';
 import { useRef, useState } from 'react';
 import { selectProject, useStudio } from '../_state/studio';
 import { formatTime } from '../_lib/render';
@@ -29,14 +29,19 @@ export function CaptionsPanel() {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className={panelBar}>
+      <div className={panelHead}>
         <h2 className={sectionLabel}>{T.navCaptions}</h2>
       </div>
-      <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-3 pt-1 pb-3">
+      <div className={panelTools}>
+        <button type="button" className={actionBtn} onClick={() => file.current?.click()}>{T.capImport}</button>
+        <button type="button" disabled={!input.trim()} className={`${actionBtn} disabled:pointer-events-none disabled:opacity-40`} onClick={() => { if (add(input, chosen)) setInput(''); else toast(T.capInvalid); }}>
+          {T.capCreate}
+        </button>
+      </div>
+      <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-3 py-2">
         <textarea dir={input ? 'auto' : undefined} rows={5} value={input} onChange={(e) => setInput(e.target.value)} placeholder={T.capText} aria-label={T.capText} className={`${valueField} shrink-0 resize-y py-2 text-sm`} />
         <p className="text-fg-subtle px-1 text-xs">{T.capHint}</p>
         <input ref={file} type="file" accept=".srt,.vtt,text/vtt" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void f.text().then(setInput); }} />
-        <button type="button" className={actionBtn} onClick={() => file.current?.click()}>{T.capImport}</button>
         <label className="text-fg-muted flex items-center justify-between gap-3 text-xs">
           {T.capTemplate}
           <Select value={chosen} onChange={(e) => setTemplate(e.target.value)} className={`${valueField} h-8 w-36 !px-2`}>
@@ -44,9 +49,6 @@ export function CaptionsPanel() {
             {saved.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
           </Select>
         </label>
-        <button type="button" disabled={!input.trim()} className={`${actionBtn} disabled:pointer-events-none disabled:opacity-40`} onClick={() => { if (add(input, chosen)) setInput(''); else toast(T.capInvalid); }}>
-          {T.capCreate}
-        </button>
         {captions.length > 0 && (
           <>
             <ul className="flex flex-col pt-2">

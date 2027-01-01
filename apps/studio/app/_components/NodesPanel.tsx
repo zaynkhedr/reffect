@@ -16,7 +16,7 @@ import { ColorField } from './ColorPicker';
 import { Select } from './Select';
 import { AlignCenterIcon, AlignEndIcon, AlignStartIcon, ChevronDownIcon, ChevronUpIcon, FilmIcon, SparklesIcon, SpeakerIcon, TextIcon, TrashIcon, UploadIcon } from '@reffect/design/react';
 import { Switch } from '@reffect/design/react';
-import { actionBtn, iconBtn, outlineCard, sectionLabel, textArea, valueBox, valueField } from '@reffect/design/styles';
+import { actionBtn, iconBtn, outlineCard, sectionLabel, textArea, valueBox, valueField, panelHead } from '@reffect/design/styles';
 
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
 const round = (n: number, digits: number) => Math.round(n * 10 ** digits) / 10 ** digits;
@@ -224,7 +224,7 @@ export function NodesPanel() {
   const edit = (id: Id) => (patch: ClipPatch) => update(id, patch);
 
   const header = (
-    <div className="flex h-10 shrink-0 items-center ps-3 pe-1.5">
+    <div className={panelHead}>
       <h2 className={sectionLabel}>{T.navNodes}</h2>
     </div>
   );
