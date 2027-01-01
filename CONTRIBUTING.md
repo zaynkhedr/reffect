@@ -43,8 +43,8 @@ pnpm --filter @reffect/design check
 
 ## People on the About page
 
-Add an entry to `apps/web/content/team.json` (`en` is required; other languages fall back to it) and a square
-photo to `apps/web/public/team/`. Only add someone who has agreed to be listed.
+Add an entry to `apps/web/content/team.json` (`en` is required; other languages fall back to it). A `photo`
+under `apps/web/public/team/` is optional. Only add someone who has agreed to be listed.
 
 ## Security
 
