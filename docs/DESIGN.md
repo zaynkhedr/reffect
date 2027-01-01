@@ -166,7 +166,7 @@ A component takes its text as props and never reads an app's state.
 Icons take the text colour and accept `size` (default 16) and `className`. Exceptions: `PlayIcon` and `PauseIcon`
 accept `size` only; `SeekIcon` takes `n` (seconds), `forward` and `size` (default 18).
 
-`UndoIcon` `RedoIcon` `SplitIcon` `TrashIcon` `PlusIcon` `MinusIcon` `UploadIcon` `FolderIcon` `FilmIcon` `PlayIcon` `PauseIcon` `SearchIcon` `HelpIcon` `LanguageIcon` `TextIcon` `SparklesIcon` `NodesIcon` `RepeatIcon` `Back10Icon` `Forward10Icon` `MagnetIcon` `MaximizeIcon` `MinimizeIcon` `SettingsIcon` `ImageIcon` `MusicIcon` `FileIcon` `ChevronUpIcon` `ChevronDownIcon` `MoreIcon` `RippleIcon` `ArrowStartIcon` `CpuIcon` `MessageIcon` `UserIcon` `CheckIcon` `XIcon` `AlignStartIcon` `AlignCenterIcon` `AlignEndIcon` `DownloadIcon` `SpeakerIcon` `SpeakerOffIcon` `SystemIcon` `SeekIcon` `PointerIcon`
+`UndoIcon` `RedoIcon` `SplitIcon` `TrashIcon` `PlusIcon` `MinusIcon` `UploadIcon` `FolderIcon` `FilmIcon` `PlayIcon` `PauseIcon` `SearchIcon` `HelpIcon` `LanguageIcon` `GridViewIcon` `ListViewIcon` `TextIcon` `SparklesIcon` `NodesIcon` `RepeatIcon` `Back10Icon` `Forward10Icon` `MagnetIcon` `MaximizeIcon` `MinimizeIcon` `SettingsIcon` `ImageIcon` `MusicIcon` `FileIcon` `ChevronUpIcon` `ChevronDownIcon` `MoreIcon` `RippleIcon` `ArrowStartIcon` `CpuIcon` `MessageIcon` `UserIcon` `CheckIcon` `XIcon` `AlignStartIcon` `AlignCenterIcon` `AlignEndIcon` `DownloadIcon` `SpeakerIcon` `SpeakerOffIcon` `SystemIcon` `SeekIcon` `PointerIcon`
 
 ## 7. Screen specifications
 

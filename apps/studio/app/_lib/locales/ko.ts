@@ -284,6 +284,8 @@ const ko: Partial<Strings> = {
   projectsSortRecent: '최근 수정',
   projectsSortName: '이름',
   projectsNoMatch: '검색과 일치하는 프로젝트가 없습니다.',
+  viewGrid: '격자 보기',
+  viewList: '목록 보기',
   search: '검색',
   searchPlaceholder: '효과, 클립, 미디어, 작업 검색',
   searchNone: '일치하는 항목이 없습니다.',

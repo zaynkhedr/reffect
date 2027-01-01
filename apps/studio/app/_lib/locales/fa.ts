@@ -280,6 +280,8 @@ const strings: Partial<Strings> = {
   projectsSortRecent: "آخرین ویرایش",
   projectsSortName: "نام",
   projectsNoMatch: "پروژه‌ای با این جست‌وجو پیدا نشد.",
+  viewGrid: 'نمای شبکه‌ای',
+  viewList: 'نمای فهرستی',
   search: "جست‌وجو",
   searchPlaceholder: "جست‌وجوی جلوه‌ها، کلیپ‌ها، رسانه‌ها و فرمان‌ها",
   searchNone: "چیزی پیدا نشد.",

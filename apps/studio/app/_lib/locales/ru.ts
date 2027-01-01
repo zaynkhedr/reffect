@@ -280,6 +280,8 @@ const strings: Partial<Strings> = {
   projectsSortRecent: "Недавние",
   projectsSortName: "По названию",
   projectsNoMatch: "Нет проектов по вашему запросу.",
+  viewGrid: 'Сеткой',
+  viewList: 'Списком',
   search: "Поиск",
   searchPlaceholder: "Поиск эффектов, клипов, медиа и действий",
   searchNone: "Ничего не найдено.",
