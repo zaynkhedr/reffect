@@ -104,7 +104,7 @@ export function EditorPreview({ title }: { title: string }) {
 
   return (
     <div ref={root} role="group" aria-label="Reffect Studio" className="mx-auto flex h-[min(44rem,calc(100svh-10rem))] min-h-[32rem] w-full flex-col select-none" style={{ '--p': '34%' } as React.CSSProperties}>
-      <div className="bg-panel flex h-full min-h-0 flex-col overflow-hidden rounded-xl border border-[var(--menu-edge)] shadow-[var(--menu-shadow)]">
+      <div className="bg-canvas flex h-full min-h-0 flex-col overflow-hidden rounded-xl border border-[var(--card-line)] shadow-[var(--menu-shadow)]">
         <div className={appBar}>
           <span className="flex h-full w-14 shrink-0 items-center justify-center border-e border-[var(--site-line)]">
             <span className={railButton}><Logo size={20} /></span>

@@ -59,10 +59,6 @@ html { background-color: var(--site-ground); }
   justify-content: center;
 }
 
-/* The first screen's lights sit in rounded frames. */
-@utility wash-frame {
-  &::before, &::after { border-radius: inherit; }
-}
 /* The frame's edge: nothing at the top, appearing towards the bottom. The mask keeps only the 1px rim. */
 @utility fade-stroke {
   position: absolute;

@@ -5,7 +5,7 @@
   },
   "home": {
     "tagline": "Le montage vidéo professionnel pour les créateurs.",
-    "openStudio": "Version web",
+    "openStudio": "Ouvrir le Studio",
     "preview": "Votre moment, votre montage",
     "headline": "Des vidéos qui vous ressemblent",
     "sub": "Un éditeur vidéo serein et complet pour les créateurs. Coupez, ajoutez texte et effets, exportez, sans inscription.",
@@ -87,6 +87,7 @@
     "cta": "Retour à l’accueil"
   },
   "footer": {
+    "help": "Aide",
     "service": "Éditeur vidéo pour les créateurs",
     "product": "Produit",
     "legal": "Mentions légales",

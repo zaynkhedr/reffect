@@ -5,7 +5,7 @@
   },
   "home": {
     "tagline": "Edición de vídeo profesional para creadores.",
-    "openStudio": "Versión web",
+    "openStudio": "Abrir el estudio",
     "preview": "Tu momento, tu montaje",
     "headline": "Vídeos que se parecen a ti",
     "sub": "Un editor de vídeo sereno y capaz para creadores. Corta, añade texto y efectos y exporta, sin registro.",
@@ -87,6 +87,7 @@
     "cta": "Volver al inicio"
   },
   "footer": {
+    "help": "Ayuda",
     "service": "Editor de vídeo para creadores",
     "product": "Producto",
     "legal": "Legal",
