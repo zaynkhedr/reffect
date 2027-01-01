@@ -49,6 +49,8 @@ html {
 
 /* Neutral and monochrome: near-black ground, greys only. */
 :root { --site-ground: var(--color-canvas); --site-raised: var(--color-bg); }
+/* The edge of the landing page's cards and of the footer, stronger than a ruled line. */
+:root { --card-line: color-mix(in oklab, var(--color-fg) 14%, transparent); }
 html { background-color: var(--site-ground); }
 
 /* A landing section fills the screen under the header (4rem). */
@@ -68,7 +70,7 @@ html { background-color: var(--site-ground); }
   pointer-events: none;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(transparent, var(--site-line));
+  background: linear-gradient(transparent, var(--card-line));
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
 /* The effects shown in the landing page's editor preview. */

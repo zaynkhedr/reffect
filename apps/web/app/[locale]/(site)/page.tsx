@@ -43,7 +43,7 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
         </Reveal>
       </section>
 
-      <div className="section-screen hero-wash wash-reverse wash-frame flex flex-col overflow-clip rounded-xl border border-[var(--site-line)] px-4 py-12 sm:px-8">
+      <div className="section-screen hero-wash wash-reverse wash-frame flex flex-col overflow-clip rounded-xl border border-[var(--card-line)] px-4 py-12 sm:px-8">
         <EditorPreview title={t('preview')} />
       </div>
 
