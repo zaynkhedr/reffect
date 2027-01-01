@@ -376,8 +376,6 @@ const strings: Partial<Strings> = {
   newProject: "नया प्रोजेक्ट शुरू करें",
   newProjectHint: "शुरू करने के लिए वीडियो इम्पोर्ट करें। वह आपके डिवाइस पर ही रहता है।",
   chooseVideo: "वीडियो इम्पोर्ट करें",
-  dropHint: "या फ़ाइल यहाँ छोड़ें",
-  formats: "MP4, MOV या M4V",
   timelineGuide: "मीडिया से वीडियो यहाँ खींचें, या उस पर डबल-क्लिक करें",
   previewEmpty: "प्रीव्यू के लिए टाइमलाइन में कोई क्लिप जोड़ें",
   goToTime: "समय पर जाएँ (m:ss:cc)",

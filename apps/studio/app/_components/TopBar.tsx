@@ -53,7 +53,7 @@ function SaveStatus() {
   );
 }
 
-export function TopBar({ className = '', onImport, minimal = false }: { className?: string; onImport: () => void; minimal?: boolean }) {
+export function TopBar({ className = '', onImport }: { className?: string; onImport: () => void }) {
   const duration = useStudio((s) => projectDuration(selectProject(s)));
   const [exporting, setExporting] = useState(false);
   const [openSignal, setOpenSignal] = useState(0);
@@ -61,22 +61,6 @@ export function TopBar({ className = '', onImport, minimal = false }: { classNam
   const canUndo = useStudio(selectCanUndo);
   const canRedo = useStudio(selectCanRedo);
   const { undo, redo } = useStudio.getState();
-
-  if (minimal) {
-    return (
-    <>
-      <header className={`${appBar} ${className}`}>
-        <StartCluster onImport={onImport} />
-        <span className="ms-auto" />
-        <ThemeToggle aria-label={T.theme} data-tip={T.theme} className={iconBtn} />
-        <SettingsButton />
-        <HelpFeedback />
-        <AccountNav compact className="hidden lg:inline-flex" />
-      </header>
-    {exporting && <ExportCard openSignal={openSignal} onClose={() => setExporting(false)} />}
-    </>
-    );
-  }
 
   return (
     <>
