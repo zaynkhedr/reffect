@@ -5,7 +5,7 @@
   },
   "home": {
     "tagline": "Professioneller Videoschnitt für Creator.",
-    "openStudio": "Webversion",
+    "openStudio": "Studio öffnen",
     "preview": "Dein Moment, dein Schnitt",
     "headline": "Videos, die nach dir klingen",
     "sub": "Ein ruhiger, leistungsfähiger Videoeditor für Creator. Schneiden, Text und Effekte hinzufügen, exportieren, ohne Anmeldung.",
@@ -87,6 +87,7 @@
     "cta": "Zur Startseite"
   },
   "footer": {
+    "help": "Hilfe",
     "service": "Videoeditor für Creator",
     "product": "Produkt",
     "legal": "Rechtliches",

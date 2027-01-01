@@ -5,7 +5,7 @@
   },
   "home": {
     "tagline": "Professional video editing for creators.",
-    "openStudio": "Web version",
+    "openStudio": "Open Studio",
     "preview": "Your moment, your cut",
     "headline": "Make videos that feel like you",
     "sub": "A calm, capable video editor for creators. Cut, add text and effects, and export, with no sign-up.",
@@ -87,6 +87,7 @@
     "cta": "Back to home"
   },
   "footer": {
+    "help": "Help",
     "service": "Video editor for creators",
     "product": "Product",
     "legal": "Legal",

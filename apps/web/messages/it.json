@@ -5,7 +5,7 @@
   },
   "home": {
     "tagline": "Montaggio video professionale per creator.",
-    "openStudio": "Versione web",
+    "openStudio": "Apri Studio",
     "preview": "Il tuo momento, il tuo montaggio",
     "headline": "Crea video che ti somigliano",
     "sub": "Un editor video calmo e capace per creator. Taglia, aggiungi testo ed effetti ed esporta, senza registrazione.",
@@ -87,6 +87,7 @@
     "cta": "Torna alla home"
   },
   "footer": {
+    "help": "Aiuto",
     "service": "Editor video per creator",
     "product": "Prodotto",
     "legal": "Note legali",
