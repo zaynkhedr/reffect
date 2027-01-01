@@ -210,7 +210,7 @@ export const useStudio = create<StudioState>((set, get) => {
   async function ensurePoster(source: VideoSource, mine: number) {
     if (posterBlob) return;
     try {
-      const list = await source.thumbnails({ everyUs: source.info.durationUs + 1, width: 360 });
+      const list = await source.thumbnails({ everyUs: source.info.durationUs + 1, width: 720 });
       if (mine === session && !posterBlob && list[0]) { posterBlob = list[0].blob; scheduleSave(); }
     } catch { /* a missing picture is only decoration */ }
   }
