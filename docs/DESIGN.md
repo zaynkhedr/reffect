@@ -180,8 +180,9 @@ accept `size` only; `SeekIcon` takes `n` (seconds), `forward` and `size` (defaul
 - The frame is `docked`: the section has no bottom padding, and the frame ends on the section line.
 - The timeline shows the ruler, the lanes and the playhead. It has no track buttons.
 
-The site header has no lines or fill. `GlassBackdrop` appears on scroll, inside the column, over its side rules. On the home page the
-first screen's lights reach up behind it (`wash-bleed`).
+The site header has no lines or fill. `GlassBackdrop` appears on scroll, between the column's side rules, with no fill. On the home page the
+first screen's lights sit in a rounded frame (`wash-frame`) whose edge (`fade-stroke`) and side rules (`rules-fade`)
+fade in from the top.
 
 ### 7.2 Studio projects page
 

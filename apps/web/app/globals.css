@@ -57,9 +57,32 @@ html { background-color: var(--site-ground); }
   justify-content: center;
 }
 
-/* The first screen's lights reach up behind the clear header. */
-@utility wash-bleed {
-  &::before, &::after { top: -4rem; }
+/* The first screen's lights sit in a rounded frame, clear of the header and of the column's rules. */
+@utility wash-frame {
+  &::before, &::after { border-radius: inherit; }
+}
+/* The frame's edge: nothing at the top, appearing towards the bottom. The mask keeps only the 1px rim. */
+@utility fade-stroke {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(transparent, color-mix(in oklab, var(--color-fg) 14%, transparent));
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+/* The column's rules start the same way: the canvas covers them at the top and lets go lower down. */
+@utility rules-fade {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 -1px;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--color-canvas), transparent) left / 1px 60% no-repeat,
+      linear-gradient(var(--color-canvas), transparent) right / 1px 60% no-repeat;
+  }
 }
 
 /* The effects shown in the landing page's editor preview. */
