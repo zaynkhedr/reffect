@@ -4,6 +4,7 @@
 
 /* The interface is Noto (CJK faces load with their language, in strings.ts). Readex Pro stays for text
    in projects that already use it. */
+@import "@fontsource-variable/inter";
 @import "@fontsource-variable/noto-sans";
 @import "@fontsource-variable/noto-sans-arabic";
 @import "@fontsource-variable/readex-pro";

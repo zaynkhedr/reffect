@@ -5,6 +5,7 @@
 
 /* Noto, self-hosted via npm. Latin and Arabic load everywhere; Japanese, Korean and Chinese load with
    their language (see ScriptFonts). The browser fetches only the subsets a page actually uses. */
+@import "@fontsource-variable/inter";
 @import "@fontsource-variable/noto-sans";
 @import "@fontsource-variable/noto-sans-arabic";
 @import "@fontsource-variable/noto-serif";
