@@ -6,10 +6,10 @@ import { appBar, column, rail } from '@reffect/design/styles';
 /** Project cards, spaced like the list itself. */
 export function GridSkeleton({ label }: { label?: string }) {
   return (
-    <SkeletonRegion label={label} className="grid grid-cols-1 gap-x-4 gap-y-8 px-4 py-6 min-[30rem]:grid-cols-2 sm:px-8 md:grid-cols-3 lg:grid-cols-4">
+    <SkeletonRegion label={label} className="grid grid-cols-1 gap-x-4 gap-y-8 px-4 py-6 sm:grid-cols-2 sm:px-8 lg:grid-cols-3">
       {[0, 1, 2, 3].map((i) => (
         <div key={i} className="flex flex-col gap-3">
-          <Skeleton rounded="rounded-xl" className="border-line aspect-video w-full border" />
+          <Skeleton rounded="rounded-xl" className="aspect-video w-full" />
           <SkeletonText className="w-3/4" />
         </div>
       ))}

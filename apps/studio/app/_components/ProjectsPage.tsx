@@ -81,12 +81,23 @@ export default function ProjectsPage() {
 
   const tabName = { active: T.tabActive, drafts: T.tabDrafts, deleted: T.tabDeleted };
 
-  const preview = (p: ProjectRecord) => (
-    <div className="bg-bg border-line relative flex aspect-video items-center justify-center overflow-hidden rounded-xl border">
-      {posters.get(p.id) ? <img src={posters.get(p.id)} alt="" className="size-full object-contain" /> : <FilmIcon size={24} />}
-      <span className="bg-canvas/85 absolute end-2 bottom-2 rounded-sm px-2 py-0.5 text-[11px] tabular-nums"><bdi>{p.durationUs > 0 ? duration(p.durationUs) : T.projectsEmpty}</bdi></span>
-    </div>
-  );
+  // The whole frame is shown, whatever its shape, over a blurred copy of itself instead of black bars.
+  const preview = (p: ProjectRecord) => {
+    const poster = posters.get(p.id);
+    return (
+      <div className="bg-panel relative flex aspect-video items-center justify-center overflow-hidden rounded-xl">
+        {poster ? (
+          <>
+            <img src={poster} alt="" className="absolute inset-0 size-full scale-110 object-cover opacity-60 blur-xl" />
+            <img src={poster} alt="" className="relative size-full object-contain" />
+          </>
+        ) : (
+          <span className="text-fg-subtle"><FilmIcon size={32} /></span>
+        )}
+        <span className="absolute end-2 bottom-2 rounded-sm bg-black/70 px-2 py-0.5 text-[11px] font-medium text-white tabular-nums"><bdi>{p.durationUs > 0 ? duration(p.durationUs) : T.projectsEmpty}</bdi></span>
+      </div>
+    );
+  };
 
   const createButton = (
     <button type="button" onClick={create} className={createBtn}>
@@ -150,7 +161,7 @@ export default function ProjectsPage() {
                 <p role="status" className="text-fg-muted px-4 py-16 text-center text-sm">{needle ? T.projectsNoMatch : T.tabEmpty}</p>
               ) : (
                 // Separate cards: the picture, then its name and its menu beside it.
-                <ul className="grid grid-cols-1 gap-x-4 gap-y-8 px-4 py-6 min-[30rem]:grid-cols-2 sm:px-8 md:grid-cols-3 lg:grid-cols-4">
+                <ul className="grid grid-cols-1 gap-x-4 gap-y-8 px-4 py-6 sm:grid-cols-2 sm:px-8 lg:grid-cols-3">
                   {shown.map((p) => (
                     <li key={p.id} className="group relative flex min-w-0 flex-col gap-3">
                       {preview(p)}
