@@ -177,6 +177,7 @@ accept `size` only; `SeekIcon` takes `n` (seconds), `forward` and `size` (defaul
 - The landing page is a stack of separate `rounded-xl` cards with a 12px gap and no column rules. The first, feature and
   closing cards have a `fade-stroke` edge (clear at the top); the preview card and the footer have a full border. All of
   these edges use `--card-line`.
+- Text pages (About, Support, Changelog, Terms, Privacy) use the same cards: `TextPage`, `TextSection` and `cardEdge`.
 - The first card starts at the very top of the page, behind the header, with square top corners.
 - The first card and the preview card have no wash and sit on the page background. The preview window has the same fill,
   set apart by `--card-line` and the menu shadow. The editor sits in its centre, with no window frame.

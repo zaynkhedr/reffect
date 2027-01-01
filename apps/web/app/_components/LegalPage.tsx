@@ -1,7 +1,7 @@
 import { useFormatter, useMessages, useTranslations } from 'next-intl';
 import { LEGAL } from '@/lib/config';
 import { Contents } from './Contents';
-import { emphasize, TextPage } from './TextPage';
+import { cardEdge, emphasize, TextPage } from './TextPage';
 
 /** A formal document: publication details, contents, then numbered sections (1.) and clauses (1.1). */
 export function LegalPage({ page }: { page: 'terms' | 'privacy' }) {
@@ -35,16 +35,18 @@ export function LegalPage({ page }: { page: 'terms' | 'privacy' }) {
         </dl>
       }
     >
-      <div className="grid md:grid-cols-3">
-        <nav aria-label={t('contents')} className="border-b border-[var(--site-line)] px-4 py-8 sm:px-8 md:border-e md:border-b-0 md:py-12">
+      <div className="grid gap-3 md:grid-cols-3">
+        <nav aria-label={t('contents')} className="relative rounded-xl px-4 py-8 sm:px-8 md:py-12">
+          {cardEdge}
           <div className="flex flex-col gap-4 md:sticky md:top-24">
             <h2 className="text-fg text-sm font-semibold">{t('contents')}</h2>
             <Contents titles={titles} />
           </div>
         </nav>
-        <article className="divide-y divide-[var(--site-line)] md:col-span-2">
+        <article className="flex flex-col gap-3 md:col-span-2">
           {sections.map(([title, ...clauses], i) => (
-            <section key={title} id={`section-${i + 1}`} tabIndex={-1} className="flex scroll-mt-16 outline-none flex-col gap-4 px-4 py-8 sm:px-8 md:py-12">
+            <section key={title} id={`section-${i + 1}`} tabIndex={-1} className="relative flex scroll-mt-16 outline-none flex-col gap-4 rounded-xl px-4 py-8 sm:px-8 md:py-12">
+              {cardEdge}
               <h2 className="text-fg flex gap-2 text-lg font-semibold">
                 <bdi dir="ltr" className="w-8 shrink-0 tabular-nums">{i + 1}.</bdi>
                 <span>{title}</span>

@@ -2,7 +2,7 @@ import { hasLocale, useTranslations } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { use, type ReactNode } from 'react';
-import { emphasize, TextPage } from '@/app/_components/TextPage';
+import { cardEdge, emphasize, TextPage } from '@/app/_components/TextPage';
 import { routing } from '@/i18n/routing';
 
 // Oldest first: the list reads as the road from what shipped to what comes next.
@@ -39,7 +39,8 @@ export default function Changelog({ params }: { params: Promise<{ locale: string
   return (
     <TextPage title={t('title')} lead={<p>{emphasize(t('lead'))}</p>}>
       {RELEASES.map(({ id, version, status }) => (
-        <section key={id} className="grid last:flex-1 md:grid-cols-3">
+        <section key={id} className="relative grid rounded-xl md:grid-cols-3">
+          {cardEdge}
           <div className="flex flex-wrap items-center justify-between gap-4 px-4 pt-8 sm:px-8 md:flex-col md:items-start md:justify-start md:border-e md:border-[var(--site-line)] md:py-12">
             <h2 className="text-fg text-2xl font-bold tabular-nums"><bdi dir="ltr">{version}</bdi></h2>
             <p className={`inline-flex h-8 items-center gap-2 rounded-full border px-3 text-sm ${STATUS[status].badge}`}>
