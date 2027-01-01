@@ -6,7 +6,7 @@ import { LocaleMenu } from '@/app/_components/LocaleMenu';
 import { Logo } from '@reffect/design/react';
 import { ctaClass, NotFoundView } from '@/app/_components/NotFoundView';
 import { direction } from '@/i18n/routing';
-import { themeScript } from '@reffect/design/theme';
+import { ThemeScript } from '@/app/_components/ThemeScript';
 import './globals.css';
 
 // Unmatched URLs (for example /ar/nope) land here. It bypasses the layouts, so it supplies
@@ -21,7 +21,7 @@ export default async function GlobalNotFound() {
   return (
     <html lang={locale} dir={direction(locale)} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <ThemeScript />
       </head>
       <body className="min-h-dvh">
         <NextIntlClientProvider locale={locale} messages={messages}>

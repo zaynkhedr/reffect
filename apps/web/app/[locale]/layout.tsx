@@ -8,7 +8,7 @@ import type { ReactNode } from 'react';
 import { direction, routing } from '@/i18n/routing';
 import { ScriptFonts } from '../_components/ScriptFonts';
 import { MotionProvider } from '../_components/MotionProvider';
-import { themeScript } from '@reffect/design/theme';
+import { ThemeScript } from '@/app/_components/ThemeScript';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import '../globals.css';
 
@@ -47,7 +47,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   return (
     <html lang={locale} dir={direction(locale)} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <ThemeScript />
       </head>
       <body className="min-h-dvh">
         <NextIntlClientProvider>
