@@ -1,6 +1,6 @@
 'use client';
 
-import { FilmIcon, FolderIcon, Logo, MusicIcon, NodesIcon, PauseIcon, PlayIcon, PlusIcon, SparklesIcon, SplitIcon, TextIcon, TrashIcon, UndoIcon, RedoIcon, DownloadIcon, WindowFrame } from '@reffect/design/react';
+import { FilmIcon, FolderIcon, Logo, MusicIcon, NodesIcon, PauseIcon, PlayIcon, PlusIcon, SparklesIcon, SplitIcon, TextIcon, TrashIcon, UndoIcon, RedoIcon, DownloadIcon } from '@reffect/design/react';
 import { appBar, CLIP_TINT, focusRing, iconBtn, panelBar, rail, railButton, railButtonOff, railButtonOn, sectionLabel, timelineBar } from '@reffect/design/styles';
 import { useReducedMotion } from 'motion/react';
 import { useLocale, useTranslations } from 'next-intl';
@@ -104,7 +104,7 @@ export function EditorPreview({ title }: { title: string }) {
 
   return (
     <div ref={root} role="group" aria-label="Reffect Studio" className="mx-auto flex h-[min(44rem,calc(100svh-10rem))] min-h-[32rem] w-full flex-col select-none" style={{ '--p': '34%' } as React.CSSProperties}>
-      <WindowFrame docked className="h-full">
+      <div className="bg-canvas flex h-full min-h-0 flex-col overflow-hidden rounded-xl border border-[var(--site-line)]">
         <div className={appBar}>
           <span className="flex h-full w-14 shrink-0 items-center justify-center border-e border-[var(--site-line)]">
             <span className={railButton}><Logo size={20} /></span>
@@ -224,7 +224,7 @@ export function EditorPreview({ title }: { title: string }) {
             </div>
           </div>
         </div>
-      </WindowFrame>
+      </div>
     </div>
   );
 }

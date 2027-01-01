@@ -31,7 +31,7 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-3 pb-3">
       <StructuredData locale={locale} description={t('tagline')} />
 
-      <section className="hero-wash wash-frame -mt-16 flex min-h-[calc(100svh-0.75rem)] flex-col items-center justify-center gap-8 rounded-xl px-4 py-24 text-center sm:px-8">
+      <section className="hero-wash wash-frame -mt-16 flex min-h-[calc(100svh-0.75rem)] flex-col items-center justify-center gap-8 rounded-b-xl px-4 py-24 text-center sm:px-8">
         <span aria-hidden className="fade-stroke" />
         <ToolStack />
         <Reveal className="flex flex-col items-center gap-4">
@@ -43,8 +43,7 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
         </Reveal>
       </section>
 
-      <div className="section-screen hero-wash wash-reverse wash-frame flex flex-col overflow-clip rounded-xl px-4 pt-12 justify-end! sm:px-8">
-        <span aria-hidden className="fade-stroke" />
+      <div className="section-screen hero-wash wash-reverse wash-frame flex flex-col overflow-clip rounded-xl border border-[var(--site-line)] px-4 py-12 sm:px-8">
         <EditorPreview title={t('preview')} />
       </div>
 

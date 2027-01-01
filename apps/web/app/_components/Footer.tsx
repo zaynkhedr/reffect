@@ -17,7 +17,7 @@ export function Footer() {
   const away = (label: string, url: string) => <a href={url} target="_blank" rel="noreferrer" className={link}>{label}</a>;
   return (
     <footer className="mx-auto w-full max-w-6xl pb-3">
-      <div className="bg-bg rounded-xl px-4 pt-16 pb-8 sm:px-8">
+      <div className="rounded-xl border border-[var(--site-line)] px-4 pt-16 pb-8 sm:px-8">
         <div className="grid grid-cols-2 gap-8 md:grid-cols-[2fr_1fr_1fr_1fr_1fr]">
           <div className="col-span-2 md:col-span-1"><Logo /></div>
           {column(t('product'), <>

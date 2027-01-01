@@ -89,8 +89,6 @@
    is on each layer, not on the wrapper: a translucent wrapper would cut the layers off from the page behind it. */
 .glass-backdrop { position: absolute; inset: 0 0 -1.5rem; z-index: -1; pointer-events: none; }
 .glass-backdrop > span { position: absolute; inset: 0; }
-.glass-backdrop > span { opacity: 0; transition: opacity 0.2s ease; }
-.glass-backdrop[data-scrolled] > span { opacity: 1; }
 .glass-backdrop > span:nth-child(1) { -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); -webkit-mask-image: linear-gradient(#000 60%, transparent 100%); mask-image: linear-gradient(#000 60%, transparent 100%); }
 .glass-backdrop > span:nth-child(2) { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); -webkit-mask-image: linear-gradient(#000 45%, transparent 85%); mask-image: linear-gradient(#000 45%, transparent 85%); }
 .glass-backdrop > span:nth-child(3) { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); -webkit-mask-image: linear-gradient(#000 25%, transparent 65%); mask-image: linear-gradient(#000 25%, transparent 65%); }
@@ -103,16 +101,10 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(var(--color-canvas), transparent);
-  opacity: 0;
-  transition: opacity 0.2s ease;
 }
-.glass-backdrop[data-scrolled]::after { opacity: 1; }
 /* Solid only where the browser cannot blur. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass-backdrop::after { bottom: 1.5rem; background: var(--color-canvas); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .glass-backdrop > span, .glass-backdrop::after { transition: none; }
 }
 
 /* Disclosure: one box for the heading and what it opens. */
