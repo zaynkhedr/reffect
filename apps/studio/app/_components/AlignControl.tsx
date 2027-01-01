@@ -1,5 +1,6 @@
 'use client';
 
+import { ArrowIcon, CenterIcon } from '@reffect/design/react';
 import type { AlignX, AlignY, Margins } from '@reffect/engine';
 import { actionBtn, valueBox } from '@reffect/design/styles';
 import { useState } from 'react';
@@ -8,6 +9,12 @@ import { T } from '../_lib/strings';
 const XS: AlignX[] = ['left', 'center', 'right'];
 const YS: AlignY[] = ['top', 'middle', 'bottom'];
 const SIDES = ['top', 'right', 'bottom', 'left'] as const;
+/** Which way each anchor's arrow points, clockwise from up. */
+const ANGLE: Record<AlignY, Record<AlignX, number>> = {
+  top: { left: -45, center: 0, right: 45 },
+  middle: { left: -90, center: 0, right: 90 },
+  bottom: { left: -135, center: 180, right: 135 },
+};
 
 // Kept while the studio is open, so the next element gets the same margins.
 let kept: Margins = { top: 0, right: 0, bottom: 0, left: 0 };
@@ -44,9 +51,7 @@ export function AlignControl({ onAlign }: { onAlign(x: AlignX, y: AlignY, margin
           return (
             <button key={`${x}-${y}`} type="button" aria-label={label} data-tip={label} aria-pressed={on} onClick={() => { setAnchor([x, y]); onAlign(x, y, margins); }}
               className={`${actionBtn} aria-pressed:!border-focus aria-pressed:bg-focus/15`}>
-              <span aria-hidden className={`flex size-4 p-0.5 ${x === 'left' ? 'justify-start' : x === 'right' ? 'justify-end' : 'justify-center'} ${y === 'top' ? 'items-start' : y === 'bottom' ? 'items-end' : 'items-center'}`}>
-                <span className="size-1.5 rounded-[1px] bg-current" />
-              </span>
+              {y === 'middle' && x === 'center' ? <CenterIcon /> : <ArrowIcon angle={ANGLE[y][x]} />}
             </button>
           );
         }))}

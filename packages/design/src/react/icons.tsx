@@ -64,3 +64,12 @@ export const SeekIcon = ({ n, forward, size = 18 }: { n: number; forward?: boole
 export const PointerIcon = icon(<path d="M5 3l6 17 2.4-6.6L20 11z" />);
 export const GridViewIcon = icon(<><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></>);
 export const ListViewIcon = icon(<><rect x="3" y="4" width="6" height="6" rx="1.5" /><rect x="3" y="14" width="6" height="6" rx="1.5" /><path d="M13 7h8M13 17h8" /></>);
+/** An arrow pointing up, turned clockwise by `angle` degrees. Directions are physical: it never mirrors. */
+export function ArrowIcon({ angle = 0, size = 16 }: { angle?: number; size?: number }) {
+  return (
+    <svg {...base} width={size} height={size} style={{ transform: `rotate(${angle}deg)` }}>
+      <path d="M12 20V5M6 11l6-6 6 6" />
+    </svg>
+  );
+}
+export const CenterIcon = icon(<><circle cx="12" cy="12" r="2.5" /><path d="M12 3v3M12 18v3M3 12h3M18 12h3" /></>);
