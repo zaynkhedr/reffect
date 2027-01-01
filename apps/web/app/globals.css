@@ -51,12 +51,26 @@ html {
 :root { --site-ground: var(--color-canvas); --site-raised: var(--color-bg); }
 html { background-color: var(--site-ground); }
 
-/* A landing section fills the screen under the header (4rem + its 1px line). */
+/* A landing section fills the screen under the header (4rem). */
 @utility section-screen {
-  min-height: calc(100svh - 4rem - 1px);
+  min-height: calc(100svh - 4rem);
   justify-content: center;
 }
 
+/* The first screen's lights sit in rounded frames. */
+@utility wash-frame {
+  &::before, &::after { border-radius: inherit; }
+}
+/* The frame's edge: nothing at the top, appearing towards the bottom. The mask keeps only the 1px rim. */
+@utility fade-stroke {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(transparent, var(--site-line));
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
 /* The effects shown in the landing page's editor preview. */
 @keyframes preview-shake {
   0%, 100% { translate: 0 0; }

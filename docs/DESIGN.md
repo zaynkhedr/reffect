@@ -160,7 +160,7 @@ A component takes its text as props and never reads an app's state.
 | `Switch` | `checked`, `onChange`, `label` | |
 | `Checkbox` | Standard `input` attributes except `type` | Rounded square that fills with the accent; wrap it in a `label` |
 | `Disclosure` | `summary`, `name`, `children` | Server safe. A boxed `details`: 1px `site-line` border, `md` corners, a turning chevron, and the content under a hairline. Used by the common questions on the support page |
-| `GlassBackdrop` | none | Server safe. Progressive frosted glass behind a positioned bar. Solid where blur is unsupported or reduced transparency is requested |
+| `GlassBackdrop` | none | Server safe. Progressive rippled, frosted glass behind a positioned bar, always shown. Solid only where blur is unsupported |
 | `WindowFrame` | `title`, `docked`, `className`, `children` | Desktop window frame with `crimson`, `amber` and `green` controls. `docked` removes the bottom edge and corners so that the frame meets the line below |
 | `tile`, `TOOL_PATHS` | | Tool tile style and the `cut`, `text`, `effect`, `audio` drawings |
 
@@ -175,12 +175,15 @@ accept `size` only; `SeekIcon` takes `n` (seconds), `forward` and `size` (defaul
 
 ### 7.1 Landing page editor preview
 
-- The section behind the frame uses `hero-wash wash-reverse`: the first screen's lights upside down, with the
-  same grain.
-- The frame is `docked`: the section has no bottom padding, and the frame ends on the section line.
+- The landing page is a stack of separate `rounded-xl` cards with a 12px gap and no column rules. The first, feature and
+  closing cards have a `fade-stroke` edge (clear at the top); the preview card and the footer have a full border.
+- The first card starts at the very top of the page, behind the header, with square top corners.
+- The preview card uses `hero-wash wash-reverse wash-frame`. The editor sits in its centre, with a `rounded-xl` border and no window frame.
 - The timeline shows the ruler, the lanes and the playhead. It has no track buttons.
+- The footer is one `rounded-xl` card with a full border and no fill.
 
-The site header is transparent over `GlassBackdrop` and keeps its bottom line.
+The site header has no lines. `GlassBackdrop` is always on: a progressive blur under a tint of the page colour,
+full at the top and clear at the bottom. It stays when the system asks for less transparency.
 
 ### 7.2 Studio projects page
 

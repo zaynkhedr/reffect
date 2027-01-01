@@ -28,10 +28,11 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
   const t = useTranslations('home');
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-col border-x border-[var(--site-line)] *:border-b *:border-[var(--site-line)] [&>*:last-child]:border-b-0">
+    <main className="mx-auto flex w-full max-w-6xl flex-col gap-3 pb-3">
       <StructuredData locale={locale} description={t('tagline')} />
 
-      <section className="section-screen hero-wash flex flex-col items-center gap-8 px-4 py-24 text-center sm:px-8">
+      <section className="hero-wash wash-frame -mt-16 flex min-h-[calc(100svh-0.75rem)] flex-col items-center justify-center gap-8 rounded-b-xl px-4 py-24 text-center sm:px-8">
+        <span aria-hidden className="fade-stroke" />
         <ToolStack />
         <Reveal className="flex flex-col items-center gap-4">
           <h1 className="headline text-fg max-w-3xl text-5xl leading-[1.15] font-semibold text-balance sm:text-6xl">{t('headline')}</h1>
@@ -42,13 +43,14 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
         </Reveal>
       </section>
 
-      <div className="section-screen hero-wash wash-reverse flex flex-col overflow-clip px-4 pt-12 justify-end! sm:px-8">
+      <div className="section-screen hero-wash wash-reverse wash-frame flex flex-col overflow-clip rounded-xl border border-[var(--site-line)] px-4 py-12 sm:px-8">
         <EditorPreview title={t('preview')} />
       </div>
 
-      <section className="grid divide-y divide-[var(--site-line)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+      <section className="grid gap-3 sm:grid-cols-3">
         {(['edit', 'export', 'private'] as const).map((key) => (
-          <div key={key} className="flex flex-col items-start gap-2 px-4 py-16 sm:px-8">
+          <div key={key} className="relative flex flex-col items-start gap-2 rounded-xl px-4 py-16 sm:px-8">
+            <span aria-hidden className="fade-stroke" />
             <span className="bg-panel text-fg mb-3 inline-flex size-12 items-center justify-center rounded-lg">
               <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <path d={FEATURE_ICONS[key]} />
@@ -60,7 +62,8 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
         ))}
       </section>
 
-      <section className="flex flex-col items-center gap-8 px-4 py-32 text-center sm:px-8">
+      <section className="relative flex flex-col items-center gap-8 rounded-xl px-4 py-32 text-center sm:px-8">
+        <span aria-hidden className="fade-stroke" />
         <h2 className="text-fg text-3xl font-semibold text-balance sm:text-4xl">{t('closing')}</h2>
         <StudioButton label={t('openStudio')} />
       </section>

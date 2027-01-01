@@ -9,9 +9,9 @@ import { GlassBackdrop, Logo } from '@reffect/design/react';
 export function Header() {
   const t = useTranslations('nav');
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--site-line)]">
-      <GlassBackdrop />
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between border-x border-[var(--site-line)] px-4 sm:px-8">
+    <header className="sticky top-0 z-40">
+      <div className="relative isolate mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-8">
+        <GlassBackdrop />
       <Link href="/" className="flex items-center rounded-md" aria-label="Reffect">
         <Logo size="sm" wordmark />
       </Link>
