@@ -377,8 +377,6 @@ const fr: Partial<Strings> = {
   newProject: 'Commencer un nouveau projet',
   newProjectHint: 'Importez une vidéo pour commencer. Elle reste sur votre appareil.',
   chooseVideo: 'Importer une vidéo',
-  dropHint: 'ou déposez un fichier ici',
-  formats: 'MP4, MOV ou M4V',
   timelineGuide: 'Faites glisser une vidéo depuis Médias jusqu’ici, ou double-cliquez dessus pour l’ajouter',
   previewEmpty: 'Ajoutez un clip à la chronologie pour le visualiser',
   goToTime: 'Aller au temps (m:ss:cc)',

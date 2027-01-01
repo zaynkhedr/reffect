@@ -5,7 +5,7 @@ import { T } from '../_lib/strings';
 import { formatTime } from '../_lib/render';
 import { selectProject, useStudio } from '../_state/studio';
 import { FileIcon, FilmIcon, ImageIcon, MusicIcon, UploadIcon } from '@reffect/design/react';
-import { ghostBtn, sectionLabel } from '@reffect/design/styles';
+import { ghostBtn, sectionLabel, importBtn } from '@reffect/design/styles';
 import { MEDIA_MIME, isTouch } from './ui';
 
 const KIND = {
@@ -41,7 +41,12 @@ export function MediaPanel({ onImport }: { onImport: () => void }) {
         {media.length === 0 && (
           <li className="text-fg-subtle flex flex-col items-center gap-2 px-4 py-8 text-center text-xs">
             <FilmIcon size={22} />
-            {T.emptyTitle}
+            <span className="text-fg text-sm font-medium">{T.emptyTitle}</span>
+            <span>{T.emptyHint}</span>
+            <button type="button" onClick={onImport} disabled={busy} className={`mt-2 ${importBtn}`}>
+              <UploadIcon size={16} />
+              {busy ? T.importing : T.chooseVideo}
+            </button>
           </li>
         )}
         {media.map((m) => {

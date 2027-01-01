@@ -376,8 +376,6 @@ const strings: Partial<Strings> = {
   newProject: "התחלת פרויקט חדש",
   newProjectHint: "ייבוא סרטון כדי להתחיל. הוא נשאר במכשיר.",
   chooseVideo: "ייבוא סרטון",
-  dropHint: "או לגרור קובץ לכאן",
-  formats: "MP4, ‏MOV או M4V",
   timelineGuide: "יש לגרור סרטון מהמדיה לכאן, או ללחוץ עליו פעמיים",
   previewEmpty: "יש להוסיף קטע לציר הזמן כדי לצפות בו",
   goToTime: "מעבר לזמן (m:ss:cc)",

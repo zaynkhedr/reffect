@@ -377,8 +377,6 @@ const zh: Partial<Strings> = {
   newProject: '开始新项目',
   newProjectHint: '导入视频即可开始，它会留在你的设备上。',
   chooseVideo: '导入视频',
-  dropHint: '或把文件拖到这里',
-  formats: 'MP4、MOV 或 M4V',
   timelineGuide: '从媒体中把视频拖到这里，或双击它来添加',
   previewEmpty: '把片段添加到时间轴即可预览',
   goToTime: '跳转到时间 (m:ss:cc)',

@@ -377,8 +377,6 @@ const ja: Partial<Strings> = {
   newProject: '新しいプロジェクトを開始',
   newProjectHint: 'ビデオを読み込んで始めましょう。デバイスの外には出ません。',
   chooseVideo: 'ビデオを読み込む',
-  dropHint: 'またはここにファイルをドロップ',
-  formats: 'MP4、MOV、M4V',
   timelineGuide: 'メディアからここへビデオをドラッグするか、ダブルクリックで追加',
   previewEmpty: 'プレビューするには、クリップをタイムラインに追加してください',
   goToTime: '時間へ移動 (m:ss:cc)',

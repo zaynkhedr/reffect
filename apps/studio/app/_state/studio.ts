@@ -74,7 +74,6 @@ interface StudioState {
   /** The media item being dragged from the Media panel, if any. */
   dragMediaId: Id | null;
   /** The name typed on the start screen; it becomes the project's name with the first import. */
-  draftName: string;
   /** Start again from the top when playback reaches the end. */
   loop: boolean;
   /** Decoded sound, by media: the live player and the exporter both read it. */
@@ -115,7 +114,6 @@ interface StudioState {
   allowLinkedAccess(): Promise<void>;
   addMediaToTimeline(mediaId: Id): void;
   setDragMedia(id: Id | null): void;
-  setDraftName(name: string): void;
   openMenu(x: number, y: number, items: MenuItem[]): void;
   closeMenu(): void;
   removeMedia(mediaId: Id): void;
@@ -336,7 +334,6 @@ export const useStudio = create<StudioState>((set, get) => {
     selection: [],
     pxPerSecond: ZOOM_DEFAULT,
     dragMediaId: null,
-    draftName: '',
     loop: false,
     audio: {},
     peaks: {},
@@ -398,10 +395,7 @@ export const useStudio = create<StudioState>((set, get) => {
             media = { id: mediaId, kind: 'video', name: file.name, durationUs: source.info.durationUs, width: shown.width, height: shown.height, hasAudio: !!decoded.buffer };
           }
 
-          const firstMedia = Object.keys(get().history.present.media).length === 0;
-          const name = get().draftName.trim();
-          const cmds: Command[] = [...(firstMedia && name ? [{ type: 'renameProject', name } as const] : []), { type: 'addMedia', media }];
-          if (!get().run(cmds)) { source?.dispose(); continue; }
+          if (!get().run([{ type: 'addMedia', media }])) { source?.dispose(); continue; }
           const buffer = decoded.buffer;
           set((s) => ({
             sources: source ? { ...s.sources, [mediaId]: source } : s.sources,
@@ -709,7 +703,7 @@ export const useStudio = create<StudioState>((set, get) => {
       }
       createdAt = rec.createdAt;
       posterBlob = rec.poster;
-      set({ history: createHistory(migrated.value), projectId: id, loadState: 'ready', saveState: 'saved', draftName: '' });
+      set({ history: createHistory(migrated.value), projectId: id, loadState: 'ready', saveState: 'saved' });
       for (const m of Object.values(migrated.value.media)) {
         if (mine !== session) return;
         await revive(id, m.id, mine);
@@ -760,7 +754,6 @@ export const useStudio = create<StudioState>((set, get) => {
     toggleFocus() { set((s) => ({ focus: !s.focus })); },
 
     setDragMedia(id) { set({ dragMediaId: id }); },
-    setDraftName(name) { set({ draftName: name }); },
     openMenu(x, y, items) { set({ menu: { x, y, items } }); },
     closeMenu() { set({ menu: null }); },
 

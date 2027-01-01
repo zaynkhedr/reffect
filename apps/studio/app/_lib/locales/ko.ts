@@ -377,8 +377,6 @@ const ko: Partial<Strings> = {
   newProject: '새 프로젝트 시작',
   newProjectHint: '비디오를 가져와서 시작하세요. 기기에만 보관됩니다.',
   chooseVideo: '비디오 가져오기',
-  dropHint: '또는 파일을 여기에 놓으세요',
-  formats: 'MP4, MOV 또는 M4V',
   timelineGuide: '미디어에서 비디오를 여기로 끌어다 놓거나, 더블클릭하여 추가하세요',
   previewEmpty: '미리 보려면 타임라인에 클립을 추가하세요',
   goToTime: '시간으로 이동 (m:ss:cc)',

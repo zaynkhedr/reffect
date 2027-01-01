@@ -3,7 +3,6 @@
 import { StudioSkeleton } from './Skeleton';
 import { useEffect, useRef, useState, type DragEvent } from 'react';
 import { selectProject, useStudio } from '../_state/studio';
-import { EmptyState } from './EmptyState';
 import { ContextMenu } from './ContextMenu';
 import { ResizeHandle } from '@reffect/design/react';
 import { TooltipLayer } from '@reffect/design/react';
@@ -32,7 +31,6 @@ function Editor() {
   const toast = useStudio((s) => s.toast);
   const importFiles = useStudio((s) => s.importFiles);
   const hasMedia = useStudio((s) => Object.keys(selectProject(s).media).length > 0);
-  const busy = useStudio((s) => s.busy);
   const focus = useStudio((s) => s.focus);
   const locale = useLocale(); // re-renders everything below when the language changes
   const rtl = LOCALES[locale].dir === 'rtl';
@@ -45,15 +43,23 @@ function Editor() {
     document.documentElement.dir = LOCALES[locale].dir;
   }, [locale]);
   const fileInput = useRef<HTMLInputElement>(null);
-  const [dragging, setDragging] = useState(false);
   const [panel, setPanel] = useState<PanelId>('media');
+  const [win, setWin] = useState({ w: 1280, h: 800 });
+  const compact = win.w < 1024;
   const [sheet, setSheet] = useState(false); // small screens: the panel slides up over the timeline
   const clipCount = useStudio((s) => selectProject(s).tracks.reduce((n, t) => n + t.clips.length, 0));
   useEffect(() => setSheet(false), [clipCount]); // whatever was added is now on screen
+  // A new project on a small screen starts on its media, where the first import is.
+  const greeted = useRef(false);
+  useEffect(() => {
+    if (greeted.current || !compact || hasMedia || clipCount > 0) return;
+    greeted.current = true;
+    setSheet(true);
+  }, [compact, hasMedia, clipCount]);
   useEffect(() => {
     if (!sheet) return;
     const outside = (e: MouseEvent) => {
-      if (!(e.target as Element).closest?.('[data-sheet],[data-tabs],[role="dialog"],[role="menu"],[role="listbox"]')) setSheet(false);
+      if (!(e.target as Element).closest?.('[data-sheet],[data-tabs],[role="dialog"],[role="menu"],[role="listbox"],input[type="file"]')) setSheet(false);
     };
     document.addEventListener('click', outside, true);
     return () => document.removeEventListener('click', outside, true);
@@ -61,7 +67,6 @@ function Editor() {
 
   // Panel sizes: remembered between visits and always kept inside limits that fit the window.
   const [sizes, setSizes] = useState({ mediaW: DEFAULT_MEDIA_W, timelineH: DEFAULT_TIMELINE_H });
-  const [win, setWin] = useState({ w: 1280, h: 800 });
   useEffect(() => {
     const measure = () => setWin({ w: window.innerWidth, h: window.innerHeight });
     measure();
@@ -78,7 +83,6 @@ function Editor() {
     try { localStorage.setItem(LAYOUT_KEY, JSON.stringify(sizes)); } catch { /* not worth failing for */ }
   }, [sizes]);
 
-  const compact = win.w < 1024;
   const mediaMax = Math.max(MIN_MEDIA_W, Math.min(win.w * 0.35, 480, win.w - 24 - MIN_PREVIEW_W));
   const timelineMax = Math.max(MIN_TIMELINE_H, Math.min(win.h * 0.6, win.h - CHROME_H - MIN_PREVIEW_H));
   const mediaW = Math.min(mediaMax, Math.max(MIN_MEDIA_W, sizes.mediaW));
@@ -134,11 +138,8 @@ function Editor() {
     return () => window.removeEventListener('wheel', block);
   }, []);
 
-  const hasFiles = (e: DragEvent) => [...e.dataTransfer.types].includes('Files');
-
   const onDrop = (e: DragEvent) => {
     e.preventDefault();
-    setDragging(false);
     const files = [...e.dataTransfer.files].filter((f) => f.type.startsWith('video/') || /\.(mp4|mov|m4v)$/i.test(f.name));
     if (files.length) void importFiles(files);
   };
@@ -154,12 +155,11 @@ function Editor() {
 
   return (
     <div
-      className={`bg-canvas flex h-dvh flex-col ${hasMedia && !compact ? 'grid' : ''}`}
-      style={hasMedia && !compact ? (focus
+      className={`bg-canvas flex h-dvh flex-col ${!compact ? 'grid' : ''}`}
+      style={!compact ? (focus
         ? { gridTemplateColumns: '0px 0px minmax(0,1fr)', gridTemplateRows: 'auto 0px minmax(0,1fr) 0px 0px' } // full preview: only the picture is left
         : { gridTemplateColumns: `${mediaW}px 1px minmax(0,1fr)`, gridTemplateRows: `auto 0px minmax(0,1fr) 1px ${timelineH}px` }) : undefined}
-      onDragOver={(e) => { e.preventDefault(); if (hasFiles(e)) setDragging(true); }}
-      onDragLeave={(e) => { if (!e.relatedTarget) setDragging(false); }}
+      onDragOver={(e) => e.preventDefault()}
       onDrop={onDrop}
     >
       <input
@@ -175,8 +175,8 @@ function Editor() {
           if (files.length) void importFiles(files);
         }}
       />
-      <TopBar className="lg:[grid-area:1/1/2/4]" onImport={chooseFiles} minimal={!hasMedia} />
-      {hasMedia && compact ? (
+      <TopBar className="lg:[grid-area:1/1/2/4]" onImport={chooseFiles} />
+      {compact ? (
         <>
           <Preview className="flex-1" />
           <Timeline className={`border-t border-[var(--site-line)] h-[34dvh] shrink-0 ${focus ? 'hidden!' : ''}`} onPick={() => setPanel('nodes')} />
@@ -187,7 +187,7 @@ function Editor() {
           )}
           {!focus && <PanelTabs panel={sheet ? panel : null} onPanel={(id) => { setSheet(!(sheet && id === panel)); setPanel(id); }} />}
         </>
-      ) : hasMedia ? (
+      ) : (
         <>
           <SidePanel panel={panel} onPanel={setPanel} onImport={chooseFiles} className={`[grid-area:3/1/4/2] ${focus ? 'hidden!' : ''}`} />
           <ResizeHandle orientation="vertical" rtl={rtl} value={mediaW} min={MIN_MEDIA_W} max={mediaMax} label={T.resizeMedia} className={`[grid-area:3/2/4/3] ${focus ? 'hidden!' : ''}`} onChange={(v) => setSizes((s) => ({ ...s, mediaW: v }))} onReset={() => setSizes((s) => ({ ...s, mediaW: DEFAULT_MEDIA_W }))} />
@@ -195,8 +195,6 @@ function Editor() {
           <ResizeHandle orientation="horizontal" invert value={timelineH} min={MIN_TIMELINE_H} max={timelineMax} label={T.resizeTimeline} className={`[grid-area:4/1/5/4] ${focus ? 'hidden!' : ''}`} onChange={(v) => setSizes((s) => ({ ...s, timelineH: v }))} onReset={() => setSizes((s) => ({ ...s, timelineH: DEFAULT_TIMELINE_H }))} />
           <Timeline className={`[grid-area:5/1/6/4] ${focus ? 'hidden!' : ''}`} onPick={() => setPanel('nodes')} />
         </>
-      ) : (
-        <EmptyState onImport={chooseFiles} dragging={dragging} busy={busy} />
       )}
       <TooltipLayer />
       <ContextMenu />
