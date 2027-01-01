@@ -43,7 +43,7 @@ export function Footer() {
           </>)}
         </div>
         <div className="mt-16">
-          <p className="text-center text-xs text-fg-subtle"><bdi dir="ltr">© {new Date().getFullYear()} Reffect</bdi></p>
+          <p className="text-xs text-fg-subtle"><bdi dir="ltr">© {new Date().getFullYear()} Reffect</bdi></p>
         </div>
       </div>
     </footer>

@@ -68,7 +68,7 @@ html { background-color: var(--site-ground); }
   pointer-events: none;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(transparent, color-mix(in oklab, var(--color-fg) 14%, transparent));
+  background: linear-gradient(transparent, var(--site-line));
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
 /* The effects shown in the landing page's editor preview. */
