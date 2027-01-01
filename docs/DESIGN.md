@@ -176,7 +176,8 @@ accept `size` only; `SeekIcon` takes `n` (seconds), `forward` and `size` (defaul
 ### 7.1 Landing page editor preview
 
 - The landing page is a stack of separate `rounded-xl` cards with a 12px gap and no column rules. The first, feature and
-  closing cards have a `fade-stroke` edge (clear at the top); the preview card and the footer have a full border.
+  closing cards have a `fade-stroke` edge (clear at the top); the preview card and the footer have a full border. All of
+  these edges use `--card-line`.
 - The first card starts at the very top of the page, behind the header, with square top corners.
 - The preview card uses `hero-wash wash-reverse wash-frame`. The editor sits in its centre, with a `rounded-xl` border and no window frame.
 - The timeline shows the ruler, the lanes and the playhead. It has no track buttons.
