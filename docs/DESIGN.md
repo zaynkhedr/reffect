@@ -160,7 +160,7 @@ A component takes its text as props and never reads an app's state.
 | `Switch` | `checked`, `onChange`, `label` | |
 | `Checkbox` | Standard `input` attributes except `type` | Rounded square that fills with the accent; wrap it in a `label` |
 | `Disclosure` | `summary`, `name`, `children` | Server safe. A boxed `details`: 1px `site-line` border, `md` corners, a turning chevron, and the content under a hairline. Used by the common questions on the support page |
-| `GlassBackdrop` | none | Server safe. Progressive frosted glass behind a positioned bar. Solid where blur is unsupported or reduced transparency is requested |
+| `GlassBackdrop` | none | Client component. Progressive rippled, frosted glass behind a positioned bar, shown once the page is scrolled. Solid where blur is unsupported or reduced transparency is requested |
 | `WindowFrame` | `title`, `docked`, `className`, `children` | Desktop window frame with `crimson`, `amber` and `green` controls. `docked` removes the bottom edge and corners so that the frame meets the line below |
 | `tile`, `TOOL_PATHS` | | Tool tile style and the `cut`, `text`, `effect`, `audio` drawings |
 
@@ -180,7 +180,8 @@ accept `size` only; `SeekIcon` takes `n` (seconds), `forward` and `size` (defaul
 - The frame is `docked`: the section has no bottom padding, and the frame ends on the section line.
 - The timeline shows the ruler, the lanes and the playhead. It has no track buttons.
 
-The site header is transparent over `GlassBackdrop` and keeps its bottom line.
+The site header has no lines or fill. `GlassBackdrop` appears on scroll, inside the column, over its side rules. On the home page the
+first screen's lights reach up behind it (`wash-bleed`).
 
 ### 7.2 Studio projects page
 

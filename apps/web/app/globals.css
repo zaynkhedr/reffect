@@ -51,10 +51,15 @@ html {
 :root { --site-ground: var(--color-canvas); --site-raised: var(--color-bg); }
 html { background-color: var(--site-ground); }
 
-/* A landing section fills the screen under the header (4rem + its 1px line). */
+/* A landing section fills the screen under the header (4rem). */
 @utility section-screen {
-  min-height: calc(100svh - 4rem - 1px);
+  min-height: calc(100svh - 4rem);
   justify-content: center;
+}
+
+/* The first screen's lights reach up behind the clear header. */
+@utility wash-bleed {
+  &::before, &::after { top: -4rem; }
 }
 
 /* The effects shown in the landing page's editor preview. */

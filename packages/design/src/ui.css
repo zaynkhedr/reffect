@@ -85,26 +85,36 @@
   box-shadow: var(--menu-shadow);
 }
 
-/* GlassBackdrop: four layers, each blurring more and ending higher, under a tint that thins downwards. */
-.glass-backdrop { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.glass-backdrop > span { position: absolute; inset: 0; }
-.glass-backdrop > span:nth-child(1) { -webkit-backdrop-filter: blur(2px) saturate(1.8); backdrop-filter: blur(2px) saturate(1.8); }
+/* GlassBackdrop: four layers, each blurring more and ending higher, all fading to nothing below the bar. The fade
+   is on each layer, not on the wrapper: a translucent wrapper would cut the layers off from the page behind it. */
+.glass-backdrop { position: absolute; inset: 0 0 -1.5rem; z-index: -1; pointer-events: none; border-radius: var(--radius-xl); }
+.glass-backdrop > span { position: absolute; inset: 0; border-radius: inherit; }
+.glass-backdrop > span, .glass-backdrop::after { opacity: 0; transition: opacity 0.2s ease; }
+.glass-backdrop[data-scrolled] > span, .glass-backdrop[data-scrolled]::after { opacity: 1; }
+.glass-backdrop > span:nth-child(1) { -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); -webkit-mask-image: linear-gradient(#000 60%, transparent 100%); mask-image: linear-gradient(#000 60%, transparent 100%); }
 .glass-backdrop > span:nth-child(2) { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); -webkit-mask-image: linear-gradient(#000 45%, transparent 85%); mask-image: linear-gradient(#000 45%, transparent 85%); }
 .glass-backdrop > span:nth-child(3) { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); -webkit-mask-image: linear-gradient(#000 25%, transparent 65%); mask-image: linear-gradient(#000 25%, transparent 65%); }
-.glass-backdrop > span:nth-child(4) { -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); -webkit-mask-image: linear-gradient(#000 5%, transparent 45%); mask-image: linear-gradient(#000 5%, transparent 45%); }
+.glass-backdrop > span:nth-child(4) { -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); -webkit-mask-image: linear-gradient(#000 5%, transparent 50%); mask-image: linear-gradient(#000 5%, transparent 50%); }
+/* The tint. */
 .glass-backdrop::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(color-mix(in oklab, var(--color-canvas) 82%, transparent), color-mix(in oklab, var(--color-canvas) 52%, transparent));
+  border-radius: inherit;
+  background: linear-gradient(color-mix(in oklab, var(--color-canvas) 65%, transparent), color-mix(in oklab, var(--color-canvas) 30%, transparent) 55%, transparent);
 }
+/* The ripple, on its own layer: where a browser cannot bend the backdrop, the blur layers still work. */
+.glass-backdrop > span:nth-child(5) { backdrop-filter: url(#glass-wave); -webkit-mask-image: linear-gradient(#000 40%, transparent 95%); mask-image: linear-gradient(#000 40%, transparent 95%); }
 /* Solid where blur is missing or the reader asked for less transparency. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass-backdrop::after { background: var(--color-canvas); }
+  .glass-backdrop::after { bottom: 1.5rem; background: var(--color-canvas); }
 }
 @media (prefers-reduced-transparency: reduce) {
   .glass-backdrop > span { display: none; }
-  .glass-backdrop::after { background: var(--color-canvas); }
+  .glass-backdrop::after { bottom: 1.5rem; background: var(--color-canvas); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass-backdrop > span, .glass-backdrop::after { transition: none; }
 }
 
 /* Disclosure: one box for the heading and what it opens. */
