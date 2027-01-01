@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import { STUDIO_URL, FOUNDER } from '@/lib/config';
+import { SocialLinks } from '@/app/_components/SocialLinks';
+import { STUDIO_URL } from '@/lib/config';
 import { Logo } from '@reffect/design/react';
 
 const link = 'text-sm text-fg-muted hover:text-fg';
@@ -13,12 +14,10 @@ export function Footer() {
       {children}
     </nav>
   );
-  const social = (host: string) => FOUNDER.links.find((url) => url.includes(host))!;
-  const away = (label: string, url: string) => <a href={url} target="_blank" rel="noreferrer" className={link}>{label}</a>;
   return (
     <footer className="mx-auto w-full max-w-6xl pb-3">
       <div className="rounded-xl border border-[var(--card-line)] px-4 pt-16 pb-8 sm:px-8">
-        <div className="grid grid-cols-2 gap-8 md:grid-cols-[2fr_1fr_1fr_1fr_1fr]">
+        <div className="grid grid-cols-2 gap-8 md:grid-cols-[2fr_1fr_1fr_1fr]">
           <div className="col-span-2 md:col-span-1"><Logo /></div>
           {column(t('product'), <>
             <Link href="/" className={link}>{t('home')}</Link>
@@ -35,15 +34,10 @@ export function Footer() {
             <Link href="/privacy" className={link}>{t('privacy')}</Link>
             <Link href="/terms" className={link}>{t('terms')}</Link>
           </>)}
-          {column(t('connect'), <>
-            {away('X', social('x.com'))}
-            {away('YouTube', social('youtube.com'))}
-            {away('LinkedIn', social('linkedin.com'))}
-            {away('Product Hunt', social('producthunt.com'))}
-          </>)}
         </div>
-        <div className="mt-16">
-          <p className="text-xs text-fg-subtle"><bdi dir="ltr">© {new Date().getFullYear()} Reffect</bdi></p>
+        <div className="mt-16 flex flex-wrap items-center justify-between gap-4">
+          <p className="text-xs text-fg-subtle"><bdi dir="ltr">© {new Date().getFullYear()} Reffect.</bdi> {t('rights')}</p>
+          <SocialLinks />
         </div>
       </div>
     </footer>

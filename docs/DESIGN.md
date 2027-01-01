@@ -96,7 +96,6 @@ follow the measurements of the screen that is coming. A screen keeps its own lay
 
 `hero-wash`: three soft lights in the brand colours with a fine grain. Static.
 
-`wash-reverse`, added to `hero-wash`, flips the lights vertically for the section that follows.
 
 ## 5. Recipes (`styles.ts`)
 
@@ -179,7 +178,7 @@ accept `size` only; `SeekIcon` takes `n` (seconds), `forward` and `size` (defaul
   closing cards have a `fade-stroke` edge (clear at the top); the preview card and the footer have a full border. All of
   these edges use `--card-line`.
 - The first card starts at the very top of the page, behind the header, with square top corners.
-- The preview card uses `hero-wash wash-reverse wash-frame`. The editor sits in its centre, with a `rounded-xl` border and no window frame.
+- The preview card is filled with `bg`, with no wash. Its window is `panel` with the menu edge and shadow. The editor sits in its centre, with a `rounded-xl` border and no window frame.
 - The timeline shows the ruler, the lanes and the playhead. It has no track buttons.
 - The footer is one `rounded-xl` card with a full border and no fill.
 
