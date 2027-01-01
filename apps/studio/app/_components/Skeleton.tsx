@@ -29,7 +29,7 @@ export function ProjectsSkeleton() {
         </div>
       </div>
       <div className={`${column} flex min-h-0 flex-1 flex-col overflow-hidden !px-0`}>
-        <div className="flex flex-wrap items-center justify-between gap-6 border-b border-[var(--site-line)] px-4 py-8 sm:px-8 sm:py-12">
+        <div className="bg-panel flex flex-wrap items-center justify-between gap-6 border-b border-[var(--site-line)] px-4 py-8 sm:px-8 sm:py-12">
           <div className="flex flex-col gap-3">
             <Skeleton className="h-8 w-48" />
             <Skeleton className="h-4 w-64" />

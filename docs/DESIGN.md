@@ -92,6 +92,8 @@ follow the measurements of the screen that is coming. A screen keeps its own lay
 
 ### `wash.css`
 
+`grain`: a fine static noise over the element’s own surface (the projects page’s start band).
+
 `hero-wash`: three soft lights in the brand colours with a fine grain. Static.
 
 `wash-reverse`, added to `hero-wash`, flips the lights vertically for the section that follows.

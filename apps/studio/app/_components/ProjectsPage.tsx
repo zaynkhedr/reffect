@@ -137,7 +137,7 @@ export default function ProjectsPage() {
       <main className="flex min-h-0 flex-1 flex-col overflow-y-auto [scrollbar-gutter:stable]">
         <div className={`${column} flex flex-1 flex-col !px-0`}>
           {/* The first screen, sized for an app: all of it while there is nothing else, a band after. */}
-          <section className={`flex shrink-0 border-b border-[var(--site-line)] px-4 sm:px-8 ${empty ? 'flex-1 flex-col items-center justify-center gap-8 py-12 text-center' : 'flex-wrap items-center justify-between gap-6 py-8 sm:py-12'}`}>
+          <section className={`bg-panel grain flex shrink-0 border-b border-[var(--site-line)] px-4 sm:px-8 ${empty ? 'flex-1 flex-col items-center justify-center gap-8 py-12 text-center' : 'flex-wrap items-center justify-between gap-6 py-8 sm:py-12'}`}>
             {empty && <ToolTiles />}
             <div className={`flex flex-col gap-2 ${empty ? 'items-center' : ''}`}>
               <h1 className={`headline font-semibold ${empty ? 'text-4xl sm:text-5xl' : 'text-2xl sm:text-3xl'}`}>{empty ? T.projectsEmptyTitle : T.newProject}</h1>
