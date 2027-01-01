@@ -284,6 +284,8 @@ const de: Partial<Strings> = {
   projectsSortRecent: 'Zuletzt bearbeitet',
   projectsSortName: 'Name',
   projectsNoMatch: 'Keine Projekte passen zu deiner Suche.',
+  viewGrid: 'Rasteransicht',
+  viewList: 'Listenansicht',
   search: 'Suchen',
   searchPlaceholder: 'Effekte, Clips, Medien und Aktionen suchen',
   searchNone: 'Keine Treffer.',

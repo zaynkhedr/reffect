@@ -284,6 +284,8 @@ const fr: Partial<Strings> = {
   projectsSortRecent: 'Dernière modification',
   projectsSortName: 'Nom',
   projectsNoMatch: 'Aucun projet ne correspond à votre recherche.',
+  viewGrid: 'Vue en grille',
+  viewList: 'Vue en liste',
   search: 'Rechercher',
   searchPlaceholder: 'Rechercher des effets, clips, médias et actions',
   searchNone: 'Aucun résultat.',

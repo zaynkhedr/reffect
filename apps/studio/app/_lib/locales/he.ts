@@ -280,6 +280,8 @@ const strings: Partial<Strings> = {
   projectsSortRecent: "נערך לאחרונה",
   projectsSortName: "שם",
   projectsNoMatch: "אין פרויקטים שמתאימים לחיפוש.",
+  viewGrid: 'תצוגת רשת',
+  viewList: 'תצוגת רשימה',
   search: "חיפוש",
   searchPlaceholder: "חיפוש אפקטים, קטעים, מדיה ופעולות",
   searchNone: "לא נמצאו תוצאות.",

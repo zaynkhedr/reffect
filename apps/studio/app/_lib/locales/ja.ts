@@ -284,6 +284,8 @@ const ja: Partial<Strings> = {
   projectsSortRecent: '更新日',
   projectsSortName: '名前',
   projectsNoMatch: '一致するプロジェクトはありません。',
+  viewGrid: 'グリッド表示',
+  viewList: 'リスト表示',
   search: '検索',
   searchPlaceholder: 'エフェクト、クリップ、メディア、操作を検索',
   searchNone: '一致する項目はありません。',

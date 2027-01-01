@@ -10,7 +10,7 @@ import { DEFAULT_PROJECT_NAME, LOCALES, T, useLocale } from '../_lib/strings';
 import { AccountNav } from './AccountNav';
 import { ConfirmModal } from './ConfirmModal';
 import { HelpFeedback } from './HelpFeedback';
-import { FilmIcon, MoreIcon, SearchIcon } from '@reffect/design/react';
+import { FilmIcon, MoreIcon, SearchIcon, GridViewIcon, ListViewIcon } from '@reffect/design/react';
 import { Logo } from '@reffect/design/react';
 import { PromptModal } from './PromptModal';
 import { ToolTiles } from './ToolTiles';
@@ -39,6 +39,8 @@ type Tab = (typeof TABS)[number];
 /** A draft has no clips yet. */
 const tabOf = (p: ProjectRecord): Tab => (p.deletedAt ? 'deleted' : p.durationUs > 0 ? 'active' : 'drafts');
 
+const VIEW_KEY = 'reffect.studio.projectsView';
+
 type Dialog = { kind: 'rename' | 'delete' | 'forever'; project: ProjectRecord } | null;
 
 /** Every saved project of this browser: open, rename, duplicate, delete, start a new one. */
@@ -51,6 +53,19 @@ export default function ProjectsPage() {
   const [picked, setTab] = useState<Tab | null>(null);
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState<'recent' | 'name'>('recent');
+
+  const [view, setView] = useState<'grid' | 'list'>('grid');
+  // Remembered in this browser; storage may be blocked.
+  useEffect(() => {
+    try {
+      if (localStorage.getItem(VIEW_KEY) === 'list') setView('list');
+    } catch { /* the grid will do */ }
+  }, []);
+  const show = (next: 'grid' | 'list') => {
+    setView(next);
+    try { localStorage.setItem(VIEW_KEY, next); } catch { /* lasts for this visit */ }
+  };
+  const list = view === 'list';
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -142,6 +157,13 @@ export default function ProjectsPage() {
                     </button>
                   ))}
                 </div>
+                <div role="group" aria-label={`${T.viewGrid} / ${T.viewList}`} className={`${segmented} ms-auto sm:order-last sm:ms-0`}>
+                  {([['grid', T.viewGrid, GridViewIcon], ['list', T.viewList, ListViewIcon]] as const).map(([key, label, Icon]) => (
+                    <button key={key} type="button" aria-label={label} title={label} aria-pressed={view === key} onClick={() => show(key)} className={`${segment} !px-2`}>
+                      <Icon size={16} />
+                    </button>
+                  ))}
+                </div>
                 <div className="flex w-full items-center gap-2 py-2 sm:ms-auto sm:w-auto">
                 <label className="relative flex min-w-0 flex-1 items-center sm:w-56 sm:flex-none">
                   <span className="text-fg-subtle pointer-events-none absolute start-3"><SearchIcon size={14} /></span>
@@ -161,12 +183,12 @@ export default function ProjectsPage() {
                 <p role="status" className="text-fg-muted px-4 py-16 text-center text-sm">{needle ? T.projectsNoMatch : T.tabEmpty}</p>
               ) : (
                 // Separate cards: the picture, then its name and its menu beside it.
-                <ul className="grid grid-cols-1 gap-x-4 gap-y-8 px-4 py-6 sm:grid-cols-2 sm:px-8 lg:grid-cols-3">
+                <ul className={list ? 'flex flex-col px-4 sm:px-8' : 'grid grid-cols-1 gap-x-4 gap-y-8 px-4 py-6 sm:grid-cols-2 sm:px-8 lg:grid-cols-3'}>
                   {shown.map((p) => (
-                    <li key={p.id} className="group relative flex min-w-0 flex-col gap-3">
-                      {preview(p)}
+                    <li key={p.id} className={`group relative flex min-w-0 ${list ? 'items-center gap-4 border-b border-[var(--site-line)] py-3 last:border-b-0' : 'flex-col gap-3'}`}>
+                      <div className={list ? 'w-28 shrink-0 sm:w-44' : ''}>{preview(p)}</div>
                       {p.deletedAt ? (
-                        <>
+                        <div className="flex min-w-0 flex-1 flex-col gap-3">
                           <div className="flex flex-col gap-1">
                             <bdi dir="auto" className="truncate text-sm font-semibold">{title(p)}</bdi>
                             <span className="text-fg-subtle text-xs">{T.trashDeletes.replace('{when}', new Intl.RelativeTimeFormat(locale).format(daysLeft(p.deletedAt), 'day'))}</span>
@@ -175,9 +197,9 @@ export default function ProjectsPage() {
                             <button type="button" onClick={async () => { await restoreProject(p.id); await reload(); }} className={pillSecondary}>{T.trashRestore}</button>
                             <button type="button" onClick={() => setDialog({ kind: 'forever', project: p })} className={`${pillSecondary} !text-crimson`}>{T.trashForever}</button>
                           </div>
-                        </>
+                        </div>
                       ) : (
-                        <div className="flex items-start gap-2">
+                        <div className={`flex items-start gap-2 ${list ? 'min-w-0 flex-1' : ''}`}>
                           {/* the link's cover makes the whole card open the project */}
                           <Link href={`/project/${p.id}`} className="flex min-w-0 flex-1 flex-col gap-1 outline-2 outline-transparent after:absolute after:-inset-1 after:rounded-xl focus-visible:after:shadow-[0_0_0_2px_var(--color-focus)]">
                             <bdi dir="auto" className="truncate text-sm font-semibold">{title(p)}</bdi>

@@ -284,6 +284,8 @@ const zh: Partial<Strings> = {
   projectsSortRecent: '最近编辑',
   projectsSortName: '名称',
   projectsNoMatch: '没有符合搜索条件的项目。',
+  viewGrid: '网格视图',
+  viewList: '列表视图',
   search: '搜索',
   searchPlaceholder: '搜索特效、片段、媒体和操作',
   searchNone: '没有匹配项。',

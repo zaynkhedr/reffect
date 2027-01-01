@@ -280,6 +280,8 @@ const strings: Partial<Strings> = {
   projectsSortRecent: "Última edição",
   projectsSortName: "Nome",
   projectsNoMatch: "Nenhum projeto corresponde à busca.",
+  viewGrid: 'Visualização em grade',
+  viewList: 'Visualização em lista',
   search: "Buscar",
   searchPlaceholder: "Buscar efeitos, clipes, mídias e ações",
   searchNone: "Nada encontrado.",
