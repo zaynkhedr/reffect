@@ -36,7 +36,7 @@
   --radius-lg: 16px;
   --radius-xl: 24px;
 
-  --font-sans: "Noto Sans Variable", "Noto Sans Arabic Variable", system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-sans: "Inter Variable", "Noto Sans Arabic Variable", "Noto Sans Variable", system-ui, "Segoe UI", Tahoma, sans-serif;
   --font-serif: "Noto Serif Variable", "Noto Naskh Arabic Variable", Georgia, serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
@@ -62,31 +62,31 @@
 }
 
 [lang|='hi'] {
-  --font-sans: "Noto Sans Variable", "Noto Sans Devanagari Variable", system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-sans: "Inter Variable", "Noto Sans Devanagari Variable", "Noto Sans Variable", system-ui, "Segoe UI", Tahoma, sans-serif;
   --font-serif: "Noto Serif Variable", "Noto Serif Devanagari Variable", Georgia, serif;
   font-family: var(--font-sans);
 }
 
 [lang|='he'] {
-  --font-sans: "Noto Sans Variable", "Noto Sans Hebrew Variable", system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-sans: "Inter Variable", "Noto Sans Hebrew Variable", "Noto Sans Variable", system-ui, "Segoe UI", Tahoma, sans-serif;
   --font-serif: "Noto Serif Variable", "Noto Serif Hebrew Variable", Georgia, serif;
   font-family: var(--font-sans);
 }
 
 [lang|='ja'] {
-  --font-sans: "Noto Sans Variable", "Noto Sans JP Variable", system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-sans: "Inter Variable", "Noto Sans JP Variable", "Noto Sans Variable", system-ui, "Segoe UI", Tahoma, sans-serif;
   --font-serif: "Noto Serif Variable", "Noto Serif JP Variable", Georgia, serif;
   font-family: var(--font-sans);
 }
 
 [lang|='ko'] {
-  --font-sans: "Noto Sans Variable", "Noto Sans KR Variable", system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-sans: "Inter Variable", "Noto Sans KR Variable", "Noto Sans Variable", system-ui, "Segoe UI", Tahoma, sans-serif;
   --font-serif: "Noto Serif Variable", "Noto Serif KR Variable", Georgia, serif;
   font-family: var(--font-sans);
 }
 
 [lang|='zh'] {
-  --font-sans: "Noto Sans Variable", "Noto Sans SC Variable", system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-sans: "Inter Variable", "Noto Sans SC Variable", "Noto Sans Variable", system-ui, "Segoe UI", Tahoma, sans-serif;
   --font-serif: "Noto Serif Variable", "Noto Serif SC Variable", Georgia, serif;
   font-family: var(--font-sans);
 }

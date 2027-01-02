@@ -65,8 +65,8 @@ are for drawing over footage only. Timeline signals (`track`): `audio` cyan, `te
 ### Radius, type and motion
 
 - `radius`: `sm` 8px, `md` 10px, `lg` 16px, `xl` 24px.
-- `font`: `sans` is Noto Sans and `serif` is Noto Serif, with Noto Sans Arabic and Noto Naskh Arabic; `mono` is the
-  system face. `fontByLang` puts the Hebrew, Devanagari, Japanese, Korean or Chinese face first for that language.
+- `font`: `sans` is Inter, with Noto Sans Arabic, and `serif` is Noto Serif, with Noto Naskh Arabic; `mono` is the
+  system face. `fontByLang` adds the Hebrew, Devanagari, Japanese, Korean or Chinese face for that language, after Inter in `sans`.
 - `motion.duration` in seconds: `fast` 0.12, `base` 0.2, `slow` 0.36.
 - `motion.ease`: `standard`, `enter`, `exit`. `motion.spring` for springs.
 

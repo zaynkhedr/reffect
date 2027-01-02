@@ -70,8 +70,9 @@ export const radius = {
   xl: '24px',
 } as const;
 
-// Noto throughout. Each stack is Latin first, then the script it needs, then the system.
-const sans = (...script: string[]) => ['"Noto Sans Variable"', ...script.map((s) => `"${s}"`), 'system-ui, "Segoe UI", Tahoma, sans-serif'].join(', ');
+// Inter for the interface, Noto for serif headlines and other scripts. Inter comes first; what it lacks (Arabic,
+// Hebrew, Devanagari, CJK) falls to that script's face, then Noto Sans, then the system.
+const sans = (...script: string[]) => ['"Inter Variable"', ...script.map((s) => `"${s}"`), '"Noto Sans Variable"', 'system-ui, "Segoe UI", Tahoma, sans-serif'].join(', ');
 const serif = (...script: string[]) => ['"Noto Serif Variable"', ...script.map((s) => `"${s}"`), 'Georgia, serif'].join(', ');
 
 export const font = {
