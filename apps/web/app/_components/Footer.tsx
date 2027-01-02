@@ -18,7 +18,7 @@ export function Footer() {
     <footer className="mx-auto w-full max-w-6xl pb-3">
       <div className="rounded-xl border border-[var(--card-line)] px-4 pt-16 pb-8 sm:px-8">
         <div className="grid grid-cols-2 gap-8 md:grid-cols-[2fr_1fr_1fr_1fr_1fr]">
-          <div className="col-span-2 md:col-span-1"><Logo /></div>
+          <div className="col-span-2 md:col-span-1"><Logo variant="outline" /></div>
           {column(t('product'), <>
             <Link href="/" className={link}>{t('home')}</Link>
             <a href={STUDIO_URL} className={link}>{t('studio')}</a>

@@ -152,7 +152,7 @@ A component takes its text as props and never reads an app's state.
 
 | Component | Props | Notes |
 |---|---|---|
-| `Logo` | `size` (`xs` `sm` `md` `lg` `xl` `xxl` or a number), `wordmark`, `product`, `title`, `className` | Server safe. With `wordmark`, `product` adds a serif, crimson name of the same size and weight |
+| `Logo` | `size` (`xs` `sm` `md` `lg` `xl` `xxl` or a number), `variant` (`filled` for the product, `outline` for the company, `color` kept for later), `stroke`, `wordmark`, `product`, `title`, `className` | Server safe. Line width follows the size (`LOGO_STROKES`). With `wordmark`, `product` adds a serif, crimson name of the same size and weight |
 | `ThemeToggle` | Standard `button` attributes | Pass `aria-label` and `className` |
 | `TooltipLayer` | None | Mount once. Any element with `data-tip` gets a tooltip; `data-tip-side="end"` places it beside |
 | `ResizeHandle` | `orientation`, `value`, `min`, `max`, `invert`, `rtl`, `label`, `onChange`, `onReset`, `className` | A hairline that becomes a 2px blue line on hover, focus or drag. Arrow keys and double-click work |
