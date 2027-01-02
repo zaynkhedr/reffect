@@ -1,4 +1,4 @@
-import { FOUNDER, SITE_URL } from '@/lib/config';
+import { BRAND_ALIASES, FOUNDER, SITE_URL } from '@/lib/config';
 import { localized } from '@/lib/team';
 
 /** schema.org description of the product and who made it. */
@@ -20,8 +20,8 @@ export function StructuredData({ locale, description, profile = false }: { local
   const data = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'Organization', '@id': `${SITE_URL}/#organization`, name: 'Diamotion', url: SITE_URL, logo: `${SITE_URL}/icon.svg`, founder },
-      { '@type': 'SoftwareApplication', name: 'Diamotion', applicationCategory: 'MultimediaApplication', operatingSystem: 'Web', url: `${SITE_URL}/${locale}`, image: `${SITE_URL}/icon.svg`, offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' }, description, inLanguage: locale, author: { '@id': founder['@id'] }, publisher: organization },
+      { '@type': 'Organization', '@id': `${SITE_URL}/#organization`, name: 'Diamotion', alternateName: BRAND_ALIASES, url: SITE_URL, logo: `${SITE_URL}/icon.svg`, founder },
+      { '@type': 'SoftwareApplication', name: 'Diamotion', alternateName: BRAND_ALIASES, applicationCategory: 'MultimediaApplication', operatingSystem: 'Web', url: `${SITE_URL}/${locale}`, image: `${SITE_URL}/icon.svg`, offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' }, description, inLanguage: locale, author: { '@id': founder['@id'] }, publisher: organization },
       // The About page is the founder's profile.
       ...(profile ? [{ '@type': 'ProfilePage', '@id': `${about}#profile`, url: about, inLanguage: locale, mainEntity: { '@id': founder['@id'] } }] : []),
     ],

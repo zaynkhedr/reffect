@@ -25,13 +25,14 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
   const { locale } = use(params);
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  const meta = useTranslations('meta');
   const t = useTranslations('home');
 
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-3 pb-3">
-      <StructuredData locale={locale} description={t('tagline')} />
+      <StructuredData locale={locale} description={meta('description')} />
 
-      <section className="relative -mt-16 flex min-h-[calc(100svh-0.75rem)] flex-col items-center justify-center gap-8 rounded-b-xl px-4 py-24 text-center sm:px-8">
+      <section className="hero-floor relative -mt-16 flex min-h-[calc(100svh-0.75rem)] flex-col items-center justify-center gap-8 rounded-b-xl px-4 py-24 text-center sm:px-8">
         <span aria-hidden className="fade-stroke" />
         <ToolStack />
         <Reveal className="flex flex-col items-center gap-4">
