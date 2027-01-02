@@ -179,7 +179,7 @@ accept `size` only; `SeekIcon` takes `n` (seconds), `forward` and `size` (defaul
   these edges use `--card-line`.
 - Text pages (About, Support, Changelog, Terms, Privacy) use the same cards: `TextPage`, `TextSection` and `cardEdge`.
 - The first card starts at the very top of the page, behind the header, with square top corners.
-- The first card has two lights on its floor (`hero-floor`); the preview card has no wash. The preview window has the same fill,
+- The first card and the preview card have no wash and sit on the page background. The preview window has the same fill,
   set apart by `--card-line` and the menu shadow. The editor sits in its centre, with no window frame.
 - The timeline shows the ruler, the lanes and the playhead. It has no track buttons.
 - The footer is one `rounded-xl` card with a full border and no fill.
