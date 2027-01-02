@@ -1,7 +1,7 @@
 'use client';
 
-import { effectTargets, localize } from '@reffect/engine';
-import { DownloadIcon, FilmIcon, PlayIcon, RedoIcon, SearchIcon, SparklesIcon, SplitIcon, TextIcon, TrashIcon, UndoIcon, UploadIcon } from '@reffect/design/react';
+import { effectTargets, localize } from '@diamotion/engine';
+import { DownloadIcon, FilmIcon, PlayIcon, RedoIcon, SearchIcon, SparklesIcon, SplitIcon, TextIcon, TrashIcon, UndoIcon, UploadIcon } from '@diamotion/design/react';
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { effectClipLabel, useEffects } from '../_lib/effects';
 import { T, useLocale } from '../_lib/strings';

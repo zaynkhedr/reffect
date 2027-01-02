@@ -1,6 +1,6 @@
 'use client';
 
-import { projectDuration, snapToFrame, type Clip, type Id, type MediaRef, type TrackColor, groupShift, groupTrim } from '@reffect/engine';
+import { projectDuration, snapToFrame, type Clip, type Id, type MediaRef, type TrackColor, groupShift, groupTrim } from '@diamotion/engine';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
 import { formatTime } from '../_lib/render';
 import { PEAKS_PER_SECOND } from '../_lib/audio';
@@ -9,11 +9,11 @@ import { newId } from '../_lib/id';
 import { trySnap } from '../_lib/snap';
 import { T, useLocale } from '../_lib/strings';
 import { selectProject, useStudio, type ThumbUrl } from '../_state/studio';
-import { FilmIcon, MinusIcon, MusicIcon, PlusIcon, SparklesIcon, SpeakerIcon, SpeakerOffIcon, TextIcon, SplitIcon, TrashIcon, RippleIcon, PointerIcon, RepeatIcon } from '@reffect/design/react';
+import { FilmIcon, MinusIcon, MusicIcon, PlusIcon, SparklesIcon, SpeakerIcon, SpeakerOffIcon, TextIcon, SplitIcon, TrashIcon, RippleIcon, PointerIcon, RepeatIcon } from '@diamotion/design/react';
 import { usePrefs } from '../_lib/prefs';
 import { SnapControl } from './SnapControl';
 import { ZoomControl } from './ZoomControl';
-import { iconBtnOn, CLIP_TINT, TRACK_FILL, timelineBar, iconBtn, sectionCard, sectionLabel } from '@reffect/design/styles';
+import { iconBtnOn, CLIP_TINT, TRACK_FILL, timelineBar, iconBtn, sectionCard, sectionLabel } from '@diamotion/design/styles';
 import { MEDIA_MIME, isTouch } from './ui';
 
 const RULER_H = 24;

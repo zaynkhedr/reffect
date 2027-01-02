@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @reffect/design check
+      - run: pnpm --filter @diamotion/design check
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build

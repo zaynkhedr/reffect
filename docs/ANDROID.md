@@ -105,7 +105,7 @@ low-resolution proxy file on import and preview that. The 1080p run is still to 
 
 ## Decisions
 
-- Application id: `app.reffect.com`. It cannot change after publishing.
+- Application id: `app.diamotion.com`. It cannot change after publishing.
 
 ## Stage 1 progress
 

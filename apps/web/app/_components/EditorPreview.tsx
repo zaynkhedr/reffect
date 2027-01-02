@@ -1,7 +1,7 @@
 'use client';
 
-import { FilmIcon, FolderIcon, Logo, MusicIcon, NodesIcon, PauseIcon, PlayIcon, PlusIcon, SparklesIcon, SplitIcon, TextIcon, TrashIcon, UndoIcon, RedoIcon, DownloadIcon } from '@reffect/design/react';
-import { appBar, CLIP_TINT, focusRing, iconBtn, panelBar, rail, railButton, railButtonOff, railButtonOn, sectionLabel, timelineBar } from '@reffect/design/styles';
+import { FilmIcon, FolderIcon, Logo, MusicIcon, NodesIcon, PauseIcon, PlayIcon, PlusIcon, SparklesIcon, SplitIcon, TextIcon, TrashIcon, UndoIcon, RedoIcon, DownloadIcon } from '@diamotion/design/react';
+import { appBar, CLIP_TINT, focusRing, iconBtn, panelBar, rail, railButton, railButtonOff, railButtonOn, sectionLabel, timelineBar } from '@diamotion/design/styles';
 import { useReducedMotion } from 'motion/react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
@@ -103,7 +103,7 @@ export function EditorPreview({ title }: { title: string }) {
   const clock = (s: number) => `0:0${s}:00`;
 
   return (
-    <div ref={root} role="group" aria-label="Reffect Studio" className="mx-auto flex h-[min(44rem,calc(100svh-10rem))] min-h-[32rem] w-full flex-col select-none" style={{ '--p': '34%' } as React.CSSProperties}>
+    <div ref={root} role="group" aria-label="Diamotion Studio" className="mx-auto flex h-[min(44rem,calc(100svh-10rem))] min-h-[32rem] w-full flex-col select-none" style={{ '--p': '34%' } as React.CSSProperties}>
       <div className="bg-canvas flex h-full min-h-0 flex-col overflow-hidden rounded-xl border border-[var(--card-line)] shadow-[var(--menu-shadow)]">
         <div className={appBar}>
           <span className="flex h-full w-14 shrink-0 items-center justify-center border-e border-[var(--site-line)]">

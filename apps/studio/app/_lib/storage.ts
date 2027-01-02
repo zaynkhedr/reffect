@@ -1,10 +1,10 @@
 // Projects and their media, kept in this browser (IndexedDB: it works in every browser and in insecure contexts too).
 // Nothing is sent anywhere. Cloud save comes later, behind sign-in.
-import { createProject, type Project } from '@reffect/engine';
+import { createProject, type Project } from '@diamotion/engine';
 import { DEFAULT_PROJECT_NAME } from './strings';
 import { newId } from './id';
 
-const DB_NAME = 'reffect-studio';
+const DB_NAME = 'diamotion-studio';
 const DB_VERSION = 1;
 
 export interface ProjectRecord {
@@ -225,13 +225,13 @@ export async function deleteAllData(): Promise<void> {
 /** The studio's own preferences and saved templates, back to how a first visit finds them. */
 export function resetPreferences(): void {
   try {
-    for (const key of Object.keys(localStorage)) if (key.startsWith('reffect.')) localStorage.removeItem(key);
+    for (const key of Object.keys(localStorage)) if (key.startsWith('diamotion.')) localStorage.removeItem(key);
   } catch { /* storage is blocked, so there is nothing kept */ }
 }
 
 // ---- how media is kept
 
-const PREF_KEY = 'reffect.studio.media-storage';
+const PREF_KEY = 'diamotion.studio.media-storage';
 
 /** Linking to the original files needs the File System Access API (Chromium, secure contexts). */
 export const canLinkMedia = (): boolean => typeof window !== 'undefined' && typeof (window as { showOpenFilePicker?: unknown }).showOpenFilePicker === 'function';

@@ -22,7 +22,7 @@ export const EXPORT_FORMATS: readonly ExportFormat[] = [
 export const formatById = (id: ExportFormatId): ExportFormat => EXPORT_FORMATS.find((f) => f.id === id) ?? EXPORT_FORMATS[0]!;
 
 /** A file name that every system accepts: no path characters, no extension, never empty. */
-export const safeFileName = (name: string, fallback = 'reffect'): string =>
+export const safeFileName = (name: string, fallback = 'diamotion'): string =>
   name.replace(/\.[a-z0-9]{2,4}$/i, '').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '-').replace(/\s+/g, ' ').trim().slice(0, 120) || fallback;
 
 type SavePicker = (o: { suggestedName: string; types: { description: string; accept: Record<string, string[]> }[] }) => Promise<FileSystemFileHandle>;

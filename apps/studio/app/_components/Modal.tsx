@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, type ReactNode } from 'react';
 import { T } from '../_lib/strings';
-import { ArrowStartIcon } from '@reffect/design/react';
-import { ghostBtn, sectionLabel } from '@reffect/design/styles';
+import { ArrowStartIcon } from '@diamotion/design/react';
+import { ghostBtn, sectionLabel } from '@diamotion/design/styles';
 
 /** A plain centred dialog. The page behind is only dimmed, never blurred: blur is expensive and this is a video editor. */
 export function Modal({ title, onClose, children, maxWidth = '32rem', sheet = false }: { title: string; onClose(): void; children: ReactNode; maxWidth?: string; sheet?: boolean }) {

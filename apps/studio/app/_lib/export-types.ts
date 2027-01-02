@@ -1,4 +1,4 @@
-import { projectDuration, type Project } from '@reffect/engine';
+import { projectDuration, type Project } from '@diamotion/engine';
 
 /** Where an export is: the card shows these as steps. */
 export type ExportStage = 'prepare' | 'video' | 'audio' | 'finish';

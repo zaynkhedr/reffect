@@ -1,4 +1,4 @@
-import { Logo, tile, TOOL_PATHS } from '@reffect/design/react';
+import { Logo, tile, TOOL_PATHS } from '@diamotion/design/react';
 
 const TOOLS = [
   { d: TOOL_PATHS.cut, place: 'translate-y-4 -rotate-16' },

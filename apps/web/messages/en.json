@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Reffect",
+    "title": "Diamotion",
     "description": "Professional video editing for creators."
   },
   "home": {
@@ -40,7 +40,7 @@
     "signin": {
       "title": "Welcome back",
       "subtitle": "Sign in to pick up your projects.",
-      "switchPrompt": "New to Reffect?",
+      "switchPrompt": "New to Diamotion?",
       "switchAction": "Create an account"
     },
     "signup": {
@@ -107,7 +107,7 @@
     "terms": [
       [
         "Beta service",
-        "Reffect is an early Beta.",
+        "Diamotion is an early Beta.",
         "Features may change or stop, and free exports carry a small watermark."
       ],
       [
@@ -117,7 +117,7 @@
       ],
       [
         "Acceptable use",
-        "Do not use Reffect for anything unlawful, to infringe others’ rights, or to disrupt the service."
+        "Do not use Diamotion for anything unlawful, to infringe others’ rights, or to disrupt the service."
       ],
       [
         "No warranty",
@@ -157,8 +157,8 @@
     ]
   },
   "about": {
-    "title": "About Reffect",
-    "product": "Reffect is a video editor for creators: video, audio, text and effects, with no sign-up. Your files are processed on your device. It is in early beta."
+    "title": "About Diamotion",
+    "product": "Diamotion is a video editor for creators: video, audio, text and effects, with no sign-up. Your files are processed on your device. It is in early beta."
   },
   "legalMeta": {
     "version": "Version",
@@ -169,7 +169,7 @@
   },
   "changelog": {
     "title": "Changelog and roadmap",
-    "lead": "What Reffect has released, what is in development and what is planned.",
+    "lead": "What Diamotion has released, what is in development and what is planned.",
     "status": {
       "released": "Released",
       "inProgress": "In progress",
@@ -177,12 +177,12 @@
     },
     "releases": {
       "web": "The first release of the web video editor: processing happens entirely on your device to protect your privacy, you can start right away without creating an account, and it supports multiple languages and dark mode.",
-      "mobile": "Building the mobile apps for Android and iOS, and unifying how editing and projects work on top of one shared engine core (@reffect/engine).",
+      "mobile": "Building the mobile apps for Android and iOS, and unifying how editing and projects work on top of one shared engine core (@diamotion/engine).",
       "next": "Watermark removal through rewarded ads, a partner program for content creators with revenue sharing, and memberships together with a lightweight desktop app written in C++ (Fungus Framework)."
     }
   },
   "developers": {
-    "title": "Help us develop Reffect",
+    "title": "Help us develop Diamotion",
     "lead": "We are looking for a developer to help take the service further: a video editor that processes files on the user’s own device.",
     "linkedin": "Message us on LinkedIn",
     "x": "Message on X",
@@ -205,7 +205,7 @@
   },
   "support": {
     "title": "Support",
-    "lead": "Answers to common questions about Reffect, and how to reach us.",
+    "lead": "Answers to common questions about Diamotion, and how to reach us.",
     "faqTitle": "Common questions",
     "q1": "Are my files uploaded?",
     "a1": "No. Your files are processed on your device and are not uploaded.",

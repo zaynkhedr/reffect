@@ -4,8 +4,8 @@ import { StudioSkeleton } from './Skeleton';
 import { useEffect, useRef, useState, type DragEvent } from 'react';
 import { selectProject, useStudio } from '../_state/studio';
 import { ContextMenu } from './ContextMenu';
-import { ResizeHandle } from '@reffect/design/react';
-import { TooltipLayer } from '@reffect/design/react';
+import { ResizeHandle } from '@diamotion/design/react';
+import { TooltipLayer } from '@diamotion/design/react';
 import { pickMedia, readMediaMode } from '../_lib/storage';
 import { NotFoundView } from './NotFoundView';
 import { DEFAULT_PROJECT_NAME, LOCALES, T, useLocale } from '../_lib/strings';
@@ -25,7 +25,7 @@ const MIN_TIMELINE_H = 160;
 const MIN_PREVIEW_W = 320;
 const MIN_PREVIEW_H = 220;
 const CHROME_H = 48 + 2; // top bar and the hairlines
-const LAYOUT_KEY = 'reffect.studio.layout';
+const LAYOUT_KEY = 'diamotion.studio.layout';
 
 function Editor() {
   const toast = useStudio((s) => s.toast);
@@ -36,7 +36,7 @@ function Editor() {
   const rtl = LOCALES[locale].dir === 'rtl';
   const projectName = useStudio((s) => selectProject(s).name);
   useEffect(() => {
-    document.title = projectName === DEFAULT_PROJECT_NAME ? 'Reffect Studio' : `${projectName} · Reffect Studio`;
+    document.title = projectName === DEFAULT_PROJECT_NAME ? 'Diamotion Studio' : `${projectName} · Diamotion Studio`;
   }, [projectName]);
   useEffect(() => {
     document.documentElement.lang = locale;

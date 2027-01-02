@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { T } from '../_lib/strings';
 import { useStudio, type SnapSettings } from '../_state/studio';
-import { ChevronDownIcon, MagnetIcon } from '@reffect/design/react';
-import { Switch } from '@reffect/design/react';
-import { iconBtnOn, iconBtn, sectionLabel } from '@reffect/design/styles';
+import { ChevronDownIcon, MagnetIcon } from '@diamotion/design/react';
+import { Switch } from '@diamotion/design/react';
+import { iconBtnOn, iconBtn, sectionLabel } from '@diamotion/design/styles';
 
 const MENU_W = 272;
 

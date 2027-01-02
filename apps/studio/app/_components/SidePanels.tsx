@@ -1,16 +1,16 @@
 'use client';
 
-import { CATEGORY_NAMES, effectTargets, localize, type EffectCategory, type EffectDefinition } from '@reffect/engine';
+import { CATEGORY_NAMES, effectTargets, localize, type EffectCategory, type EffectDefinition } from '@diamotion/engine';
 import { useEffects } from '../_lib/effects';
 import { T, useLocale } from '../_lib/strings';
 import { useStudio } from '../_state/studio';
-import { DEFAULT_TEXT_BOX, type TextStyle } from '@reffect/engine';
+import { DEFAULT_TEXT_BOX, type TextStyle } from '@diamotion/engine';
 import { removeTemplate, TEXT_TEMPLATES, useSavedTemplates } from '../_lib/text-templates';
 import { builtInNames, CaptionsPanel } from './CaptionsPanel';
-import { FilmIcon, FolderIcon, NodesIcon, SparklesIcon, CaptionsIcon, TextIcon, TrashIcon } from '@reffect/design/react';
+import { FilmIcon, FolderIcon, NodesIcon, SparklesIcon, CaptionsIcon, TextIcon, TrashIcon } from '@diamotion/design/react';
 import { MediaPanel } from './MediaPanel';
 import { NodesPanel } from './NodesPanel';
-import { actionBtn, rail, railButton, railButtonOff, railButtonOn, sectionCard, sectionLabel, iconBtn, tileCell, tileGrid, panelHead, panelTools } from '@reffect/design/styles';
+import { actionBtn, rail, railButton, railButtonOff, railButtonOn, sectionCard, sectionLabel, iconBtn, tileCell, tileGrid, panelHead, panelTools } from '@diamotion/design/styles';
 import { isTouch } from './ui';
 
 export type PanelId = 'media' | 'text' | 'captions' | 'effects' | 'nodes';

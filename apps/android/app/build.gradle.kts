@@ -4,10 +4,10 @@ plugins {
 }
 
 android {
-    namespace = "app.reffect.com"
+    namespace = "app.diamotion.com"
     compileSdk = 36
     defaultConfig {
-        applicationId = "app.reffect.com"
+        applicationId = "app.diamotion.com"
         minSdk = 23
         targetSdk = 36
         versionCode = 1

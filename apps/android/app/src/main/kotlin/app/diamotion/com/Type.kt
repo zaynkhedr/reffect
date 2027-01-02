@@ -1,4 +1,4 @@
-package app.reffect.com
+package app.diamotion.com
 
 import android.content.Context
 import android.graphics.Typeface

@@ -8,7 +8,7 @@ export type Migrations = Record<number, (raw: Record<string, unknown>) => Record
 type Raw = Record<string, unknown>;
 
 /**
- * 1 -> 2: a video clip's `chroma` key becomes the first effect on the clip ("reffect.chroma-key"), so every
+ * 1 -> 2: a video clip's `chroma` key becomes the first effect on the clip ("diamotion.chroma-key"), so every
  * per-clip effect lives in one list. Parameters are percentages there, as the studio shows them.
  */
 function chromaToEffect(raw: Raw): Raw {
@@ -25,7 +25,7 @@ function chromaToEffect(raw: Raw): Raw {
         const pct = (v: unknown) => Math.round(Number(v) * 1000) / 10;
         const effect = {
           id: `fx-${String(clip.id)}-chroma`,
-          effect: 'reffect.chroma-key',
+          effect: 'diamotion.chroma-key',
           enabled: true,
           params: { color: key.color, similarity: pct(key.similarity), smoothness: pct(key.smoothness) },
         };
@@ -37,7 +37,7 @@ function chromaToEffect(raw: Raw): Raw {
 
 /**
  * 2 -> 3: an effect clip's single named `effect` with its `intensity` becomes a list of effects like every other clip
- * has ("reffect.zoom-in" with an intensity in percent), so an adjustment layer can hold any effect.
+ * has ("diamotion.zoom-in" with an intensity in percent), so an adjustment layer can hold any effect.
  */
 function effectClipsToList(raw: Raw): Raw {
   const tracks = Array.isArray(raw.tracks) ? (raw.tracks as Raw[]) : [];
@@ -50,7 +50,7 @@ function effectClipsToList(raw: Raw): Raw {
         const { effect, intensity, ...rest } = clip;
         if (Array.isArray(rest.effects)) return rest;
         const list = typeof effect === 'string'
-          ? [{ id: `fx-${String(clip.id)}`, effect: `reffect.${effect}`, enabled: true, params: { intensity: Math.round(Number(intensity ?? 1) * 1000) / 10 } }]
+          ? [{ id: `fx-${String(clip.id)}`, effect: `diamotion.${effect}`, enabled: true, params: { intensity: Math.round(Number(intensity ?? 1) * 1000) / 10 } }]
           : [];
         return { ...rest, effects: list };
       }),
@@ -65,7 +65,7 @@ export function runMigrations(raw: unknown, migrations: Migrations, target: numb
   let doc = raw as Record<string, unknown>;
   let version = doc.schemaVersion;
   if (typeof version !== 'number' || !Number.isInteger(version) || version < 1) return fail('invalid-project', 'missing or invalid schemaVersion');
-  if (version > target) return fail('unsupported-schema', `this project was saved by a newer version (schema ${version}); update Reffect to open it`);
+  if (version > target) return fail('unsupported-schema', `this project was saved by a newer version (schema ${version}); update Diamotion to open it`);
   while (version < target) {
     const step = migrations[version];
     if (!step) return fail('invalid-project', `no migration from schema ${version}`);

@@ -1,6 +1,6 @@
 'use client';
 
-import { createBuiltinRegistry, EffectRegistry, localize, type EffectClip } from '@reffect/engine';
+import { createBuiltinRegistry, EffectRegistry, localize, type EffectClip } from '@diamotion/engine';
 import { useSyncExternalStore } from 'react';
 import { T } from './strings';
 

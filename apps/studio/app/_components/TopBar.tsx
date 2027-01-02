@@ -1,6 +1,6 @@
 'use client';
 
-import { projectDuration } from '@reffect/engine';
+import { projectDuration } from '@diamotion/engine';
 import Link from 'next/link';
 import { useState } from 'react';
 import { T } from '../_lib/strings';
@@ -8,13 +8,13 @@ import { selectCanRedo, selectCanUndo, selectProject, useStudio } from '../_stat
 import { AccountNav } from './AccountNav';
 import { ExportCard } from './ExportCard';
 import { SettingsButton } from './SettingsModal';
-import { CheckIcon, DownloadIcon, RedoIcon, UndoIcon } from '@reffect/design/react';
+import { CheckIcon, DownloadIcon, RedoIcon, UndoIcon } from '@diamotion/design/react';
 import { CommandSearch } from './CommandSearch';
-import { ThemeToggle } from '@reffect/design/react';
+import { ThemeToggle } from '@diamotion/design/react';
 import { HelpFeedback } from './HelpFeedback';
-import { Logo } from '@reffect/design/react';
+import { Logo } from '@diamotion/design/react';
 import { ProjectName } from './ProjectName';
-import { appBar, ghostBtn, iconBtn, railButton } from '@reffect/design/styles';
+import { appBar, ghostBtn, iconBtn, railButton } from '@diamotion/design/styles';
 
 // Leaves the studio, so it is the one thing here that is a real link.
 /** The logo is the way back to the projects, in a cell as wide as the side rail beneath it so the two line up.

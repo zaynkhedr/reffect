@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Reffect",
+    "title": "Diamotion",
     "description": "Montaggio video professionale per creator."
   },
   "home": {
@@ -40,7 +40,7 @@
     "signin": {
       "title": "Bentornato",
       "subtitle": "Accedi per riprendere i tuoi progetti.",
-      "switchPrompt": "Nuovo su Reffect?",
+      "switchPrompt": "Nuovo su Diamotion?",
       "switchAction": "Crea un account"
     },
     "signup": {
@@ -107,7 +107,7 @@
     "terms": [
       [
         "Servizio in beta",
-        "Reffect è in una fase beta iniziale.",
+        "Diamotion è in una fase beta iniziale.",
         "Le funzioni possono cambiare o essere interrotte, e le esportazioni gratuite hanno una piccola filigrana."
       ],
       [
@@ -117,7 +117,7 @@
       ],
       [
         "Uso consentito",
-        "Non usare Reffect per attività illecite, per violare diritti altrui o per disturbare il servizio."
+        "Non usare Diamotion per attività illecite, per violare diritti altrui o per disturbare il servizio."
       ],
       [
         "Nessuna garanzia",
@@ -157,8 +157,8 @@
     ]
   },
   "about": {
-    "title": "Informazioni su Reffect",
-    "product": "Reffect è un editor video per creator: video, audio, testo ed effetti, senza registrazione. I tuoi file vengono elaborati sul tuo dispositivo. È in una fase beta iniziale."
+    "title": "Informazioni su Diamotion",
+    "product": "Diamotion è un editor video per creator: video, audio, testo ed effetti, senza registrazione. I tuoi file vengono elaborati sul tuo dispositivo. È in una fase beta iniziale."
   },
   "legalMeta": {
     "version": "Versione",
@@ -169,7 +169,7 @@
   },
   "changelog": {
     "title": "Novità e roadmap",
-    "lead": "Cosa ha pubblicato Reffect, cosa è in sviluppo e cosa è previsto.",
+    "lead": "Cosa ha pubblicato Diamotion, cosa è in sviluppo e cosa è previsto.",
     "status": {
       "released": "Pubblicato",
       "inProgress": "In sviluppo",
@@ -177,12 +177,12 @@
     },
     "releases": {
       "web": "La prima versione dell’editor video web: l’elaborazione avviene interamente sul tuo dispositivo per proteggere la privacy, puoi iniziare subito senza creare un account e sono supportate più lingue e il tema scuro.",
-      "mobile": "Sviluppo delle app mobili per Android e iOS e unificazione del montaggio e dei progetti su un unico nucleo del motore (@reffect/engine).",
+      "mobile": "Sviluppo delle app mobili per Android e iOS e unificazione del montaggio e dei progetti su un unico nucleo del motore (@diamotion/engine).",
       "next": "Rimozione della filigrana tramite annunci con premio, un programma partner per creator con condivisione dei ricavi e abbonamenti insieme a un’app desktop leggera scritta in C++ (Fungus Framework)."
     }
   },
   "developers": {
-    "title": "Partecipa allo sviluppo di Reffect",
+    "title": "Partecipa allo sviluppo di Diamotion",
     "lead": "Cerchiamo uno sviluppatore che aiuti a far crescere il servizio: un editor video che elabora i file sul dispositivo dell’utente.",
     "linkedin": "Scrivici su LinkedIn",
     "x": "Scrivici su X",
@@ -205,7 +205,7 @@
   },
   "support": {
     "title": "Assistenza",
-    "lead": "Risposte alle domande frequenti su Reffect e come contattarci.",
+    "lead": "Risposte alle domande frequenti su Diamotion e come contattarci.",
     "faqTitle": "Domande frequenti",
     "q1": "I miei file vengono caricati?",
     "a1": "No. I file vengono elaborati sul tuo dispositivo e non vengono caricati.",

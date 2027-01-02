@@ -1,7 +1,7 @@
 // Live render and hardware telemetry for the Settings dialog. Nothing here runs until collectDiagnostics()
 // is called, which only happens when the dialog opens, so normal editing pays nothing for it. The only
 // always-on cost is FrameStats: two additions per rendered frame.
-import { capabilities, FrameStats, parseUserAgent, probeGpu, type DecoderInfo, type FrameTiming, type GpuInfo, type RendererKind, type RendererState } from '@reffect/engine/host';
+import { capabilities, FrameStats, parseUserAgent, probeGpu, type DecoderInfo, type FrameTiming, type GpuInfo, type RendererKind, type RendererState } from '@diamotion/engine/host';
 import { useStudio } from '../_state/studio';
 import { lastExportMode } from './export';
 

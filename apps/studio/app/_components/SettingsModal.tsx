@@ -5,12 +5,12 @@ import { collectDiagnostics, readLiveMetrics, type DiagnosticsReport } from '../
 import { canLinkMedia, readMediaMode, writeMediaMode, type MediaMode } from '../_lib/storage';
 import { DEFAULT_PROJECT_NAME, LOCALES, setLocale, T, useLocale, type Locale } from '../_lib/strings';
 import { selectProject, useStudio } from '../_state/studio';
-import { SystemIcon, FilmIcon, FolderIcon, LanguageIcon, SettingsIcon } from '@reffect/design/react';
+import { SystemIcon, FilmIcon, FolderIcon, LanguageIcon, SettingsIcon } from '@diamotion/design/react';
 import { Select } from './Select';
 import { StorageCleanup } from './StorageCleanup';
 import { SEEK_STEPS, usePrefs } from '../_lib/prefs';
 import { Modal } from './Modal';
-import { iconBtn, pillSecondary, valueField } from '@reffect/design/styles';
+import { iconBtn, pillSecondary, valueField } from '@diamotion/design/styles';
 
 const SIZES = [
   { ratio: '16:9', w: 1920, h: 1080 },

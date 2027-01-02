@@ -171,7 +171,7 @@ describe('renameProject', () => {
 });
 
 describe('effects on a clip', () => {
-  const fx = (id: string, params: Record<string, number | string | boolean> = {}) => ({ id, effect: 'reffect.blur', enabled: true, params });
+  const fx = (id: string, params: Record<string, number | string | boolean> = {}) => ({ id, effect: 'diamotion.blur', enabled: true, params });
   const withClip = () => build({ type: 'addMedia', media: media() }, { type: 'addTrack', trackId: 'v1', kind: 'video' }, { type: 'addClip', trackId: 'v1', clip: vclip('a', 0, 2) });
   const effectsOf = (p: ReturnType<typeof basic>, id = 'a') => (p.tracks.flatMap((t) => t.clips).find((c) => c.id === id) as { effects?: { id: string; enabled: boolean; params: Record<string, unknown> }[] }).effects;
 

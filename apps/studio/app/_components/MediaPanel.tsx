@@ -4,8 +4,8 @@ import { pickMedia } from '../_lib/storage';
 import { T } from '../_lib/strings';
 import { formatTime } from '../_lib/render';
 import { selectProject, useStudio } from '../_state/studio';
-import { FileIcon, FilmIcon, ImageIcon, MusicIcon, UploadIcon } from '@reffect/design/react';
-import { ghostBtn, sectionLabel, importBtn, panelHead } from '@reffect/design/styles';
+import { FileIcon, FilmIcon, ImageIcon, MusicIcon, UploadIcon } from '@diamotion/design/react';
+import { ghostBtn, sectionLabel, importBtn, panelHead } from '@diamotion/design/styles';
 import { MEDIA_MIME, isTouch } from './ui';
 
 const KIND = {

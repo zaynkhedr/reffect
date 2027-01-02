@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@reffect/engine": "workspace:*"
+    "@diamotion/engine": "workspace:*"
   },
   "devDependencies": {
     "@types/dom-webcodecs": "0.1.19",

@@ -1,4 +1,4 @@
-import { type Project } from '@reffect/engine';
+import { type Project } from '@diamotion/engine';
 
 /** A web font as bytes, to hand to a worker that has no access to the page's fonts. */
 export interface FontData {

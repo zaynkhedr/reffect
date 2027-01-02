@@ -2,7 +2,7 @@
 
 import { animate, useReducedMotion } from 'motion/react';
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
-import { focusRing } from '@reffect/design/styles';
+import { focusRing } from '@diamotion/design/styles';
 
 /** Where a section has to reach, from the top of the window, to count as the one being read. */
 const READING_LINE = 128;

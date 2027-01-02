@@ -1,5 +1,5 @@
-import { drawUpright, openVideoSource, type VideoSource } from '@reffect/engine/host';
-import { displaySize } from '@reffect/engine/media';
+import { drawUpright, openVideoSource, type VideoSource } from '@diamotion/engine/host';
+import { displaySize } from '@diamotion/engine/media';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const out = $<HTMLPreElement>('out');

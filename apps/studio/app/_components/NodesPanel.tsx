@@ -1,7 +1,7 @@
 'use client';
 
-import { containScale, DEFAULT_TEXT_BOX, alignInFrame, findClip, localize, type Clip, type EffectInstance, type Id, type ParamDef, type ParamValue } from '@reffect/engine';
-import type { AlignX, AlignY, Margins } from '@reffect/engine';
+import { containScale, DEFAULT_TEXT_BOX, alignInFrame, findClip, localize, type Clip, type EffectInstance, type Id, type ParamDef, type ParamValue } from '@diamotion/engine';
+import type { AlignX, AlignY, Margins } from '@diamotion/engine';
 import { useRef, useState, type ReactNode } from 'react';
 import { effectClipLabel, useEffects } from '../_lib/effects';
 import { DEFAULT_FONT, FONTS } from '../_lib/fonts';
@@ -14,9 +14,9 @@ import { T, useLocale } from '../_lib/strings';
 import { selectProject, useStudio, type ClipPatch } from '../_state/studio';
 import { ColorField } from './ColorPicker';
 import { Select } from './Select';
-import { AlignCenterIcon, AlignEndIcon, AlignStartIcon, ChevronDownIcon, ChevronUpIcon, FilmIcon, SparklesIcon, SpeakerIcon, TextIcon, TrashIcon, UploadIcon } from '@reffect/design/react';
-import { Switch } from '@reffect/design/react';
-import { actionBtn, iconBtn, outlineCard, sectionLabel, textArea, valueBox, valueField, panelHead } from '@reffect/design/styles';
+import { AlignCenterIcon, AlignEndIcon, AlignStartIcon, ChevronDownIcon, ChevronUpIcon, FilmIcon, SparklesIcon, SpeakerIcon, TextIcon, TrashIcon, UploadIcon } from '@diamotion/design/react';
+import { Switch } from '@diamotion/design/react';
+import { actionBtn, iconBtn, outlineCard, sectionLabel, textArea, valueBox, valueField, panelHead } from '@diamotion/design/styles';
 
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
 const round = (n: number, digits: number) => Math.round(n * 10 ** digits) / 10 ** digits;

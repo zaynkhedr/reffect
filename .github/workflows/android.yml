@@ -17,5 +17,5 @@ jobs:
       - run: gradle -p apps/android :engine:test :app:assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: reffect-apk
+          name: diamotion-apk
           path: apps/android/app/build/outputs/apk/debug/app-debug.apk

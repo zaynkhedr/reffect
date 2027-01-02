@@ -1,10 +1,10 @@
 {
-  "name": "@reffect/engine",
+  "name": "@diamotion/engine",
   "version": "1.1.0",
   "private": true,
   "license": "UNLICENSED",
   "type": "module",
-  "description": "Reffect editing engine: framework-free TypeScript. The studio is only a client of this package.",
+  "description": "Diamotion editing engine: framework-free TypeScript. The studio is only a client of this package.",
   "sideEffects": false,
   "exports": {
     ".": "./src/index.ts",

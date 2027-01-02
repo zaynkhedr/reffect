@@ -1,6 +1,6 @@
 'use client';
 
-import { actionBtn, outlineCard } from '@reffect/design/styles';
+import { actionBtn, outlineCard } from '@diamotion/design/styles';
 import { useCallback, useEffect, useState } from 'react';
 import { deleteAllData, emptyTrash, removeUnused, resetPreferences, storageEstimate, storageReport, type StorageReport } from '../_lib/storage';
 import { T } from '../_lib/strings';

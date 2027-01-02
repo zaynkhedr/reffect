@@ -1,5 +1,5 @@
 // Reads and writes the web studio's project (schema 3). Fields the app does not use yet are kept untouched.
-package app.reffect.engine
+package app.diamotion.engine
 
 const val SCHEMA_VERSION = 3L
 

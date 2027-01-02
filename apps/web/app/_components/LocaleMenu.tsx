@@ -1,12 +1,12 @@
 'use client';
 
-import { LanguageIcon } from '@reffect/design/react';
+import { LanguageIcon } from '@diamotion/design/react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { LANGUAGES } from '@/i18n/languages';
 import { usePathname, useRouter } from '@/i18n/navigation';
 import { routing, type Locale } from '@/i18n/routing';
-import { focusRing } from '@reffect/design/styles';
+import { focusRing } from '@diamotion/design/styles';
 
 /** Languages in the collation order of their own names: the Latin ones first, then each script in turn. */
 const collator = new Intl.Collator('en');

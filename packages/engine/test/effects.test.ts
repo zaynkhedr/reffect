@@ -5,7 +5,7 @@ import {
 } from '../src';
 import { basic, build, media, vclip } from './helpers';
 
-const blur = () => BUILTIN_EFFECTS.find((d) => d.id === 'reffect.blur')!;
+const blur = () => BUILTIN_EFFECTS.find((d) => d.id === 'diamotion.blur')!;
 const custom = (over: Record<string, unknown> = {}) => ({
   format: 1, id: 'someone.glow', version: '1.2.0', name: { en: 'Glow' },
   params: [{ id: 'strength', type: 'number', label: 'Strength', min: 0, max: 100, default: 30, unit: '%' }],
@@ -71,12 +71,12 @@ describe('resolveParams and createEffectInstance', () => {
     expect(resolveParams(blur(), { radius: 5, extra: 1 })).toEqual({ radius: 5 });
   });
   it('normalises colours', () => {
-    const key = BUILTIN_EFFECTS.find((d) => d.id === 'reffect.chroma-key')!;
+    const key = BUILTIN_EFFECTS.find((d) => d.id === 'diamotion.chroma-key')!;
     expect(resolveParams(key, { color: '#00ff00' }).color).toBe('#00FF00');
     expect(resolveParams(key, { color: 'green' }).color).toBe('#00FF00');
   });
   it('makes an enabled instance remembering the definition version', () => {
-    expect(createEffectInstance(blur(), 'e1', { radius: 12 })).toEqual({ id: 'e1', effect: 'reffect.blur', enabled: true, version: '1.0.0', params: { radius: 12 } });
+    expect(createEffectInstance(blur(), 'e1', { radius: 12 })).toEqual({ id: 'e1', effect: 'diamotion.blur', enabled: true, version: '1.0.0', params: { radius: 12 } });
   });
 });
 
@@ -88,17 +88,17 @@ describe('filterString', () => {
     expect(filterString(blur(), { radius: 0 }, 1080)).toBe('');
   });
   it('turns percentages into ratios and skips no-ops', () => {
-    expect(filterString(def('reffect.brightness'), { amount: 150 }, 1080)).toBe('brightness(1.5)');
-    expect(filterString(def('reffect.brightness'), { amount: 100 }, 1080)).toBe('');
-    expect(filterString(def('reffect.grayscale'), { amount: 100 }, 1080)).toBe('grayscale(1)');
-    expect(filterString(def('reffect.hue-rotate'), { angle: -90 }, 1080)).toBe('hue-rotate(-90deg)');
+    expect(filterString(def('diamotion.brightness'), { amount: 150 }, 1080)).toBe('brightness(1.5)');
+    expect(filterString(def('diamotion.brightness'), { amount: 100 }, 1080)).toBe('');
+    expect(filterString(def('diamotion.grayscale'), { amount: 100 }, 1080)).toBe('grayscale(1)');
+    expect(filterString(def('diamotion.hue-rotate'), { angle: -90 }, 1080)).toBe('hue-rotate(-90deg)');
   });
   it('runs several passes in order, with scale and offset', () => {
     const d = validateDefinition(custom());
     expect(d.ok && filterString(d.value, { strength: 50 }, 1080)).toBe('brightness(1.5) blur(2px)');
   });
   it('is empty for built-in renderers', () => {
-    expect(filterString(def('reffect.chroma-key'), { color: '#00FF00', similarity: 40, smoothness: 10 }, 1080)).toBe('');
+    expect(filterString(def('diamotion.chroma-key'), { color: '#00FF00', similarity: 40, smoothness: 10 }, 1080)).toBe('');
   });
 });
 
@@ -143,7 +143,7 @@ describe('localize', () => {
 
 describe('effects in the frame plan', () => {
   it('lists only enabled effects, in order', () => {
-    const e = (id: string, enabled: boolean) => ({ id, effect: 'reffect.blur', enabled, params: {} });
+    const e = (id: string, enabled: boolean) => ({ id, effect: 'diamotion.blur', enabled, params: {} });
     let p = build({ type: 'addMedia', media: media() }, { type: 'addTrack', trackId: 'v1', kind: 'video' }, { type: 'addClip', trackId: 'v1', clip: vclip('a', 0, 2) });
     for (const fx of [e('x', true), e('y', false), e('z', true)]) {
       const r = applyCommand(p, { type: 'addEffect', clipId: 'a', effect: fx });
@@ -171,7 +171,7 @@ describe('migration 1 -> 2', () => {
     expect(r.ok).toBe(true);
     const clip = r.ok ? (r.value.tracks[0]!.clips[0] as { effects?: unknown[]; chroma?: unknown }) : null;
     expect(clip?.chroma).toBeUndefined();
-    expect(clip?.effects).toEqual([{ id: 'fx-a-chroma', effect: 'reffect.chroma-key', enabled: true, params: { color: '#00FF00', similarity: 40, smoothness: 15 } }]);
+    expect(clip?.effects).toEqual([{ id: 'fx-a-chroma', effect: 'diamotion.chroma-key', enabled: true, params: { color: '#00FF00', similarity: 40, smoothness: 15 } }]);
   });
   it('drops a null key and leaves other clips alone', () => {
     const r = migrateProject(v1(null));

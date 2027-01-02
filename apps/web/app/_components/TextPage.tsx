@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-const NAMES = /(Reffect|Zayn Khedr|MP4)/;
+const NAMES = /(Diamotion|Zayn Khedr|MP4)/;
 
 /** Sets product and people's names a step heavier, in any language. */
 export function emphasize(text: string): ReactNode {

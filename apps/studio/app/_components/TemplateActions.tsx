@@ -1,7 +1,7 @@
 'use client';
 
-import type { TextClip } from '@reffect/engine';
-import { actionBtn } from '@reffect/design/styles';
+import type { TextClip } from '@diamotion/engine';
+import { actionBtn } from '@diamotion/design/styles';
 import { useState } from 'react';
 import { selectProject, useStudio } from '../_state/studio';
 import { T } from '../_lib/strings';

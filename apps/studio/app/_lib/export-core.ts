@@ -1,5 +1,5 @@
-import { planAudio, planFrame, projectDuration, type EffectRegistry, type Id, type Project } from '@reffect/engine';
-import { drawWatermark, renderPlan, type VideoSource, type Watermark } from '@reffect/engine/host';
+import { planAudio, planFrame, projectDuration, type EffectRegistry, type Id, type Project } from '@diamotion/engine';
+import { drawWatermark, renderPlan, type VideoSource, type Watermark } from '@diamotion/engine/host';
 import { ArrayBufferTarget, FileSystemWritableFileStreamTarget, Muxer } from 'mp4-muxer';
 import type { ExportFormatId } from './export-formats';
 import { AUDIO_BITRATE, canExport, ExportError, exportFrames, exportSize, SAMPLE_RATE, videoBitrate, type ExportResult, type ExportStage, type Sound } from './export-types';

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type ClipboardEvent, type KeyboardEvent } from 'react';
 import { normalizeDigits } from '@/lib/auth/client';
-import { focusRing, focusRingError } from '@reffect/design/styles';
+import { focusRing, focusRingError } from '@diamotion/design/styles';
 
 type Props = {
   value: string;

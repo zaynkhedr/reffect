@@ -1,6 +1,6 @@
-import type { Watermark } from '@reffect/engine/host';
+import type { Watermark } from '@diamotion/engine/host';
 
-/** Where and how large the Reffect mark is on an export. */
+/** Where and how large the Diamotion mark is on an export. */
 export const WATERMARK_LAYOUT = { corner: 'bottom-right', widthFraction: 0.3, margin: 0.04, opacity: 0.9 } as const satisfies Omit<Watermark, 'image'>;
 
 const MARK_PATHS = [
@@ -24,7 +24,7 @@ export function watermarkImage(): Promise<Blob> {
     canvas.width = W;
     canvas.height = H;
     const ctx = canvas.getContext('2d')!;
-    try { await document.fonts.load('600 84px "Noto Sans Variable"', 'Reffect'); } catch { /* the fallback font is fine for one word */ }
+    try { await document.fonts.load('600 84px "Noto Sans Variable"', 'Diamotion'); } catch { /* the fallback font is fine for one word */ }
     ctx.shadowColor = 'rgba(0,0,0,0.5)'; // keeps it readable on a white picture; drawn once, not per frame
     ctx.shadowBlur = 10;
     const logo = 120;
@@ -36,7 +36,7 @@ export function watermarkImage(): Promise<Blob> {
     ctx.fillStyle = '#fff';
     ctx.textBaseline = 'middle';
     ctx.font = '600 84px "Noto Sans Variable", system-ui, sans-serif';
-    ctx.fillText('Reffect', 16 + logo + 22, H / 2 + 4);
+    ctx.fillText('Diamotion', 16 + logo + 22, H / 2 + 4);
     return new Promise<Blob>((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('watermark'))), 'image/png'));
   })();
   return cached;

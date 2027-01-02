@@ -2,7 +2,7 @@ import { getSession } from './session';
 
 /** What the current visitor gets from an export. */
 export interface Entitlements {
-  /** A small Reffect mark in a corner of every exported frame. */
+  /** A small Diamotion mark in a corner of every exported frame. */
   watermark: boolean;
   /** The export card may show an ad while it works (see ads.ts). */
   ads: boolean;

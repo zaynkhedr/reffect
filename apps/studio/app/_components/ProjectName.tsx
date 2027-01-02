@@ -6,7 +6,7 @@ import { createBlankProject, trashProject } from '../_lib/storage';
 import { DEFAULT_PROJECT_NAME, T } from '../_lib/strings';
 import { selectProject, useStudio } from '../_state/studio';
 import { ConfirmModal } from './ConfirmModal';
-import { MoreIcon } from '@reffect/design/react';
+import { MoreIcon } from '@diamotion/design/react';
 
 const seg = 'text-fg-muted hover:text-fg inline-flex h-8 items-center text-xs outline-2 outline-transparent transition-[box-shadow,background-color,color] duration-200 ease-standard focus-visible:shadow-[0_0_0_2px_var(--color-fg)]';
 

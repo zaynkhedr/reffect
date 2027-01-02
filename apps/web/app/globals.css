@@ -1,7 +1,7 @@
 @import "tailwindcss";
-@import "@reffect/design/theme.css";
-@import "@reffect/design/wash.css";
-@import "@reffect/design/ui.css";
+@import "@diamotion/design/theme.css";
+@import "@diamotion/design/wash.css";
+@import "@diamotion/design/ui.css";
 
 /* Noto, self-hosted via npm. Latin and Arabic load everywhere; Japanese, Korean and Chinese load with
    their language (see ScriptFonts). The browser fetches only the subsets a page actually uses. */

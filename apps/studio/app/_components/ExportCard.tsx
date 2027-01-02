@@ -1,8 +1,8 @@
 'use client';
 
-import { planAudio, planFrame, projectDuration } from '@reffect/engine';
+import { planAudio, planFrame, projectDuration } from '@diamotion/engine';
 import { useEffect, useRef, useState } from 'react';
-import { drawWatermark } from '@reffect/engine/host';
+import { drawWatermark } from '@diamotion/engine/host';
 import { loadExportAd, type ExportAd } from '../_lib/ads';
 import { getEntitlements } from '../_lib/entitlements';
 import { AUDIO_BITRATE, canExport, ExportError, exportProject, exportSize, videoBitrate, type ExportStage } from '../_lib/export';
@@ -11,14 +11,14 @@ import { formatTime, renderPlan } from '../_lib/render';
 import { WATERMARK_LAYOUT, watermarkImage } from '../_lib/watermark';
 import { DEFAULT_PROJECT_NAME, T, useLocale } from '../_lib/strings';
 import { selectProject, useStudio } from '../_state/studio';
-import { ArrowStartIcon, DownloadIcon } from '@reffect/design/react';
-import { pillPrimary, pillSecondary, sectionLabel, valueBox } from '@reffect/design/styles';
+import { ArrowStartIcon, DownloadIcon } from '@diamotion/design/react';
+import { pillPrimary, pillSecondary, sectionLabel, valueBox } from '@diamotion/design/styles';
 
 const SCALES = [1, 0.75, 0.5];
 const PREVIEW_BOX = { w: 480, h: 360 };
 const DEFAULT_SPEED = 40; // megapixels encoded per second, until this device has measured its own
-const SPEED_KEY = 'reffect.export.speed';
-const settingsKey = (projectId: string | null) => `reffect.export.settings.${projectId ?? 'none'}`;
+const SPEED_KEY = 'diamotion.export.speed';
+const settingsKey = (projectId: string | null) => `diamotion.export.settings.${projectId ?? 'none'}`;
 
 interface Saved { format: ExportFormatId; scale: number; name: string | null }
 
@@ -100,7 +100,7 @@ export function ExportCard({ onClose, openSignal }: { onClose(): void; openSigna
   const total = Math.max(1, Math.ceil((duration / 1e6) * fps));
   const hasAudio = planAudio(project).length > 0;
   const supported = canExport();
-  const defaultName = safeFileName(project.name === DEFAULT_PROJECT_NAME ? 'reffect' : project.name);
+  const defaultName = safeFileName(project.name === DEFAULT_PROJECT_NAME ? 'diamotion' : project.name);
   const name = handle ? handle.name.replace(/\.[a-z0-9]{2,4}$/i, '') : typedName ?? defaultName;
   const fileName = `${safeFileName(name, defaultName)}${fmt.ext}`;
   const running = phase === 'running';

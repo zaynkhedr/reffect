@@ -1,12 +1,12 @@
 import { create } from 'zustand';
 
 export const SEEK_STEPS = [1, 2, 5, 10];
-const KEY = 'reffect.studio.seek-step';
+const KEY = 'diamotion.studio.seek-step';
 
 /** How far the arrow buttons under the preview jump, in seconds. */
-const TRACKS_KEY = 'reffect.studio.track-buttons';
+const TRACKS_KEY = 'diamotion.studio.track-buttons';
 
-const AMBIENT_KEY = 'reffect.studio.ambient';
+const AMBIENT_KEY = 'diamotion.studio.ambient';
 
 export const usePrefs = create<{ ambient: boolean; setAmbient(on: boolean): void; trackButtons: boolean; setTrackButtons(on: boolean): void; seekStep: number; setSeekStep(n: number): void; load(): void }>((set) => ({
   seekStep: 1,

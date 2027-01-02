@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { T } from '../_lib/strings';
-import { valueField } from '@reffect/design/styles';
+import { valueField } from '@diamotion/design/styles';
 
 const PRESETS = ['#FFFFFF', '#000000', '#00C2FF', '#FFC200', '#FF002C', '#00FF00', '#2563FF', '#FF7A00'];
 const W = 240;

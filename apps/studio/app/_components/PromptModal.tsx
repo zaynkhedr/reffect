@@ -1,10 +1,10 @@
 'use client';
 
-import { valueField } from '@reffect/design/styles';
+import { valueField } from '@diamotion/design/styles';
 import { useState } from 'react';
 import { T } from '../_lib/strings';
 import { Modal } from './Modal';
-import { pillPrimary, pillSecondary } from '@reffect/design/styles';
+import { pillPrimary, pillSecondary } from '@diamotion/design/styles';
 
 /** Asks for one line of text. Enter saves. */
 export function PromptModal({ title, initial, placeholder, onSubmit, onClose }: { title: string; initial: string; placeholder?: string; onSubmit(value: string): void; onClose(): void }) {

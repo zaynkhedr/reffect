@@ -3,9 +3,9 @@ import {
   canRedo, canUndo, commit, commitAll, containScale, createEffectInstance, createHistory, createProject, effectTargets, findClip, IDENTITY_TRANSFORM, migrateProject, parseCaptions,
   planAudio, projectDuration, redo, seconds, snapToFrame, undo,
   type AudioClip, type Clip, type Command, type History, type Id, type Project, type TextClip, type Us, type VideoClip,
-} from '@reffect/engine';
-import { openVideoSource, type VideoSource } from '@reffect/engine/host';
-import { displaySize } from '@reffect/engine/media';
+} from '@diamotion/engine';
+import { openVideoSource, type VideoSource } from '@diamotion/engine/host';
+import { displaySize } from '@diamotion/engine/media';
 import { computePeaks, decodeAudio, player, playbackClock } from '../_lib/audio';
 import { resolveTemplate } from '../_lib/text-templates';
 import { effects } from '../_lib/effects';
@@ -33,7 +33,7 @@ export interface SnapSettings {
   strength: number;
 }
 export const DEFAULT_SNAP: SnapSettings = { enabled: true, clips: true, playhead: true, grid: false, strength: 8 };
-const SNAP_KEY = 'reffect.studio.snap';
+const SNAP_KEY = 'diamotion.studio.snap';
 function readSnap(): SnapSettings {
   try {
     const raw = typeof window !== 'undefined' ? localStorage.getItem(SNAP_KEY) : null;
@@ -157,7 +157,7 @@ interface StudioState {
   showToast(message: string): void;
 }
 
-const RIPPLE_KEY = 'reffect.studio.ripple';
+const RIPPLE_KEY = 'diamotion.studio.ripple';
 function readRipple(): boolean {
   try { return typeof window !== 'undefined' && localStorage.getItem(RIPPLE_KEY) === '1'; } catch { return false; }
 }

@@ -242,10 +242,10 @@ importers:
       '@fontsource-variable/readex-pro':
         specifier: 5.3.1
         version: 5.3.1
-      '@reffect/design':
+      '@diamotion/design':
         specifier: workspace:*
         version: link:../../packages/design
-      '@reffect/engine':
+      '@diamotion/engine':
         specifier: workspace:*
         version: link:../../packages/engine
       '@vercel/analytics':
@@ -336,7 +336,7 @@ importers:
       '@fontsource-variable/noto-serif-sc':
         specifier: 5.3.2
         version: 5.3.2
-      '@reffect/design':
+      '@diamotion/design':
         specifier: workspace:*
         version: link:../../packages/design
       '@vercel/speed-insights':
@@ -401,7 +401,7 @@ importers:
 
   sandbox/media-check:
     dependencies:
-      '@reffect/engine':
+      '@diamotion/engine':
         specifier: workspace:*
         version: link:../../packages/engine
     devDependencies:

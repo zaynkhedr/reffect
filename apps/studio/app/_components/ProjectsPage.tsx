@@ -10,13 +10,13 @@ import { DEFAULT_PROJECT_NAME, LOCALES, T, useLocale } from '../_lib/strings';
 import { AccountNav } from './AccountNav';
 import { ConfirmModal } from './ConfirmModal';
 import { HelpFeedback } from './HelpFeedback';
-import { FilmIcon, MoreIcon, SearchIcon, GridViewIcon, ListViewIcon } from '@reffect/design/react';
-import { Logo } from '@reffect/design/react';
+import { FilmIcon, MoreIcon, SearchIcon, GridViewIcon, ListViewIcon } from '@diamotion/design/react';
+import { Logo } from '@diamotion/design/react';
 import { PromptModal } from './PromptModal';
 import { ToolTiles } from './ToolTiles';
-import { ThemeToggle } from '@reffect/design/react';
-import { createBtn, iconBtn, searchField, segment, segmented, tab as tabStyle, tabs } from '@reffect/design/styles';
-import { column, pillSecondary } from '@reffect/design/styles';
+import { ThemeToggle } from '@diamotion/design/react';
+import { createBtn, iconBtn, searchField, segment, segmented, tab as tabStyle, tabs } from '@diamotion/design/styles';
+import { column, pillSecondary } from '@diamotion/design/styles';
 
 const bytes = (n: number) => (n >= 1e9 ? `${(n / 1e9).toFixed(1)} GB` : n >= 1e6 ? `${Math.round(n / 1e6)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`);
 
@@ -39,7 +39,7 @@ type Tab = (typeof TABS)[number];
 /** A draft has no clips yet. */
 const tabOf = (p: ProjectRecord): Tab => (p.deletedAt ? 'deleted' : p.durationUs > 0 ? 'active' : 'drafts');
 
-const VIEW_KEY = 'reffect.studio.projectsView';
+const VIEW_KEY = 'diamotion.studio.projectsView';
 
 type Dialog = { kind: 'rename' | 'delete' | 'forever'; project: ProjectRecord } | null;
 

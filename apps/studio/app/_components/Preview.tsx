@@ -2,15 +2,15 @@
 
 import { Ambient } from './Ambient';
 import { usePrefs } from '../_lib/prefs';
-import { findClip, planFrame, projectDuration, type Project } from '@reffect/engine';
-import { acquireRenderer, type Renderer, type RendererKind } from '@reffect/engine/host';
+import { findClip, planFrame, projectDuration, type Project } from '@diamotion/engine';
+import { acquireRenderer, type Renderer, type RendererKind } from '@diamotion/engine/host';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { frameStats, reportRenderer } from '../_lib/diagnostics';
 import { formatTime, renderPlan, textBox } from '../_lib/render';
 import { T } from '../_lib/strings';
 import { selectProject, useStudio } from '../_state/studio';
-import { MaximizeIcon, MinimizeIcon, PauseIcon, PlayIcon, SeekIcon, SpeakerIcon, SpeakerOffIcon } from '@reffect/design/react';
-import { iconBtn, sectionCard, sectionLabel } from '@reffect/design/styles';
+import { MaximizeIcon, MinimizeIcon, PauseIcon, PlayIcon, SeekIcon, SpeakerIcon, SpeakerOffIcon } from '@diamotion/design/react';
+import { iconBtn, sectionCard, sectionLabel } from '@diamotion/design/styles';
 import { MEDIA_MIME } from './ui';
 
 const PREVIEW_WIDTH = 540;

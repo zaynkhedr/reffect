@@ -5,7 +5,7 @@ import { use } from 'react';
 import { StructuredData } from '@/app/_components/StructuredData';
 import { emphasize, TextPage, TextSection } from '@/app/_components/TextPage';
 import { routing } from '@/i18n/routing';
-import { focusRing } from '@reffect/design/styles';
+import { focusRing } from '@diamotion/design/styles';
 import { FOUNDER } from '@/lib/config';
 import { localized, TEAM } from '@/lib/team';
 
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title,
     description,
     alternates: { canonical: `/${locale}/about`, languages: { ...languages, 'x-default': `/${routing.defaultLocale}/about` } },
-    openGraph: { title, description, url: `/${locale}/about`, siteName: 'Reffect', locale, type: 'profile', images: [image] },
+    openGraph: { title, description, url: `/${locale}/about`, siteName: 'Diamotion', locale, type: 'profile', images: [image] },
     twitter: { card: 'summary', title, description, images: [image] },
   };
 }

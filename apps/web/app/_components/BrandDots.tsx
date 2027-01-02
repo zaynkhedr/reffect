@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'motion/react';
-import { motion as tokens } from '@reffect/design';
+import { motion as tokens } from '@diamotion/design';
 
 const DOTS = ['bg-cyan', 'bg-amber', 'bg-crimson'] as const;
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { actionBtn, sectionLabel, valueField, panelHead, panelTools } from '@reffect/design/styles';
+import { actionBtn, sectionLabel, valueField, panelHead, panelTools } from '@diamotion/design/styles';
 import { useRef, useState } from 'react';
 import { selectProject, useStudio } from '../_state/studio';
 import { formatTime } from '../_lib/render';

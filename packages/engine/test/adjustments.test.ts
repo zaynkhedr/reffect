@@ -10,7 +10,7 @@ const inst = (effect: string, params: Record<string, number | string | boolean> 
 
 describe('the timed effects', () => {
   it('are valid definitions, only for adjustment layers, with an intensity in percent', () => {
-    expect(TIMED_EFFECTS.map((d) => d.id)).toEqual(['reffect.zoom-in', 'reffect.rgb-split', 'reffect.shake', 'reffect.flash', 'reffect.fade']);
+    expect(TIMED_EFFECTS.map((d) => d.id)).toEqual(['diamotion.zoom-in', 'diamotion.rgb-split', 'diamotion.shake', 'diamotion.flash', 'diamotion.fade']);
     for (const d of TIMED_EFFECTS) {
       expect(validateDefinition(d, { allowBuiltin: true }).ok, d.id).toBe(true);
       expect(d.targets).toEqual(['adjustment']);
@@ -81,17 +81,17 @@ describe('combining and detecting no-ops', () => {
 
 describe('adjustmentOf', () => {
   it('merges filters of any effect with the timed ones, and ignores what is missing (the plan hands over enabled effects only)', () => {
-    const list = [inst('reffect.blur', { radius: 10 }), inst('reffect.fade', { intensity: 100 }), inst('nobody.missing')];
+    const list = [inst('diamotion.blur', { radius: 10 }), inst('diamotion.fade', { intensity: 100 }), inst('nobody.missing')];
     const plan = adjustmentOf(registry, list, 0.5, 2, 1080, true);
     expect(plan.css).toBe('blur(10px)');
     expect(plan.adjustment.overlays[0]!.alpha).toBeCloseTo(0.5, 6);
     expect(plan.adjustment.scale).toBe(1);
   });
   it('leaves filters out where the canvas cannot run them', () => {
-    expect(adjustmentOf(registry, [inst('reffect.blur', { radius: 10 })], 0, 0, 1080, false).css).toBe('');
+    expect(adjustmentOf(registry, [inst('diamotion.blur', { radius: 10 })], 0, 0, 1080, false).css).toBe('');
   });
   it('does not take video-only effects', () => {
-    const p = adjustmentOf(registry, [inst('reffect.chroma-key')], 0, 0, 1080, true);
+    const p = adjustmentOf(registry, [inst('diamotion.chroma-key')], 0, 0, 1080, true);
     expect(p.css).toBe('');
     expect(isNoAdjustment(p.adjustment)).toBe(true);
   });
@@ -99,15 +99,15 @@ describe('adjustmentOf', () => {
 
 describe('stagesOf', () => {
   it('skips adjustment-only effects on a clip, merges neighbouring filters and keeps a key between them', () => {
-    const list = [inst('reffect.blur', { radius: 5 }), inst('reffect.contrast', { amount: 150 }), inst('reffect.chroma-key', { color: '#00ff00', similarity: 40, smoothness: 10 }), inst('reffect.grayscale', { amount: 100 }), inst('reffect.zoom-in')];
+    const list = [inst('diamotion.blur', { radius: 5 }), inst('diamotion.contrast', { amount: 150 }), inst('diamotion.chroma-key', { color: '#00ff00', similarity: 40, smoothness: 10 }), inst('diamotion.grayscale', { amount: 100 }), inst('diamotion.zoom-in')];
     const stages = stagesOf(registry, list, 'video', 1080, true);
     expect(stages.map((s) => s.kind)).toEqual(['filter', 'key', 'filter']);
     expect(stages[0]).toEqual({ kind: 'filter', css: 'blur(5px) contrast(1.5)' });
     expect(stages[1]).toMatchObject({ kind: 'key', key: { color: '#00FF00', similarity: 0.4, smoothness: 0.1 } });
   });
   it('keeps chroma key off text clips and drops filters when unsupported', () => {
-    expect(stagesOf(registry, [inst('reffect.chroma-key')], 'text', 1080, true)).toEqual([]);
-    expect(stagesOf(registry, [inst('reffect.blur', { radius: 5 })], 'video', 1080, false)).toEqual([]);
+    expect(stagesOf(registry, [inst('diamotion.chroma-key')], 'text', 1080, true)).toEqual([]);
+    expect(stagesOf(registry, [inst('diamotion.blur', { radius: 5 })], 'video', 1080, false)).toEqual([]);
   });
 });
 
@@ -122,8 +122,8 @@ describe('effect clips hold effects like any other clip', () => {
   it('accepts, orders and removes effects on an adjustment layer', () => {
     let p = withLayer();
     const run = (cmd: Parameters<typeof applyCommand>[1]) => { const r = applyCommand(p, cmd); if (!r.ok) throw new Error(r.error.message); p = r.value; };
-    run({ type: 'addEffect', clipId: 'fx', effect: inst('reffect.zoom-in', { intensity: 80 }, true, 'e1') });
-    run({ type: 'addEffect', clipId: 'fx', effect: inst('reffect.fade', {}, true, 'e2'), index: 0 });
+    run({ type: 'addEffect', clipId: 'fx', effect: inst('diamotion.zoom-in', { intensity: 80 }, true, 'e1') });
+    run({ type: 'addEffect', clipId: 'fx', effect: inst('diamotion.fade', {}, true, 'e2'), index: 0 });
     run({ type: 'updateEffect', clipId: 'fx', effectId: 'e1', patch: { params: { intensity: 120 } } });
     const layer = p.tracks[1]!.clips[0] as { effects: EffectInstance[] };
     expect(layer.effects.map((e) => e.id)).toEqual(['e2', 'e1']);
@@ -149,7 +149,7 @@ describe('migration 2 -> 3', () => {
     const clip = r.ok ? (r.value.tracks[0]!.clips[0] as unknown as Record<string, unknown>) : {};
     expect(clip.effect).toBeUndefined();
     expect(clip.intensity).toBeUndefined();
-    expect(clip.effects).toEqual([{ id: 'fx-fx', effect: 'reffect.flash', enabled: true, params: { intensity: 150 } }]);
+    expect(clip.effects).toEqual([{ id: 'fx-fx', effect: 'diamotion.flash', enabled: true, params: { intensity: 150 } }]);
     expect(r.ok && r.value.schemaVersion).toBe(3);
   });
   it('runs after the chroma migration for a project from schema 1', () => {

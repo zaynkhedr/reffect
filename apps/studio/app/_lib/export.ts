@@ -1,5 +1,5 @@
-import { planAudio, projectDuration, type Id, type Project } from '@reffect/engine';
-import { capabilities, type VideoSource, type Watermark } from '@reffect/engine/host';
+import { planAudio, projectDuration, type Id, type Project } from '@diamotion/engine';
+import { capabilities, type VideoSource, type Watermark } from '@diamotion/engine/host';
 import { mixdown } from './audio';
 import { effects } from './effects';
 import { runExport } from './export-core';
@@ -24,7 +24,7 @@ export interface ExportOptions {
   format?: ExportFormatId;
   /** A file the person chose. Without it the video is built in memory and returned. */
   handle?: FileSystemFileHandle | null;
-  /** Lay the Reffect mark over every frame. */
+  /** Lay the Diamotion mark over every frame. */
   watermark?: boolean;
   onProgress(done: number, total: number): void;
   onStage?(stage: ExportStage): void;

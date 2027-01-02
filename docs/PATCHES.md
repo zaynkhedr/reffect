@@ -57,7 +57,7 @@ Closes #24
 
 ```bash
 pnpm install --frozen-lockfile
-pnpm --filter @reffect/design check
+pnpm --filter @diamotion/design check
 pnpm typecheck
 pnpm test
 pnpm build
@@ -114,7 +114,7 @@ Nothing reaches `main` without a pull request and passing CI.
 |---|---|
 | Purpose | Does it solve the issue, and nothing else? |
 | Correctness | Empty, error and edge cases? Saved projects still open? |
-| Design | Uses `@reffect/design`? Dark, light, right-to-left, phone? |
+| Design | Uses `@diamotion/design`? Dark, light, right-to-left, phone? |
 | Access | Keyboard, focus ring, names for icon-only buttons? |
 | Language | New text in every language? Code and documentation in English? |
 | Privacy | New service, dependency or stored data? Is the privacy policy still true? |
