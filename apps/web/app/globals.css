@@ -67,10 +67,11 @@ html { background-color: var(--site-ground); }
     radial-gradient(62% 58% at 24% 100%, color-mix(in oklab, var(--color-cyan) 18%, transparent), transparent),
     radial-gradient(34% 52% at 50% 100%, color-mix(in oklab, var(--color-amber) 22%, transparent), transparent),
     radial-gradient(62% 58% at 76% 100%, color-mix(in oklab, var(--color-crimson) 18%, transparent), transparent);
-  /* The grain here is tuned per theme: the shared strength all but vanishes on a light page. */
-  &.grain::after { opacity: 0.2; }
+  /* Its own grain: the shared one is too flat to be seen. This one has full contrast and no transparency of its
+     own, so the opacity alone sets its strength. */
+  &.grain::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='3 0 0 0 -1 3 0 0 0 -1 3 0 0 0 -1 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E"); opacity: 0.1; }
 }
-:root[data-theme='light'] .hero-floor.grain::after { opacity: 0.4; }
+:root[data-theme='light'] .hero-floor.grain::after { opacity: 0.1; }
 @utility fade-stroke {
   position: absolute;
   inset: 0;
