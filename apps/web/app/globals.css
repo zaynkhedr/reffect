@@ -66,7 +66,10 @@ html { background-color: var(--site-ground); }
   background:
     radial-gradient(62% 58% at 24% 100%, color-mix(in oklab, var(--color-cyan) 18%, transparent), transparent),
     radial-gradient(62% 58% at 76% 100%, color-mix(in oklab, var(--color-crimson) 18%, transparent), transparent);
+  /* The grain here is tuned per theme: the shared strength all but vanishes on a light page. */
+  &.grain::after { opacity: 0.14; }
 }
+:root[data-theme='light'] .hero-floor.grain::after { opacity: 0.28; }
 @utility fade-stroke {
   position: absolute;
   inset: 0;
