@@ -19,7 +19,7 @@ export function NotFoundView({ kind = 'page' }: { kind?: 'page' | 'project' }) {
 
   return (
     <main className="bg-canvas text-fg mx-auto flex min-h-dvh max-w-xl flex-col items-center justify-center gap-6 px-6 pb-16 text-center">
-      <Logo size={40} />
+      <Logo size="lg" />
       <p dir="ltr" aria-hidden="true" className="text-raised text-8xl leading-none font-semibold tracking-tighter select-none sm:text-9xl">404</p>
       <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{kind === 'project' ? T.notFoundProjectTitle : T.notFoundTitle}</h1>
       <p className="text-fg-muted max-w-sm text-sm sm:text-base">{kind === 'project' ? T.notFoundProjectBody : T.notFoundBody}</p>

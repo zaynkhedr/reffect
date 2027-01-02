@@ -23,7 +23,7 @@ function HomeLogo() {
   return (
     <div className="flex h-full w-14 shrink-0 items-center justify-center border-e border-[var(--site-line)]">
       <Link href="/" aria-label={T.backToProjects} data-tip={T.backToProjects} data-tip-side="end" className={`${railButton} hover:bg-raised`}>
-        <Logo size={20} />
+        <Logo size="sm" />
       </Link>
     </div>
   );

@@ -1,17 +1,21 @@
 import type { ReactNode } from 'react';
 
-/** Registered sizes, in pixels. */
-const SIZES = { xs: 16, sm: 24, md: 32, lg: 48, xl: 64, xxl: 96 } as const;
+/** Registered sizes, in pixels: the doubling series from 3 (12, 24, 48, 96) and from 2 (16, 32, 64). */
+const SIZES = { xxs: 12, xs: 16, sm: 24, md: 32, lg: 48, xl: 64, xxl: 96 } as const;
 
-/**
- * Registered line widths, in viewBox units, by drawn size: small marks get heavier lines so they stay legible.
- * The first entry whose `upTo` holds the size applies.
- */
+/** Registered line widths, in rendered pixels, one for each size. */
 export const LOGO_STROKES = [
-  { upTo: 20, width: 2.4 },
-  { upTo: 40, width: 1.9 },
-  { upTo: Infinity, width: 1.5 },
+  { size: 12, line: 0.75 },
+  { size: 16, line: 1 },
+  { size: 24, line: 1.5 },
+  { size: 32, line: 2 },
+  { size: 48, line: 3 },
+  { size: 64, line: 3 },
+  { size: 96, line: 4 },
 ] as const;
+
+/** A size between two steps takes the larger step's line; above 96px the line grows with the mark. */
+const lineFor = (px: number) => LOGO_STROKES.find((s) => px <= s.size)?.line ?? (4 * px) / 96;
 
 const VIEW_BOX = '-1.3 -0.55 34.6 34.6';
 const OUTLINE = [
@@ -25,10 +29,10 @@ export type LogoSize = keyof typeof SIZES | number;
 export type LogoVariant = 'filled' | 'outline' | 'color';
 
 type Props = {
-  /** A preset (xs, sm, md, lg, xl, xxl) or any pixel size. The wordmark and line width follow it. */
+  /** A preset (xxs, xs, sm, md, lg, xl, xxl) or any pixel size. The wordmark and line width follow it. */
   size?: LogoSize;
   variant?: LogoVariant;
-  /** Overrides the registered line width of the one-colour marks. */
+  /** Overrides the registered line width of the one-colour marks, in pixels. */
   stroke?: number;
   /** Show the "Diamotion" wordmark next to the mark. */
   wordmark?: boolean;
@@ -51,7 +55,8 @@ const COLOR = (
 /** The Diamotion mark (and optional wordmark). Server-safe: no hooks, no client code. */
 export function Logo({ size = 'md', variant = 'filled', stroke, wordmark = false, product, title = 'Diamotion', className = '' }: Props): ReactNode {
   const px = typeof size === 'number' ? size : SIZES[size];
-  const width = stroke ?? LOGO_STROKES.find((s) => px <= s.upTo)!.width;
+  // The paths are drawn in viewBox units, so the pixel width is scaled back into them.
+  const width = ((stroke ?? lineFor(px)) * Number(VIEW_BOX.split(' ')[2])) / px;
 
   const mark = (
     <svg
