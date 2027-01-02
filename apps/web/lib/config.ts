@@ -4,8 +4,6 @@ import { TEAM } from './team';
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ??
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000');
-/** The name as each script writes it, told to search engines beside "Diamotion". */
-export const BRAND_ALIASES = ['دايموشن', 'دایموشن', 'דיאמושן', 'डायमोशन', 'ダイアモーション', '다이아모션', 'Даймоушен', '戴莫申'];
 /** No accounts yet: set NEXT_PUBLIC_ACCOUNTS=on (web and studio) when there are. */
 export const ACCOUNTS = process.env.NEXT_PUBLIC_ACCOUNTS === 'on';
 /** Shown in the footer and told to search engines: the first person in content/team.json. */
