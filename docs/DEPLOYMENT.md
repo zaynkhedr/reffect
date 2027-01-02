@@ -1,6 +1,6 @@
 # Deployment (Vercel)
 
-Two projects from this repository. The public domain belongs to **web**: https://reffect-web.vercel.app
+Two projects from this repository. The public domain belongs to **web**: https://diamotion.vercel.app
 
 | Project | Root Directory | Environment variables |
 |---|---|---|

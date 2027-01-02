@@ -6,4 +6,4 @@ export const helpUrl = (locale: string) => process.env.NEXT_PUBLIC_HELP_URL ?? `
  * feedback dialog opens a prefilled new issue at NEXT_PUBLIC_FEEDBACK_ISSUES_URL.
  */
 export const FEEDBACK_URL = process.env.NEXT_PUBLIC_FEEDBACK_URL ?? null;
-export const FEEDBACK_ISSUES_URL = process.env.NEXT_PUBLIC_FEEDBACK_ISSUES_URL ?? 'https://github.com/zaynovich/reffect-feedback/issues/new';
+export const FEEDBACK_ISSUES_URL = process.env.NEXT_PUBLIC_FEEDBACK_ISSUES_URL ?? 'https://github.com/zaynovich/diamotion-feedback/issues/new';
