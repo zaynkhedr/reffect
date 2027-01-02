@@ -107,7 +107,7 @@ export function EditorPreview({ title }: { title: string }) {
       <div className="bg-canvas flex h-full min-h-0 flex-col overflow-hidden rounded-xl border border-[var(--card-line)] shadow-[var(--menu-shadow)]">
         <div className={appBar}>
           <span className="flex h-full w-14 shrink-0 items-center justify-center border-e border-[var(--site-line)]">
-            <span className={railButton}><Logo size={20} /></span>
+            <span className={railButton}><Logo size="sm" /></span>
           </span>
           <span className="truncate px-1 text-xs">{title}</span>
           <span className="text-fg-subtle hidden text-[11px] sm:inline">{t('saved')}</span>
