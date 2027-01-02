@@ -1,7 +1,7 @@
 'use client';
 
 import { Children, isValidElement, useEffect, useRef, useState, type ReactElement, type ReactNode } from 'react';
-import { CheckIcon } from '@reffect/design/react';
+import { CheckIcon } from '@diamotion/design/react';
 
 type Option = { value?: string | number; disabled?: boolean; children?: ReactNode };
 

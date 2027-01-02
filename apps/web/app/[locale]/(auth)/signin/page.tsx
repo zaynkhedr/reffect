@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   const t = await getTranslations({ locale, namespace: 'auth.signin' });
-  return { title: `${t('title')} \u00b7 Reffect` };
+  return { title: `${t('title')} \u00b7 Diamotion` };
 }
 
 export default async function Page({ params }: Props) {

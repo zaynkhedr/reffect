@@ -1,6 +1,6 @@
-import type { Id } from '@reffect/engine';
-import type { PictureFrame, VideoSource } from '@reffect/engine/host';
-import { ForwardFrameReader } from '@reffect/engine/media';
+import type { Id } from '@diamotion/engine';
+import type { PictureFrame, VideoSource } from '@diamotion/engine/host';
+import { ForwardFrameReader } from '@diamotion/engine/media';
 
 /**
  * Frames read continuously: each video clip on screen has a reader that decodes forward a few frames ahead in one stream,

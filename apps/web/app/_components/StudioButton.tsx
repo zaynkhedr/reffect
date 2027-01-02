@@ -1,5 +1,5 @@
 import { STUDIO_URL } from '@/lib/config';
-import { focusRing } from '@reffect/design/styles';
+import { focusRing } from '@diamotion/design/styles';
 
 /** The way into the product on the web. Desktop and mobile downloads will sit beside it. */
 export function StudioButton({ label }: { label: string }) {

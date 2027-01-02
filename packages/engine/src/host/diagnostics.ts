@@ -1,4 +1,4 @@
-// Capability detection and graceful fallback. Browser-only (entry "@reffect/engine/host"): src/core stays DOM-free.
+// Capability detection and graceful fallback. Browser-only (entry "@diamotion/engine/host"): src/core stays DOM-free.
 // Nothing here runs at import time; every probe is an explicit call.
 
 // ---- renderer: WebGL2 -> WebGL1 -> Canvas 2D --------------------------------------------------------------

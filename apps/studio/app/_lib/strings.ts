@@ -148,10 +148,10 @@ const en = {
   exportUntouched: 'Your project was not changed.',
   exportRetry: 'Back to settings',
   exportWatermark: 'Watermark',
-  exportWatermarkOn: 'Reffect logo',
+  exportWatermarkOn: 'Diamotion logo',
   exportWatermarkOff: 'None',
-  exportWatermarkNote: 'Free exports carry a small Reffect mark in the corner.',
-  exportWatermarkWhy: 'It helps keep Reffect free. Accounts and plans that remove it are not available yet.',
+  exportWatermarkNote: 'Free exports carry a small Diamotion mark in the corner.',
+  exportWatermarkWhy: 'It helps keep Diamotion free. Accounts and plans that remove it are not available yet.',
   exportAdLabel: 'Ad',
   exportAdWhy: 'Why am I seeing this?',
   exportTitle: 'Export video',
@@ -540,10 +540,10 @@ const ar: Strings = {
   exportUntouched: 'لم يتغير مشروعك.',
   exportRetry: 'العودة إلى الإعدادات',
   exportWatermark: 'العلامة المائية',
-  exportWatermarkOn: 'شعار Reffect',
+  exportWatermarkOn: 'شعار Diamotion',
   exportWatermarkOff: 'بلا',
-  exportWatermarkNote: 'التصديرات المجانية تحمل علامة Reffect صغيرة في الزاوية.',
-  exportWatermarkWhy: 'تساعد على إبقاء Reffect مجانياً. الحسابات والخطط التي تزيلها غير متاحة بعد.',
+  exportWatermarkNote: 'التصديرات المجانية تحمل علامة Diamotion صغيرة في الزاوية.',
+  exportWatermarkWhy: 'تساعد على إبقاء Diamotion مجانياً. الحسابات والخطط التي تزيلها غير متاحة بعد.',
   exportAdLabel: 'إعلان',
   exportAdWhy: 'لماذا أرى هذا؟',
   exportTitle: 'تصدير المقطع',
@@ -858,7 +858,7 @@ function load(locale: Locale): Promise<void> {
 
 // ---- active language: this browser's choice, the site's cookie (English and Arabic are what the site has), then the browser language
 const COOKIE = 'NEXT_LOCALE';
-const STORE_KEY = 'reffect.studio.locale';
+const STORE_KEY = 'diamotion.studio.locale';
 const isLocale = (v: unknown): v is Locale => typeof v === 'string' && Object.prototype.hasOwnProperty.call(LOCALES, v);
 
 /** The language from a browser language tag: "de-AT" gives de, "zh-Hans-CN" gives zh, "pt" gives pt-BR and "pt-AO" pt-PT. */

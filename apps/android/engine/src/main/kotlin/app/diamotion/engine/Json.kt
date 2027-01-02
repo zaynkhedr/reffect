@@ -1,5 +1,5 @@
 // A small JSON reader and writer, so the engine needs no library. Objects are maps, numbers are Long or Double.
-package app.reffect.engine
+package app.diamotion.engine
 
 object Json {
     fun parse(text: String): Any? = Reader(text).run { value().also { space(); require(at == text.length) { "trailing text at $at" } } }

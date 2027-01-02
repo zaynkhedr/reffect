@@ -1,5 +1,5 @@
-import { PlaybackClock } from '@reffect/engine/media';
-import type { AudioSegment, Id } from '@reffect/engine';
+import { PlaybackClock } from '@diamotion/engine/media';
+import type { AudioSegment, Id } from '@diamotion/engine';
 
 /** Decoding a whole file's sound into memory is fine for ordinary clips; past this size we leave the sound out. */
 const MAX_DECODE_BYTES = 400 * 1024 * 1024;

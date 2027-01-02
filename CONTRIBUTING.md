@@ -1,6 +1,6 @@
-# Contributing to Reffect
+# Contributing to Diamotion
 
-Thank you for your interest in Reffect.
+Thank you for your interest in Diamotion.
 
 **License.** The code is proprietary (see the License section of the README). Publishing the source does not
 grant a right to reuse or redistribute it. Agree on terms with the owner (@zaynovich) before contributing
@@ -30,13 +30,13 @@ The full process, including branches, patches and code review, is in [docs/PATCH
 pnpm typecheck
 pnpm test
 pnpm build
-pnpm --filter @reffect/design check
+pnpm --filter @diamotion/design check
 ```
 
 ## Standards
 
-- Looks and shared components come from `@reffect/design` ([docs/DESIGN.md](docs/DESIGN.md)).
-- `@reffect/engine` imports no UI framework ([docs/ENGINE.md](docs/ENGINE.md)).
+- Looks and shared components come from `@diamotion/design` ([docs/DESIGN.md](docs/DESIGN.md)).
+- `@diamotion/engine` imports no UI framework ([docs/ENGINE.md](docs/ENGINE.md)).
 - Text shown to people is translated in every language; code, comments and documentation are in English.
 - Use logical CSS properties so right-to-left languages work.
 - UTF-8 with LF line endings.

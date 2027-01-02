@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useStudio } from '../_state/studio';
-import { CheckIcon } from '@reffect/design/react';
+import { CheckIcon } from '@diamotion/design/react';
 
 /** The right-click menu. Whoever asks (a clip, a media item) hands in the rows; this only draws and places them. */
 export function ContextMenu() {

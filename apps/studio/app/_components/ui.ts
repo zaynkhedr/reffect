@@ -2,4 +2,4 @@
 export const isTouch = () => window.matchMedia('(pointer: coarse)').matches;
 
 /** Drag payload from the Media panel to the timeline. */
-export const MEDIA_MIME = 'application/x-reffect-media';
+export const MEDIA_MIME = 'application/x-diamotion-media';

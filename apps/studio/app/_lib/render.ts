@@ -1,12 +1,12 @@
-import type { FramePlan, Id } from '@reffect/engine';
-import { renderPlan as render, type VideoSource } from '@reffect/engine/host';
+import type { FramePlan, Id } from '@diamotion/engine';
+import { renderPlan as render, type VideoSource } from '@diamotion/engine/host';
 import { useStudio } from '../_state/studio';
 import { effects } from './effects';
 import { playbackFrame, pruneReaders, stopPlaybackReaders } from './playback';
 
-// The renderer lives in the engine (@reffect/engine/host). The studio tells it which effects exist, and where frames
+// The renderer lives in the engine (@diamotion/engine/host). The studio tells it which effects exist, and where frames
 // come from: random access for a paused frame or a scrub, continuous readers while playing.
-export { fontOf, textBox } from '@reffect/engine/host';
+export { fontOf, textBox } from '@diamotion/engine/host';
 
 export const renderPlan = (ctx: CanvasRenderingContext2D, plan: FramePlan, sources: Record<Id, VideoSource>, isCurrent: () => boolean): Promise<void> => {
   // Renders run one at a time, so nothing is drawing while the readers are changed here.

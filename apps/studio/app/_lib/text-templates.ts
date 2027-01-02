@@ -1,4 +1,4 @@
-import type { TextStyle, Transform } from '@reffect/engine';
+import type { TextStyle, Transform } from '@diamotion/engine';
 import { useSyncExternalStore } from 'react';
 import { DEFAULT_FONT } from './fonts';
 import { newId } from './id';
@@ -29,7 +29,7 @@ export const TEXT_TEMPLATES: (Template & { id: BuiltInId })[] = [
   { id: 'outline', style: { size: 0.075, weight: 900, shadow: null, stroke: { color: '#000000', width: 0.006 } } },
 ];
 
-const KEY = 'reffect.studio.text-templates';
+const KEY = 'diamotion.studio.text-templates';
 const NONE: Template[] = [];
 let cache: Template[] | null = null;
 const listeners = new Set<() => void>();

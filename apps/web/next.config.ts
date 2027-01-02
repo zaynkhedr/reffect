@@ -20,7 +20,7 @@ const config: NextConfig = {
       : ['signin', 'signup'].map((page) => ({ source: `/:locale/${page}`, destination: '/:locale', permanent: false }))),
   ],
   // The design package ships TypeScript source, so Next must compile it.
-  transpilePackages: ['@reffect/design'],
+  transpilePackages: ['@diamotion/design'],
   // Hide the Next.js development indicator badge.
   devIndicators: false,
   // Allow cross-origin asset loading during local/tunnel previews.

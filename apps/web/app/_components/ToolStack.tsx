@@ -2,10 +2,10 @@
 
 import { motion, useReducedMotion } from 'motion/react';
 import { useState } from 'react';
-import { motion as tokens } from '@reffect/design';
-import { Logo } from '@reffect/design/react';
+import { motion as tokens } from '@diamotion/design';
+import { Logo } from '@diamotion/design/react';
 
-/** Editing tools drawn as overlapping app icons, fanned around the Reffect mark. */
+/** Editing tools drawn as overlapping app icons, fanned around the Diamotion mark. */
 const ICONS = {
   trim: 'M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12',
   text: 'M5 7V5h14v2M12 5v14M9 19h6',

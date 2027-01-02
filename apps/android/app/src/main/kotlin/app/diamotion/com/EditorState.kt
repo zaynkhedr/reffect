@@ -1,19 +1,19 @@
-package app.reffect.com
+package app.diamotion.com
 
 import android.net.Uri
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import app.reffect.engine.Clip
-import app.reffect.engine.Command
-import app.reffect.engine.History
-import app.reffect.engine.Kind
-import app.reffect.engine.Project
-import app.reffect.engine.SCHEMA_VERSION
-import app.reffect.engine.apply
-import app.reffect.engine.groupShift
-import app.reffect.engine.projectOf
-import app.reffect.engine.toJson
+import app.diamotion.engine.Clip
+import app.diamotion.engine.Command
+import app.diamotion.engine.History
+import app.diamotion.engine.Kind
+import app.diamotion.engine.Project
+import app.diamotion.engine.SCHEMA_VERSION
+import app.diamotion.engine.apply
+import app.diamotion.engine.groupShift
+import app.diamotion.engine.projectOf
+import app.diamotion.engine.toJson
 import java.io.File
 import java.util.UUID
 
@@ -176,7 +176,7 @@ class EditorState(private val file: File) {
     fun addEffect(name: String, at: Long) {
         var start = at
         for (e in effects) if (start < e.end && e.start < start + TEXT_LENGTH) start = e.end
-        val effect = mapOf("id" to id(), "effect" to "reffect.$name", "enabled" to true, "version" to "1.0.0", "params" to mapOf("intensity" to 100L))
+        val effect = mapOf("id" to id(), "effect" to "diamotion.$name", "enabled" to true, "version" to "1.0.0", "params" to mapOf("intensity" to 100L))
         val clip = Clip(id(), Kind.EFFECT, start, TEXT_LENGTH, extra = mapOf("effects" to listOf(effect)))
         history.commit(Command.AddClip(EFFECTS, clip))
         refresh()

@@ -1,5 +1,5 @@
 // Mirrors packages/engine/src/core (schema 3). Times are whole microseconds.
-package app.reffect.engine
+package app.diamotion.engine
 
 import kotlin.math.abs
 import kotlin.math.roundToLong

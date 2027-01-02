@@ -3,12 +3,12 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
-import { motion as tokens } from '@reffect/design';
+import { motion as tokens } from '@diamotion/design';
 import { Link } from '@/i18n/navigation';
 import { requestCode, verifyCode } from '@/lib/auth/client';
 import { SOCIAL_PROVIDERS } from '@/lib/auth/providers';
 import { STUDIO_URL } from '@/lib/config';
-import { fieldBase, focusRing, focusRingError, linkFocus, primaryBtn, secondaryBtn } from '@reffect/design/styles';
+import { fieldBase, focusRing, focusRingError, linkFocus, primaryBtn, secondaryBtn } from '@diamotion/design/styles';
 import { GoogleIcon } from './GoogleIcon';
 import { OtpInput } from './OtpInput';
 

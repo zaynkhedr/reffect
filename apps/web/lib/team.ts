@@ -14,7 +14,7 @@ export interface Member {
   bio: Localized;
 }
 
-/** The people behind Reffect. To add someone, add an entry to content/team.json. */
+/** The people behind Diamotion. To add someone, add an entry to content/team.json. */
 export const TEAM: Member[] = data;
 
 export const localized = (text: Localized, locale: string) => text[locale] ?? text.en;

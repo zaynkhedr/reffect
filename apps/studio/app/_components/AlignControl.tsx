@@ -1,8 +1,8 @@
 'use client';
 
-import { ArrowIcon, CenterIcon } from '@reffect/design/react';
-import type { AlignX, AlignY, Margins } from '@reffect/engine';
-import { actionBtn, valueBox } from '@reffect/design/styles';
+import { ArrowIcon, CenterIcon } from '@diamotion/design/react';
+import type { AlignX, AlignY, Margins } from '@diamotion/engine';
+import { actionBtn, valueBox } from '@diamotion/design/styles';
 import { useState } from 'react';
 import { T } from '../_lib/strings';
 

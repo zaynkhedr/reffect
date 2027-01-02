@@ -2,8 +2,8 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Reffect',
-    short_name: 'Reffect',
+    name: 'Diamotion',
+    short_name: 'Diamotion',
     description: 'Professional video editing for creators.',
     start_url: '/',
     display: 'standalone',

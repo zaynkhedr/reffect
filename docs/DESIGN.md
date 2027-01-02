@@ -1,4 +1,4 @@
-# Design system: `@reffect/design`
+# Design system: `@diamotion/design`
 
 The single source of the look of the site (`apps/web`) and the studio (`apps/studio`). A change made here reaches both.
 
@@ -14,8 +14,8 @@ The single source of the look of the site (`apps/web`) and the studio (`apps/stu
 | Dark and light behaviour | `theme.ts` |
 
 ```bash
-pnpm --filter @reffect/design build   # writes theme.css from tokens.ts (never edit it by hand)
-pnpm --filter @reffect/design check   # fails when theme.css is stale
+pnpm --filter @diamotion/design build   # writes theme.css from tokens.ts (never edit it by hand)
+pnpm --filter @diamotion/design check   # fails when theme.css is stale
 pnpm typecheck
 ```
 
@@ -23,16 +23,16 @@ pnpm typecheck
 
 ```css
 @import "tailwindcss";
-@import "@reffect/design/theme.css";
-@import "@reffect/design/wash.css";   /* site only: the studio uses flat surfaces */
-@import "@reffect/design/ui.css";   /* also makes Tailwind read the classes in styles.ts and react/ */
+@import "@diamotion/design/theme.css";
+@import "@diamotion/design/wash.css";   /* site only: the studio uses flat surfaces */
+@import "@diamotion/design/ui.css";   /* also makes Tailwind read the classes in styles.ts and react/ */
 ```
 
 ```ts
-import { color, motion } from '@reffect/design';
-import { iconBtn } from '@reffect/design/styles';
-import { Logo } from '@reffect/design/react';
-import { themeScript } from '@reffect/design/theme';
+import { color, motion } from '@diamotion/design';
+import { iconBtn } from '@diamotion/design/styles';
+import { Logo } from '@diamotion/design/react';
+import { themeScript } from '@diamotion/design/theme';
 ```
 
 The package ships TypeScript source, so each app lists it in `transpilePackages`.
@@ -87,7 +87,7 @@ are for drawing over footage only. Timeline signals (`track`): `audio` cyan, `te
 
 ### Loading
 
-`Skeleton`, `SkeletonText` and `SkeletonRegion` from `@reffect/design/react`. Blocks are still and flat, and
+`Skeleton`, `SkeletonText` and `SkeletonRegion` from `@diamotion/design/react`. Blocks are still and flat, and
 follow the measurements of the screen that is coming. A screen keeps its own layout next to its components.
 
 ### `wash.css`
@@ -189,7 +189,7 @@ full at the top and clear at the bottom. It stays when the system asks for less 
 
 ### 7.2 Studio projects page
 
-- Header: the mark, then "Reffect" in the sans face and "Web" in the serif face and `crimson` (`Logo` with
+- Header: the mark, then "Diamotion" in the sans face and "Web" in the serif face and `crimson` (`Logo` with
   `product`). "Web" names the edition and is not translated.
 - Toolbar: selection style 1 for the project sets; the search field followed by selection style 2 for sorting.
 - Cards are separate, without ruled cells: a 16:9 thumbnail with a `line` border and `xl` corners, then the name and

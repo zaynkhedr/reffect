@@ -2,7 +2,7 @@
 
 import { T } from '../_lib/strings';
 import { Modal } from './Modal';
-import { dangerBtn, pillPrimary, pillSecondary } from '@reffect/design/styles';
+import { dangerBtn, pillPrimary, pillSecondary } from '@diamotion/design/styles';
 
 /** A question before something that cannot be undone. Cancel has the focus, so Enter never confirms by accident. */
 export function ConfirmModal({ title, body, confirmLabel, danger = false, onConfirm, onClose }: { title: string; body: string; confirmLabel: string; danger?: boolean; onConfirm(): void; onClose(): void }) {

@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { T } from '../_lib/strings';
 import { useStudio, ZOOM_DEFAULT, ZOOM_MAX, ZOOM_MIN } from '../_state/studio';
-import { SearchIcon } from '@reffect/design/react';
-import { pillSecondary, sectionLabel, valueBox } from '@reffect/design/styles';
+import { SearchIcon } from '@diamotion/design/react';
+import { pillSecondary, sectionLabel, valueBox } from '@diamotion/design/styles';
 
 const MENU_W = 288;
 const LOG_RANGE = Math.log(ZOOM_MAX / ZOOM_MIN);

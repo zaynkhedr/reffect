@@ -7,17 +7,17 @@ export type LogoSize = keyof typeof SIZES | number;
 type Props = {
   /** A preset (xs, sm, md, lg, xl) or any pixel size. The wordmark scales with it. */
   size?: LogoSize;
-  /** Show the "Reffect" wordmark next to the mark. */
+  /** Show the "Diamotion" wordmark next to the mark. */
   wordmark?: boolean;
-  /** A product name after the wordmark, in the serif face and crimson at the same size and weight, as in "Reffect Web". */
+  /** A product name after the wordmark, in the serif face and crimson at the same size and weight, as in "Diamotion Web". */
   product?: string;
   /** Accessible name when only the mark is shown. */
   title?: string;
   className?: string;
 };
 
-/** The Reffect mark (and optional wordmark). Server-safe: no hooks, no client code. */
-export function Logo({ size = 'md', wordmark = false, product, title = 'Reffect', className = '' }: Props): ReactNode {
+/** The Diamotion mark (and optional wordmark). Server-safe: no hooks, no client code. */
+export function Logo({ size = 'md', wordmark = false, product, title = 'Diamotion', className = '' }: Props): ReactNode {
   const px = typeof size === 'number' ? size : SIZES[size];
 
   const mark = (
@@ -42,7 +42,7 @@ export function Logo({ size = 'md', wordmark = false, product, title = 'Reffect'
     <span dir="ltr" className={`inline-flex items-center ${className}`} style={{ gap: px * 0.3 }}>
       {mark}
       <span className="font-semibold tracking-tight" style={{ fontSize: px * 0.64, lineHeight: 1 }}>
-        Reffect
+        Diamotion
         {product && <span className="text-crimson font-serif"> {product}</span>}
       </span>
     </span>

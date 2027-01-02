@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const FORBIDDEN = [
   /^react($|\/)/, /^react-dom($|\/)/, /^next($|\/)/, /^next-intl($|\/)/,
-  /^motion($|\/)/, /^tailwindcss($|\/)/, /^@reffect\/(?!engine($|\/))/,
+  /^motion($|\/)/, /^tailwindcss($|\/)/, /^@diamotion\/(?!engine($|\/))/,
 ];
 const srcRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../src');
 

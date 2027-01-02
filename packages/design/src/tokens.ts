@@ -1,6 +1,6 @@
 /**
- * Reffect design tokens: the single source of truth.
- * `src/theme.css` is generated from this file (`pnpm --filter @reffect/design build`).
+ * Diamotion design tokens: the single source of truth.
+ * `src/theme.css` is generated from this file (`pnpm --filter @diamotion/design build`).
  * Use these values from TypeScript where CSS variables are not reachable
  * (canvas drawing in the engine, Motion animations, tests).
  */

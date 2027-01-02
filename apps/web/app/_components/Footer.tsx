@@ -2,7 +2,7 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { SocialLinks } from '@/app/_components/SocialLinks';
 import { STUDIO_URL } from '@/lib/config';
-import { Logo } from '@reffect/design/react';
+import { Logo } from '@diamotion/design/react';
 
 const link = 'text-sm text-fg-muted hover:text-fg';
 
@@ -37,7 +37,7 @@ export function Footer() {
           </>)}
         </div>
         <div className="mt-16 flex flex-wrap items-center justify-between gap-4">
-          <p className="text-xs text-fg-subtle"><bdi dir="ltr">© {new Date().getFullYear()} Reffect.</bdi> {t('rights')}</p>
+          <p className="text-xs text-fg-subtle"><bdi dir="ltr">© {new Date().getFullYear()} Diamotion.</bdi> {t('rights')}</p>
           <SocialLinks />
         </div>
       </div>

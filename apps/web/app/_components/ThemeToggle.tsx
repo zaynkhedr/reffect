@@ -1,8 +1,8 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { ThemeToggle as Toggle } from '@reffect/design/react';
-import { focusRing } from '@reffect/design/styles';
+import { ThemeToggle as Toggle } from '@diamotion/design/react';
+import { focusRing } from '@diamotion/design/styles';
 
 /** The shared toggle, named in the page's language. */
 export function ThemeToggle() {

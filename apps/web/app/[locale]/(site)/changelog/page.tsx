@@ -20,7 +20,7 @@ const STATUS = {
 } as const;
 
 // Latin terms keep their own direction, so that "C++" stays "C++" inside right-to-left text.
-const TERMS = /(@reffect\/engine|Fungus Framework|C\+\+)/;
+const TERMS = /(@diamotion\/engine|Fungus Framework|C\+\+)/;
 const isolate = (text: string): ReactNode =>
   text.split(TERMS).map((part, i) => (i % 2 ? <bdi key={i} dir="ltr">{part}</bdi> : part));
 

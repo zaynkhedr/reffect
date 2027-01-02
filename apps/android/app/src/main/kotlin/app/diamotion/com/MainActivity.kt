@@ -1,4 +1,4 @@
-package app.reffect.com
+package app.diamotion.com
 
 import android.content.ContentValues
 import android.content.Context
@@ -28,13 +28,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.shape.CircleShape
 import kotlin.math.roundToInt
 import androidx.media3.common.Player
-import app.reffect.engine.adjustmentAt
+import app.diamotion.engine.adjustmentAt
 import androidx.media3.effect.RgbMatrix
 import androidx.media3.effect.MatrixTransformation
 import androidx.media3.common.Effect
 import android.graphics.Matrix
-import app.reffect.engine.Kind
-import app.reffect.engine.Clip
+import app.diamotion.engine.Kind
+import app.diamotion.engine.Clip
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.platform.LocalFocusManager
@@ -108,7 +108,7 @@ class MainActivity : ComponentActivity() {
 
 private fun composition(state: EditorState, height: Int, font: FontSpan): Composition {
     val scale = height / 1920f
-    val mark = SpannableString("Reffect").apply {
+    val mark = SpannableString("Diamotion").apply {
         setSpan(AbsoluteSizeSpan((64 * scale).toInt()), 0, length, 0)
         setSpan(ForegroundColorSpan(android.graphics.Color.WHITE), 0, length, 0)
         setSpan(font, 0, length, 0)
@@ -153,7 +153,7 @@ private fun composition(state: EditorState, height: Int, font: FontSpan): Compos
 
 /** Exports at 1080x1920 and copies the file where the gallery sees it. */
 private fun export(context: Context, state: EditorState, done: (Boolean) -> Unit) {
-    val out = File(context.getExternalFilesDir(null), "reffect-${System.currentTimeMillis()}.mp4")
+    val out = File(context.getExternalFilesDir(null), "diamotion-${System.currentTimeMillis()}.mp4")
     Transformer.Builder(context).setVideoMimeType(MimeTypes.VIDEO_H264).addListener(object : Transformer.Listener {
         override fun onCompleted(composition: Composition, exportResult: ExportResult) = done(runCatching { publish(context, out) }.isSuccess)
         override fun onError(composition: Composition, exportResult: ExportResult, exportException: ExportException) = done(false)
@@ -406,7 +406,7 @@ private fun Editor(state: EditorState, onBack: () -> Unit) {
                                 if (words) Box(Modifier.padding(horizontal = 20.dp, vertical = 4.dp)) { Label(c.extra["text"] as? String ?: "", size = 11) }
                                 if (c.kind == Kind.EFFECT) Box(Modifier.padding(horizontal = 20.dp, vertical = 4.dp)) {
                                     val effect = ((c.extra["effects"] as? List<*>)?.firstOrNull() as? Map<*, *>)?.get("effect") as? String
-                                    EFFECT_LABELS[effect?.removePrefix("reffect.")]?.let { Label(stringResource(it), size = 11) }
+                                    EFFECT_LABELS[effect?.removePrefix("diamotion.")]?.let { Label(stringResource(it), size = 11) }
                                 }
                                 if (chosen) {
                                     Box(Modifier.align(Alignment.CenterStart).width(16.dp).fillMaxHeight().background(Color.White).dragging(1))

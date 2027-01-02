@@ -2,8 +2,8 @@
 
 import { getSession, SITE_URL } from '../_lib/session';
 import { T, useLocale } from '../_lib/strings';
-import { UserIcon } from '@reffect/design/react';
-import { pillSecondary } from '@reffect/design/styles';
+import { UserIcon } from '@diamotion/design/react';
+import { pillSecondary } from '@diamotion/design/styles';
 
 /**
  * Hidden until NEXT_PUBLIC_ACCOUNTS=on. Sign in (and create account) for a visitor; the studio works without either. `compact` is the editor's version:

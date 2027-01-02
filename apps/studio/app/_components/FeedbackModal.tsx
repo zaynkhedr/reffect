@@ -1,13 +1,13 @@
 'use client';
 
-import { Checkbox } from '@reffect/design/react';
+import { Checkbox } from '@diamotion/design/react';
 import { useState } from 'react';
 import { collectDiagnostics } from '../_lib/diagnostics';
 import { FEEDBACK_ISSUES_URL, FEEDBACK_URL } from '../_lib/links';
 import { T, useLocale } from '../_lib/strings';
 import { useStudio } from '../_state/studio';
 import { Modal } from './Modal';
-import { pillPrimary, pillSecondary, textArea } from '@reffect/design/styles';
+import { pillPrimary, pillSecondary, textArea } from '@diamotion/design/styles';
 
 const ISSUE_BODY_LIMIT = 5000; // a link that is too long is refused by the browser or the site
 const MAX = 4000;

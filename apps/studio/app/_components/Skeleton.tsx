@@ -1,5 +1,5 @@
-import { Skeleton, SkeletonRegion, SkeletonText } from '@reffect/design/react';
-import { appBar, column, rail } from '@reffect/design/styles';
+import { Skeleton, SkeletonRegion, SkeletonText } from '@diamotion/design/react';
+import { appBar, column, rail } from '@diamotion/design/styles';
 
 // The studio's screens while they load, built from the design system's blocks and measured like the real ones.
 

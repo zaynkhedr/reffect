@@ -1,4 +1,4 @@
-import type { Id, Project } from '@reffect/engine';
+import type { Id, Project } from '@diamotion/engine';
 import type { FontData } from './export-fonts';
 import type { ExportFormatId } from './export-formats';
 import type { ExportStage, Sound } from './export-types';

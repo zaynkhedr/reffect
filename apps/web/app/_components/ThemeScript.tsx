@@ -1,6 +1,6 @@
 'use client';
 
-import { themeScript } from '@reffect/design/theme';
+import { themeScript } from '@diamotion/design/theme';
 
 /**
  * Applies the theme before the first paint. The server sends a script the browser runs; React renders it again on

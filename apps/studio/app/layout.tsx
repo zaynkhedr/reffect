@@ -1,4 +1,4 @@
-import { themeScript } from '@reffect/design/theme';
+import { themeScript } from '@diamotion/design/theme';
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { Analytics } from '@vercel/analytics/next';
@@ -6,7 +6,7 @@ import { localeScript } from './_lib/locale-script';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Reffect Studio',
+  title: 'Diamotion Studio',
   description: 'Professional video editing for creators.',
 };
 

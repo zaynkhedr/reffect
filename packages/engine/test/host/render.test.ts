@@ -42,13 +42,13 @@ const render = async (effects: EffectInstance[], progress: number) => {
 
 describe('adjustment layers in renderPlan', () => {
   it('draw nothing but the black background when they change nothing', async () => {
-    const log = await render([inst('reffect.fade', { intensity: 100 })], 0); // fade at the start of its clip: transparent
+    const log = await render([inst('diamotion.fade', { intensity: 100 })], 0); // fade at the start of its clip: transparent
     expect(log.filter((c) => c.op === 'fillRect').length).toBe(1);
     expect(log.some((c) => c.op === 'drawImage')).toBe(false);
   });
 
   it('lay black over the picture for a fade, as opaque as the progress', async () => {
-    const log = await render([inst('reffect.fade', { intensity: 100 })], 0.5);
+    const log = await render([inst('diamotion.fade', { intensity: 100 })], 0.5);
     const overlay = log.filter((c) => c.op === 'fillRect')[1]!;
     expect(overlay.fill).toBe('#000000');
     expect(overlay.alpha).toBeCloseTo(0.5, 6);
@@ -56,12 +56,12 @@ describe('adjustment layers in renderPlan', () => {
   });
 
   it('lay white over it for a flash', async () => {
-    const log = await render([inst('reffect.flash', { intensity: 100 })], 0);
+    const log = await render([inst('diamotion.flash', { intensity: 100 })], 0);
     expect(log.filter((c) => c.op === 'fillRect')[1]).toMatchObject({ fill: '#ffffff', alpha: 1 });
   });
 
   it('copy the picture and redraw it larger for a zoom', async () => {
-    const log = await render([inst('reffect.zoom-in', { intensity: 100 })], 1);
+    const log = await render([inst('diamotion.zoom-in', { intensity: 100 })], 1);
     const scale = log.find((c) => c.op === 'scale')!;
     expect(scale.args[0]).toBeCloseTo(1.35, 6);
     expect(log.filter((c) => c.op === 'drawImage').length).toBe(1);
@@ -69,7 +69,7 @@ describe('adjustment layers in renderPlan', () => {
   });
 
   it('draw three colour copies added together for an RGB split', async () => {
-    const log = await render([inst('reffect.rgb-split', { intensity: 100 })], 0.5);
+    const log = await render([inst('diamotion.rgb-split', { intensity: 100 })], 0.5);
     const draws = log.filter((c) => c.op === 'drawImage');
     expect(draws.length).toBe(3);
     expect(draws.every((c) => c.composite === 'lighter')).toBe(true);
@@ -79,8 +79,8 @@ describe('adjustment layers in renderPlan', () => {
   });
 
   it('shake the picture from the time on the timeline: the same time gives the same frame', async () => {
-    const a = await render([inst('reffect.shake', { intensity: 100 })], 0.2);
-    const b = await render([inst('reffect.shake', { intensity: 100 })], 0.9);
+    const a = await render([inst('diamotion.shake', { intensity: 100 })], 0.2);
+    const b = await render([inst('diamotion.shake', { intensity: 100 })], 0.9);
     expect(a.filter((c) => c.op === 'translate')).toEqual(b.filter((c) => c.op === 'translate'));
   });
 
@@ -90,7 +90,7 @@ describe('adjustment layers in renderPlan', () => {
   });
 
   it('run filters over the whole picture when the canvas supports them, and skip them when it does not', async () => {
-    const blur = [inst('reffect.blur', { radius: 10 })];
+    const blur = [inst('diamotion.blur', { radius: 10 })];
     expect((await render(blur, 0)).some((c) => c.op === 'drawImage')).toBe(false); // no CSS filter support here: nothing to draw
     class FakeCanvas2D {}
     (FakeCanvas2D.prototype as unknown as { filter: string }).filter = '';

@@ -1,11 +1,11 @@
-# @reffect/design
+# @diamotion/design
 
-Brand tokens for Reffect. `src/tokens.ts` is the source of truth; `src/theme.css` is generated
+Brand tokens for Diamotion. `src/tokens.ts` is the source of truth; `src/theme.css` is generated
 from it for Tailwind v4.
 
 ```bash
-pnpm --filter @reffect/design build   # regenerate src/theme.css
-pnpm --filter @reffect/design check   # fail if theme.css is stale (use in CI)
+pnpm --filter @diamotion/design build   # regenerate src/theme.css
+pnpm --filter @diamotion/design check   # fail if theme.css is stale (use in CI)
 ```
 
 ## Use
@@ -14,12 +14,12 @@ In a Tailwind v4 stylesheet:
 
 ```css
 @import "tailwindcss";
-@import "@reffect/design/theme.css";
+@import "@diamotion/design/theme.css";
 ```
 
 Then use utilities such as `bg-bg`, `bg-panel`, `text-fg`, `text-fg-muted`, `border-line`,
 `text-cyan`, `bg-track-audio`, `rounded-lg`, `ease-standard`.
-In TypeScript: `import { color, track, motion } from "@reffect/design"`.
+In TypeScript: `import { color, track, motion } from "@diamotion/design"`.
 
 The default Tailwind palette is removed on purpose (`--color-*: initial`), so every color in
 the product comes from this file.
@@ -58,15 +58,15 @@ the product comes from this file.
 
 ## Shared look
 
-`@reffect/design/ui.css` holds what both apps draw the same way: the hairline colour, shadows, raised
+`@diamotion/design/ui.css` holds what both apps draw the same way: the hairline colour, shadows, raised
 tiles, headlines, and the `menu-surface` / `menu-item` utilities every dropdown uses.
-`@reffect/design/theme` is the one dark/light behaviour: the script for before the first paint,
+`@diamotion/design/theme` is the one dark/light behaviour: the script for before the first paint,
 `toggleTheme` and `watchTheme`.
 
 ## Components and recipes
 
-- `@reffect/design/styles`: every shared class recipe (buttons, fields, the editor's grid, timeline colours).
-- `@reffect/design/react`: Logo, icons, ThemeToggle, Tooltip layer, ResizeHandle, Switch, WindowFrame, loading placeholders, tool tiles.
+- `@diamotion/design/styles`: every shared class recipe (buttons, fields, the editor's grid, timeline colours).
+- `@diamotion/design/react`: Logo, icons, ThemeToggle, Tooltip layer, ResizeHandle, Switch, WindowFrame, loading placeholders, tool tiles.
 - Selection controls come in two styles: separate tabs (`tabs`, `tab`) and the segmented control (`segmented`, `segment`).
 
 Change a look here and both apps follow. Components here take text as props and never read an app's state.

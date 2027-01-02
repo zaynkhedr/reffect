@@ -55,7 +55,7 @@ export type ParamValue = number | string | boolean;
 export interface EffectInstance {
   /** Unique within its clip. */
   id: Id;
-  /** The definition's id, for example "reffect.blur". */
+  /** The definition's id, for example "diamotion.blur". */
   effect: string;
   /** Off keeps the settings but draws without it. */
   enabled: boolean;

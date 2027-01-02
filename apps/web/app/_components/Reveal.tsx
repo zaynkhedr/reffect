@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion } from 'motion/react';
 import type { ReactNode } from 'react';
-import { motion as tokens } from '@reffect/design';
+import { motion as tokens } from '@diamotion/design';
 
 /** Fade-and-rise entrance for UI chrome. Respects prefers-reduced-motion. */
 export function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {

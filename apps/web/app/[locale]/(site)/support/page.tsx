@@ -5,8 +5,8 @@ import { use } from 'react';
 import { TextPage, TextSection } from '@/app/_components/TextPage';
 import { routing } from '@/i18n/routing';
 import { FOUNDER } from '@/lib/config';
-import { Disclosure } from '@reffect/design/react';
-import { focusRing } from '@reffect/design/styles';
+import { Disclosure } from '@diamotion/design/react';
+import { focusRing } from '@diamotion/design/styles';
 
 /** Public reports, the same place the studio's feedback dialog opens. */
 const REPORT_URL = 'https://github.com/zaynovich/reffect-feedback/issues/new';
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: 'support' });
   const languages = Object.fromEntries(routing.locales.map((l) => [l, `/${l}/support`]));
   return {
-    title: `${t('title')} | Reffect`,
+    title: `${t('title')} | Diamotion`,
     description: t('lead'),
     alternates: { canonical: `/${locale}/support`, languages: { ...languages, 'x-default': `/${routing.defaultLocale}/support` } },
   };

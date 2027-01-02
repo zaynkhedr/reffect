@@ -41,7 +41,7 @@ export type EffectTarget = 'video' | 'text' | 'adjustment';
 export interface EffectDefinition {
   /** Version of this file format. */
   format: 1;
-  /** "namespace.name", lower case: "reffect.blur", "someone.glow". */
+  /** "namespace.name", lower case: "diamotion.blur", "someone.glow". */
   id: string;
   /** major.minor.patch */
   version: string;

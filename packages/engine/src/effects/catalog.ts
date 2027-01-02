@@ -8,8 +8,8 @@ const amount = (label: Names, min: number, max: number, def: number, unit: Param
 });
 
 const filter = (id: string, name: Names, category: EffectCategory, p: ParamDef, fn: FilterFn, mul?: number): EffectDefinition => ({
-  format: 1, id: `reffect.${id}`, version: '1.0.0', name, category,
-  author: { name: 'Reffect' },
+  format: 1, id: `diamotion.${id}`, version: '1.0.0', name, category,
+  author: { name: 'Diamotion' },
   params: [p],
   render: { type: 'filter', passes: [{ fn, amount: { param: p.id, ...(mul ? { mul } : {}) } }] },
 });
@@ -27,10 +27,10 @@ const BASE_EFFECTS: EffectDefinition[] = [
   filter('sepia', { en: 'Sepia', ar: 'سيبيا' }, 'stylize', amount(AMOUNT, 0, 100, 100, '%'), 'sepia', 0.01),
   filter('invert', { en: 'Invert', ar: 'عكس الألوان' }, 'stylize', amount(AMOUNT, 0, 100, 100, '%'), 'invert', 0.01),
   {
-    format: 1, id: 'reffect.chroma-key', version: '1.0.0',
+    format: 1, id: 'diamotion.chroma-key', version: '1.0.0',
     name: { en: 'Remove background', ar: 'إزالة الخلفية' },
     description: { en: 'Makes a green or blue screen transparent.', ar: 'يجعل الخلفية الخضراء أو الزرقاء شفافة.' },
-    category: 'keying', author: { name: 'Reffect' }, targets: ['video'],
+    category: 'keying', author: { name: 'Diamotion' }, targets: ['video'],
     params: [
       { id: 'color', type: 'color', label: { en: 'Key color', ar: 'لون المفتاح' }, default: '#00FF00' },
       { id: 'similarity', type: 'number', label: { en: 'Similarity', ar: 'التشابه' }, min: 0, max: 100, default: 40, step: 1, unit: '%' },
@@ -41,8 +41,8 @@ const BASE_EFFECTS: EffectDefinition[] = [
 ];
 
 const timed = (id: string, name: Names, description: Names, category: EffectCategory, renderer: 'zoom-in' | 'rgb-split' | 'shake' | 'flash' | 'fade'): EffectDefinition => ({
-  format: 1, id: `reffect.${id}`, version: '1.0.0', name, description, category,
-  author: { name: 'Reffect' }, targets: ['adjustment'],
+  format: 1, id: `diamotion.${id}`, version: '1.0.0', name, description, category,
+  author: { name: 'Diamotion' }, targets: ['adjustment'],
   params: [{ id: 'intensity', type: 'number', label: { en: 'Intensity', ar: 'الشدة' }, min: 0, max: 200, default: 100, step: 1, unit: '%' }],
   render: { type: 'builtin', name: renderer },
 });

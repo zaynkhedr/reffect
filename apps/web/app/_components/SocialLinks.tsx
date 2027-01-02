@@ -1,5 +1,5 @@
 import { FOUNDER } from '@/lib/config';
-import { focusRing } from '@reffect/design/styles';
+import { focusRing } from '@diamotion/design/styles';
 
 /** One-colour marks, drawn in the text colour. */
 const NETWORKS = [

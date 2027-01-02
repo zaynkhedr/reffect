@@ -12,7 +12,7 @@ const config: NextConfig = {
   basePath: '/studio',
   env: { NEXT_PUBLIC_APP_VERSION: version },
   // Both packages ship TypeScript source, so Next must compile them.
-  transpilePackages: ['@reffect/design', '@reffect/engine'],
+  transpilePackages: ['@diamotion/design', '@diamotion/engine'],
   // Hide the Next.js development indicator badge.
   devIndicators: false,
   // Allow cross-origin asset loading during local/tunnel previews.

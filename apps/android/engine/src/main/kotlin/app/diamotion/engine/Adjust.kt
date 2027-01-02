@@ -1,5 +1,5 @@
 // Mirrors packages/engine/src/effects/adjust.ts: what an effect layer does to the picture at one instant.
-package app.reffect.engine
+package app.diamotion.engine
 
 import kotlin.math.PI
 import kotlin.math.sin
@@ -35,7 +35,7 @@ fun adjustmentAt(layers: List<Clip>, at: Long): Adjustment {
         for (e in (layer.extra["effects"] as? List<*>).orEmpty().filterIsInstance<Map<*, *>>()) {
             if (e["enabled"] != true) continue
             val percent = ((e["params"] as? Map<*, *>)?.get("intensity") as? Number)?.toDouble() ?: 100.0
-            val a = adjustmentFor((e["effect"] as String).removePrefix("reffect."), percent / 100, (at - layer.start).toDouble() / layer.duration, at / 1e6)
+            val a = adjustmentFor((e["effect"] as String).removePrefix("diamotion."), percent / 100, (at - layer.start).toDouble() / layer.duration, at / 1e6)
             out = Adjustment(out.scale * a.scale, out.dx + a.dx, out.dy + a.dy, 1 - (1 - out.white) * (1 - a.white), 1 - (1 - out.black) * (1 - a.black))
         }
     }

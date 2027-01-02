@@ -1,10 +1,10 @@
 {
-  "name": "@reffect/design",
+  "name": "@diamotion/design",
   "version": "1.1.0",
   "private": true,
   "license": "UNLICENSED",
   "type": "module",
-  "description": "Reffect brand tokens: one source of truth for CSS (Tailwind v4) and TypeScript.",
+  "description": "Diamotion brand tokens: one source of truth for CSS (Tailwind v4) and TypeScript.",
   "exports": {
     ".": "./src/tokens.ts",
     "./theme.css": "./src/theme.css",

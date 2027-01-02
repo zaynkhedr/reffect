@@ -7,7 +7,7 @@ const line = (name: string, value: string) => `  --${name}: ${value};`;
 
 const lines: string[] = [];
 
-// Brand discipline: drop Tailwind's default palette so only Reffect colors exist.
+// Brand discipline: drop Tailwind's default palette so only Diamotion colors exist.
 lines.push('  --color-*: initial;');
 lines.push(line('color-transparent', 'transparent'));
 lines.push(line('color-current', 'currentColor'));
@@ -27,7 +27,7 @@ const lightLines = Object.entries(light).map(([k, v]) => line(`color-${kebab(k)}
 const langRules = Object.entries(fontByLang).map(([lang, f]) => `[lang|='${lang}'] {\n${line('font-sans', f.sans)}\n${line('font-serif', f.serif)}\n  font-family: var(--font-sans);\n}`);
 
 const css = `/* GENERATED from src/tokens.ts. Do not edit by hand. */
-/* Run: pnpm --filter @reffect/design build */
+/* Run: pnpm --filter @diamotion/design build */
 
 @theme {
 ${lines.join('\n')}
@@ -47,7 +47,7 @@ const out = fileURLToPath(new URL('../src/theme.css', import.meta.url));
 if (process.argv.includes('--check')) {
   const current = existsSync(out) ? readFileSync(out, 'utf8') : '';
   if (current !== css) {
-    console.error('theme.css is out of date. Run: pnpm --filter @reffect/design build');
+    console.error('theme.css is out of date. Run: pnpm --filter @diamotion/design build');
     process.exit(1);
   }
   console.log('theme.css is up to date');

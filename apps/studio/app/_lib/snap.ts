@@ -1,4 +1,4 @@
-import { snapSpan, type Id, type SnapHit, type Us } from '@reffect/engine';
+import { snapSpan, type Id, type SnapHit, type Us } from '@diamotion/engine';
 import { useStudio } from '../_state/studio';
 
 /**

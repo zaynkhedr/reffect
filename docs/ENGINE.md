@@ -1,4 +1,4 @@
-# Reffect engine: contract (v1.0.0)
+# Diamotion engine: contract (v1.0.0)
 
 The engine is the product. The studio (and later the mobile app, the desktop app and the public API)
 are clients that drive it. This document is the contract between them. When code and this file
@@ -19,13 +19,13 @@ disagree, fix one of them in the same commit.
 
 ## 2. Boundaries
 
-- Package `@reffect/engine` with three public entries (the `exports` field). Everything not exported
+- Package `@diamotion/engine` with three public entries (the `exports` field). Everything not exported
   from them is internal:
-  - `@reffect/engine`: the pure core (project, commands, history, frame planning, migrations).
-  - `@reffect/engine/media`: media logic with no DOM (demux, seek planning, frame cache, frame provider).
-  - `@reffect/engine/host`: browser-only code (WebCodecs decoder, sequential decode, thumbnails).
-- Forbidden inside the engine: React, Next.js, next-intl, Motion, Tailwind, `@reffect/design`, and any
-  import that leaves `src/`. Enforced by `pnpm --filter @reffect/engine check:boundaries`.
+  - `@diamotion/engine`: the pure core (project, commands, history, frame planning, migrations).
+  - `@diamotion/engine/media`: media logic with no DOM (demux, seek planning, frame cache, frame provider).
+  - `@diamotion/engine/host`: browser-only code (WebCodecs decoder, sequential decode, thumbnails).
+- Forbidden inside the engine: React, Next.js, next-intl, Motion, Tailwind, `@diamotion/design`, and any
+  import that leaves `src/`. Enforced by `pnpm --filter @diamotion/engine check:boundaries`.
 - `src/core/` and `src/media/` must stay DOM-free (their TypeScript config has no DOM lib). Browser
   code (WebCodecs, Canvas, WebGL, Web Audio) lives in `src/host/` and is reached through interfaces
   such as `DecoderPort`, so the logic around it is tested in Node with fakes.
@@ -67,7 +67,7 @@ Rules enforced by commands and by `validateProject`:
 ## 4a. Effects
 
 A project stores **which effect and its settings**, never what the effect is:
-`EffectInstance { id, effect: "reffect.blur", enabled, version?, params }`, run in list order.
+`EffectInstance { id, effect: "diamotion.blur", enabled, version?, params }`, run in list order.
 
 What an effect *is* comes from an `EffectDefinition`: plain data, so it can ship separately (a CDN, a
 creator's file) without carrying code. It names its parameters (number, colour, boolean, select, with
@@ -182,7 +182,7 @@ to localized text.
 
 ## 12. Tests
 
-Vitest. The pure core is tested in Node (`pnpm --filter @reffect/engine test`). Sandbox spikes graduate
+Vitest. The pure core is tested in Node (`pnpm --filter @diamotion/engine test`). Sandbox spikes graduate
 into the engine only together with tests for their pure parts. Browser code is verified in a real
 headless Chromium with fixtures whose frame number is encoded in the picture, so a decoded frame can be
 identified exactly; `sandbox/media-check` runs the same ideas on your own videos.
@@ -194,7 +194,7 @@ identified exactly; `sandbox/media-check` runs the same ideas on your own videos
 | M1 | Project model, commands, history, frame planning, migrations, tests | done |
 | M2 | Media: demux, random-access frame provider with cache, sequential decode, thumbnails, rotation | done |
 | M3 | Render: compose layers, text, per-clip effects and adjustment layers (Canvas first, WebGL if measurements need it) | done (Canvas 2D; no WebGL yet) |
-| M4 | Export: encode, mux, audio mix | done in the studio (`apps/studio/app/_lib/export-core.ts`, which needs `mp4-muxer`, a studio dependency). The watermark is drawn by `drawWatermark` (`@reffect/engine/host`) after every frame |
+| M4 | Export: encode, mux, audio mix | done in the studio (`apps/studio/app/_lib/export-core.ts`, which needs `mp4-muxer`, a studio dependency). The watermark is drawn by `drawWatermark` (`@diamotion/engine/host`) after every frame |
 | M5 | Player: audio master clock, continuous decode for playback | done: `PlaybackClock` and `ForwardFrameReader` in the engine, loop in the host adapter |
 | M6 | Worker hosting and `capabilities()` | done for export: it runs in a worker (`export.worker.ts`) with the page as a fallback; `capabilities()` is in the engine. Preview stays on the page |
 
@@ -211,7 +211,7 @@ The studio (`apps/studio`, Next.js, client-only) is the first client. How it use
 - Opened media (`VideoSource`) live next to the project, not inside it: they are re-opened from storage
   when a project loads.
 - The preview calls `planFrame` and draws the result with the engine's `renderPlan`
-  (`@reffect/engine/host`): video and text layers with their effects, and adjustment layers over everything
+  (`@diamotion/engine/host`): video and text layers with their effects, and adjustment layers over everything
   below them. The studio only gives it the effect registry. Export calls the same function.
 - Export runs in a worker when the browser has encoders, `OffscreenCanvas` and workers (`capabilities().workerExport`):
   the page sends the project, the original video files, the effect definitions and the web fonts the text uses

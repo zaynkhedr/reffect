@@ -3,7 +3,7 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { ThemeToggle } from './ThemeToggle';
 import { LocaleMenu } from './LocaleMenu';
-import { GlassBackdrop, Logo } from '@reffect/design/react';
+import { GlassBackdrop, Logo } from '@diamotion/design/react';
 
 /** Marketing-site header: language, sign in, sign up. */
 export function Header() {
@@ -12,7 +12,7 @@ export function Header() {
     <header className="sticky top-0 z-40">
       <div className="relative isolate mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-8">
         <GlassBackdrop />
-      <Link href="/" className="flex items-center rounded-md" aria-label="Reffect">
+      <Link href="/" className="flex items-center rounded-md" aria-label="Diamotion">
         <Logo size="sm" wordmark />
       </Link>
       <nav className="flex items-center gap-2">

@@ -3,7 +3,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages, getTranslations } from 'next-intl/server';
 import { ThemeToggle } from '@/app/_components/ThemeToggle';
 import { LocaleMenu } from '@/app/_components/LocaleMenu';
-import { Logo } from '@reffect/design/react';
+import { Logo } from '@diamotion/design/react';
 import { ctaClass, NotFoundView } from '@/app/_components/NotFoundView';
 import { direction } from '@/i18n/routing';
 import { ThemeScript } from '@/app/_components/ThemeScript';
@@ -11,7 +11,7 @@ import './globals.css';
 
 // Unmatched URLs (for example /ar/nope) land here. It bypasses the layouts, so it supplies
 // its own <html>, styles, locale and next-intl provider.
-export const metadata: Metadata = { title: 'Reffect' };
+export const metadata: Metadata = { title: 'Diamotion' };
 
 export default async function GlobalNotFound() {
   const locale = await getLocale();
@@ -26,7 +26,7 @@ export default async function GlobalNotFound() {
       <body className="min-h-dvh">
         <NextIntlClientProvider locale={locale} messages={messages}>
           <header className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-            <a href={`/${locale}`} className="flex items-center rounded-md" aria-label="Reffect">
+            <a href={`/${locale}`} className="flex items-center rounded-md" aria-label="Diamotion">
               <Logo size="sm" wordmark />
             </a>
             <div className="flex items-center gap-2">

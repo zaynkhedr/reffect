@@ -1,7 +1,7 @@
 // The export, off the page's thread: decoding, drawing, encoding and writing the file happen here, so the studio stays
 // responsive while it runs. The page does the one thing that needs a document (mixing the sound) and sends the rest.
-import { EffectRegistry } from '@reffect/engine';
-import { openVideoSource, type VideoSource, type Watermark } from '@reffect/engine/host';
+import { EffectRegistry } from '@diamotion/engine';
+import { openVideoSource, type VideoSource, type Watermark } from '@diamotion/engine/host';
 import { runExport } from './export-core';
 import type { FromWorker, ToWorker, WorkerPrepare, WorkerRun } from './export-protocol';
 import { ExportError } from './export-types';
