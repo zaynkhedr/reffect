@@ -61,6 +61,12 @@ html { background-color: var(--site-ground); }
 }
 
 /* The frame's edge: nothing at the top, appearing towards the bottom. The mask keeps only the 1px rim. */
+/* The first card: the page colour above, two brand lights rising from its floor. */
+@utility hero-floor {
+  background:
+    radial-gradient(62% 58% at 24% 100%, color-mix(in oklab, var(--color-cyan) 18%, transparent), transparent),
+    radial-gradient(62% 58% at 76% 100%, color-mix(in oklab, var(--color-crimson) 18%, transparent), transparent);
+}
 @utility fade-stroke {
   position: absolute;
   inset: 0;
