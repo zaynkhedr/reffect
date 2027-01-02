@@ -3,7 +3,7 @@
 A video editor for creators. Videos are processed and saved
 in the browser (WebCodecs): no uploads, no install.
 
-**v1.1.0 (Beta)** · [Live demo](https://reffect-web.vercel.app) · [Studio](https://reffect-web.vercel.app/studio) · [Changelog](CHANGELOG.md)
+**v1.1.0 (Beta)** · [Live demo](https://diamotion.vercel.app) · [Studio](https://diamotion.vercel.app/studio) · [Changelog](CHANGELOG.md)
 
 ![The Diamotion editor](docs/screenshots/editor.png)
 
